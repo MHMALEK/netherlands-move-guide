@@ -1,3 +1,5 @@
+import { PortableText } from '@portabletext/react'
+
 function Timeline({ steps, onToggle }) {
   return (
     <div className="bg-white rounded-lg shadow-md p-6">
@@ -55,11 +57,65 @@ function Timeline({ steps, onToggle }) {
                       </div>
                     )}
 
-                    {/* HTML Content */}
-                    <div 
-                      className="prose max-w-none text-gray-700"
-                      dangerouslySetInnerHTML={{ __html: step.content }}
-                    />
+                    {/* Portable Text Content */}
+                    {step.content && (
+                      <div className="prose max-w-none text-gray-700">
+                        <PortableText
+                          value={step.content}
+                          components={{
+                            block: {
+                              h1: ({children}) => <h1 className="text-2xl font-bold mt-6 mb-3">{children}</h1>,
+                              h2: ({children}) => <h2 className="text-xl font-bold mt-5 mb-2">{children}</h2>,
+                              h3: ({children}) => <h3 className="text-lg font-bold mt-4 mb-2">{children}</h3>,
+                              normal: ({children}) => <p className="mb-3 leading-relaxed">{children}</p>,
+                              blockquote: ({children}) => (
+                                <blockquote className="border-r-4 border-blue-500 pr-4 my-3 italic text-gray-700">
+                                  {children}
+                                </blockquote>
+                              ),
+                            },
+                            marks: {
+                              strong: ({children}) => <strong className="font-bold">{children}</strong>,
+                              em: ({children}) => <em className="italic">{children}</em>,
+                              link: ({value, children}) => (
+                                <a
+                                  href={value?.href}
+                                  target={value?.blank ? '_blank' : '_self'}
+                                  rel={value?.blank ? 'noopener noreferrer' : undefined}
+                                  className="text-blue-600 hover:text-blue-800 underline"
+                                >
+                                  {children}
+                                </a>
+                              ),
+                            },
+                            list: {
+                              bullet: ({children}) => <ul className="list-disc list-inside mb-3 space-y-1">{children}</ul>,
+                              number: ({children}) => <ol className="list-decimal list-inside mb-3 space-y-1">{children}</ol>,
+                            },
+                            types: {
+                              image: ({value}) => {
+                                if (!value?.asset) return null
+                                // You'll need to import urlFor here if needed
+                                return (
+                                  <figure className="my-4">
+                                    <img
+                                      src={value.asset.url}
+                                      alt={value.alt || ''}
+                                      className="w-full rounded-lg"
+                                    />
+                                    {value.caption && (
+                                      <figcaption className="text-sm text-gray-500 mt-2 text-center">
+                                        {value.caption}
+                                      </figcaption>
+                                    )}
+                                  </figure>
+                                )
+                              },
+                            },
+                          }}
+                        />
+                      </div>
+                    )}
 
                     {/* Links */}
                     {step.links && step.links.length > 0 && (

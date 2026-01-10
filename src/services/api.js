@@ -132,6 +132,138 @@ export const fetchCategories = async (language = 'fa') => {
   }
 }
 
+// Fetch guide categories
+export const fetchGuideCategories = async (language = 'fa') => {
+  try {
+    const query = `*[_type == "guideCategory" && (language == $language || language == $languageUpper)] | order(title asc) {
+      _id,
+      title,
+      slug,
+      description
+    }`
+    
+    const languageUpper = language.toUpperCase()
+    let categories = await sanityClient.fetch(query, { language, languageUpper })
+    
+    // If no results, try without language filter
+    if (!categories || categories.length === 0) {
+      const queryNoLang = `*[_type == "guideCategory"] | order(title asc) {
+        _id,
+        title,
+        slug,
+        description
+      }`
+      categories = await sanityClient.fetch(queryNoLang)
+    }
+    
+    return categories || []
+  } catch (error) {
+    console.error('Error fetching guide categories:', error)
+    return []
+  }
+}
+
+// Fetch guides by category
+export const fetchGuidesByCategory = async (categorySlug, language = 'fa') => {
+  try {
+    const query = `*[_type == "guide" && category->slug.current == $categorySlug && (language == $language || language == $languageUpper)] | order(publishedAt desc) {
+      _id,
+      title,
+      slug,
+      description,
+      "category": category->title,
+      "categorySlug": category->slug.current,
+      "countries": countries[]->name,
+      "posts": posts[] | order(order asc) {
+        order,
+        note,
+        "post": post-> {
+          _id,
+          title,
+          slug,
+          mainImage,
+          content,
+          body,
+          sources,
+          "countries": countries[]->name
+        }
+      }
+    }`
+    
+    const languageUpper = language.toUpperCase()
+    let guides = await sanityClient.fetch(query, { categorySlug, language, languageUpper })
+    
+    // If no results, try without language filter
+    if (!guides || guides.length === 0) {
+      const queryNoLang = `*[_type == "guide" && category->slug.current == $categorySlug] | order(publishedAt desc) {
+        _id,
+        title,
+        slug,
+        description,
+        "category": category->title,
+        "categorySlug": category->slug.current,
+        "countries": countries[]->name,
+        "posts": posts[] | order(order asc) {
+          order,
+          note,
+          "post": post-> {
+            _id,
+            title,
+            slug,
+            mainImage,
+            content,
+            body,
+            sources,
+            "countries": countries[]->name
+          }
+        }
+      }`
+      guides = await sanityClient.fetch(queryNoLang, { categorySlug })
+    }
+    
+    return guides || []
+  } catch (error) {
+    console.error('Error fetching guides:', error)
+    return []
+  }
+}
+
+// Fetch all guides (for category selection)
+export const fetchAllGuides = async (language = 'fa') => {
+  try {
+    const query = `*[_type == "guide" && (language == $language || language == $languageUpper)] | order(publishedAt desc) {
+      _id,
+      title,
+      slug,
+      description,
+      "category": category->title,
+      "categorySlug": category->slug.current,
+      language
+    }`
+    
+    const languageUpper = language.toUpperCase()
+    let guides = await sanityClient.fetch(query, { language, languageUpper })
+    
+    if (!guides || guides.length === 0) {
+      const queryNoLang = `*[_type == "guide"] | order(publishedAt desc) {
+        _id,
+        title,
+        slug,
+        description,
+        "category": category->title,
+        "categorySlug": category->slug.current,
+        language
+      }`
+      guides = await sanityClient.fetch(queryNoLang)
+    }
+    
+    return guides || []
+  } catch (error) {
+    console.error('Error fetching guides:', error)
+    return []
+  }
+}
+
 // Legacy functions for steps (keeping for compatibility)
 export const fetchSteps = async () => {
   try {
@@ -150,6 +282,20 @@ export const updateStepStatus = async (stepId, completed) => {
     return { stepId, completed }
   } catch (error) {
     console.error('Error updating step status:', error)
+    throw error
+  }
+}
+
+// Delete a document from Sanity
+// Note: This requires a token with delete permissions
+// You'll need to add a token to your Sanity client for this to work
+export const deleteDocument = async (documentId) => {
+  try {
+    // This requires a write token - you'll need to configure it in sanity.js
+    const result = await sanityClient.delete(documentId)
+    return result
+  } catch (error) {
+    console.error('Error deleting document:', error)
     throw error
   }
 }

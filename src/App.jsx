@@ -1,95 +1,90 @@
 import { useState, useEffect } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, useSearchParams, useNavigate } from 'react-router-dom'
 import Timeline from './components/Timeline'
 import TodoList from './components/TodoList'
 import InterestingFacts from './components/InterestingFacts'
 import ImportantTopics from './components/ImportantTopics'
 import PostDetail from './pages/PostDetail'
+import { fetchGuidesByCategory, fetchGuideCategories, urlFor } from './services/api'
 import './App.css'
 
 function App() {
+  const [searchParams] = useSearchParams()
+  const navigate = useNavigate()
   const [steps, setSteps] = useState([])
   const [loading, setLoading] = useState(true)
+  const [selectedCategory, setSelectedCategory] = useState(null)
+  const [categories, setCategories] = useState([])
 
   useEffect(() => {
-    // Simulate API call - replace with actual API endpoint
-    const fetchSteps = async () => {
+    const loadData = async () => {
       try {
-        // TODO: Replace with actual API endpoint
-        // const response = await fetch('YOUR_API_ENDPOINT')
-        // const data = await response.json()
+        setLoading(true)
         
-        // Mock data for now
-        const mockData = [
-          {
-            id: 1,
-            title: 'درخواست شماره BSN (شماره خدمات شهروندی)',
-            content: '<p>شما باید ظرف ۵ روز پس از ورود به هلند در شهرداری محلی خود ثبت‌نام کنید. این کار به شما شماره BSN می‌دهد که برای همه چیز ضروری است.</p>',
-            image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800',
-            links: [
-              { title: 'وب‌سایت دولت', url: 'https://www.government.nl' },
-              { title: 'راهنمای شهرداری', url: 'https://www.amsterdam.nl' }
-            ],
-            completed: false
-          },
-          {
-            id: 2,
-            title: 'افتتاح حساب بانکی هلندی',
-            content: '<p>شما برای دریافت حقوق، پرداخت اجاره و معاملات روزمره به یک حساب بانکی هلندی نیاز دارید. اکثر بانک‌ها به شماره BSN و اثبات آدرس نیاز دارند.</p>',
-            image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800',
-            links: [
-              { title: 'بانک ING', url: 'https://www.ing.nl' },
-              { title: 'بانک ABN AMRO', url: 'https://www.abnamro.nl' }
-            ],
-            completed: false
-          },
-          {
-            id: 3,
-            title: 'یافتن محل اقامت',
-            content: '<p>مسکن در هلند، به خصوص در شهرهای بزرگ، می‌تواند چالش‌برانگیز باشد. زود شروع به جستجو کنید و تمام مدارک لازم را آماده داشته باشید.</p>',
-            image: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800',
-            links: [
-              { title: 'فوندا', url: 'https://www.funda.nl' },
-              { title: 'پاراریوس', url: 'https://www.pararius.com' }
-            ],
-            completed: false
-          },
-          {
-            id: 4,
-            title: 'ثبت‌نام برای بیمه درمانی',
-            content: '<p>بیمه درمانی در هلند اجباری است. شما باید ظرف ۴ ماه پس از ورود، بیمه درمانی پایه دریافت کنید.</p>',
-            image: 'https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=800',
-            links: [
-              { title: 'زورگ‌ورزکرینگ', url: 'https://www.zorgverzekering.nl' },
-              { title: 'ایندیپندر', url: 'https://www.independer.nl' }
-            ],
-            completed: false
-          },
-          {
-            id: 5,
-            title: 'دریافت مجوز اقامت (در صورت نیاز)',
-            content: '<p>اگر از خارج از اتحادیه اروپا/منطقه اقتصادی اروپا هستید، ممکن است به مجوز اقامت نیاز داشته باشید. برای الزامات، وب‌سایت IND را بررسی کنید.</p>',
-            image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800',
-            links: [
-              { title: 'وب‌سایت IND', url: 'https://ind.nl' },
-              { title: 'الزامات', url: 'https://ind.nl/en' }
-            ],
-            completed: false
+        // Get guide category from URL or use first available
+        const cats = await fetchGuideCategories('fa')
+        setCategories(cats || [])
+        
+        const categorySlug = searchParams.get('category')
+        // Find the selected category or use first one
+        const category = categorySlug 
+          ? cats?.find(cat => cat.slug?.current === categorySlug) 
+          : cats?.[0]
+        setSelectedCategory(category)
+        
+        if (category?.slug?.current) {
+          const guides = await fetchGuidesByCategory(category.slug.current, 'fa')
+          
+          if (guides && guides.length > 0) {
+            // Use the first guide (or you can add logic to select which one)
+            const guide = guides[0]
+            
+            // Transform guide posts to steps format
+            const transformedSteps = (guide.posts || []).map((orderedPost, index) => {
+              const post = orderedPost.post
+              if (!post) return null
+              
+              // Get image URL
+              const imageUrl = post.mainImage ? urlFor(post.mainImage).width(800).url() : null
+              
+              // Get content (prefer content over body)
+              const content = post.content || post.body
+              
+              // Transform sources (from guidePost, not orderedPost)
+              const links = (post.sources || []).map(source => ({
+                title: source.title,
+                url: source.url
+              }))
+              
+              return {
+                id: post._id || index,
+                title: post.title,
+                content: content, // Portable Text content
+                image: imageUrl,
+                links: links,
+                completed: false,
+                expanded: false,
+                order: orderedPost.order || index
+              }
+            }).filter(Boolean).sort((a, b) => (a.order || 0) - (b.order || 0))
+            
+            setSteps(transformedSteps)
+          } else {
+            setSteps([])
           }
-        ]
-        
-        // Initialize with expanded: false for all steps
-        const stepsWithState = mockData.map(step => ({ ...step, expanded: false }))
-        setSteps(stepsWithState)
-        setLoading(false)
+        } else {
+          setSteps([])
+        }
       } catch (error) {
-        console.error('Error fetching steps:', error)
+        console.error('Error loading guide data:', error)
+        setSteps([])
+      } finally {
         setLoading(false)
       }
     }
 
-    fetchSteps()
-  }, [])
+    loadData()
+  }, [searchParams])
 
   const toggleStep = (id) => {
     setSteps(steps.map(step => 
@@ -125,22 +120,55 @@ function App() {
                 <p className="text-lg text-gray-600">
                   راهنمای گام‌به‌گام شما برای نقل‌مکان
                 </p>
+                
+                {/* Category Selector */}
+                {categories.length > 0 && (
+                  <div className="mt-4">
+                    <label className="block text-sm font-medium text-gray-700 mb-2">
+                      انتخاب دسته‌بندی:
+                    </label>
+                    <select
+                      value={selectedCategory?.slug?.current || ''}
+                      onChange={(e) => {
+                        const newSlug = e.target.value
+                        navigate(`/?category=${newSlug}`, { replace: true })
+                      }}
+                      className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    >
+                      {categories.map(cat => (
+                        <option key={cat._id} value={cat.slug?.current || ''}>
+                          {cat.title}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
               </header>
 
-              <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
-                <div className="lg:col-span-1">
-                  <TodoList 
-                    steps={steps} 
-                    onToggle={toggleStep}
-                  />
+              {loading ? (
+                <div className="text-center py-12 text-gray-500">
+                  <p>در حال بارگذاری...</p>
                 </div>
-                <div className="lg:col-span-2">
-                  <Timeline 
-                    steps={steps} 
-                    onToggle={toggleStepExpanded}
-                  />
+              ) : steps.length === 0 ? (
+                <div className="text-center py-12 text-gray-500">
+                  <p>راهنمایی برای این دسته‌بندی یافت نشد. لطفاً در Sanity Studio یک راهنما ایجاد کنید.</p>
                 </div>
-              </div>
+              ) : (
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+                  <div className="lg:col-span-1">
+                    <TodoList 
+                      steps={steps} 
+                      onToggle={toggleStep}
+                    />
+                  </div>
+                  <div className="lg:col-span-2">
+                    <Timeline 
+                      steps={steps} 
+                      onToggle={toggleStepExpanded}
+                    />
+                  </div>
+                </div>
+              )}
 
               {/* Important Topics Section */}
               <div className="mt-12">
