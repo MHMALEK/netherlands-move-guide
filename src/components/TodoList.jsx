@@ -20,7 +20,7 @@ function TodoList({ steps, phases, onToggle }) {
       <div className="mb-6">
         <h2 className="text-2xl font-bold text-gray-900 mb-3">فهرست کارها</h2>
         
-        {/* Progress Stats */}
+        {/* Progress Stats with Time-based Info */}
         <div className="mb-4">
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm font-medium text-gray-700">پیشرفت کلی</span>
@@ -28,13 +28,22 @@ function TodoList({ steps, phases, onToggle }) {
           </div>
           
           {/* Modern Progress Bar */}
-          <div className="relative w-full h-3 bg-gray-100 rounded-full overflow-hidden">
+          <div className="relative w-full h-3 bg-gray-100 rounded-full overflow-hidden mb-2">
             <div 
               className="absolute top-0 right-0 h-full bg-gradient-to-r from-green-500 to-emerald-500 rounded-full transition-all duration-500 ease-out shadow-sm"
               style={{ width: `${progressPercentage}%` }}
             >
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-shimmer"></div>
             </div>
+          </div>
+          
+          {/* Time-based Progress Info */}
+          <div className="text-xs text-gray-600 text-right">
+            {progressPercentage === 100 ? (
+              <span className="text-green-600 font-semibold">✅ همه کارها انجام شده</span>
+            ) : (
+              <span>{Math.round(progressPercentage)}% تکمیل شده</span>
+            )}
           </div>
         </div>
       </div>
