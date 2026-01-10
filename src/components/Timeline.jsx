@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { PortableText } from '@portabletext/react'
 
 function Timeline({ steps, phases, onToggle }) {
+  const [expandedPhases, setExpandedPhases] = useState({})
   // Group steps by phase
   const stepsByPhase = {}
   steps.forEach(step => {
@@ -20,8 +22,8 @@ function Timeline({ steps, phases, onToggle }) {
       <div className="mb-8">
         <h2 className="text-3xl font-bold text-gray-900 mb-2">خط زمانی</h2>
         <p className="text-gray-500">پیشرفت خود را در مسیر مهاجرت دنبال کنید</p>
-      </div>
-      
+              </div>
+
       <div className="space-y-12">
         {phaseOrder.map(phaseId => {
           const phaseSteps = stepsByPhase[phaseId] || []
@@ -36,7 +38,7 @@ function Timeline({ steps, phases, onToggle }) {
 
           return (
             <div key={phaseId} className="space-y-6">
-              {/* Modern Phase Header */}
+              {/* Modern Phase Header with Description */}
               <div className={`relative overflow-hidden rounded-xl ${phaseInfo.bgColor} border ${phaseInfo.borderColor} p-5 shadow-sm`}>
                 <div className="relative z-10">
                   <h3 className="text-xl font-bold text-gray-900 flex items-center gap-2">
@@ -46,33 +48,117 @@ function Timeline({ steps, phases, onToggle }) {
                   <p className="text-sm text-gray-600 mt-1">
                     {phaseSteps.length} کار برای انجام
                   </p>
-                  {/* Phase Description */}
+                  
+                  {/* Phase Description - Inside yellow box with expand/collapse */}
                   {phaseInfo.description && (
-                    <div className="mt-4 prose prose-sm max-w-none text-gray-700">
-                      <PortableText
-                        value={phaseInfo.description}
-                        components={{
-                          block: {
-                            h1: ({children}) => <h1 className="text-lg font-bold mt-3 mb-2 text-gray-900">{children}</h1>,
-                            h2: ({children}) => <h2 className="text-base font-bold mt-2 mb-1 text-gray-900">{children}</h2>,
-                            normal: ({children}) => <p className="mb-2 leading-relaxed text-gray-700 text-sm">{children}</p>,
-                          },
-                          marks: {
-                            strong: ({children}) => <strong className="font-bold">{children}</strong>,
-                            em: ({children}) => <em className="italic">{children}</em>,
-                            link: ({value, children}) => (
-                              <a
-                                href={value?.href}
-                                target={value?.blank ? '_blank' : '_self'}
-                                rel={value?.blank ? 'noopener noreferrer' : undefined}
-                                className="text-blue-600 hover:text-blue-800 underline"
-                              >
-                                {children}
-                              </a>
-                            ),
-                          },
-                        }}
-                      />
+                    <div className="mt-4">
+                      {!expandedPhases[phaseId] ? (
+                        <>
+                          <div className="prose prose-sm max-w-none text-gray-700 line-clamp-2 overflow-hidden">
+                            <PortableText
+                              value={phaseInfo.description}
+                              components={{
+                                block: {
+                                  h1: ({children}) => <h1 className="text-lg font-bold mt-3 mb-2 text-gray-900">{children}</h1>,
+                                  h2: ({children}) => <h2 className="text-base font-bold mt-2 mb-1 text-gray-900">{children}</h2>,
+                                  normal: ({children}) => <p className="mb-2 leading-relaxed text-gray-700 text-sm">{children}</p>,
+                                },
+                                marks: {
+                                  strong: ({children}) => <strong className="font-bold">{children}</strong>,
+                                  em: ({children}) => <em className="italic">{children}</em>,
+                                  link: ({value, children}) => (
+                                    <a
+                                      href={value?.href}
+                                      target={value?.blank ? '_blank' : '_self'}
+                                      rel={value?.blank ? 'noopener noreferrer' : undefined}
+                                      className="text-blue-600 hover:text-blue-800 underline"
+                                    >
+                                      {children}
+                                    </a>
+                                  ),
+                                },
+                              }}
+                            />
+                          </div>
+                          <button
+                            onClick={() => setExpandedPhases(prev => ({ ...prev, [phaseId]: true }))}
+                            className="mt-2 text-gray-700 hover:text-gray-900 text-sm font-medium flex items-center gap-1"
+                          >
+                            بیشتر
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                            </svg>
+                          </button>
+                        </>
+                      ) : (
+                        <>
+                          <div className="prose prose-sm max-w-none text-gray-700">
+                            <PortableText
+                              value={phaseInfo.description}
+                              components={{
+                                block: {
+                                  h1: ({children}) => <h1 className="text-lg font-bold mt-3 mb-2 text-gray-900">{children}</h1>,
+                                  h2: ({children}) => <h2 className="text-base font-bold mt-2 mb-1 text-gray-900">{children}</h2>,
+                                  normal: ({children}) => <p className="mb-2 leading-relaxed text-gray-700 text-sm">{children}</p>,
+                                },
+                                marks: {
+                                  strong: ({children}) => <strong className="font-bold">{children}</strong>,
+                                  em: ({children}) => <em className="italic">{children}</em>,
+                                  link: ({value, children}) => (
+                                    <a
+                                      href={value?.href}
+                                      target={value?.blank ? '_blank' : '_self'}
+                                      rel={value?.blank ? 'noopener noreferrer' : undefined}
+                                      className="text-blue-600 hover:text-blue-800 underline"
+                                    >
+                                      {children}
+                                    </a>
+                                  ),
+                                },
+                              }}
+                            />
+                          </div>
+                          <button
+                            onClick={() => setExpandedPhases(prev => ({ ...prev, [phaseId]: false }))}
+                            className="mt-2 text-gray-700 hover:text-gray-900 text-sm font-medium flex items-center gap-1"
+                          >
+                            کمتر
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
+                            </svg>
+                          </button>
+                        </>
+                      )}
+                      
+                      {/* More Info Link for Phase */}
+                      {phaseInfo.moreInfoLink && phaseInfo.moreInfoLink.url && (
+                        <div className="mt-4 pt-4 border-t border-gray-200/50">
+                          <a
+                            href={phaseInfo.moreInfoLink.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 px-4 py-2 bg-white/80 hover:bg-white text-gray-700 font-medium rounded-lg transition-all duration-200 shadow-sm hover:shadow border border-gray-200 group"
+                          >
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                            </svg>
+                            <span>{phaseInfo.moreInfoLink.title || 'اطلاعات بیشتر'}</span>
+                            <svg 
+                              className="w-4 h-4 group-hover:translate-x-1 transition-transform" 
+                              fill="none" 
+                              stroke="currentColor" 
+                              viewBox="0 0 24 24"
+                            >
+                              <path 
+                                strokeLinecap="round" 
+                                strokeLinejoin="round" 
+                                strokeWidth={2} 
+                                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" 
+                              />
+                            </svg>
+                          </a>
+                        </div>
+                      )}
                     </div>
                   )}
                 </div>
@@ -252,35 +338,35 @@ function Timeline({ steps, phases, onToggle }) {
                                   <div className="border-t border-gray-200 pt-4">
                                     <a
                                       href={step.moreInfoLink.url}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
+                                target="_blank"
+                                rel="noopener noreferrer"
                                       className="inline-flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-blue-50 to-indigo-50 hover:from-blue-100 hover:to-indigo-100 text-blue-700 font-semibold rounded-xl transition-all duration-200 shadow-sm hover:shadow-md border border-blue-200 group"
-                                    >
+                              >
                                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
                                       </svg>
                                       <span>{step.moreInfoLink.title || 'اطلاعات بیشتر'}</span>
-                                      <svg 
+                                <svg 
                                         className="w-4 h-4 group-hover:translate-x-1 transition-transform" 
-                                        fill="none" 
-                                        stroke="currentColor" 
-                                        viewBox="0 0 24 24"
-                                      >
-                                        <path 
-                                          strokeLinecap="round" 
-                                          strokeLinejoin="round" 
-                                          strokeWidth={2} 
-                                          d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" 
-                                        />
-                                      </svg>
-                                    </a>
-                                  </div>
-                                )}
-                              </div>
-                            )}
-                          </div>
-                        </div>
+                                  fill="none" 
+                                  stroke="currentColor" 
+                                  viewBox="0 0 24 24"
+                                >
+                                  <path 
+                                    strokeLinecap="round" 
+                                    strokeLinejoin="round" 
+                                    strokeWidth={2} 
+                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" 
+                                  />
+                                </svg>
+                              </a>
                       </div>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
                     </div>
                   )
                 })}

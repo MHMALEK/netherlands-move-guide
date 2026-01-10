@@ -331,7 +331,8 @@ export const fetchPhases = async (language = 'fa') => {
       bgColor,
       borderColor,
       order,
-      description
+      description,
+      moreInfoLink
     }`
     
     const languageUpper = language.toUpperCase()
@@ -347,7 +348,8 @@ export const fetchPhases = async (language = 'fa') => {
         bgColor,
         borderColor,
         order,
-        description
+        description,
+        moreInfoLink
       }`
       phases = await sanityClient.fetch(queryNoLang)
     }
@@ -363,6 +365,7 @@ export const fetchPhases = async (language = 'fa') => {
         borderColor: phase.borderColor,
         order: phase.order,
         description: phase.description,
+        moreInfoLink: phase.moreInfoLink,
       }
     })
     
