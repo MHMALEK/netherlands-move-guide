@@ -1,95 +1,83 @@
 import { useState, useEffect } from 'react'
-import { Routes, Route, useSearchParams, useNavigate } from 'react-router-dom'
+import { Routes, Route } from 'react-router-dom'
 import Timeline from './components/Timeline'
 import TodoList from './components/TodoList'
 import InterestingFacts from './components/InterestingFacts'
 import ImportantTopics from './components/ImportantTopics'
 import PostDetail from './pages/PostDetail'
-import { fetchGuidesByCategory, fetchGuideCategories, urlFor } from './services/api'
+import { fetchChecklistItems } from './services/api'
 import './App.css'
 
 function App() {
-  const [searchParams] = useSearchParams()
-  const navigate = useNavigate()
   const [steps, setSteps] = useState([])
   const [loading, setLoading] = useState(true)
-  const [selectedCategory, setSelectedCategory] = useState(null)
-  const [categories, setCategories] = useState([])
 
+  // Load checklist items and transform to steps
   useEffect(() => {
-    const loadData = async () => {
+    const loadChecklist = async () => {
       try {
         setLoading(true)
+        const items = await fetchChecklistItems('fa')
         
-        // Get guide category from URL or use first available
-        const cats = await fetchGuideCategories('fa')
-        setCategories(cats || [])
+        // Load completed items from localStorage
+        const saved = localStorage.getItem('completedChecklistItems')
+        const savedCompleted = saved ? JSON.parse(saved) : []
         
-        const categorySlug = searchParams.get('category')
-        // Find the selected category or use first one
-        const category = categorySlug 
-          ? cats?.find(cat => cat.slug?.current === categorySlug) 
-          : cats?.[0]
-        setSelectedCategory(category)
+        // Transform checklist items to steps format
+        const phaseOrder = ['phase-0', 'phase-1', 'phase-2', 'phase-3', 'phase-4', 'phase-5', 'phase-6']
+        const transformedSteps = []
         
-        if (category?.slug?.current) {
-          const guides = await fetchGuidesByCategory(category.slug.current, 'fa')
-          
-          if (guides && guides.length > 0) {
-            // Use the first guide (or you can add logic to select which one)
-            const guide = guides[0]
-            
-            // Transform guide posts to steps format
-            const transformedSteps = (guide.posts || []).map((orderedPost, index) => {
-              const post = orderedPost.post
-              if (!post) return null
-              
-              // Get image URL
-              const imageUrl = post.mainImage ? urlFor(post.mainImage).width(800).url() : null
-              
-              // Get content (prefer content over body)
-              const content = post.content || post.body
-              
-              // Transform sources (from guidePost, not orderedPost)
-              const links = (post.sources || []).map(source => ({
-                title: source.title,
-                url: source.url
-              }))
-              
-              return {
-                id: post._id || index,
-                title: post.title,
-                content: content, // Portable Text content
-                image: imageUrl,
-                links: links,
-                completed: false,
-                expanded: false,
-                order: orderedPost.order || index
-              }
-            }).filter(Boolean).sort((a, b) => (a.order || 0) - (b.order || 0))
-            
-            setSteps(transformedSteps)
-          } else {
-            setSteps([])
+        phaseOrder.forEach(phase => {
+          const phaseItems = items[phase] || []
+          phaseItems.forEach(item => {
+            transformedSteps.push({
+              id: item._id,
+              title: item.title,
+              phase: item.phase,
+              deadline: item.deadline,
+              warning: item.warning,
+              tip: item.tip,
+              content: item.content,
+              links: item.sources || [],
+              completed: savedCompleted.includes(item._id),
+              expanded: false,
+              order: item.order || 0
+            })
+          })
+        })
+        
+        // Sort by phase and order
+        transformedSteps.sort((a, b) => {
+          const phaseOrderA = phaseOrder.indexOf(a.phase)
+          const phaseOrderB = phaseOrder.indexOf(b.phase)
+          if (phaseOrderA !== phaseOrderB) {
+            return phaseOrderA - phaseOrderB
           }
-        } else {
-          setSteps([])
-        }
+          return (a.order || 0) - (b.order || 0)
+        })
+        
+        setSteps(transformedSteps)
       } catch (error) {
-        console.error('Error loading guide data:', error)
+        console.error('Error loading checklist:', error)
         setSteps([])
       } finally {
         setLoading(false)
       }
     }
-
-    loadData()
-  }, [searchParams])
+    
+    loadChecklist()
+  }, [])
 
   const toggleStep = (id) => {
-    setSteps(steps.map(step => 
+    // Update steps state
+    const updatedSteps = steps.map(step => 
       step.id === id ? { ...step, completed: !step.completed } : step
-    ))
+    )
+    setSteps(updatedSteps)
+    
+    // Save completed items to localStorage
+    const completedIds = updatedSteps.filter(step => step.completed).map(step => step.id)
+    localStorage.setItem('completedChecklistItems', JSON.stringify(completedIds))
   }
 
   const toggleStepExpanded = (id) => {
@@ -120,29 +108,6 @@ function App() {
                 <p className="text-lg text-gray-600">
                   راهنمای گام‌به‌گام شما برای نقل‌مکان
                 </p>
-                
-                {/* Category Selector */}
-                {categories.length > 0 && (
-                  <div className="mt-4">
-                    <label className="block text-sm font-medium text-gray-700 mb-2">
-                      انتخاب دسته‌بندی:
-                    </label>
-                    <select
-                      value={selectedCategory?.slug?.current || ''}
-                      onChange={(e) => {
-                        const newSlug = e.target.value
-                        navigate(`/?category=${newSlug}`, { replace: true })
-                      }}
-                      className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                    >
-                      {categories.map(cat => (
-                        <option key={cat._id} value={cat.slug?.current || ''}>
-                          {cat.title}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                )}
               </header>
 
               {loading ? (
@@ -151,7 +116,7 @@ function App() {
                 </div>
               ) : steps.length === 0 ? (
                 <div className="text-center py-12 text-gray-500">
-                  <p>راهنمایی برای این دسته‌بندی یافت نشد. لطفاً در Sanity Studio یک راهنما ایجاد کنید.</p>
+                  <p>چک‌لیستی یافت نشد. لطفاً در Sanity Studio آیتم‌های چک‌لیست ایجاد کنید.</p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">

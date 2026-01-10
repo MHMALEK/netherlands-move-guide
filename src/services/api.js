@@ -264,6 +264,58 @@ export const fetchAllGuides = async (language = 'fa') => {
   }
 }
 
+// Fetch all checklist items grouped by phase
+export const fetchChecklistItems = async (language = 'fa') => {
+  try {
+    const query = `*[_type == "checklistItem" && (language == $language || language == $languageUpper)] | order(phase asc, order asc) {
+      _id,
+      title,
+      phase,
+      order,
+      deadline,
+      warning,
+      tip,
+      content,
+      sources,
+      "countries": countries[]->name
+    }`
+    
+    const languageUpper = language.toUpperCase()
+    let items = await sanityClient.fetch(query, { language, languageUpper })
+    
+    // If no results, try without language filter
+    if (!items || items.length === 0) {
+      const queryNoLang = `*[_type == "checklistItem"] | order(phase asc, order asc) {
+        _id,
+        title,
+        phase,
+        order,
+        deadline,
+        warning,
+        tip,
+        content,
+        sources,
+        "countries": countries[]->name
+      }`
+      items = await sanityClient.fetch(queryNoLang)
+    }
+    
+    // Group by phase
+    const groupedByPhase = {}
+    items.forEach(item => {
+      if (!groupedByPhase[item.phase]) {
+        groupedByPhase[item.phase] = []
+      }
+      groupedByPhase[item.phase].push(item)
+    })
+    
+    return groupedByPhase
+  } catch (error) {
+    console.error('Error fetching checklist items:', error)
+    return {}
+  }
+}
+
 // Legacy functions for steps (keeping for compatibility)
 export const fetchSteps = async () => {
   try {
