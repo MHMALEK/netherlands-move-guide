@@ -5,30 +5,38 @@ import TodoList from './components/TodoList'
 import InterestingFacts from './components/InterestingFacts'
 import ImportantTopics from './components/ImportantTopics'
 import PostDetail from './pages/PostDetail'
-import { fetchChecklistItems } from './services/api'
+import { fetchChecklistItems, fetchPhases } from './services/api'
 import './App.css'
 
 function App() {
   const [steps, setSteps] = useState([])
   const [loading, setLoading] = useState(true)
+  const [phases, setPhases] = useState({ byId: {}, order: [] })
 
-  // Load checklist items and transform to steps
+  // Load phases and checklist items
   useEffect(() => {
-    const loadChecklist = async () => {
+    const loadData = async () => {
       try {
         setLoading(true)
-        const items = await fetchChecklistItems('fa')
+        
+        // Fetch phases and checklist items in parallel
+        const [phasesData, items] = await Promise.all([
+          fetchPhases('fa'),
+          fetchChecklistItems('fa')
+        ])
+        
+        setPhases(phasesData)
         
         // Load completed items from localStorage
         const saved = localStorage.getItem('completedChecklistItems')
         const savedCompleted = saved ? JSON.parse(saved) : []
         
-        // Transform checklist items to steps format
-        const phaseOrder = ['phase-0', 'phase-1', 'phase-2', 'phase-3', 'phase-4', 'phase-5', 'phase-6']
+        // Transform checklist items to steps format using phase order from API
+        const phaseOrder = phasesData.order || []
         const transformedSteps = []
         
-        phaseOrder.forEach(phase => {
-          const phaseItems = items[phase] || []
+        phaseOrder.forEach(phaseId => {
+          const phaseItems = items[phaseId] || []
           phaseItems.forEach(item => {
             transformedSteps.push({
               id: item._id,
@@ -58,14 +66,14 @@ function App() {
         
         setSteps(transformedSteps)
       } catch (error) {
-        console.error('Error loading checklist:', error)
+        console.error('Error loading data:', error)
         setSteps([])
       } finally {
         setLoading(false)
       }
     }
     
-    loadChecklist()
+    loadData()
   }, [])
 
   const toggleStep = (id) => {
@@ -123,12 +131,14 @@ function App() {
                   <div className="lg:col-span-1">
                     <TodoList 
                       steps={steps} 
+                      phases={phases}
                       onToggle={toggleStep}
                     />
                   </div>
                   <div className="lg:col-span-2">
                     <Timeline 
                       steps={steps} 
+                      phases={phases}
                       onToggle={toggleStepExpanded}
                     />
                   </div>

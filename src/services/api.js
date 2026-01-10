@@ -316,6 +316,65 @@ export const fetchChecklistItems = async (language = 'fa') => {
   }
 }
 
+// Fetch all phases
+export const fetchPhases = async (language = 'fa') => {
+  try {
+    const query = `*[_type == "phase" && (language == $language || language == $languageUpper)] | order(order asc) {
+      _id,
+      id,
+      title,
+      emoji,
+      bgColor,
+      borderColor,
+      order,
+      description
+    }`
+    
+    const languageUpper = language.toUpperCase()
+    let phases = await sanityClient.fetch(query, { language, languageUpper })
+    
+    // If no results, try without language filter
+    if (!phases || phases.length === 0) {
+      const queryNoLang = `*[_type == "phase"] | order(order asc) {
+        _id,
+        id,
+        title,
+        emoji,
+        bgColor,
+        borderColor,
+        order,
+        description
+      }`
+      phases = await sanityClient.fetch(queryNoLang)
+    }
+    
+    // Convert to object keyed by phase id for easy lookup
+    const phasesMap = {}
+    phases.forEach(phase => {
+      phasesMap[phase.id] = {
+        id: phase.id,
+        title: phase.title,
+        emoji: phase.emoji || '',
+        bgColor: phase.bgColor,
+        borderColor: phase.borderColor,
+        order: phase.order,
+        description: phase.description,
+      }
+    })
+    
+    // Also return ordered array
+    const phasesArray = phases.map(phase => phase.id)
+    
+    return {
+      byId: phasesMap,
+      order: phasesArray,
+    }
+  } catch (error) {
+    console.error('Error fetching phases:', error)
+    return { byId: {}, order: [] }
+  }
+}
+
 // Legacy functions for steps (keeping for compatibility)
 export const fetchSteps = async () => {
   try {

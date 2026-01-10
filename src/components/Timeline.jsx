@@ -1,16 +1,6 @@
 import { PortableText } from '@portabletext/react'
 
-const phaseLabels = {
-  'phase-0': { title: '🟡 Phase 0 — قبل از پرواز', bgColor: 'bg-yellow-50', borderColor: 'border-yellow-500' },
-  'phase-1': { title: '✈️ Phase 1 — روز 1 تا 7', bgColor: 'bg-blue-50', borderColor: 'border-blue-500' },
-  'phase-2': { title: '💰 Phase 2 — بدون بانک', bgColor: 'bg-green-50', borderColor: 'border-green-500' },
-  'phase-3': { title: '🏦 Phase 3 — بانک', bgColor: 'bg-purple-50', borderColor: 'border-purple-500' },
-  'phase-4': { title: '🏥 Phase 4 — بیمه', bgColor: 'bg-red-50', borderColor: 'border-red-500' },
-  'phase-5': { title: '🏠 Phase 5 — خانه', bgColor: 'bg-orange-50', borderColor: 'border-orange-500' },
-  'phase-6': { title: '🧠 Phase 6 — شوک مهاجرت', bgColor: 'bg-pink-50', borderColor: 'border-pink-500' },
-}
-
-function Timeline({ steps, onToggle }) {
+function Timeline({ steps, phases, onToggle }) {
   // Group steps by phase
   const stepsByPhase = {}
   steps.forEach(step => {
@@ -21,7 +11,7 @@ function Timeline({ steps, onToggle }) {
     stepsByPhase[phase].push(step)
   })
 
-  const phaseOrder = ['phase-0', 'phase-1', 'phase-2', 'phase-3', 'phase-4', 'phase-5', 'phase-6']
+  const phaseOrder = phases.order || []
 
   let globalIndex = 0
 
@@ -29,17 +19,25 @@ function Timeline({ steps, onToggle }) {
     <div className="bg-white rounded-lg shadow-md p-6">
       <h2 className="text-2xl font-bold text-gray-900 mb-6">خط زمانی</h2>
       <div className="space-y-8">
-        {phaseOrder.map(phase => {
-          const phaseSteps = stepsByPhase[phase] || []
+        {phaseOrder.map(phaseId => {
+          const phaseSteps = stepsByPhase[phaseId] || []
           if (phaseSteps.length === 0) return null
 
-          const phaseInfo = phaseLabels[phase] || { title: phase, bgColor: 'bg-gray-50', borderColor: 'border-gray-500' }
+          const phaseInfo = phases.byId[phaseId] || { 
+            title: phaseId, 
+            bgColor: 'bg-gray-50', 
+            borderColor: 'border-gray-500',
+            emoji: ''
+          }
+          
+          // Build full title with emoji
+          const fullTitle = phaseInfo.emoji ? `${phaseInfo.emoji} ${phaseInfo.title}` : phaseInfo.title
 
           return (
-            <div key={phase} className="space-y-6">
+            <div key={phaseId} className="space-y-6">
               {/* Phase Header */}
               <div className={`${phaseInfo.bgColor} border-r-4 ${phaseInfo.borderColor} p-4 rounded-lg`}>
-                <h3 className="text-xl font-bold text-gray-900">{phaseInfo.title}</h3>
+                <h3 className="text-xl font-bold text-gray-900">{fullTitle}</h3>
               </div>
 
               {/* Steps in this phase */}

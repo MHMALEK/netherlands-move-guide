@@ -1,14 +1,4 @@
-const phaseLabels = {
-  'phase-0': { title: 'Phase 0', emoji: '🟡' },
-  'phase-1': { title: 'Phase 1', emoji: '✈️' },
-  'phase-2': { title: 'Phase 2', emoji: '💰' },
-  'phase-3': { title: 'Phase 3', emoji: '🏦' },
-  'phase-4': { title: 'Phase 4', emoji: '🏥' },
-  'phase-5': { title: 'Phase 5', emoji: '🏠' },
-  'phase-6': { title: 'Phase 6', emoji: '🧠' },
-}
-
-function TodoList({ steps, onToggle }) {
+function TodoList({ steps, phases, onToggle }) {
   const completedCount = steps.filter(step => step.completed).length
   const totalCount = steps.length
 
@@ -22,7 +12,7 @@ function TodoList({ steps, onToggle }) {
     stepsByPhase[phase].push(step)
   })
 
-  const phaseOrder = ['phase-0', 'phase-1', 'phase-2', 'phase-3', 'phase-4', 'phase-5', 'phase-6']
+  const phaseOrder = phases.order || []
 
   return (
     <div className="bg-white rounded-lg shadow-md p-6 sticky top-8">
@@ -40,18 +30,21 @@ function TodoList({ steps, onToggle }) {
       </div>
 
       <div className="space-y-4 max-h-[calc(100vh-250px)] overflow-y-auto">
-        {phaseOrder.map(phase => {
-          const phaseSteps = stepsByPhase[phase] || []
+        {phaseOrder.map(phaseId => {
+          const phaseSteps = stepsByPhase[phaseId] || []
           if (phaseSteps.length === 0) return null
 
-          const phaseInfo = phaseLabels[phase] || { title: phase, emoji: '' }
+          const phaseInfo = phases.byId[phaseId] || { title: phaseId, emoji: '' }
           const completedInPhase = phaseSteps.filter(step => step.completed).length
+          
+          // Extract phase number from title (e.g., "Phase 0" from "Phase 0 — قبل از پرواز")
+          const phaseTitle = phaseInfo.title.split('—')[0].trim() || phaseInfo.title
 
           return (
-            <div key={phase} className="space-y-2">
+            <div key={phaseId} className="space-y-2">
               {/* Phase Header */}
               <div className="text-xs font-semibold text-gray-500 uppercase tracking-wide px-2">
-                {phaseInfo.emoji} {phaseInfo.title} ({completedInPhase}/{phaseSteps.length})
+                {phaseInfo.emoji} {phaseTitle} ({completedInPhase}/{phaseSteps.length})
               </div>
 
               {/* Steps in this phase */}
