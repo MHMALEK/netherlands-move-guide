@@ -275,7 +275,9 @@ export const fetchChecklistItems = async (language = 'fa') => {
       deadline,
       warning,
       tip,
+      description,
       content,
+      moreInfoLink,
       sources,
       "countries": countries[]->name
     }`
@@ -293,7 +295,9 @@ export const fetchChecklistItems = async (language = 'fa') => {
         deadline,
         warning,
         tip,
+        description,
         content,
+        moreInfoLink,
         sources,
         "countries": countries[]->name
       }`

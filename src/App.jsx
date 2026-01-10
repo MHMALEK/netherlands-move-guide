@@ -45,7 +45,9 @@ function App() {
               deadline: item.deadline,
               warning: item.warning,
               tip: item.tip,
+              description: item.description || item.content, // Use description, fallback to content for backward compatibility
               content: item.content,
+              moreInfoLink: item.moreInfoLink,
               links: item.sources || [],
               completed: savedCompleted.includes(item._id),
               expanded: false,

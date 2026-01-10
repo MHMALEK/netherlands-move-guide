@@ -46,6 +46,35 @@ function Timeline({ steps, phases, onToggle }) {
                   <p className="text-sm text-gray-600 mt-1">
                     {phaseSteps.length} کار برای انجام
                   </p>
+                  {/* Phase Description */}
+                  {phaseInfo.description && (
+                    <div className="mt-4 prose prose-sm max-w-none text-gray-700">
+                      <PortableText
+                        value={phaseInfo.description}
+                        components={{
+                          block: {
+                            h1: ({children}) => <h1 className="text-lg font-bold mt-3 mb-2 text-gray-900">{children}</h1>,
+                            h2: ({children}) => <h2 className="text-base font-bold mt-2 mb-1 text-gray-900">{children}</h2>,
+                            normal: ({children}) => <p className="mb-2 leading-relaxed text-gray-700 text-sm">{children}</p>,
+                          },
+                          marks: {
+                            strong: ({children}) => <strong className="font-bold">{children}</strong>,
+                            em: ({children}) => <em className="italic">{children}</em>,
+                            link: ({value, children}) => (
+                              <a
+                                href={value?.href}
+                                target={value?.blank ? '_blank' : '_self'}
+                                rel={value?.blank ? 'noopener noreferrer' : undefined}
+                                className="text-blue-600 hover:text-blue-800 underline"
+                              >
+                                {children}
+                              </a>
+                            ),
+                          },
+                        }}
+                      />
+                    </div>
+                  )}
                 </div>
                 <div className="absolute top-0 left-0 w-full h-full opacity-5 bg-gradient-to-br from-white to-transparent"></div>
               </div>
@@ -159,11 +188,11 @@ function Timeline({ steps, phases, onToggle }) {
                                   </div>
                                 )}
 
-                                {/* Portable Text Content */}
-                                {step.content && (
+                                {/* Step Description (WYSIWYG) */}
+                                {step.description && (
                                   <div className="prose max-w-none text-gray-700 prose-headings:text-gray-900 prose-a:text-blue-600 prose-a:no-underline hover:prose-a:underline">
                                     <PortableText
-                                      value={step.content}
+                                      value={step.description}
                                       components={{
                                         block: {
                                           h1: ({children}) => <h1 className="text-2xl font-bold mt-6 mb-3 text-gray-900">{children}</h1>,
@@ -218,41 +247,33 @@ function Timeline({ steps, phases, onToggle }) {
                                   </div>
                                 )}
 
-                                {/* Links */}
-                                {step.links && step.links.length > 0 && (
+                                {/* More Info Link */}
+                                {step.moreInfoLink && step.moreInfoLink.url && (
                                   <div className="border-t border-gray-200 pt-4">
-                                    <h4 className="text-sm font-semibold text-gray-900 mb-3 flex items-center gap-2">
-                                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <a
+                                      href={step.moreInfoLink.url}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="inline-flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-blue-50 to-indigo-50 hover:from-blue-100 hover:to-indigo-100 text-blue-700 font-semibold rounded-xl transition-all duration-200 shadow-sm hover:shadow-md border border-blue-200 group"
+                                    >
+                                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
                                       </svg>
-                                      منابع و مراجع
-                                    </h4>
-                                    <div className="grid gap-2">
-                                      {step.links.map((link, linkIndex) => (
-                                        <a
-                                          key={linkIndex}
-                                          href={link.url}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          className="flex items-center gap-2 p-3 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors group"
-                                        >
-                                          <span className="text-blue-600 font-medium flex-1">{link.title}</span>
-                                          <svg 
-                                            className="w-4 h-4 text-gray-400 group-hover:text-blue-600 transition-colors" 
-                                            fill="none" 
-                                            stroke="currentColor" 
-                                            viewBox="0 0 24 24"
-                                          >
-                                            <path 
-                                              strokeLinecap="round" 
-                                              strokeLinejoin="round" 
-                                              strokeWidth={2} 
-                                              d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" 
-                                            />
-                                          </svg>
-                                        </a>
-                                      ))}
-                                    </div>
+                                      <span>{step.moreInfoLink.title || 'اطلاعات بیشتر'}</span>
+                                      <svg 
+                                        className="w-4 h-4 group-hover:translate-x-1 transition-transform" 
+                                        fill="none" 
+                                        stroke="currentColor" 
+                                        viewBox="0 0 24 24"
+                                      >
+                                        <path 
+                                          strokeLinecap="round" 
+                                          strokeLinejoin="round" 
+                                          strokeWidth={2} 
+                                          d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" 
+                                        />
+                                      </svg>
+                                    </a>
                                   </div>
                                 )}
                               </div>
