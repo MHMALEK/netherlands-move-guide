@@ -16,219 +16,254 @@ function Timeline({ steps, phases, onToggle }) {
   let globalIndex = 0
 
   return (
-    <div className="bg-white rounded-lg shadow-md p-6">
-      <h2 className="text-2xl font-bold text-gray-900 mb-6">خط زمانی</h2>
-      <div className="space-y-8">
+    <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-8">
+      <div className="mb-8">
+        <h2 className="text-3xl font-bold text-gray-900 mb-2">خط زمانی</h2>
+        <p className="text-gray-500">پیشرفت خود را در مسیر مهاجرت دنبال کنید</p>
+      </div>
+      
+      <div className="space-y-12">
         {phaseOrder.map(phaseId => {
           const phaseSteps = stepsByPhase[phaseId] || []
           if (phaseSteps.length === 0) return null
 
           const phaseInfo = phases.byId[phaseId] || { 
             title: phaseId, 
-            bgColor: 'bg-gray-50', 
-            borderColor: 'border-gray-500',
+            bgColor: 'bg-gradient-to-r from-gray-50 to-gray-100', 
+            borderColor: 'border-gray-300',
             emoji: ''
           }
-          
-          // Build full title with emoji
-          const fullTitle = phaseInfo.emoji ? `${phaseInfo.emoji} ${phaseInfo.title}` : phaseInfo.title
 
           return (
             <div key={phaseId} className="space-y-6">
-              {/* Phase Header */}
-              <div className={`${phaseInfo.bgColor} border-r-4 ${phaseInfo.borderColor} p-4 rounded-lg`}>
-                <h3 className="text-xl font-bold text-gray-900">{fullTitle}</h3>
+              {/* Modern Phase Header */}
+              <div className={`relative overflow-hidden rounded-xl ${phaseInfo.bgColor} border ${phaseInfo.borderColor} p-5 shadow-sm`}>
+                <div className="relative z-10">
+                  <h3 className="text-xl font-bold text-gray-900 flex items-center gap-2">
+                    <span className="text-2xl">{phaseInfo.emoji}</span>
+                    <span>{phaseInfo.title}</span>
+                  </h3>
+                  <p className="text-sm text-gray-600 mt-1">
+                    {phaseSteps.length} کار برای انجام
+                  </p>
+                </div>
+                <div className="absolute top-0 left-0 w-full h-full opacity-5 bg-gradient-to-br from-white to-transparent"></div>
               </div>
 
               {/* Steps in this phase */}
-              {phaseSteps.map((step, phaseIndex) => {
-                const currentIndex = globalIndex++
-                const isLastInPhase = phaseIndex === phaseSteps.length - 1
+              <div className="space-y-4">
+                {phaseSteps.map((step, phaseIndex) => {
+                  const currentIndex = globalIndex++
+                  const isLastInPhase = phaseIndex === phaseSteps.length - 1
 
-                return (
-                  <div key={step.id} className="relative">
-                    {/* Timeline line */}
-                    {!isLastInPhase && (
-                      <div className="absolute right-6 top-16 bottom-0 w-0.5 bg-gray-300"></div>
-                    )}
-                    
-                    <div className="relative flex items-start">
-                      {/* Timeline dot */}
-                      <div className={`flex-shrink-0 w-12 h-12 rounded-full flex items-center justify-center ${
-                        step.completed 
-                          ? 'bg-green-500 text-white' 
-                          : 'bg-blue-500 text-white'
-                      }`}>
-                        <span className="font-semibold">{currentIndex + 1}</span>
-                      </div>
+                  return (
+                    <div key={step.id} className="relative">
+                      {/* Modern Timeline line */}
+                      {!isLastInPhase && (
+                        <div className="absolute right-8 top-20 bottom-0 w-0.5 bg-gradient-to-b from-gray-200 via-gray-300 to-transparent"></div>
+                      )}
+                      
+                      <div className="relative flex items-start gap-4">
+                        {/* Modern Timeline dot */}
+                        <div className={`flex-shrink-0 relative z-10 w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg transition-all duration-300 ${
+                          step.completed 
+                            ? 'bg-gradient-to-br from-green-500 to-green-600 text-white ring-4 ring-green-100' 
+                            : 'bg-gradient-to-br from-blue-500 to-blue-600 text-white ring-4 ring-blue-100'
+                        }`}>
+                          {step.completed ? (
+                            <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                              <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                            </svg>
+                          ) : (
+                            <span className="font-bold text-lg">{currentIndex + 1}</span>
+                          )}
+                        </div>
 
-                      {/* Content */}
-                      <div className="mr-6 flex-1">
-                        <button
-                          onClick={() => onToggle(step.id)}
-                          className="w-full text-right flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
-                        >
-                          <div className="flex-1 text-right">
-                            <h3 className="text-lg font-semibold text-gray-900">
-                              {step.title}
-                            </h3>
-                            {/* Deadline */}
-                            {step.deadline && (
-                              <div className="mt-1 text-sm text-gray-600 flex items-center gap-2 justify-end">
-                                <span>⏳</span>
-                                <span>{step.deadline}</span>
+                        {/* Content Card */}
+                        <div className="flex-1 min-w-0">
+                          <div className={`bg-white rounded-xl border-2 transition-all duration-300 hover:shadow-lg ${
+                            step.expanded 
+                              ? 'border-blue-300 shadow-md' 
+                              : 'border-gray-200 hover:border-gray-300'
+                          }`}>
+                            <button
+                              onClick={() => onToggle(step.id)}
+                              className="w-full text-right p-5 flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors rounded-xl"
+                            >
+                              <div className="flex-1 text-right min-w-0">
+                                <h3 className={`text-lg font-semibold mb-2 ${
+                                  step.completed ? 'text-gray-500 line-through' : 'text-gray-900'
+                                }`}>
+                                  {step.title}
+                                </h3>
+                                {/* Deadline Badge */}
+                                {step.deadline && (
+                                  <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-50 text-amber-700 rounded-full text-xs font-medium border border-amber-200">
+                                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                    <span>{step.deadline}</span>
+                                  </div>
+                                )}
                               </div>
-                            )}
-                          </div>
-                          <div className="mr-4">
-                            {step.expanded ? (
-                              <svg className="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                              </svg>
-                            ) : (
-                              <svg className="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
-                              </svg>
-                            )}
-                          </div>
-                        </button>
-
-                        {step.expanded && (
-                          <div className="mt-4 space-y-4 animate-fadeIn">
-                            {/* Warning */}
-                            {step.warning && (
-                              <div className="flex items-start gap-2 text-orange-700 bg-orange-50 p-3 rounded-lg border-r-4 border-orange-500">
-                                <span className="text-orange-500 mt-0.5">⚠️</span>
-                                <div>
-                                  <strong className="block mb-1">هشدار:</strong>
-                                  <span>{step.warning}</span>
-                                </div>
-                              </div>
-                            )}
-
-                            {/* Tip */}
-                            {step.tip && (
-                              <div className="flex items-start gap-2 text-blue-700 bg-blue-50 p-3 rounded-lg border-r-4 border-blue-500">
-                                <span className="text-blue-500 mt-0.5">🧠</span>
-                                <div>
-                                  <strong className="block mb-1">نکته مهاجر ایرانی:</strong>
-                                  <span>{step.tip}</span>
-                                </div>
-                              </div>
-                            )}
-                            {/* Image */}
-                            {step.image && (
-                              <div className="rounded-lg overflow-hidden">
-                                <img 
-                                  src={step.image} 
-                                  alt={step.title}
-                                  className="w-full h-64 object-cover"
-                                />
-                              </div>
-                            )}
-
-                            {/* Portable Text Content */}
-                            {step.content && (
-                      <div className="prose max-w-none text-gray-700">
-                        <PortableText
-                          value={step.content}
-                          components={{
-                            block: {
-                              h1: ({children}) => <h1 className="text-2xl font-bold mt-6 mb-3">{children}</h1>,
-                              h2: ({children}) => <h2 className="text-xl font-bold mt-5 mb-2">{children}</h2>,
-                              h3: ({children}) => <h3 className="text-lg font-bold mt-4 mb-2">{children}</h3>,
-                              normal: ({children}) => <p className="mb-3 leading-relaxed">{children}</p>,
-                              blockquote: ({children}) => (
-                                <blockquote className="border-r-4 border-blue-500 pr-4 my-3 italic text-gray-700">
-                                  {children}
-                                </blockquote>
-                              ),
-                            },
-                            marks: {
-                              strong: ({children}) => <strong className="font-bold">{children}</strong>,
-                              em: ({children}) => <em className="italic">{children}</em>,
-                              link: ({value, children}) => (
-                                <a
-                                  href={value?.href}
-                                  target={value?.blank ? '_blank' : '_self'}
-                                  rel={value?.blank ? 'noopener noreferrer' : undefined}
-                                  className="text-blue-600 hover:text-blue-800 underline"
+                              <div className="flex-shrink-0">
+                                <svg 
+                                  className={`w-5 h-5 text-gray-400 transition-transform duration-300 ${
+                                    step.expanded ? 'rotate-180' : ''
+                                  }`} 
+                                  fill="none" 
+                                  stroke="currentColor" 
+                                  viewBox="0 0 24 24"
                                 >
-                                  {children}
-                                </a>
-                              ),
-                            },
-                            list: {
-                              bullet: ({children}) => <ul className="list-disc list-inside mb-3 space-y-1">{children}</ul>,
-                              number: ({children}) => <ol className="list-decimal list-inside mb-3 space-y-1">{children}</ol>,
-                            },
-                            types: {
-                              image: ({value}) => {
-                                if (!value?.asset) return null
-                                // You'll need to import urlFor here if needed
-                                return (
-                                  <figure className="my-4">
-                                    <img
-                                      src={value.asset.url}
-                                      alt={value.alt || ''}
-                                      className="w-full rounded-lg"
-                                    />
-                                    {value.caption && (
-                                      <figcaption className="text-sm text-gray-500 mt-2 text-center">
-                                        {value.caption}
-                                      </figcaption>
-                                    )}
-                                  </figure>
-                                )
-                              },
-                            },
-                          }}
-                        />
-                      </div>
-                    )}
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                                </svg>
+                              </div>
+                            </button>
 
-                            {/* Links */}
-                            {step.links && step.links.length > 0 && (
-                              <div className="border-t pt-4">
-                                <h4 className="text-sm font-semibold text-gray-900 mb-2">
-                                  منابع و مراجع:
-                                </h4>
-                                <ul className="space-y-2">
-                                  {step.links.map((link, linkIndex) => (
-                                    <li key={linkIndex}>
-                                      <a
-                                        href={link.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="text-blue-600 hover:text-blue-800 underline flex items-center"
-                                      >
-                                        {link.title}
-                                        <svg 
-                                          className="w-4 h-4 ml-2" 
-                                          fill="none" 
-                                          stroke="currentColor" 
-                                          viewBox="0 0 24 24"
+                            {step.expanded && (
+                              <div className="px-5 pb-5 space-y-4 animate-fadeIn">
+                                {/* Warning Card */}
+                                {step.warning && (
+                                  <div className="flex items-start gap-3 p-4 bg-gradient-to-r from-orange-50 to-red-50 rounded-xl border-r-4 border-orange-400 shadow-sm">
+                                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-orange-100 flex items-center justify-center">
+                                      <span className="text-lg">⚠️</span>
+                                    </div>
+                                    <div className="flex-1">
+                                      <strong className="block text-orange-900 font-semibold mb-1">هشدار مهم</strong>
+                                      <p className="text-orange-800 text-sm leading-relaxed">{step.warning}</p>
+                                    </div>
+                                  </div>
+                                )}
+
+                                {/* Tip Card */}
+                                {step.tip && (
+                                  <div className="flex items-start gap-3 p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl border-r-4 border-blue-400 shadow-sm">
+                                    <div className="flex-shrink-0 w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center">
+                                      <span className="text-lg">🧠</span>
+                                    </div>
+                                    <div className="flex-1">
+                                      <strong className="block text-blue-900 font-semibold mb-1">نکته ویژه مهاجران ایرانی</strong>
+                                      <p className="text-blue-800 text-sm leading-relaxed">{step.tip}</p>
+                                    </div>
+                                  </div>
+                                )}
+
+                                {/* Image */}
+                                {step.image && (
+                                  <div className="rounded-xl overflow-hidden shadow-md">
+                                    <img 
+                                      src={step.image} 
+                                      alt={step.title}
+                                      className="w-full h-64 object-cover"
+                                    />
+                                  </div>
+                                )}
+
+                                {/* Portable Text Content */}
+                                {step.content && (
+                                  <div className="prose max-w-none text-gray-700 prose-headings:text-gray-900 prose-a:text-blue-600 prose-a:no-underline hover:prose-a:underline">
+                                    <PortableText
+                                      value={step.content}
+                                      components={{
+                                        block: {
+                                          h1: ({children}) => <h1 className="text-2xl font-bold mt-6 mb-3 text-gray-900">{children}</h1>,
+                                          h2: ({children}) => <h2 className="text-xl font-bold mt-5 mb-2 text-gray-900">{children}</h2>,
+                                          h3: ({children}) => <h3 className="text-lg font-bold mt-4 mb-2 text-gray-900">{children}</h3>,
+                                          normal: ({children}) => <p className="mb-3 leading-relaxed text-gray-700">{children}</p>,
+                                          blockquote: ({children}) => (
+                                            <blockquote className="border-r-4 border-blue-400 pr-4 my-3 italic text-gray-600 bg-blue-50 py-2 rounded">
+                                              {children}
+                                            </blockquote>
+                                          ),
+                                        },
+                                        marks: {
+                                          strong: ({children}) => <strong className="font-bold text-gray-900">{children}</strong>,
+                                          em: ({children}) => <em className="italic">{children}</em>,
+                                          link: ({value, children}) => (
+                                            <a
+                                              href={value?.href}
+                                              target={value?.blank ? '_blank' : '_self'}
+                                              rel={value?.blank ? 'noopener noreferrer' : undefined}
+                                              className="text-blue-600 hover:text-blue-800 font-medium"
+                                            >
+                                              {children}
+                                            </a>
+                                          ),
+                                        },
+                                        list: {
+                                          bullet: ({children}) => <ul className="list-disc list-inside mb-3 space-y-1 text-gray-700">{children}</ul>,
+                                          number: ({children}) => <ol className="list-decimal list-inside mb-3 space-y-1 text-gray-700">{children}</ol>,
+                                        },
+                                        types: {
+                                          image: ({value}) => {
+                                            if (!value?.asset) return null
+                                            return (
+                                              <figure className="my-4">
+                                                <img
+                                                  src={value.asset.url}
+                                                  alt={value.alt || ''}
+                                                  className="w-full rounded-lg shadow-md"
+                                                />
+                                                {value.caption && (
+                                                  <figcaption className="text-sm text-gray-500 mt-2 text-center">
+                                                    {value.caption}
+                                                  </figcaption>
+                                                )}
+                                              </figure>
+                                            )
+                                          },
+                                        },
+                                      }}
+                                    />
+                                  </div>
+                                )}
+
+                                {/* Links */}
+                                {step.links && step.links.length > 0 && (
+                                  <div className="border-t border-gray-200 pt-4">
+                                    <h4 className="text-sm font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                                      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+                                      </svg>
+                                      منابع و مراجع
+                                    </h4>
+                                    <div className="grid gap-2">
+                                      {step.links.map((link, linkIndex) => (
+                                        <a
+                                          key={linkIndex}
+                                          href={link.url}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="flex items-center gap-2 p-3 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors group"
                                         >
-                                          <path 
-                                            strokeLinecap="round" 
-                                            strokeLinejoin="round" 
-                                            strokeWidth={2} 
-                                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" 
-                                          />
-                                        </svg>
-                                      </a>
-                                    </li>
-                                  ))}
-                                </ul>
+                                          <span className="text-blue-600 font-medium flex-1">{link.title}</span>
+                                          <svg 
+                                            className="w-4 h-4 text-gray-400 group-hover:text-blue-600 transition-colors" 
+                                            fill="none" 
+                                            stroke="currentColor" 
+                                            viewBox="0 0 24 24"
+                                          >
+                                            <path 
+                                              strokeLinecap="round" 
+                                              strokeLinejoin="round" 
+                                              strokeWidth={2} 
+                                              d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" 
+                                            />
+                                          </svg>
+                                        </a>
+                                      ))}
+                                    </div>
+                                  </div>
+                                )}
                               </div>
                             )}
                           </div>
-                        )}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                )
-              })}
+                  )
+                })}
+              </div>
             </div>
           )
         })}
@@ -238,4 +273,3 @@ function Timeline({ steps, phases, onToggle }) {
 }
 
 export default Timeline
-

@@ -107,15 +107,17 @@ function App() {
       <Route
         path="/"
         element={
-          <div className="min-h-screen bg-gray-50 py-8">
+          <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50/30 to-gray-50 py-8">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <header className="mb-8">
-                <h1 className="text-4xl font-bold text-gray-900 mb-2">
-                  اقامت در هلند
-                </h1>
-                <p className="text-lg text-gray-600">
-                  راهنمای گام‌به‌گام شما برای نقل‌مکان
-                </p>
+              <header className="mb-10">
+                <div className="text-center mb-8">
+                  <h1 className="text-5xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 bg-clip-text text-transparent mb-3">
+                    اقامت در هلند
+                  </h1>
+                  <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+                    راهنمای گام‌به‌گام شما برای نقل‌مکان و شروع زندگی جدید
+                  </p>
+                </div>
               </header>
 
               {loading ? (
@@ -127,7 +129,7 @@ function App() {
                   <p>چک‌لیستی یافت نشد. لطفاً در Sanity Studio آیتم‌های چک‌لیست ایجاد کنید.</p>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
                   <div className="lg:col-span-1">
                     <TodoList 
                       steps={steps} 
