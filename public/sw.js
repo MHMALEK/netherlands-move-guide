@@ -1,5 +1,5 @@
 // Service Worker for PWA
-const CACHE_NAME = 'expatfriends-v1'
+const CACHE_NAME = 'ExpatsFriends-v1'
 const urlsToCache = [
   '/',
   '/index.html',

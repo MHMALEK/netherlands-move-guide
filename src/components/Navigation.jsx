@@ -9,7 +9,7 @@ function Navigation() {
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               className="text-lg sm:text-xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 bg-clip-text text-transparent hover:opacity-80 active:opacity-70 transition-opacity touch-manipulation"
             >
-              ExpatFriends
+              ExpatsFriends
             </button>
           </div>
 
