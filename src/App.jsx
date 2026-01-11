@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import Timeline from './components/Timeline'
-import TodoList from './components/TodoList'
 import ImportantTopics from './components/ImportantTopics'
 import UsefulApps from './components/UsefulApps'
 import PostDetail from './pages/PostDetail'
@@ -32,10 +31,6 @@ function HomePage() {
         
         setPhases(phasesData)
         
-        // Load completed items from localStorage
-        const saved = localStorage.getItem('completedChecklistItems')
-        const savedCompleted = saved ? JSON.parse(saved) : []
-        
         // Transform checklist items to steps format using phase order from API
         const phaseOrder = phasesData.order || []
         const transformedSteps = []
@@ -57,7 +52,6 @@ function HomePage() {
               content: item.content,
               moreInfoLink: item.moreInfoLink,
               links: item.sources || [],
-              completed: savedCompleted.includes(item._id),
               expanded: false,
               order: item.order || 0
             })
@@ -85,18 +79,6 @@ function HomePage() {
     
     loadData()
   }, [language, country])
-
-  const toggleStep = (id) => {
-    // Update steps state
-    const updatedSteps = steps.map(step => 
-      step.id === id ? { ...step, completed: !step.completed } : step
-    )
-    setSteps(updatedSteps)
-    
-    // Save completed items to localStorage
-    const completedIds = updatedSteps.filter(step => step.completed).map(step => step.id)
-    localStorage.setItem('completedChecklistItems', JSON.stringify(completedIds))
-  }
 
   const toggleStepExpanded = (id) => {
     setSteps(steps.map(step => 
@@ -135,21 +117,12 @@ function HomePage() {
             <p>{t('noChecklist')}</p>
           </div>
         ) : (
-          <div className={`grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12 ${isRTL ? 'lg:grid-flow-col-dense' : ''}`}>
-            <div className={`lg:col-span-1 ${isRTL ? 'lg:col-start-3' : ''}`}>
-              <TodoList 
-                steps={steps} 
-                phases={phases}
-                onToggle={toggleStep}
-              />
-            </div>
-            <div className={`lg:col-span-2 ${isRTL ? 'lg:col-start-1 lg:row-start-1' : ''}`}>
-              <Timeline 
-                steps={steps} 
-                phases={phases}
-                onToggle={toggleStepExpanded}
-              />
-            </div>
+          <div className="mb-12">
+            <Timeline 
+              steps={steps} 
+              phases={phases}
+              onToggle={toggleStepExpanded}
+            />
           </div>
         )}
 

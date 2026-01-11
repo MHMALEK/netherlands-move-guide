@@ -201,18 +201,8 @@ function Timeline({ steps, phases, onToggle }) {
                       
                       <div className="relative flex items-start gap-5">
                         {/* Enhanced Timeline dot - on right for RTL, left for LTR */}
-                        <div className={`flex-shrink-0 relative z-10 w-12 h-12 rounded-xl flex items-center justify-center shadow-lg transition-all duration-300 ${
-                          step.completed 
-                            ? 'bg-gradient-to-br from-emerald-500 to-green-600 text-white border-2 border-emerald-400' 
-                            : 'bg-white text-gray-700 border-2 border-gray-300 shadow-md'
-                        } ${isRTL ? 'order-2' : 'order-1'}`}>
-                          {step.completed ? (
-                            <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                              <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                            </svg>
-                          ) : (
-                            <span className="font-bold text-base leading-none flex items-center justify-center">{currentIndex + 1}</span>
-                          )}
+                        <div className={`flex-shrink-0 relative z-10 w-12 h-12 rounded-xl flex items-center justify-center shadow-lg transition-all duration-300 bg-white text-gray-700 border-2 border-gray-300 shadow-md ${isRTL ? 'order-2' : 'order-1'}`}>
+                          <span className="font-bold text-base leading-none flex items-center justify-center">{currentIndex + 1}</span>
                         </div>
 
                         {/* Content Card */}
@@ -241,9 +231,7 @@ function Timeline({ steps, phases, onToggle }) {
                             
                             <div className="p-5">
                               {/* Title */}
-                              <h3 className={`text-lg font-bold mb-2 ${
-                                step.completed ? 'text-gray-400 line-through' : 'text-gray-900'
-                              } ${isRTL ? 'text-right' : 'text-left'}`}>
+                              <h3 className={`text-lg font-bold mb-2 text-gray-900 ${isRTL ? 'text-right' : 'text-left'}`}>
                                 {step.title}
                               </h3>
                               
