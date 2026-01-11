@@ -34,14 +34,14 @@ function Timeline({ steps, phases, onToggle }) {
   let globalIndex = 0
 
   return (
-    <div className="bg-white/80 backdrop-blur-xl rounded-3xl shadow-xl border border-gray-100/50 p-6">
+    <div className="bg-white/80 backdrop-blur-xl rounded-2xl sm:rounded-3xl shadow-xl border border-gray-100/50 p-4 sm:p-6">
       {/* Enhanced Header Section */}
-      <div className="mb-10 pb-8 border-b border-gray-200/60">
-        <div className={`flex flex-col gap-3 ${isRTL ? 'text-right' : 'text-left'}`}>
-          <h2 className="text-4xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 bg-clip-text text-transparent">
+      <div className="mb-6 sm:mb-10 pb-4 sm:pb-8 border-b border-gray-200/60">
+        <div className={`flex flex-col gap-2 sm:gap-3 ${isRTL ? 'text-right' : 'text-left'}`}>
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 bg-clip-text text-transparent">
             {t('timeline')}
           </h2>
-          <p className="text-lg text-gray-700 leading-relaxed max-w-3xl">
+          <p className="text-sm sm:text-base md:text-lg text-gray-700 leading-relaxed max-w-3xl">
             {t('timelineDescription')}
           </p>
         </div>

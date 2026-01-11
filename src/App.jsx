@@ -103,7 +103,7 @@ function HomePage() {
       <MetaTags />
       <Navigation />
       <Sidebar />
-      <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 ${isRTL ? 'lg:pr-72' : 'lg:pl-72'}`}>
+      <div className={`max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 md:py-8 ${isRTL ? 'lg:pr-72' : 'lg:pl-72'}`}>
         {/* Hero Section */}
         <Hero />
 
@@ -116,7 +116,7 @@ function HomePage() {
             <p>{t('noChecklist')}</p>
           </div>
         ) : (
-          <div id="immigration-checklist" className="mb-12 scroll-mt-24">
+          <div id="immigration-checklist" className="mb-6 sm:mb-12 scroll-mt-20 sm:scroll-mt-24">
             <Timeline 
               steps={steps} 
               phases={phases}
@@ -131,7 +131,7 @@ function HomePage() {
         </div> */}
 
         {/* Useful Apps Section */}
-        <div id="useful-apps" className="mt-12 scroll-mt-24">
+        <div id="useful-apps" className="mt-6 sm:mt-12 scroll-mt-20 sm:scroll-mt-24">
           <UsefulApps />
         </div>
       </div>
