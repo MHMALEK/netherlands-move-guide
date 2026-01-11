@@ -35,9 +35,16 @@ function Timeline({ steps, phases, onToggle }) {
 
   return (
     <div className="bg-white/80 backdrop-blur-xl rounded-3xl shadow-xl border border-gray-100/50 p-6">
-      <div className="mb-8">
-        <h2 className="text-3xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent mb-2">{t('timeline')}</h2>
-        <p className="text-gray-600 text-sm font-medium">{t('timelineSubtitle')}</p>
+      {/* Enhanced Header Section */}
+      <div className="mb-10 pb-8 border-b border-gray-200/60">
+        <div className={`flex flex-col gap-3 ${isRTL ? 'text-right' : 'text-left'}`}>
+          <h2 className="text-4xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 bg-clip-text text-transparent">
+            {t('timeline')}
+          </h2>
+          <p className="text-lg text-gray-700 leading-relaxed max-w-3xl">
+            {t('timelineDescription')}
+          </p>
+        </div>
       </div>
 
       <div className="space-y-8">

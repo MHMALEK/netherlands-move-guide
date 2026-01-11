@@ -4,6 +4,9 @@ import Timeline from './components/Timeline'
 import ImportantTopics from './components/ImportantTopics'
 import UsefulApps from './components/UsefulApps'
 import PostDetail from './pages/PostDetail'
+import MetaTags from './components/MetaTags'
+import Navigation from './components/Navigation'
+import Sidebar from './components/Sidebar'
 import { fetchChecklistItems, fetchPhases } from './services/api'
 import { useLocale } from './contexts/LocaleContext'
 import { useTranslations } from './utils/translations'
@@ -95,8 +98,11 @@ function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50/30 to-gray-50 py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50/30 to-gray-50">
+      <MetaTags />
+      <Navigation />
+      <Sidebar />
+      <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 ${isRTL ? 'lg:pr-72' : 'lg:pl-72'}`}>
         <header className="mb-10">
           <div className="text-center mb-8">
             <h1 className="text-5xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 bg-clip-text text-transparent mb-3">
@@ -117,7 +123,7 @@ function HomePage() {
             <p>{t('noChecklist')}</p>
           </div>
         ) : (
-          <div className="mb-12">
+          <div id="immigration-checklist" className="mb-12 scroll-mt-24">
             <Timeline 
               steps={steps} 
               phases={phases}
@@ -132,7 +138,7 @@ function HomePage() {
         </div> */}
 
         {/* Useful Apps Section */}
-        <div className="mt-12">
+        <div id="useful-apps" className="mt-12 scroll-mt-24">
           <UsefulApps />
         </div>
       </div>
