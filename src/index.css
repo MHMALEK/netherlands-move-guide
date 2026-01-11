@@ -9,17 +9,25 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  direction: rtl;
 }
 
 /* RTL support for prose content */
-.prose {
+.prose[dir="rtl"] {
   direction: rtl;
   text-align: right;
 }
 
-.prose p {
+.prose[dir="rtl"] p {
   text-align: right;
+}
+
+.prose[dir="ltr"] {
+  direction: ltr;
+  text-align: left;
+}
+
+.prose[dir="ltr"] p {
+  text-align: left;
 }
 
 @keyframes fadeIn {

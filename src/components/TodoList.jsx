@@ -1,4 +1,9 @@
+import { useLocale } from '../contexts/LocaleContext'
+import { useTranslations } from '../utils/translations'
+
 function TodoList({ steps, phases, onToggle }) {
+  const { language, isRTL } = useLocale()
+  const t = useTranslations(language)
   const completedCount = steps.filter(step => step.completed).length
   const totalCount = steps.length
   const progressPercentage = totalCount > 0 ? (completedCount / totalCount) * 100 : 0
@@ -16,39 +21,42 @@ function TodoList({ steps, phases, onToggle }) {
   const phaseOrder = phases.order || []
 
   return (
-    <div className="bg-white rounded-3xl shadow-xl border border-gray-200/50 p-6 sticky top-8">
+    <div className="bg-white/80 backdrop-blur-xl rounded-3xl shadow-xl border border-gray-100/50 p-6 sticky top-8">
       <div className="mb-6">
-        <h2 className="text-2xl font-bold text-gray-900 mb-4">فهرست کارها</h2>
+        <h2 className="text-2xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent mb-4">{t('todoList')}</h2>
         
-        {/* Progress Stats with Time-based Info */}
-        <div className="mb-4">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-sm font-medium text-gray-700">پیشرفت کلی</span>
-            <span className="text-sm font-bold text-gray-900">{completedCount} / {totalCount}</span>
+        {/* Modern Progress Card */}
+        <div className="mb-5 p-4 bg-gradient-to-br from-gray-50 to-white rounded-2xl border border-gray-100 shadow-sm">
+          <div className="flex items-center justify-between mb-3">
+            <span className="text-sm font-semibold text-gray-700">{t('overallProgress')}</span>
+            <span className="text-lg font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">{completedCount} / {totalCount}</span>
           </div>
           
-          {/* Modern Progress Bar */}
-          <div className="relative w-full h-3 bg-gray-100 rounded-full overflow-hidden mb-2">
+          {/* Enhanced Progress Bar */}
+          <div className="relative w-full h-4 bg-gray-100/80 rounded-full overflow-hidden mb-2 shadow-inner">
             <div 
-              className="absolute top-0 right-0 h-full bg-gradient-to-r from-green-500 to-emerald-500 rounded-full transition-all duration-500 ease-out shadow-sm"
-              style={{ width: `${progressPercentage}%` }}
+              className="absolute top-0 h-full bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-600 rounded-full transition-all duration-700 ease-out shadow-lg"
+              style={{ 
+                width: `${progressPercentage}%`,
+                [isRTL ? 'right' : 'left']: 0
+              }}
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent animate-shimmer"></div>
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-pulse"></div>
             </div>
           </div>
           
-          {/* Time-based Progress Info */}
-          <div className="text-xs text-gray-600 text-right">
+          {/* Progress Info */}
+          <div className={`text-xs font-medium ${isRTL ? 'text-right' : 'text-left'}`}>
             {progressPercentage === 100 ? (
-              <span className="text-green-600 font-semibold">✅ همه کارها انجام شده</span>
+              <span className="text-emerald-600 font-bold">{t('allTasksCompleted')}</span>
             ) : (
-              <span>{Math.round(progressPercentage)}% تکمیل شده</span>
+              <span className="text-gray-600">{Math.round(progressPercentage)}% {t('completed')}</span>
             )}
           </div>
         </div>
       </div>
 
-      <div className="space-y-6 max-h-[calc(100vh-300px)] overflow-y-auto custom-scrollbar">
+      <div className="space-y-4 max-h-[calc(100vh-300px)] overflow-y-auto custom-scrollbar">
         {phaseOrder.map(phaseId => {
           const phaseSteps = stepsByPhase[phaseId] || []
           if (phaseSteps.length === 0) return null
@@ -62,42 +70,47 @@ function TodoList({ steps, phases, onToggle }) {
 
           return (
             <div key={phaseId} className="space-y-3">
-              {/* Modern Phase Header */}
-              <div className="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-gray-50 to-gray-100 rounded-xl border-2 border-gray-200 shadow-sm">
-                <div className="flex items-center gap-3">
-                  <span className="text-xl">{phaseInfo.emoji}</span>
+              {/* Enhanced Phase Header */}
+              <div className={`flex items-center justify-between px-4 py-3 bg-gradient-to-br from-white to-gray-50/50 rounded-xl border border-gray-200/60 shadow-md hover:shadow-lg transition-all duration-300 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
+                <div className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
+                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center text-xl shadow-sm">
+                    {phaseInfo.emoji}
+                  </div>
                   <span className="text-sm font-bold text-gray-800">
                     {phaseTitle}
                   </span>
                 </div>
-                <div className="flex items-center gap-3">
+                <div className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
                   <span className={`text-sm font-bold ${
-                    completedInPhase === phaseSteps.length ? 'text-green-600' : 'text-gray-600'
+                    completedInPhase === phaseSteps.length ? 'text-emerald-600' : 'text-gray-600'
                   }`}>
                     {completedInPhase}/{phaseSteps.length}
                   </span>
-                  {/* Mini progress bar */}
-                  <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden shadow-inner">
+                  {/* Enhanced mini progress bar */}
+                  <div className="w-20 h-2.5 bg-gray-200/60 rounded-full overflow-hidden shadow-inner">
                     <div 
-                      className={`h-full rounded-full transition-all duration-500 ${
+                      className={`h-full rounded-full transition-all duration-700 ${
                         completedInPhase === phaseSteps.length 
-                          ? 'bg-gradient-to-r from-green-500 to-emerald-500' 
-                          : 'bg-gradient-to-r from-blue-400 to-blue-500'
+                          ? 'bg-gradient-to-r from-emerald-500 to-green-500 shadow-sm' 
+                          : 'bg-gradient-to-r from-blue-500 to-indigo-500 shadow-sm'
                       }`}
-                      style={{ width: `${phaseProgress}%` }}
+                      style={{ 
+                        width: `${phaseProgress}%`,
+                        [isRTL ? 'marginRight' : 'marginLeft']: 'auto'
+                      }}
                     ></div>
                   </div>
                 </div>
               </div>
 
               {/* Steps in this phase */}
-              <div className="space-y-2 pl-3">
+              <div className={`space-y-2 ${isRTL ? 'pr-1' : 'pl-1'}`}>
                 {phaseSteps.map((step) => (
                   <label
                     key={step.id}
-                    className="flex items-start gap-3 p-4 rounded-xl hover:bg-gray-50 cursor-pointer transition-all duration-200 group border-2 border-transparent hover:border-gray-200 hover:shadow-md flex-row-reverse"
+                    className={`flex items-start gap-3 p-3.5 rounded-xl hover:bg-gradient-to-r hover:from-gray-50 hover:to-white cursor-pointer transition-all duration-300 group border border-transparent hover:border-gray-200/60 hover:shadow-md ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}
                   >
-                    {/* Custom Checkbox */}
+                    {/* Enhanced Checkbox */}
                     <div className="relative flex-shrink-0 mt-0.5">
                       <input
                         type="checkbox"
@@ -105,32 +118,32 @@ function TodoList({ steps, phases, onToggle }) {
                         onChange={() => onToggle(step.id)}
                         className="sr-only"
                       />
-                      <div className={`w-6 h-6 rounded-lg border-2 flex items-center justify-center transition-all duration-200 shadow-sm ${
+                      <div className={`w-7 h-7 rounded-xl border-2 flex items-center justify-center transition-all duration-300 shadow-md group-hover:scale-110 ${
                         step.completed
-                          ? 'bg-gradient-to-br from-green-500 to-emerald-500 border-green-500'
-                          : 'border-gray-300 group-hover:border-blue-400 bg-white'
+                          ? 'bg-gradient-to-br from-emerald-500 to-green-600 border-emerald-500 shadow-emerald-200/50'
+                          : 'border-gray-300 group-hover:border-blue-400 bg-white group-hover:bg-blue-50/30'
                       }`}>
                         {step.completed && (
-                          <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <svg className="w-4 h-4 text-white animate-in fade-in zoom-in duration-200" fill="currentColor" viewBox="0 0 20 20">
                             <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                           </svg>
                         )}
                       </div>
                     </div>
                     
-                    <span className={`flex-1 text-base leading-relaxed transition-all duration-200 ${
+                    <span className={`flex-1 text-base leading-relaxed transition-all duration-300 ${
                       step.completed 
                         ? 'line-through text-gray-400' 
-                        : 'text-gray-900 font-semibold'
+                        : 'text-gray-900 font-semibold group-hover:text-gray-950'
                     }`}>
                       {step.title}
                     </span>
                     
                     {step.completed && (
                       <div className="flex-shrink-0">
-                        <div className="w-7 h-7 rounded-full bg-green-100 flex items-center justify-center shadow-sm">
+                        <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-100 to-green-100 flex items-center justify-center shadow-md">
                           <svg 
-                            className="w-4 h-4 text-green-600" 
+                            className="w-5 h-5 text-emerald-600" 
                             fill="currentColor" 
                             viewBox="0 0 20 20"
                           >

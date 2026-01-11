@@ -2,10 +2,14 @@ import { useState, useEffect } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
 import { PortableText } from '@portabletext/react'
 import { fetchPostBySlug, urlFor } from '../services/api'
+import { useLocale } from '../contexts/LocaleContext'
+import { useTranslations } from '../utils/translations'
 
 function PostDetail() {
   const { slug } = useParams()
   const navigate = useNavigate()
+  const { language, country } = useLocale()
+  const t = useTranslations(language)
   const [post, setPost] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
@@ -14,7 +18,7 @@ function PostDetail() {
     const loadPost = async () => {
       try {
         setLoading(true)
-        const data = await fetchPostBySlug(slug, 'fa')
+        const data = await fetchPostBySlug(slug, language, country)
         if (!data) {
           setError('Post not found')
         } else {
@@ -31,12 +35,14 @@ function PostDetail() {
     if (slug) {
       loadPost()
     }
-  }, [slug])
+  }, [slug, language, country])
+
+  const { locale } = useParams()
 
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-xl text-gray-600">در حال بارگذاری...</div>
+        <div className="text-xl text-gray-600">{t('loading')}</div>
       </div>
     )
   }
@@ -45,12 +51,12 @@ function PostDetail() {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">پست یافت نشد</h1>
+          <h1 className="text-2xl font-bold text-gray-900 mb-4">{t('postNotFound')}</h1>
           <Link
-            to="/"
+            to={`/${locale || 'ir'}`}
             className="text-blue-600 hover:text-blue-800 font-medium"
           >
-            بازگشت به صفحه اصلی
+            {t('backToHome')}
           </Link>
         </div>
       </div>
@@ -70,7 +76,7 @@ function PostDetail() {
           <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
           </svg>
-          بازگشت
+          {t('back')}
         </button>
 
         {/* Post Header */}
@@ -122,7 +128,7 @@ function PostDetail() {
             <div className="flex items-center gap-4 text-sm text-gray-500 mb-8 pb-6 border-b border-gray-200">
               {post.publishedAt && (
                 <span>
-                  {new Date(post.publishedAt).toLocaleDateString('fa-IR', {
+                  {new Date(post.publishedAt).toLocaleDateString(language === 'fa' ? 'fa-IR' : language === 'fr' ? 'fr-FR' : 'en-US', {
                     year: 'numeric',
                     month: 'long',
                     day: 'numeric'
@@ -131,7 +137,7 @@ function PostDetail() {
               )}
               {post.countries && post.countries.length > 0 && (
                 <span>
-                  کشور: {post.countries.join(', ')}
+                  {t('country')}: {post.countries.join(', ')}
                 </span>
               )}
             </div>

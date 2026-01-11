@@ -1,13 +1,18 @@
 import { useState, useEffect } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, Navigate } from 'react-router-dom'
 import Timeline from './components/Timeline'
 import TodoList from './components/TodoList'
 import ImportantTopics from './components/ImportantTopics'
 import PostDetail from './pages/PostDetail'
 import { fetchChecklistItems, fetchPhases } from './services/api'
+import { useLocale } from './contexts/LocaleContext'
+import { useTranslations } from './utils/translations'
+import { LocaleProvider } from './contexts/LocaleContext'
 import './App.css'
 
-function App() {
+function HomePage() {
+  const { language, country } = useLocale()
+  const t = useTranslations(language)
   const [steps, setSteps] = useState([])
   const [loading, setLoading] = useState(true)
   const [phases, setPhases] = useState({ byId: {}, order: [] })
@@ -20,8 +25,8 @@ function App() {
         
         // Fetch phases and checklist items in parallel
         const [phasesData, items] = await Promise.all([
-          fetchPhases('fa'),
-          fetchChecklistItems('fa')
+          fetchPhases(language, country),
+          fetchChecklistItems(language, country)
         ])
         
         setPhases(phasesData)
@@ -78,7 +83,7 @@ function App() {
     }
     
     loadData()
-  }, [])
+  }, [language, country])
 
   const toggleStep = (id) => {
     // Update steps state
@@ -101,65 +106,77 @@ function App() {
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-xl text-gray-600">در حال بارگذاری...</div>
+        <div className="text-xl text-gray-600">{t('loading')}</div>
       </div>
     )
   }
 
   return (
-    <Routes>
-      <Route
-        path="/"
-        element={
-          <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50/30 to-gray-50 py-8">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <header className="mb-10">
-                <div className="text-center mb-8">
-                  <h1 className="text-5xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 bg-clip-text text-transparent mb-3">
-                    اقامت در هلند
-                  </h1>
-                  <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-                    راهنمای گام‌به‌گام شما برای نقل‌مکان و شروع زندگی جدید
-                  </p>
-                </div>
-              </header>
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50/30 to-gray-50 py-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <header className="mb-10">
+          <div className="text-center mb-8">
+            <h1 className="text-5xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 bg-clip-text text-transparent mb-3">
+              {t('title')}
+            </h1>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              {t('subtitle')}
+            </p>
+          </div>
+        </header>
 
-              {loading ? (
-                <div className="text-center py-12 text-gray-500">
-                  <p>در حال بارگذاری...</p>
-                </div>
-              ) : steps.length === 0 ? (
-                <div className="text-center py-12 text-gray-500">
-                  <p>چک‌لیستی یافت نشد. لطفاً در Sanity Studio آیتم‌های چک‌لیست ایجاد کنید.</p>
-                </div>
-              ) : (
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
-                  <div className="lg:col-span-1">
-                    <TodoList 
-                      steps={steps} 
-                      phases={phases}
-                      onToggle={toggleStep}
-                    />
-                  </div>
-                  <div className="lg:col-span-2">
-                    <Timeline 
-                      steps={steps} 
-                      phases={phases}
-                      onToggle={toggleStepExpanded}
-                    />
-                  </div>
-                </div>
-              )}
-
-              {/* Important Topics Section */}
-              <div className="mt-12">
-                <ImportantTopics />
-              </div>
+        {loading ? (
+          <div className="text-center py-12 text-gray-500">
+            <p>{t('loading')}</p>
+          </div>
+        ) : steps.length === 0 ? (
+          <div className="text-center py-12 text-gray-500">
+            <p>{t('noChecklist')}</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
+            <div className="lg:col-span-1">
+              <TodoList 
+                steps={steps} 
+                phases={phases}
+                onToggle={toggleStep}
+              />
+            </div>
+            <div className="lg:col-span-2">
+              <Timeline 
+                steps={steps} 
+                phases={phases}
+                onToggle={toggleStepExpanded}
+              />
             </div>
           </div>
-        }
-      />
-      <Route path="/post/:slug" element={<PostDetail />} />
+        )}
+
+        {/* Important Topics Section */}
+        <div className="mt-12">
+          <ImportantTopics />
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function App() {
+  return (
+    <Routes>
+      {/* Redirect root to /ir by default */}
+      <Route path="/" element={<Navigate to="/ir" replace />} />
+      {/* Locale-based routes - wrap with LocaleProvider to access route params */}
+      <Route path="/:locale" element={
+        <LocaleProvider>
+          <HomePage />
+        </LocaleProvider>
+      } />
+      <Route path="/:locale/post/:slug" element={
+        <LocaleProvider>
+          <PostDetail />
+        </LocaleProvider>
+      } />
     </Routes>
   )
 }

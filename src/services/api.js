@@ -66,10 +66,19 @@ export const fetchPosts = async (language = 'fa') => {
 }
 
 // Fetch a single post by slug
-export const fetchPostBySlug = async (slug, language = 'fa') => {
+export const fetchPostBySlug = async (slug, language = 'fa', country = null) => {
   try {
     // Try with language filter first, then without
-    let query = `*[_type == "post" && slug.current == $slug && (language == $language || language == $languageUpper)][0] {
+    let query = `*[_type == "post" && slug.current == $slug && (language == $language || language == $languageUpper)`
+    const params = { slug, language, languageUpper: language.toUpperCase() }
+    
+    // Add country filter if provided
+    if (country) {
+      query += ` && $country in countries[]->code`
+      params.country = country
+    }
+    
+    query += `][0] {
       _id,
       title,
       slug,
@@ -81,16 +90,24 @@ export const fetchPostBySlug = async (slug, language = 'fa') => {
       "categorySlug": category->slug.current,
       tags,
       "countries": countries[]->name,
+      "countryCodes": countries[]->code,
       content,
       body
     }`
     
-    const languageUpper = language.toUpperCase()
-    let post = await sanityClient.fetch(query, { slug, language, languageUpper })
+    let post = await sanityClient.fetch(query, params)
     
-    // If not found with language filter, try without
+    // If not found with language filter, try without (but still with country if provided)
     if (!post) {
-      query = `*[_type == "post" && slug.current == $slug][0] {
+      let queryNoLang = `*[_type == "post" && slug.current == $slug`
+      const paramsNoLang = { slug }
+      
+      if (country) {
+        queryNoLang += ` && $country in countries[]->code`
+        paramsNoLang.country = country
+      }
+      
+      queryNoLang += `][0] {
         _id,
         title,
         slug,
@@ -102,9 +119,10 @@ export const fetchPostBySlug = async (slug, language = 'fa') => {
         "categorySlug": category->slug.current,
         tags,
         "countries": countries[]->name,
+        "countryCodes": countries[]->code,
         content
       }`
-      post = await sanityClient.fetch(query, { slug })
+      post = await sanityClient.fetch(queryNoLang, paramsNoLang)
     }
     
     return post
@@ -265,15 +283,29 @@ export const fetchAllGuides = async (language = 'fa') => {
 }
 
 // Fetch all checklist items grouped by phase
-export const fetchChecklistItems = async (language = 'fa') => {
+export const fetchChecklistItems = async (language = 'fa', country = null) => {
   try {
-    const query = `*[_type == "checklistItem" && (language == $language || language == $languageUpper)] | order(phase asc, order asc) {
+    // Build query with language and optional country filter
+    // Country filter: include items with matching country OR items with no country (general content)
+    let query = `*[_type == "checklistItem" && (language == $language || language == $languageUpper)`
+    const params = { language, languageUpper: language.toUpperCase() }
+    
+    // Add country filter if provided
+    // Include items that match the country OR items with no countries set (general content)
+    if (country) {
+      query += ` && (count(countries) == 0 || $country in countries[]->code)`
+      params.country = country
+    }
+    
+    query += `] | order(order asc) {
       _id,
       title,
       mainImage,
       color,
       summary,
-      phase,
+      "phase": coalesce(phase->id, phase),
+      "phaseRef": phase._ref,
+      "isPhaseRef": defined(phase._ref),
       order,
       deadline,
       warning,
@@ -282,41 +314,25 @@ export const fetchChecklistItems = async (language = 'fa') => {
       content,
       moreInfoLink,
       sources,
-      "countries": countries[]->name
+      "countries": countries[]->name,
+      "countryCodes": countries[]->code
     }`
     
-    const languageUpper = language.toUpperCase()
-    let items = await sanityClient.fetch(query, { language, languageUpper })
-    
-    // If no results, try without language filter
-    if (!items || items.length === 0) {
-      const queryNoLang = `*[_type == "checklistItem"] | order(phase asc, order asc) {
-        _id,
-        title,
-        mainImage,
-        color,
-        summary,
-        phase,
-        order,
-        deadline,
-        warning,
-        tip,
-        description,
-        content,
-        moreInfoLink,
-        sources,
-        "countries": countries[]->name
-      }`
-      items = await sanityClient.fetch(queryNoLang)
-    }
+    let items = await sanityClient.fetch(query, params)
     
     // Group by phase
     const groupedByPhase = {}
     items.forEach(item => {
-      if (!groupedByPhase[item.phase]) {
-        groupedByPhase[item.phase] = []
+      if (!item.phase) {
+        console.warn('Checklist item missing phase:', item._id, item.title)
+        return
       }
-      groupedByPhase[item.phase].push(item)
+      
+      const phaseId = item.phase
+      if (!groupedByPhase[phaseId]) {
+        groupedByPhase[phaseId] = []
+      }
+      groupedByPhase[phaseId].push(item)
     })
     
     return groupedByPhase
@@ -327,8 +343,11 @@ export const fetchChecklistItems = async (language = 'fa') => {
 }
 
 // Fetch all phases
-export const fetchPhases = async (language = 'fa') => {
+// eslint-disable-next-line no-unused-vars
+export const fetchPhases = async (language = 'fa', country = null) => {
   try {
+    // Build query with language filter (phases typically don't have country filter)
+    // country parameter kept for API consistency but not used in query
     const query = `*[_type == "phase" && (language == $language || language == $languageUpper)] | order(order asc) {
       _id,
       id,
@@ -345,24 +364,6 @@ export const fetchPhases = async (language = 'fa') => {
     
     const languageUpper = language.toUpperCase()
     let phases = await sanityClient.fetch(query, { language, languageUpper })
-    
-    // If no results, try without language filter
-    if (!phases || phases.length === 0) {
-      const queryNoLang = `*[_type == "phase"] | order(order asc) {
-        _id,
-        id,
-        title,
-        mainText,
-        mainImage,
-        emoji,
-        bgColor,
-        borderColor,
-        order,
-        description,
-        moreInfoLink
-      }`
-      phases = await sanityClient.fetch(queryNoLang)
-    }
     
     // Convert to object keyed by phase id for easy lookup
     const phasesMap = {}
@@ -381,12 +382,14 @@ export const fetchPhases = async (language = 'fa') => {
       }
     })
     
-    // Also return ordered array
+    // Return ordered array of phase IDs
     const phasesArray = phases.map(phase => phase.id)
+    // Remove duplicates and maintain order
+    const uniquePhasesArray = [...new Set(phasesArray)]
     
     return {
       byId: phasesMap,
-      order: phasesArray,
+      order: uniquePhasesArray,
     }
   } catch (error) {
     console.error('Error fetching phases:', error)

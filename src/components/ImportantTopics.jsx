@@ -1,6 +1,12 @@
 import { useState } from 'react'
+import { useLocale } from '../contexts/LocaleContext'
+import { useTranslations } from '../utils/translations'
 
 function ImportantTopics() {
+  const { language } = useLocale()
+  const t = useTranslations(language)
+  // For now, keep Persian as default category since content is in Persian
+  // In the future, this could be fetched from Sanity based on locale
   const [activeCategory, setActiveCategory] = useState('بیمه')
 
   const categories = {
@@ -342,7 +348,7 @@ function ImportantTopics() {
 
   return (
     <div className="bg-white rounded-lg shadow-md p-6">
-      <h2 className="text-2xl font-bold text-gray-900 mb-6">موضوعات مهم</h2>
+      <h2 className="text-2xl font-bold text-gray-900 mb-6">{t('importantTopics')}</h2>
       
       {/* Category Tabs */}
       <div className="mb-6 border-b border-gray-200">
@@ -392,7 +398,7 @@ function ImportantTopics() {
                     {item.details && item.details.length > 0 && (
                       <div>
                         <h4 className="text-sm font-semibold text-gray-900 mb-2">
-                          جزئیات:
+                          {t('details')}
                         </h4>
                         <ul className="list-disc list-inside space-y-1 text-gray-700 mr-4">
                           {item.details.map((detail, index) => (
@@ -406,7 +412,7 @@ function ImportantTopics() {
                     {item.links && item.links.length > 0 && (
                       <div className="border-t pt-3 mt-3">
                         <h4 className="text-sm font-semibold text-gray-900 mb-2">
-                          لینک‌های مفید:
+                          {t('usefulLinks')}
                         </h4>
                         <ul className="space-y-2">
                           {item.links.map((link, linkIndex) => (
@@ -446,14 +452,14 @@ function ImportantTopics() {
                 >
                   {isExpanded ? (
                     <>
-                      <span>کمتر بخوانید</span>
+                      <span>{t('readLess')}</span>
                       <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
                       </svg>
                     </>
                   ) : (
                     <>
-                      <span>جزئیات بیشتر</span>
+                      <span>{t('readMore')}</span>
                       <svg className="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                       </svg>
