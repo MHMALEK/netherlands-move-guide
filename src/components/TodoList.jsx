@@ -79,9 +79,9 @@ function TodoList({ steps, phases, onToggle }) {
           return (
             <div key={phaseId} className="space-y-4">
               {/* Enhanced Phase Header */}
-              <div className={`flex items-center justify-between px-5 py-3.5 bg-gradient-to-br from-white to-gray-50/50 rounded-xl border border-gray-200/60 shadow-md hover:shadow-lg transition-all duration-300 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
+              <div className={`flex items-center justify-between px-5 py-3.5 bg-gradient-to-br from-white to-gray-50/50 rounded-xl transition-all duration-300 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
                 <div className={`flex items-center gap-3.5 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
-                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center text-xl shadow-sm">
+                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center text-xl">
                     {phaseInfo.emoji}
                   </div>
                   <span className="text-sm font-bold text-gray-800">

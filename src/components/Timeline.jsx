@@ -240,24 +240,22 @@ function Timeline({ steps, phases, onToggle }) {
                             )}
                             
                             <div className="p-5">
-                              {/* Title and Deadline Row */}
-                              <div className={`flex items-start justify-between gap-3 mb-2 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
-                                <h3 className={`flex-1 text-lg font-bold ${
-                                  step.completed ? 'text-gray-400 line-through' : 'text-gray-900'
-                                } ${isRTL ? 'text-right' : 'text-left'}`}>
-                                  {step.title}
-                                </h3>
-                                
-                                {/* Deadline Badge - Top Right */}
-                                {step.deadline && (
-                                  <div className={`flex-shrink-0 inline-flex items-center gap-1.5 px-3 py-1 bg-amber-50 text-amber-700 rounded-full text-xs font-medium border border-amber-200 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
-                                    <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                    </svg>
-                                    <span>{step.deadline}</span>
-                                  </div>
-                                )}
-                              </div>
+                              {/* Title */}
+                              <h3 className={`text-lg font-bold mb-2 ${
+                                step.completed ? 'text-gray-400 line-through' : 'text-gray-900'
+                              } ${isRTL ? 'text-right' : 'text-left'}`}>
+                                {step.title}
+                              </h3>
+                              
+                              {/* Deadline Badge - Below Title */}
+                              {step.deadline && (
+                                <div className={`mb-3 inline-flex items-center gap-1.5 px-3 py-1 bg-amber-50 text-amber-700 rounded-full text-xs font-medium border border-amber-200 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
+                                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                  </svg>
+                                  <span>{step.deadline}</span>
+                                </div>
+                              )}
                               
                               {/* Summary */}
                               {step.summary && (
@@ -272,10 +270,10 @@ function Timeline({ steps, phases, onToggle }) {
                               {(step.description || step.tip || step.warning || step.image || step.moreInfoLink) && (
                                 <button
                                   onClick={() => onToggle(step.id)}
-                                  className={`mt-4 w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-medium text-sm transition-all duration-300 ${
+                                  className={`mt-4 w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-semibold text-sm transition-all duration-300 shadow-sm ${
                                     step.expanded
-                                      ? 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                                      : ' text-blue-700 hover:bg-blue-100'
+                                      ? 'bg-gray-100 text-gray-700 hover:bg-gray-200 border border-gray-200'
+                                      : 'bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 hover:border-blue-300'
                                   } ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}
                                 >
                                   <svg 
@@ -375,10 +373,12 @@ function Timeline({ steps, phases, onToggle }) {
                                           <span className="text-2xl">⚠️</span>
                                         </div>
                                         <div className={`flex-1 ${isRTL ? 'text-right' : 'text-left'}`}>
-                                          <h4 className="text-base font-bold mb-1.5">
-                                            {t('ifYouDontDoThis')}
-                                          </h4>
-                                          <p className="text-white/95 text-sm leading-relaxed">
+                                          {step.warningTitle && (
+                                            <h4 className="text-base font-bold mb-1.5">
+                                              {step.warningTitle}
+                                            </h4>
+                                          )}
+                                          <p className={`text-white/95 text-sm leading-relaxed ${step.warningTitle ? '' : 'mt-0'}`}>
                                             {step.warning}
                                           </p>
                                         </div>
