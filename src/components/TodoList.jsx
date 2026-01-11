@@ -77,11 +77,11 @@ function TodoList({ steps, phases, onToggle }) {
           const phaseTitle = phaseInfo.title.split('—')[0].trim() || phaseInfo.title
 
           return (
-            <div key={phaseId} className="space-y-3">
+            <div key={phaseId} className="space-y-4">
               {/* Enhanced Phase Header */}
-              <div className={`flex items-center justify-between px-4 py-3 bg-gradient-to-br from-white to-gray-50/50 rounded-xl border border-gray-200/60 shadow-md hover:shadow-lg transition-all duration-300 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
-                <div className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
-                  <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center text-xl shadow-sm">
+              <div className={`flex items-center justify-between px-5 py-3.5 bg-gradient-to-br from-white to-gray-50/50 rounded-xl border border-gray-200/60 shadow-md hover:shadow-lg transition-all duration-300 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
+                <div className={`flex items-center gap-3.5 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
+                  <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center text-xl shadow-sm">
                     {phaseInfo.emoji}
                   </div>
                   <span className="text-sm font-bold text-gray-800">
@@ -112,14 +112,14 @@ function TodoList({ steps, phases, onToggle }) {
               </div>
 
               {/* Steps in this phase */}
-              <div className={`space-y-2 ${isRTL ? 'pr-1' : 'pl-1'}`}>
+              <div className={`space-y-2.5 ${isRTL ? 'pr-2' : 'pl-2'}`}>
                 {phaseSteps.map((step) => (
                   <label
                     key={step.id}
-                    className={`flex items-start gap-3 p-3.5 rounded-xl hover:bg-gradient-to-r hover:from-gray-50 hover:to-white cursor-pointer transition-all duration-300 group border border-transparent hover:border-gray-200/60 hover:shadow-md ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}
+                    className={`flex items-center gap-3.5 p-4 rounded-xl hover:bg-gradient-to-r hover:from-gray-50 hover:to-white cursor-pointer transition-all duration-300 group border border-transparent hover:border-gray-200/60 hover:shadow-md ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}
                   >
                     {/* Enhanced Checkbox */}
-                    <div className="relative flex-shrink-0 mt-0.5">
+                    <div className="relative flex-shrink-0">
                       <input
                         type="checkbox"
                         checked={step.completed || false}
