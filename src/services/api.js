@@ -397,6 +397,103 @@ export const fetchPhases = async (language = 'fa', country = null) => {
   }
 }
 
+// Fetch all useful apps grouped by category
+export const fetchUsefulApps = async (language = 'fa', country = null) => {
+  try {
+    // Build query with language and optional country filter
+    let query = `*[_type == "usefulApp" && (language == $language || language == $languageUpper)`
+    const params = { language, languageUpper: language.toUpperCase() }
+    
+    // Add country filter if provided
+    // Include apps that match the country OR apps with no countries set (general content)
+    if (country) {
+      query += ` && (count(countries) == 0 || $country in countries[]->code)`
+      params.country = country
+    }
+    
+    query += `] | order(order asc) {
+      _id,
+      title,
+      description,
+      icon,
+      websiteLink,
+      tags,
+      order,
+      "category": category-> {
+        _id,
+        title,
+        slug,
+        description,
+        icon
+      },
+      "countries": countries[]->name,
+      "countryCodes": countries[]->code
+    }`
+    
+    let apps = await sanityClient.fetch(query, params)
+    
+    // If no results, try without language filter
+    if (!apps || apps.length === 0) {
+      let queryNoLang = `*[_type == "usefulApp"`
+      const paramsNoLang = {}
+      
+      if (country) {
+        queryNoLang += ` && (count(countries) == 0 || $country in countries[]->code)`
+        paramsNoLang.country = country
+      }
+      
+      queryNoLang += `] | order(order asc) {
+        _id,
+        title,
+        description,
+        icon,
+        websiteLink,
+        tags,
+        order,
+        "category": category-> {
+          _id,
+          title,
+          slug,
+          description,
+          icon
+        },
+        "countries": countries[]->name,
+        "countryCodes": countries[]->code
+      }`
+      
+      apps = await sanityClient.fetch(queryNoLang, paramsNoLang)
+    }
+    
+    // Group apps by category
+    const groupedByCategory = {}
+    apps.forEach(app => {
+      if (!app.category) {
+        console.warn('Useful app missing category:', app._id, app.title)
+        return
+      }
+      
+      const categoryId = app.category._id
+      if (!groupedByCategory[categoryId]) {
+        groupedByCategory[categoryId] = {
+          category: app.category,
+          apps: []
+        }
+      }
+      groupedByCategory[categoryId].apps.push(app)
+    })
+    
+    // Sort apps within each category by order
+    Object.keys(groupedByCategory).forEach(categoryId => {
+      groupedByCategory[categoryId].apps.sort((a, b) => (a.order || 0) - (b.order || 0))
+    })
+    
+    return groupedByCategory
+  } catch (error) {
+    console.error('Error fetching useful apps:', error)
+    return {}
+  }
+}
+
 // Legacy functions for steps (keeping for compatibility)
 export const fetchSteps = async () => {
   try {

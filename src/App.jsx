@@ -3,6 +3,7 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 import Timeline from './components/Timeline'
 import TodoList from './components/TodoList'
 import ImportantTopics from './components/ImportantTopics'
+import UsefulApps from './components/UsefulApps'
 import PostDetail from './pages/PostDetail'
 import { fetchChecklistItems, fetchPhases } from './services/api'
 import { useLocale } from './contexts/LocaleContext'
@@ -152,9 +153,14 @@ function HomePage() {
           </div>
         )}
 
-        {/* Important Topics Section */}
+        {/* Important Topics Section
         <div className="mt-12">
           <ImportantTopics />
+        </div> */}
+
+        {/* Useful Apps Section */}
+        <div className="mt-12">
+          <UsefulApps />
         </div>
       </div>
     </div>
