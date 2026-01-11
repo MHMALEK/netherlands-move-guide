@@ -28,6 +28,7 @@ function Sidebar() {
   const navItems = [
     { id: 'immigration-checklist', label: t('immigrationChecklist'), icon: '📋' },
     { id: 'useful-apps', label: t('usefulApps'), icon: '📱' },
+    { id: 'invite-friends', label: t('inviteFamilyAndFriends'), icon: '👥', isPlaceholder: true },
   ]
 
   return (
@@ -72,14 +73,23 @@ function Sidebar() {
             {navItems.map((item) => (
               <button
                 key={item.id}
-                onClick={() => scrollToSection(item.id)}
+                onClick={() => {
+                  if (!item.isPlaceholder) {
+                    scrollToSection(item.id)
+                  }
+                  // Placeholder: Feature coming soon
+                }}
                 className={`
                   w-full flex items-center gap-3 px-4 py-3 rounded-lg
-                  text-sm font-medium text-gray-700
-                  hover:bg-blue-50 hover:text-blue-600
+                  text-sm font-medium
                   transition-all duration-200
+                  ${item.isPlaceholder 
+                    ? 'text-gray-400 cursor-not-allowed opacity-60' 
+                    : 'text-gray-700 hover:bg-blue-50 hover:text-blue-600'
+                  }
                   ${isRTL ? 'flex-row-reverse text-right' : 'flex-row text-left'}
                 `}
+                disabled={item.isPlaceholder}
               >
                 <span className="text-xl">{item.icon}</span>
                 <span>{item.label}</span>

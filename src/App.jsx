@@ -7,6 +7,7 @@ import PostDetail from './pages/PostDetail'
 import MetaTags from './components/MetaTags'
 import Navigation from './components/Navigation'
 import Sidebar from './components/Sidebar'
+import Hero from './components/Hero'
 import { fetchChecklistItems, fetchPhases } from './services/api'
 import { useLocale } from './contexts/LocaleContext'
 import { useTranslations } from './utils/translations'
@@ -103,16 +104,8 @@ function HomePage() {
       <Navigation />
       <Sidebar />
       <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 ${isRTL ? 'lg:pr-72' : 'lg:pl-72'}`}>
-        <header className="mb-10">
-          <div className="text-center mb-8">
-            <h1 className="text-5xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 bg-clip-text text-transparent mb-3">
-              {t('title')}
-            </h1>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              {t('subtitle')}
-            </p>
-          </div>
-        </header>
+        {/* Hero Section */}
+        <Hero />
 
         {loading ? (
           <div className="text-center py-12 text-gray-500">

@@ -9,8 +9,8 @@ const metaDescriptions = {
 }
 
 const metaTitles = {
-  fa: 'ExpatFriends - Living in the Netherlands Guide',
-  en: 'ExpatFriends - Living in the Netherlands Guide',
+  fa: 'ExpatFriends - Welcome to the Netherlands',
+  en: 'ExpatFriends - Welcome to the Netherlands',
   fr: 'ExpatFriends - Guide pour vivre aux Pays-Bas',
 }
 
