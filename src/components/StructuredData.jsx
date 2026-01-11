@@ -39,7 +39,7 @@ function StructuredData({ steps, phases }) {
       const howToData = {
         "@context": "https://schema.org",
         "@type": "HowTo",
-        "name": t('immigrationChecklist'),
+        "name": t('timeline'),
         "description": t('timelineDescription'),
         "step": howToSteps
       }

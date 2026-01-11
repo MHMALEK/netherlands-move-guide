@@ -1,6 +1,5 @@
 import React from 'react'
-import { useLocale } from '../contexts/LocaleContext'
-import { useTranslations } from '../utils/translations'
+import { getTranslation } from '../utils/translations'
 
 class ErrorBoundaryClass extends React.Component {
   constructor(props) {
@@ -18,16 +17,25 @@ class ErrorBoundaryClass extends React.Component {
 
   render() {
     if (this.state.hasError) {
-      return <ErrorFallback onReset={() => this.setState({ hasError: false, error: null })} />
+      // Get language from URL or default to 'en'
+      const path = window.location.pathname
+      const localeMatch = path.match(/\/(fa|fr|en|ir)/)
+      const language = localeMatch ? (localeMatch[1] === 'ir' ? 'fa' : localeMatch[1]) : 'en'
+      
+      return (
+        <ErrorFallback 
+          onReset={() => this.setState({ hasError: false, error: null })}
+          language={language}
+        />
+      )
     }
 
     return this.props.children
   }
 }
 
-function ErrorFallback({ onReset }) {
-  const { language } = useLocale()
-  const t = useTranslations(language)
+function ErrorFallback({ onReset, language = 'en' }) {
+  const t = (key) => getTranslation(language, key)
 
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">

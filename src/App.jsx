@@ -159,14 +159,7 @@ function HomePage() {
             <p>{t('noChecklist')}</p>
           </div>
         ) : (
-          <div id="immigration-checklist" className="mb-6 sm:mb-12 scroll-mt-20 sm:scroll-mt-24">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
-              <h2 className="text-2xl font-bold text-gray-900">{t('immigrationChecklist')}</h2>
-              <div className="flex items-center gap-3">
-                <ExportButton steps={steps} phases={phases} />
-                <ShareButton sectionId="immigration-checklist" sectionTitle={t('immigrationChecklist')} />
-              </div>
-            </div>
+          <div id="immigration-timeline" className="mb-6 sm:mb-12 scroll-mt-20 sm:scroll-mt-24">
             <Timeline 
               steps={steps} 
               phases={phases}

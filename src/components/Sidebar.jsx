@@ -26,7 +26,7 @@ function Sidebar() {
   }
 
   const navItems = [
-    { id: 'immigration-checklist', label: t('immigrationChecklist'), icon: '📋' },
+    { id: 'immigration-timeline', label: t('timeline'), icon: '📅' },
     { id: 'useful-apps', label: t('usefulApps'), icon: '📱' },
     { id: 'invite-friends', label: t('inviteFamilyAndFriends'), icon: '👥', isPlaceholder: true },
   ]

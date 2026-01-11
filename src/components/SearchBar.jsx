@@ -11,11 +11,30 @@ function SearchBar({ items, onItemClick }) {
     if (!searchQuery.trim()) return []
     
     const query = searchQuery.toLowerCase()
-    return items.filter(item => 
-      item.title?.toLowerCase().includes(query) ||
-      item.summary?.toLowerCase().includes(query) ||
-      item.description?.toLowerCase().includes(query)
-    ).slice(0, 10) // Limit to 10 results
+    return items.filter(item => {
+      const titleMatch = item.title?.toLowerCase().includes(query)
+      const summaryMatch = item.summary?.toLowerCase().includes(query)
+      
+      // Handle description - it might be a PortableText object or string
+      let descriptionMatch = false
+      if (typeof item.description === 'string') {
+        descriptionMatch = item.description.toLowerCase().includes(query)
+      } else if (Array.isArray(item.description)) {
+        // PortableText is an array, extract text from blocks
+        const descriptionText = item.description
+          .map(block => {
+            if (block._type === 'block' && block.children) {
+              return block.children.map(child => child.text || '').join(' ')
+            }
+            return ''
+          })
+          .join(' ')
+          .toLowerCase()
+        descriptionMatch = descriptionText.includes(query)
+      }
+      
+      return titleMatch || summaryMatch || descriptionMatch
+    }).slice(0, 10) // Limit to 10 results
   }, [searchQuery, items])
 
   const handleItemClick = (item) => {

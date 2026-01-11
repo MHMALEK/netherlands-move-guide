@@ -49,7 +49,7 @@ function Hero() {
           <div className={`mt-6 sm:mt-10 flex flex-wrap gap-3 sm:gap-4 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
             <button
               onClick={() => {
-                const element = document.getElementById('immigration-checklist')
+                const element = document.getElementById('immigration-timeline')
                 if (element) {
                   const offset = 100
                   const elementPosition = element.getBoundingClientRect().top
