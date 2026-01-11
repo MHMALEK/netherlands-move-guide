@@ -16,9 +16,9 @@ function TodoList({ steps, phases, onToggle }) {
   const phaseOrder = phases.order || []
 
   return (
-    <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-6 sticky top-8">
+    <div className="bg-white rounded-3xl shadow-xl border border-gray-200/50 p-6 sticky top-8">
       <div className="mb-6">
-        <h2 className="text-2xl font-bold text-gray-900 mb-3">فهرست کارها</h2>
+        <h2 className="text-2xl font-bold text-gray-900 mb-4">فهرست کارها</h2>
         
         {/* Progress Stats with Time-based Info */}
         <div className="mb-4">
@@ -63,23 +63,23 @@ function TodoList({ steps, phases, onToggle }) {
           return (
             <div key={phaseId} className="space-y-3">
               {/* Modern Phase Header */}
-              <div className="flex items-center justify-between px-3 py-2 bg-gray-50 rounded-lg border border-gray-200">
-                <div className="flex items-center gap-2">
-                  <span className="text-lg">{phaseInfo.emoji}</span>
-                  <span className="text-xs font-semibold text-gray-700 uppercase tracking-wide">
+              <div className="flex items-center justify-between px-4 py-3 bg-gradient-to-r from-gray-50 to-gray-100 rounded-xl border-2 border-gray-200 shadow-sm">
+                <div className="flex items-center gap-3">
+                  <span className="text-xl">{phaseInfo.emoji}</span>
+                  <span className="text-sm font-bold text-gray-800">
                     {phaseTitle}
                   </span>
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className={`text-xs font-bold ${
-                    completedInPhase === phaseSteps.length ? 'text-green-600' : 'text-gray-500'
+                <div className="flex items-center gap-3">
+                  <span className={`text-sm font-bold ${
+                    completedInPhase === phaseSteps.length ? 'text-green-600' : 'text-gray-600'
                   }`}>
                     {completedInPhase}/{phaseSteps.length}
                   </span>
                   {/* Mini progress bar */}
-                  <div className="w-12 h-1.5 bg-gray-200 rounded-full overflow-hidden">
+                  <div className="w-16 h-2 bg-gray-200 rounded-full overflow-hidden shadow-inner">
                     <div 
-                      className={`h-full rounded-full transition-all duration-300 ${
+                      className={`h-full rounded-full transition-all duration-500 ${
                         completedInPhase === phaseSteps.length 
                           ? 'bg-gradient-to-r from-green-500 to-emerald-500' 
                           : 'bg-gradient-to-r from-blue-400 to-blue-500'
@@ -91,11 +91,11 @@ function TodoList({ steps, phases, onToggle }) {
               </div>
 
               {/* Steps in this phase */}
-              <div className="space-y-1.5 pl-2">
+              <div className="space-y-2 pl-3">
                 {phaseSteps.map((step) => (
                   <label
                     key={step.id}
-                    className="flex items-start gap-3 p-3 rounded-xl hover:bg-gray-50 cursor-pointer transition-all duration-200 group border border-transparent hover:border-gray-200 flex-row-reverse"
+                    className="flex items-start gap-3 p-4 rounded-xl hover:bg-gray-50 cursor-pointer transition-all duration-200 group border-2 border-transparent hover:border-gray-200 hover:shadow-md flex-row-reverse"
                   >
                     {/* Custom Checkbox */}
                     <div className="relative flex-shrink-0 mt-0.5">
@@ -105,32 +105,32 @@ function TodoList({ steps, phases, onToggle }) {
                         onChange={() => onToggle(step.id)}
                         className="sr-only"
                       />
-                      <div className={`w-5 h-5 rounded-md border-2 flex items-center justify-center transition-all duration-200 ${
+                      <div className={`w-6 h-6 rounded-lg border-2 flex items-center justify-center transition-all duration-200 shadow-sm ${
                         step.completed
-                          ? 'bg-gradient-to-br from-green-500 to-emerald-500 border-green-500 shadow-sm'
+                          ? 'bg-gradient-to-br from-green-500 to-emerald-500 border-green-500'
                           : 'border-gray-300 group-hover:border-blue-400 bg-white'
                       }`}>
                         {step.completed && (
-                          <svg className="w-3.5 h-3.5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <svg className="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 20 20">
                             <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                           </svg>
                         )}
                       </div>
                     </div>
                     
-                    <span className={`flex-1 text-sm leading-relaxed transition-all duration-200 ${
+                    <span className={`flex-1 text-base leading-relaxed transition-all duration-200 ${
                       step.completed 
                         ? 'line-through text-gray-400' 
-                        : 'text-gray-900 font-medium'
+                        : 'text-gray-900 font-semibold'
                     }`}>
                       {step.title}
                     </span>
                     
                     {step.completed && (
                       <div className="flex-shrink-0">
-                        <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center">
+                        <div className="w-7 h-7 rounded-full bg-green-100 flex items-center justify-center shadow-sm">
                           <svg 
-                            className="w-3.5 h-3.5 text-green-600" 
+                            className="w-4 h-4 text-green-600" 
                             fill="currentColor" 
                             viewBox="0 0 20 20"
                           >

@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Timeline from './components/Timeline'
 import TodoList from './components/TodoList'
-import InterestingFacts from './components/InterestingFacts'
 import ImportantTopics from './components/ImportantTopics'
 import PostDetail from './pages/PostDetail'
 import { fetchChecklistItems, fetchPhases } from './services/api'
@@ -152,11 +151,6 @@ function App() {
               {/* Important Topics Section */}
               <div className="mt-12">
                 <ImportantTopics />
-              </div>
-
-              {/* Interesting Facts Section */}
-              <div className="mt-12">
-                <InterestingFacts />
               </div>
             </div>
           </div>
