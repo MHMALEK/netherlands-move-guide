@@ -199,13 +199,13 @@ function Timeline({ steps, phases, onToggle }) {
                         <div className={`absolute top-14 bottom-0 w-0.5 bg-gradient-to-b from-gray-300 to-gray-200 ${isRTL ? 'right-6' : 'left-6'}`}></div>
                       )}
                       
-                      <div className={`relative flex items-start gap-5 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
+                      <div className="relative flex items-start gap-5">
                         {/* Enhanced Timeline dot - on right for RTL, left for LTR */}
                         <div className={`flex-shrink-0 relative z-10 w-12 h-12 rounded-xl flex items-center justify-center shadow-lg transition-all duration-300 ${
                           step.completed 
                             ? 'bg-gradient-to-br from-emerald-500 to-green-600 text-white border-2 border-emerald-400' 
                             : 'bg-white text-gray-700 border-2 border-gray-300 shadow-md'
-                        }`}>
+                        } ${isRTL ? 'order-2' : 'order-1'}`}>
                           {step.completed ? (
                             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                               <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
@@ -216,7 +216,7 @@ function Timeline({ steps, phases, onToggle }) {
                         </div>
 
                         {/* Content Card */}
-                        <div className="flex-1 min-w-0">
+                        <div className={`flex-1 min-w-0 ${isRTL ? 'order-1' : 'order-2'}`}>
                           {(() => {
                             const stepColor = step.color || 'blue'
                             const colorClass = colorClasses[stepColor] || colorClasses.blue
@@ -239,27 +239,18 @@ function Timeline({ steps, phases, onToggle }) {
                               </div>
                             )}
                             
-                            <button
-                              onClick={() => onToggle(step.id)}
-                              className={`w-full p-5 flex items-start gap-4 hover:bg-gray-50/50 transition-colors ${isRTL ? 'flex-row-reverse text-right' : 'flex-row text-left'}`}
-                            >
-                              <div className={`flex-1 min-w-0 ${isRTL ? 'text-right' : 'text-left'}`}>
-                                <h3 className={`text-lg font-bold mb-2 ${
+                            <div className="p-5">
+                              {/* Title and Deadline Row */}
+                              <div className={`flex items-start justify-between gap-3 mb-2 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
+                                <h3 className={`flex-1 text-lg font-bold ${
                                   step.completed ? 'text-gray-400 line-through' : 'text-gray-900'
-                                }`}>
+                                } ${isRTL ? 'text-right' : 'text-left'}`}>
                                   {step.title}
                                 </h3>
                                 
-                                {/* Summary */}
-                                {step.summary && (
-                                  <p className="text-gray-600 text-sm leading-relaxed mb-3">
-                                    {step.summary}
-                                  </p>
-                                )}
-                                
-                                {/* Deadline Badge */}
+                                {/* Deadline Badge - Top Right */}
                                 {step.deadline && (
-                                  <div className={`inline-flex items-center gap-1.5 px-3 py-1 bg-amber-50 text-amber-700 rounded-full text-xs font-medium border border-amber-200 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
+                                  <div className={`flex-shrink-0 inline-flex items-center gap-1.5 px-3 py-1 bg-amber-50 text-amber-700 rounded-full text-xs font-medium border border-amber-200 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
                                     <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                                     </svg>
@@ -267,57 +258,43 @@ function Timeline({ steps, phases, onToggle }) {
                                   </div>
                                 )}
                               </div>
-                              <div className="flex-shrink-0 mt-0.5">
-                                <svg 
-                                  className={`w-4 h-4 text-gray-400 transition-transform duration-300 ${
-                                    step.expanded ? (isRTL ? '-rotate-180' : 'rotate-180') : ''
-                                  }`} 
-                                  fill="none" 
-                                  stroke="currentColor" 
-                                  viewBox="0 0 24 24"
+                              
+                              {/* Summary */}
+                              {step.summary && (
+                                <div className={`${isRTL ? 'text-right' : 'text-left'}`}>
+                                  <p className="text-gray-600 text-sm leading-relaxed mb-3">
+                                    {step.summary}
+                                  </p>
+                                </div>
+                              )}
+                              
+                              {/* More Info Button - Only show if there's expandable content */}
+                              {(step.description || step.tip || step.warning || step.image || step.moreInfoLink) && (
+                                <button
+                                  onClick={() => onToggle(step.id)}
+                                  className={`mt-4 w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-medium text-sm transition-all duration-300 ${
+                                    step.expanded
+                                      ? 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                                      : ' text-blue-700 hover:bg-blue-100'
+                                  } ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}
                                 >
-                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={isRTL ? "M5 15l7-7 7 7" : "M19 9l-7 7-7-7"} />
-                                </svg>
-                              </div>
-                            </button>
+                                  <svg 
+                                    className={`w-4 h-4 transition-transform duration-300 ${
+                                      step.expanded ? (isRTL ? '-rotate-180' : 'rotate-180') : ''
+                                    }`} 
+                                    fill="none" 
+                                    stroke="currentColor" 
+                                    viewBox="0 0 24 24"
+                                  >
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={isRTL ? "M5 15l7-7 7 7" : "M19 9l-7 7-7-7"} />
+                                  </svg>
+                                  <span>{step.expanded ? t('less') : t('moreInfo')}</span>
+                                </button>
+                              )}
+                            </div>
 
                 {step.expanded && (
                               <div className="px-5 pb-5 space-y-4 animate-fadeIn border-t border-gray-100">
-                                {/* What Happens If I Don't Do This? - Prominent Warning */}
-                                {step.warning && (
-                                  <div className="relative overflow-hidden bg-gradient-to-br from-red-500 to-orange-500 rounded-lg border border-red-400 shadow-md">
-                                    <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
-                                    <div className="relative p-3 text-white">
-                                      <div className={`flex items-start gap-3 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
-                                        <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-white/20 backdrop-blur-sm flex items-center justify-center border border-white/30">
-                                          <span className="text-2xl">⚠️</span>
-                                        </div>
-                                        <div className={`flex-1 ${isRTL ? 'text-right' : 'text-left'}`}>
-                                          <h4 className="text-base font-bold mb-1.5">
-                                            {t('ifYouDontDoThis')}
-                                          </h4>
-                                          <p className="text-white/95 text-sm leading-relaxed">
-                                            {step.warning}
-                                          </p>
-                                        </div>
-                                      </div>
-                                    </div>
-                                  </div>
-                                )}
-
-                                {/* Tip Card */}
-                                {step.tip && (
-                                  <div className={`flex items-start gap-2.5 p-3 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg ${isRTL ? 'border-l-4 border-blue-400' : 'border-r-4 border-blue-400'} ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
-                                    <div className="flex-shrink-0 w-7 h-7 rounded-full bg-blue-100 flex items-center justify-center">
-                                      <span className="text-base">🧠</span>
-                                    </div>
-                                    <div className={`flex-1 ${isRTL ? 'text-right' : 'text-left'}`}>
-                                      <strong className="block text-blue-900 font-semibold mb-1 text-xs">{t('tipForImmigrants')}</strong>
-                                      <p className="text-blue-800 text-xs leading-relaxed">{step.tip}</p>
-                                    </div>
-                                  </div>
-                                )}
-
                     {/* Image */}
                     {step.image && (
                                   <div className="rounded-xl overflow-hidden shadow-md">
@@ -387,6 +364,41 @@ function Timeline({ steps, phases, onToggle }) {
                         />
                       </div>
                     )}
+
+                                {/* What Happens If I Don't Do This? - Prominent Warning */}
+                                {step.warning && (
+                                  <div className="relative overflow-hidden bg-gradient-to-br from-red-500 to-orange-500 rounded-lg border border-red-400 shadow-md">
+                                    <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
+                                    <div className="relative p-3 text-white">
+                                      <div className={`flex items-start gap-3 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
+                                        <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-white/20 backdrop-blur-sm flex items-center justify-center border border-white/30">
+                                          <span className="text-2xl">⚠️</span>
+                                        </div>
+                                        <div className={`flex-1 ${isRTL ? 'text-right' : 'text-left'}`}>
+                                          <h4 className="text-base font-bold mb-1.5">
+                                            {t('ifYouDontDoThis')}
+                                          </h4>
+                                          <p className="text-white/95 text-sm leading-relaxed">
+                                            {step.warning}
+                                          </p>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                )}
+
+                                {/* Tip Card */}
+                                {step.tip && (
+                                  <div className={`flex items-start gap-2.5 p-3 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg ${isRTL ? 'border-l-4 border-blue-400' : 'border-r-4 border-blue-400'} ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
+                                    <div className="flex-shrink-0 w-7 h-7 rounded-full bg-blue-100 flex items-center justify-center">
+                                      <span className="text-base">🧠</span>
+                                    </div>
+                                    <div className={`flex-1 ${isRTL ? 'text-right' : 'text-left'}`}>
+                                      <strong className="block text-blue-900 font-semibold mb-1 text-xs">{t('tipForImmigrants')}</strong>
+                                      <p className="text-blue-800 text-xs leading-relaxed">{step.tip}</p>
+                                    </div>
+                                  </div>
+                                )}
 
                                 {/* More Info Link */}
                                 {step.moreInfoLink && step.moreInfoLink.url && (

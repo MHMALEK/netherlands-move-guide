@@ -64,7 +64,7 @@ function TodoList({ steps, phases, onToggle }) {
         </div>
       </div>
 
-      <div className="space-y-4 max-h-[calc(100vh-300px)] overflow-y-auto custom-scrollbar">
+      <div className={`space-y-4 max-h-[calc(100vh-300px)] overflow-y-auto custom-scrollbar ${isRTL ? 'pl-4' : 'pr-4'}`}>
         {phaseOrder.map(phaseId => {
           const phaseSteps = stepsByPhase[phaseId] || []
           if (phaseSteps.length === 0) return null
@@ -112,53 +112,106 @@ function TodoList({ steps, phases, onToggle }) {
               </div>
 
               {/* Steps in this phase */}
-              <div className={`space-y-2.5 ${isRTL ? 'pr-2' : 'pl-2'}`}>
+              <div className="space-y-2.5">
                 {phaseSteps.map((step) => (
                   <label
                     key={step.id}
                     className={`flex items-center gap-3.5 p-4 rounded-xl hover:bg-gradient-to-r hover:from-gray-50 hover:to-white cursor-pointer transition-all duration-300 group border border-transparent hover:border-gray-200/60 hover:shadow-md ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}
                   >
-                    {/* Enhanced Checkbox */}
-                    <div className="relative flex-shrink-0">
-                      <input
-                        type="checkbox"
-                        checked={step.completed || false}
-                        onChange={() => onToggle(step.id)}
-                        className="sr-only"
-                      />
-                      <div className={`w-7 h-7 rounded-xl border-2 flex items-center justify-center transition-all duration-300 shadow-md group-hover:scale-110 ${
-                        step.completed
-                          ? 'bg-gradient-to-br from-emerald-500 to-green-600 border-emerald-500 shadow-emerald-200/50'
-                          : 'border-gray-300 group-hover:border-blue-400 bg-white group-hover:bg-blue-50/30'
-                      }`}>
-                        {step.completed && (
-                          <svg className="w-4 h-4 text-white animate-in fade-in zoom-in duration-200" fill="currentColor" viewBox="0 0 20 20">
-                            <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                          </svg>
-                        )}
-                      </div>
-                    </div>
-                    
-                    <span className={`flex-1 text-base leading-relaxed transition-all duration-300 ${
-                      step.completed 
-                        ? 'line-through text-gray-400' 
-                        : 'text-gray-900 font-semibold group-hover:text-gray-950'
-                    }`}>
-                      {step.title}
-                    </span>
-                    
-                    {step.completed && (
-                      <div className="flex-shrink-0">
-                        <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-100 to-green-100 flex items-center justify-center shadow-md">
-                          <svg 
-                            className="w-5 h-5 text-emerald-600" 
-                            fill="currentColor" 
-                            viewBox="0 0 20 20"
-                          >
-                            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                          </svg>
+                    {/* For LTR: Checkbox first, Text second */}
+                    {!isRTL && (
+                      <>
+                        {/* Enhanced Checkbox */}
+                        <div className="relative flex-shrink-0">
+                          <input
+                            type="checkbox"
+                            checked={step.completed || false}
+                            onChange={() => onToggle(step.id)}
+                            className="sr-only"
+                          />
+                          <div className={`w-7 h-7 rounded-xl border-2 flex items-center justify-center transition-all duration-300 shadow-md group-hover:scale-110 ${
+                            step.completed
+                              ? 'bg-gradient-to-br from-emerald-500 to-green-600 border-emerald-500 shadow-emerald-200/50'
+                              : 'border-gray-300 group-hover:border-blue-400 bg-white group-hover:bg-blue-50/30'
+                          }`}>
+                            {step.completed && (
+                              <svg className="w-4 h-4 text-white animate-in fade-in zoom-in duration-200" fill="currentColor" viewBox="0 0 20 20">
+                                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                              </svg>
+                            )}
+                          </div>
                         </div>
-                      </div>
+                        
+                        <span className={`flex-1 text-base leading-relaxed transition-all duration-300 text-left ${
+                          step.completed 
+                            ? 'line-through text-gray-400' 
+                            : 'text-gray-900 font-semibold group-hover:text-gray-950'
+                        }`}>
+                          {step.title}
+                        </span>
+                        
+                        {step.completed && (
+                          <div className="flex-shrink-0">
+                            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-100 to-green-100 flex items-center justify-center shadow-md">
+                              <svg 
+                                className="w-5 h-5 text-emerald-600" 
+                                fill="currentColor" 
+                                viewBox="0 0 20 20"
+                              >
+                                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                              </svg>
+                            </div>
+                          </div>
+                        )}
+                      </>
+                    )}
+                    
+                    {/* For RTL: Text first, Checkbox second (with flex-row-reverse, checkbox appears on right) */}
+                    {isRTL && (
+                      <>
+                        <span className={`flex-1 text-base leading-relaxed transition-all duration-300 text-right ${
+                          step.completed 
+                            ? 'line-through text-gray-400' 
+                            : 'text-gray-900 font-semibold group-hover:text-gray-950'
+                        }`}>
+                          {step.title}
+                        </span>
+                        
+                        {/* Enhanced Checkbox */}
+                        <div className="relative flex-shrink-0">
+                          <input
+                            type="checkbox"
+                            checked={step.completed || false}
+                            onChange={() => onToggle(step.id)}
+                            className="sr-only"
+                          />
+                          <div className={`w-7 h-7 rounded-xl border-2 flex items-center justify-center transition-all duration-300 shadow-md group-hover:scale-110 ${
+                            step.completed
+                              ? 'bg-gradient-to-br from-emerald-500 to-green-600 border-emerald-500 shadow-emerald-200/50'
+                              : 'border-gray-300 group-hover:border-blue-400 bg-white group-hover:bg-blue-50/30'
+                          }`}>
+                            {step.completed && (
+                              <svg className="w-4 h-4 text-white animate-in fade-in zoom-in duration-200" fill="currentColor" viewBox="0 0 20 20">
+                                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                              </svg>
+                            )}
+                          </div>
+                        </div>
+                        
+                        {step.completed && (
+                          <div className="flex-shrink-0">
+                            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-100 to-green-100 flex items-center justify-center shadow-md">
+                              <svg 
+                                className="w-5 h-5 text-emerald-600" 
+                                fill="currentColor" 
+                                viewBox="0 0 20 20"
+                              >
+                                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                              </svg>
+                            </div>
+                          </div>
+                        )}
+                      </>
                     )}
                   </label>
                 ))}
