@@ -30,6 +30,10 @@ const translations = {
     usefulAppsSubtitle: 'ابزارهای مفید برای زندگی در هلند',
     noAppsFound: 'هیچ اپلیکیشنی یافت نشد',
     visitWebsite: 'بازدید از وب‌سایت',
+    searchApps: 'جستجوی اپلیکیشن‌ها...',
+    clearSearch: 'پاک کردن جستجو',
+    showingResults: 'نمایش',
+    of: 'از',
   },
   en: {
     loading: 'Loading...',
@@ -61,6 +65,10 @@ const translations = {
     usefulAppsSubtitle: 'Helpful tools for living in the Netherlands',
     noAppsFound: 'No apps found',
     visitWebsite: 'Visit Website',
+    searchApps: 'Search apps...',
+    clearSearch: 'Clear search',
+    showingResults: 'Showing',
+    of: 'of',
   },
   fr: {
     loading: 'Chargement...',
@@ -92,6 +100,10 @@ const translations = {
     usefulAppsSubtitle: 'Outils utiles pour vivre aux Pays-Bas',
     noAppsFound: 'Aucune application trouvée',
     visitWebsite: 'Visiter le site Web',
+    searchApps: 'Rechercher des applications...',
+    clearSearch: 'Effacer la recherche',
+    showingResults: 'Affichage',
+    of: 'de',
   },
 }
 
