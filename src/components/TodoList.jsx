@@ -27,7 +27,7 @@ function TodoList({ steps, phases, onToggle }) {
         
         {/* Modern Progress Card */}
         <div className="mb-5 p-4 bg-gradient-to-br from-gray-50 to-white rounded-2xl border border-gray-100 shadow-sm">
-          <div className="flex items-center justify-between mb-3">
+          <div className={`flex items-center justify-between mb-3 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
             <span className="text-sm font-semibold text-gray-700">{t('overallProgress')}</span>
             <span className="text-lg font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">{completedCount} / {totalCount}</span>
           </div>
@@ -35,13 +35,21 @@ function TodoList({ steps, phases, onToggle }) {
           {/* Enhanced Progress Bar */}
           <div className="relative w-full h-4 bg-gray-100/80 rounded-full overflow-hidden mb-2 shadow-inner">
             <div 
-              className="absolute top-0 h-full bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-600 rounded-full transition-all duration-700 ease-out shadow-lg"
+              className={`absolute top-0 h-full rounded-full transition-all duration-700 ease-out shadow-lg ${
+                isRTL 
+                  ? 'bg-gradient-to-l from-emerald-500 via-green-500 to-emerald-600' 
+                  : 'bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-600'
+              }`}
               style={{ 
                 width: `${progressPercentage}%`,
                 [isRTL ? 'right' : 'left']: 0
               }}
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent animate-pulse"></div>
+              <div className={`absolute inset-0 animate-pulse ${
+                isRTL 
+                  ? 'bg-gradient-to-l from-transparent via-white/30 to-transparent' 
+                  : 'bg-gradient-to-r from-transparent via-white/30 to-transparent'
+              }`}></div>
             </div>
           </div>
           
@@ -91,12 +99,12 @@ function TodoList({ steps, phases, onToggle }) {
                     <div 
                       className={`h-full rounded-full transition-all duration-700 ${
                         completedInPhase === phaseSteps.length 
-                          ? 'bg-gradient-to-r from-emerald-500 to-green-500 shadow-sm' 
-                          : 'bg-gradient-to-r from-blue-500 to-indigo-500 shadow-sm'
-                      }`}
+                          ? (isRTL ? 'bg-gradient-to-l from-emerald-500 to-green-500' : 'bg-gradient-to-r from-emerald-500 to-green-500')
+                          : (isRTL ? 'bg-gradient-to-l from-blue-500 to-indigo-500' : 'bg-gradient-to-r from-blue-500 to-indigo-500')
+                      } shadow-sm`}
                       style={{ 
                         width: `${phaseProgress}%`,
-                        [isRTL ? 'marginRight' : 'marginLeft']: 'auto'
+                        [isRTL ? 'marginRight' : 'marginLeft']: 0
                       }}
                     ></div>
                   </div>

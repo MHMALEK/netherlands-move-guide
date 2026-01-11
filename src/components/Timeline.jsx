@@ -159,14 +159,14 @@ function Timeline({ steps, phases, onToggle }) {
                       href={phaseInfo.moreInfoLink.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`inline-flex items-center gap-2 px-4 py-2.5 ${phaseInfo.mainImage ? 'bg-white/20 hover:bg-white/30 text-white backdrop-blur-sm' : 'bg-white/80 hover:bg-white text-gray-700'} font-medium rounded-xl transition-all duration-200 shadow-sm hover:shadow-md ${phaseInfo.mainImage ? '' : 'border border-gray-200'} group`}
+                      className={`inline-flex items-center gap-2 px-4 py-2.5 ${phaseInfo.mainImage ? 'bg-white/20 hover:bg-white/30 text-white backdrop-blur-sm' : 'bg-white/80 hover:bg-white text-gray-700'} font-medium rounded-xl transition-all duration-200 shadow-sm hover:shadow-md ${phaseInfo.mainImage ? '' : 'border border-gray-200'} group ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
                       </svg>
                       <span>{phaseInfo.moreInfoLink.title || t('moreInfo')}</span>
                       <svg 
-                        className="w-4 h-4 group-hover:translate-x-1 transition-transform" 
+                        className={`w-4 h-4 transition-transform ${isRTL ? 'group-hover:-translate-x-1' : 'group-hover:translate-x-1'}`} 
                         fill="none" 
                         stroke="currentColor" 
                         viewBox="0 0 24 24"
@@ -200,12 +200,12 @@ function Timeline({ steps, phases, onToggle }) {
                       )}
                       
                       <div className={`relative flex items-start gap-4 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
-                        {/* Enhanced Timeline dot */}
+                        {/* Enhanced Timeline dot - positioned on right for RTL, left for LTR */}
                         <div className={`flex-shrink-0 relative z-10 w-12 h-12 rounded-xl flex items-center justify-center shadow-lg transition-all duration-300 ${
                           step.completed 
                             ? 'bg-gradient-to-br from-emerald-500 to-green-600 text-white border-2 border-emerald-400' 
                             : 'bg-white text-gray-700 border-2 border-gray-300 shadow-md'
-                        }`}>
+                        } ${isRTL ? 'order-2' : 'order-1'}`}>
                           {step.completed ? (
                             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                               <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
@@ -216,7 +216,7 @@ function Timeline({ steps, phases, onToggle }) {
                         </div>
 
                         {/* Content Card */}
-                        <div className="flex-1 min-w-0">
+                        <div className={`flex-1 min-w-0 ${isRTL ? 'order-1' : 'order-2'}`}>
                           {(() => {
                             const stepColor = step.color || 'blue'
                             const colorClass = colorClasses[stepColor] || colorClasses.blue
@@ -241,7 +241,7 @@ function Timeline({ steps, phases, onToggle }) {
                             
                             <button
                               onClick={() => onToggle(step.id)}
-                              className={`w-full p-4 flex items-start justify-between gap-3 hover:bg-gray-50/50 transition-colors ${isRTL ? 'text-right' : 'text-left'}`}
+                              className={`w-full p-4 flex items-start gap-3 hover:bg-gray-50/50 transition-colors ${isRTL ? 'flex-row-reverse text-right' : 'flex-row text-left'}`}
                             >
                               <div className={`flex-1 min-w-0 ${isRTL ? 'text-right' : 'text-left'}`}>
                                 <h3 className={`text-lg font-bold mb-1.5 ${
@@ -259,7 +259,7 @@ function Timeline({ steps, phases, onToggle }) {
                                 
                                 {/* Deadline Badge */}
                                 {step.deadline && (
-                                  <div className="inline-flex items-center gap-1 px-2 py-0.5 bg-amber-50 text-amber-700 rounded-full text-xs font-medium border border-amber-200">
+                                  <div className={`inline-flex items-center gap-1 px-2 py-0.5 bg-amber-50 text-amber-700 rounded-full text-xs font-medium border border-amber-200 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
                                     <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                                     </svg>
@@ -270,16 +270,16 @@ function Timeline({ steps, phases, onToggle }) {
                               <div className="flex-shrink-0 mt-0.5">
                                 <svg 
                                   className={`w-4 h-4 text-gray-400 transition-transform duration-300 ${
-                                    step.expanded ? 'rotate-180' : ''
+                                    step.expanded ? (isRTL ? '-rotate-180' : 'rotate-180') : ''
                                   }`} 
                                   fill="none" 
                                   stroke="currentColor" 
                                   viewBox="0 0 24 24"
                                 >
-                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={isRTL ? "M5 15l7-7 7 7" : "M19 9l-7 7-7-7"} />
                                 </svg>
-                  </div>
-                </button>
+                              </div>
+                            </button>
 
                 {step.expanded && (
                               <div className="px-4 pb-4 space-y-3 animate-fadeIn border-t border-gray-100">
@@ -288,11 +288,11 @@ function Timeline({ steps, phases, onToggle }) {
                                   <div className="relative overflow-hidden bg-gradient-to-br from-red-500 to-orange-500 rounded-lg border border-red-400 shadow-md">
                                     <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
                                     <div className="relative p-3 text-white">
-                                      <div className="flex items-start gap-3">
+                                      <div className={`flex items-start gap-3 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
                                         <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-white/20 backdrop-blur-sm flex items-center justify-center border border-white/30">
                                           <span className="text-2xl">⚠️</span>
                                         </div>
-                                        <div className="flex-1">
+                                        <div className={`flex-1 ${isRTL ? 'text-right' : 'text-left'}`}>
                                           <h4 className="text-base font-bold mb-1.5">
                                             {t('ifYouDontDoThis')}
                                           </h4>
@@ -307,11 +307,11 @@ function Timeline({ steps, phases, onToggle }) {
 
                                 {/* Tip Card */}
                                 {step.tip && (
-                                  <div className="flex items-start gap-2.5 p-3 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border-r-4 border-blue-400">
+                                  <div className={`flex items-start gap-2.5 p-3 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg ${isRTL ? 'border-l-4 border-blue-400' : 'border-r-4 border-blue-400'} ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
                                     <div className="flex-shrink-0 w-7 h-7 rounded-full bg-blue-100 flex items-center justify-center">
                                       <span className="text-base">🧠</span>
                                     </div>
-                                    <div className="flex-1">
+                                    <div className={`flex-1 ${isRTL ? 'text-right' : 'text-left'}`}>
                                       <strong className="block text-blue-900 font-semibold mb-1 text-xs">{t('tipForImmigrants')}</strong>
                                       <p className="text-blue-800 text-xs leading-relaxed">{step.tip}</p>
                                     </div>
@@ -361,8 +361,8 @@ function Timeline({ steps, phases, onToggle }) {
                               ),
                             },
                             list: {
-                                          bullet: ({children}) => <ul className="list-disc list-inside mb-3 space-y-1 text-gray-700">{children}</ul>,
-                                          number: ({children}) => <ol className="list-decimal list-inside mb-3 space-y-1 text-gray-700">{children}</ol>,
+                              bullet: ({children}) => <ul className={`list-disc mb-3 space-y-1 text-gray-700 ${isRTL ? 'list-inside' : 'list-inside'}`}>{children}</ul>,
+                              number: ({children}) => <ol className={`list-decimal mb-3 space-y-1 text-gray-700 ${isRTL ? 'list-inside' : 'list-inside'}`}>{children}</ol>,
                             },
                             types: {
                               image: ({value}) => {
@@ -393,30 +393,30 @@ function Timeline({ steps, phases, onToggle }) {
                                   <div className="border-t border-gray-200 pt-4">
                                     <a
                                       href={step.moreInfoLink.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                      className="inline-flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-blue-50 to-indigo-50 hover:from-blue-100 hover:to-indigo-100 text-blue-700 font-semibold rounded-xl transition-all duration-200 shadow-sm hover:shadow-md border border-blue-200 group"
-                              >
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className={`inline-flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-blue-50 to-indigo-50 hover:from-blue-100 hover:to-indigo-100 text-blue-700 font-semibold rounded-xl transition-all duration-200 shadow-sm hover:shadow-md border border-blue-200 group ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}
+                                    >
                                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
                                       </svg>
                                       <span>{step.moreInfoLink.title || t('moreInfo')}</span>
-                                <svg 
-                                        className="w-4 h-4 group-hover:translate-x-1 transition-transform" 
-                                  fill="none" 
-                                  stroke="currentColor" 
-                                  viewBox="0 0 24 24"
-                                >
-                                  <path 
-                                    strokeLinecap="round" 
-                                    strokeLinejoin="round" 
-                                    strokeWidth={2} 
-                                    d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" 
-                                  />
-                                </svg>
-                              </a>
-                      </div>
-                    )}
+                                      <svg 
+                                        className={`w-4 h-4 transition-transform ${isRTL ? 'group-hover:-translate-x-1' : 'group-hover:translate-x-1'}`} 
+                                        fill="none" 
+                                        stroke="currentColor" 
+                                        viewBox="0 0 24 24"
+                                      >
+                                        <path 
+                                          strokeLinecap="round" 
+                                          strokeLinejoin="round" 
+                                          strokeWidth={2} 
+                                          d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" 
+                                        />
+                                      </svg>
+                                    </a>
+                                  </div>
+                                )}
                   </div>
                 )}
                               </div>

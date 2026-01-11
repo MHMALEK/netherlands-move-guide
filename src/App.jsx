@@ -11,7 +11,7 @@ import { LocaleProvider } from './contexts/LocaleContext'
 import './App.css'
 
 function HomePage() {
-  const { language, country } = useLocale()
+  const { language, country, isRTL } = useLocale()
   const t = useTranslations(language)
   const [steps, setSteps] = useState([])
   const [loading, setLoading] = useState(true)
@@ -134,15 +134,15 @@ function HomePage() {
             <p>{t('noChecklist')}</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12">
-            <div className="lg:col-span-1">
+          <div className={`grid grid-cols-1 lg:grid-cols-3 gap-6 mb-12 ${isRTL ? 'lg:grid-flow-col-dense' : ''}`}>
+            <div className={`lg:col-span-1 ${isRTL ? 'lg:col-start-3' : ''}`}>
               <TodoList 
                 steps={steps} 
                 phases={phases}
                 onToggle={toggleStep}
               />
             </div>
-            <div className="lg:col-span-2">
+            <div className={`lg:col-span-2 ${isRTL ? 'lg:col-start-1 lg:row-start-1' : ''}`}>
               <Timeline 
                 steps={steps} 
                 phases={phases}
