@@ -270,6 +270,9 @@ export const fetchChecklistItems = async (language = 'fa') => {
     const query = `*[_type == "checklistItem" && (language == $language || language == $languageUpper)] | order(phase asc, order asc) {
       _id,
       title,
+      mainImage,
+      color,
+      summary,
       phase,
       order,
       deadline,
@@ -290,6 +293,9 @@ export const fetchChecklistItems = async (language = 'fa') => {
       const queryNoLang = `*[_type == "checklistItem"] | order(phase asc, order asc) {
         _id,
         title,
+        mainImage,
+        color,
+        summary,
         phase,
         order,
         deadline,

@@ -40,6 +40,9 @@ function App() {
             transformedSteps.push({
               id: item._id,
               title: item.title,
+              mainImage: item.mainImage,
+              color: item.color || 'blue',
+              summary: item.summary,
               phase: item.phase,
               deadline: item.deadline,
               warning: item.warning,

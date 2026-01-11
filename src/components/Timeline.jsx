@@ -4,6 +4,29 @@ import { urlFor } from '../services/api'
 
 function Timeline({ steps, phases, onToggle }) {
   const [expandedPhases, setExpandedPhases] = useState({})
+  
+  // Color mappings
+  const colorClasses = {
+    blue: 'border-blue-400 bg-blue-50/30',
+    green: 'border-green-400 bg-green-50/30',
+    yellow: 'border-yellow-400 bg-yellow-50/30',
+    orange: 'border-orange-400 bg-orange-50/30',
+    red: 'border-red-400 bg-red-50/30',
+    purple: 'border-purple-400 bg-purple-50/30',
+    pink: 'border-pink-400 bg-pink-50/30',
+    indigo: 'border-indigo-400 bg-indigo-50/30',
+  }
+  
+  const colorGradients = {
+    blue: 'bg-gradient-to-br from-blue-500 to-blue-600 ring-blue-100',
+    green: 'bg-gradient-to-br from-green-500 to-green-600 ring-green-100',
+    yellow: 'bg-gradient-to-br from-yellow-500 to-yellow-600 ring-yellow-100',
+    orange: 'bg-gradient-to-br from-orange-500 to-orange-600 ring-orange-100',
+    red: 'bg-gradient-to-br from-red-500 to-red-600 ring-red-100',
+    purple: 'bg-gradient-to-br from-purple-500 to-purple-600 ring-purple-100',
+    pink: 'bg-gradient-to-br from-pink-500 to-pink-600 ring-pink-100',
+    indigo: 'bg-gradient-to-br from-indigo-500 to-indigo-600 ring-indigo-100',
+  }
   // Group steps by phase
   const stepsByPhase = {}
   steps.forEach(step => {
@@ -135,7 +158,7 @@ function Timeline({ steps, phases, onToggle }) {
                               },
                             }}
                           />
-                        </div>
+              </div>
                 <button
                           onClick={() => setExpandedPhases(prev => ({ ...prev, [phaseId]: true }))}
                           className={`mt-2 ${phaseInfo.mainImage ? 'text-white/90 hover:text-white' : 'text-gray-700 hover:text-gray-900'} text-sm font-medium flex items-center gap-1`}
@@ -236,42 +259,70 @@ function Timeline({ steps, phases, onToggle }) {
                       )}
                       
                       <div className="relative flex items-start gap-4">
-                        {/* Modern Timeline dot with Severity */}
-                        <div className={`flex-shrink-0 relative z-10 w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg transition-all duration-300 ${
-                          step.completed 
-                            ? 'bg-gradient-to-br from-green-500 to-green-600 text-white ring-4 ring-green-100' 
-                            : step.severity === 'blocking'
-                              ? 'bg-gradient-to-br from-red-500 to-red-600 text-white ring-4 ring-red-100'
-                              : step.severity === 'important'
-                                ? 'bg-gradient-to-br from-amber-500 to-amber-600 text-white ring-4 ring-amber-100'
-                                : 'bg-gradient-to-br from-blue-500 to-blue-600 text-white ring-4 ring-blue-100'
-                        }`}>
-                          {step.completed ? (
-                            <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
-                              <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                            </svg>
-                          ) : (
-                            <span className="font-bold text-lg">{currentIndex + 1}</span>
-                          )}
-                        </div>
+                        {/* Modern Timeline dot with Color */}
+                        {(() => {
+                          const stepColor = step.color || 'blue'
+                          const gradientClass = colorGradients[stepColor] || colorGradients.blue
+                          
+                          return (
+                            <div className={`flex-shrink-0 relative z-10 w-16 h-16 rounded-2xl flex items-center justify-center shadow-lg transition-all duration-300 ${
+                              step.completed 
+                                ? 'bg-gradient-to-br from-green-500 to-green-600 text-white ring-4 ring-green-100' 
+                                : `${gradientClass} text-white ring-4`
+                            }`}>
+                              {step.completed ? (
+                                <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                                  <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                                </svg>
+                              ) : (
+                                <span className="font-bold text-lg">{currentIndex + 1}</span>
+                              )}
+                            </div>
+                          )
+                        })()}
 
                         {/* Content Card */}
                         <div className="flex-1 min-w-0">
-                          <div className={`bg-white rounded-xl border-2 transition-all duration-300 hover:shadow-lg ${
-                            step.expanded 
-                              ? 'border-blue-300 shadow-md' 
-                              : 'border-gray-200 hover:border-gray-300'
-                          }`}>
+                          {(() => {
+                            const stepColor = step.color || 'blue'
+                            const colorClass = colorClasses[stepColor] || colorClasses.blue
+                            
+                            return (
+                              <div className={`bg-white rounded-xl border-2 transition-all duration-300 hover:shadow-lg overflow-hidden ${
+                                step.expanded 
+                                  ? `${colorClass} shadow-md` 
+                                  : 'border-gray-200 hover:border-gray-300'
+                              }`}>
+                            {/* Main Image */}
+                            {step.mainImage && (
+                              <div className="relative h-48 overflow-hidden">
+                                <img
+                                  src={urlFor(step.mainImage).width(800).url()}
+                                  alt={step.title}
+                                  className="w-full h-full object-cover"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                              </div>
+                            )}
+                            
                             <button
                               onClick={() => onToggle(step.id)}
-                              className="w-full text-right p-5 flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors rounded-xl"
+                              className="w-full text-right p-5 flex items-start justify-between gap-4 hover:bg-gray-50/50 transition-colors"
                             >
                               <div className="flex-1 text-right min-w-0">
-                                <h3 className={`text-lg font-semibold mb-2 ${
-                                  step.completed ? 'text-gray-500 line-through' : 'text-gray-900'
+                                <h3 className={`text-xl font-bold mb-2 ${
+                                  step.completed ? 'text-gray-400 line-through' : 'text-gray-900'
                                 }`}>
                                   {step.title}
                                 </h3>
+                                
+                                {/* Summary */}
+                                {step.summary && (
+                                  <p className="text-gray-600 text-sm leading-relaxed mb-3">
+                                    {step.summary}
+                                  </p>
+                                )}
+                                
                                 {/* Deadline Badge */}
                                 {step.deadline && (
                                   <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-50 text-amber-700 rounded-full text-xs font-medium border border-amber-200">
@@ -282,7 +333,7 @@ function Timeline({ steps, phases, onToggle }) {
                                   </div>
                                 )}
                               </div>
-                              <div className="flex-shrink-0">
+                              <div className="flex-shrink-0 mt-1">
                                 <svg 
                                   className={`w-5 h-5 text-gray-400 transition-transform duration-300 ${
                                     step.expanded ? 'rotate-180' : ''
@@ -434,7 +485,9 @@ function Timeline({ steps, phases, onToggle }) {
                     )}
                   </div>
                 )}
-              </div>
+                              </div>
+                            )
+                          })()}
             </div>
           </div>
                     </div>
