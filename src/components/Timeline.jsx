@@ -37,124 +37,71 @@ function Timeline({ steps, phases, onToggle }) {
             emoji: ''
           }
 
-          // Calculate phase stats for mission briefing
-          const blockingTasks = phaseSteps.filter(step => step.severity === 'blocking' && !step.completed)
-          const criticalTasks = phaseSteps.filter(step => step.severity === 'blocking')
 
           return (
-            <div key={phaseId} className="space-y-8 mb-12">
-              {/* Mission Briefing Style Phase Header */}
-              <div className={`relative overflow-hidden rounded-3xl ${phaseInfo.bgColor} border-2 ${phaseInfo.borderColor} shadow-2xl transition-all duration-300 hover:shadow-3xl`}>
+            <div key={phaseId} className="space-y-6 mb-10">
+              {/* Clean Phase Header */}
+              <div className={`relative overflow-hidden rounded-2xl ${phaseInfo.bgColor} border ${phaseInfo.borderColor} shadow-lg`}>
                 {/* Phase Image and Content */}
                 {phaseInfo.mainImage ? (
                   <div className="relative">
                     {/* Background Image with Overlay */}
-                    <div className="relative h-64 overflow-hidden">
+                    <div className="relative h-56 overflow-hidden">
                       <img
                         src={urlFor(phaseInfo.mainImage).width(1200).url()}
                         alt={phaseInfo.title}
                         className="w-full h-full object-cover"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-transparent"></div>
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent"></div>
                       
-                      {/* Mission Briefing Content */}
-                      <div className="absolute bottom-0 left-0 right-0 p-8 text-white">
-                        {/* Phase Title */}
-                        <div className="flex items-start gap-4 mb-5 flex-row-reverse">
+                      {/* Content Overlay */}
+                      <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
+                        <div className="flex items-center gap-4 flex-row-reverse">
                           <div className="flex-1">
-                            <h3 className="text-3xl font-bold mb-2 leading-tight">
+                            <h3 className="text-2xl font-bold mb-1">
                               {phaseInfo.title}
                             </h3>
-                            <div className="flex items-center gap-3 flex-wrap">
-                              <p className="text-base text-white/90 font-medium">
-                                {phaseSteps.length} کار برای انجام
-                              </p>
-                              {criticalTasks.length > 0 && (
-                                <span className="px-3 py-1 bg-red-500/30 backdrop-blur-sm rounded-full text-sm font-semibold border border-red-400/50">
-                                  {criticalTasks.length} کار بحرانی
-                                </span>
-                              )}
-                            </div>
+                            <p className="text-sm text-white/80">
+                              {phaseSteps.length} کار برای انجام
+                            </p>
                           </div>
-                          <div className="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-4xl shadow-xl border-2 border-white/30 flex-shrink-0">
+                          <div className="w-14 h-14 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-3xl flex-shrink-0">
                             {phaseInfo.emoji}
                           </div>
                         </div>
                         
-                        {/* Mission Briefing: 3 Zones */}
-                        <div className="space-y-3">
-                          {/* Risk Zone */}
-                          {blockingTasks.length > 0 && (
-                            <div className="bg-red-500/25 backdrop-blur-md border-2 border-red-400/60 rounded-xl p-4 shadow-lg">
-                              <div className="flex items-start gap-3 flex-row-reverse">
-                                <span className="text-2xl flex-shrink-0">⚠️</span>
-                                <p className="text-white text-base leading-relaxed font-semibold">
-                                  اگر این کارها را انجام ندهید، <strong className="font-bold">همه‌چیز قفل می‌شود</strong> و حدود ۱۰-۱۴ روز عقب می‌افتید.
-                                </p>
-                              </div>
-                            </div>
-                          )}
-                          
-                          {/* Control Zone */}
-                          {phaseInfo.mainText && (
-                            <div className="bg-white/15 backdrop-blur-md border border-white/30 rounded-xl p-4">
-                              <p className="text-white text-base leading-relaxed font-medium">
-                                {phaseInfo.mainText}
-                              </p>
-                            </div>
-                          )}
-                        </div>
+                        {/* Main Text */}
+                        {phaseInfo.mainText && (
+                          <p className="text-white/90 text-sm leading-relaxed mt-3">
+                            {phaseInfo.mainText}
+                          </p>
+                        )}
                       </div>
                     </div>
                   </div>
                 ) : (
-                  /* Phase Header without Image - Mission Briefing Style */
-                  <div className="p-8">
-                    {/* Phase Title */}
-                    <div className="flex items-start gap-4 mb-5 flex-row-reverse">
+                  /* Phase Header without Image - Clean Style */
+                  <div className="p-6">
+                    <div className="flex items-center gap-4 flex-row-reverse">
                       <div className="flex-1">
-                        <h3 className="text-3xl font-bold text-gray-900 mb-2 leading-tight">
+                        <h3 className="text-2xl font-bold text-gray-900 mb-1">
                           {phaseInfo.title}
                         </h3>
-                        <div className="flex items-center gap-3 flex-wrap">
-                          <p className="text-base text-gray-700 font-medium">
-                            {phaseSteps.length} کار برای انجام
-                          </p>
-                          {criticalTasks.length > 0 && (
-                            <span className="px-3 py-1 bg-red-100 text-red-700 rounded-full text-sm font-semibold border-2 border-red-300">
-                              {criticalTasks.length} کار بحرانی
-                            </span>
-                          )}
-                        </div>
+                        <p className="text-sm text-gray-600">
+                          {phaseSteps.length} کار برای انجام
+                        </p>
                       </div>
-                      <div className="w-16 h-16 rounded-2xl bg-white shadow-lg flex items-center justify-center text-4xl border-2 border-gray-300 flex-shrink-0">
+                      <div className="w-14 h-14 rounded-xl bg-white shadow-sm flex items-center justify-center text-3xl border border-gray-200 flex-shrink-0">
                         {phaseInfo.emoji}
                       </div>
                     </div>
-
-                    {/* Mission Briefing: 3 Zones */}
-                    <div className="space-y-3">
-                      {/* Risk Zone */}
-                      {blockingTasks.length > 0 && (
-                        <div className="bg-red-50 border-2 border-red-300 rounded-xl p-4 shadow-md">
-                          <div className="flex items-start gap-3 flex-row-reverse">
-                            <span className="text-2xl flex-shrink-0">⚠️</span>
-                            <p className="text-red-900 text-base leading-relaxed font-semibold">
-                              اگر این کارها را انجام ندهید، <strong className="font-bold">همه‌چیز قفل می‌شود</strong> و حدود ۱۰-۱۴ روز عقب می‌افتید.
-                            </p>
-                          </div>
-                        </div>
-                      )}
-                      
-                      {/* Control Zone */}
-                      {phaseInfo.mainText && (
-                        <div className="bg-gray-50 border-2 border-gray-200 rounded-xl p-4">
-                          <p className="text-gray-800 text-base leading-relaxed font-medium">
-                            {phaseInfo.mainText}
-                          </p>
-                        </div>
-                      )}
-                    </div>
+                    
+                    {/* Main Text */}
+                    {phaseInfo.mainText && (
+                      <p className="text-gray-700 text-sm leading-relaxed mt-4">
+                        {phaseInfo.mainText}
+                      </p>
+                    )}
                   </div>
                 )}
                 
