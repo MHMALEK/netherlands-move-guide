@@ -200,7 +200,7 @@ function Timeline({ steps, phases, onToggle }) {
                   const isLastInPhase = phaseIndex === phaseSteps.length - 1
 
                   return (
-                    <div key={step.id} className="relative">
+                    <div key={step.id} id={`step-${step.id}`} className="relative scroll-mt-24">
                       {/* Timeline line */}
                       {!isLastInPhase && (
                         <div className={`absolute top-14 bottom-0 w-0.5 bg-gradient-to-b from-gray-300 to-gray-200 ${isRTL ? 'right-6' : 'left-6'}`}></div>

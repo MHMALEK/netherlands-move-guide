@@ -8,11 +8,22 @@ import MetaTags from './components/MetaTags'
 import Navigation from './components/Navigation'
 import Sidebar from './components/Sidebar'
 import Hero from './components/Hero'
+import BackToTop from './components/BackToTop'
+import LoadingSkeleton from './components/LoadingSkeleton'
+import ErrorBoundary from './components/ErrorBoundary'
+import SearchBar from './components/SearchBar'
+import ShareButton from './components/ShareButton'
+import ExportButton from './components/ExportButton'
+import StructuredData from './components/StructuredData'
 import { fetchChecklistItems, fetchPhases } from './services/api'
 import { useLocale } from './contexts/LocaleContext'
 import { useTranslations } from './utils/translations'
 import { LocaleProvider } from './contexts/LocaleContext'
+import { initAnalytics } from './utils/analytics'
 import './App.css'
+
+// Initialize analytics
+initAnalytics()
 
 function HomePage() {
   const { language, country, isRTL } = useLocale()
@@ -76,6 +87,8 @@ function HomePage() {
       } catch (error) {
         console.error('Error loading data:', error)
         setSteps([])
+        // You could add error state here for better UX
+        // setError(t('errorLoadingData'))
       } finally {
         setLoading(false)
       }
@@ -90,10 +103,31 @@ function HomePage() {
     ))
   }
 
+  const handleSearchItemClick = (item) => {
+    // Find the item in steps and expand it, then scroll to it
+    const step = steps.find(s => s.id === item.id)
+    if (step) {
+      toggleStepExpanded(item.id)
+      setTimeout(() => {
+        const element = document.getElementById(`step-${item.id}`)
+        if (element) {
+          const offset = 120
+          const elementPosition = element.getBoundingClientRect().top
+          const offsetPosition = elementPosition + window.pageYOffset - offset
+          window.scrollTo({ top: offsetPosition, behavior: 'smooth' })
+        }
+      }, 100)
+    }
+  }
+
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="text-xl text-gray-600">{t('loading')}</div>
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50/30 to-gray-50">
+        <MetaTags />
+        <Navigation />
+        <div className={`max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 md:py-8 ${isRTL ? 'lg:pr-72' : 'lg:pl-72'}`}>
+          <LoadingSkeleton />
+        </div>
       </div>
     )
   }
@@ -101,11 +135,20 @@ function HomePage() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50/30 to-gray-50">
       <MetaTags />
+      <StructuredData steps={steps} phases={phases} />
       <Navigation />
       <Sidebar />
+      <BackToTop />
       <div className={`max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 md:py-8 ${isRTL ? 'lg:pr-72' : 'lg:pl-72'}`}>
         {/* Hero Section */}
         <Hero />
+
+        {/* Search Bar */}
+        {!loading && steps.length > 0 && (
+          <div className="mb-6 sm:mb-8">
+            <SearchBar items={steps} onItemClick={handleSearchItemClick} />
+          </div>
+        )}
 
         {loading ? (
           <div className="text-center py-12 text-gray-500">
@@ -117,6 +160,13 @@ function HomePage() {
           </div>
         ) : (
           <div id="immigration-checklist" className="mb-6 sm:mb-12 scroll-mt-20 sm:scroll-mt-24">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-4">
+              <h2 className="text-2xl font-bold text-gray-900">{t('immigrationChecklist')}</h2>
+              <div className="flex items-center gap-3">
+                <ExportButton steps={steps} phases={phases} />
+                <ShareButton sectionId="immigration-checklist" sectionTitle={t('immigrationChecklist')} />
+              </div>
+            </div>
             <Timeline 
               steps={steps} 
               phases={phases}
@@ -132,6 +182,10 @@ function HomePage() {
 
         {/* Useful Apps Section */}
         <div id="useful-apps" className="mt-6 sm:mt-12 scroll-mt-20 sm:scroll-mt-24">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-2xl font-bold text-gray-900">{t('usefulApps')}</h2>
+            <ShareButton sectionId="useful-apps" sectionTitle={t('usefulApps')} />
+          </div>
           <UsefulApps />
         </div>
       </div>
@@ -141,21 +195,23 @@ function HomePage() {
 
 function App() {
   return (
-    <Routes>
-      {/* Redirect root to /ir by default */}
-      <Route path="/" element={<Navigate to="/ir" replace />} />
-      {/* Locale-based routes - wrap with LocaleProvider to access route params */}
-      <Route path="/:locale" element={
-        <LocaleProvider>
-          <HomePage />
-        </LocaleProvider>
-      } />
-      <Route path="/:locale/post/:slug" element={
-        <LocaleProvider>
-          <PostDetail />
-        </LocaleProvider>
-      } />
-    </Routes>
+    <ErrorBoundary>
+      <Routes>
+        {/* Redirect root to /ir by default */}
+        <Route path="/" element={<Navigate to="/ir" replace />} />
+        {/* Locale-based routes - wrap with LocaleProvider to access route params */}
+        <Route path="/:locale" element={
+          <LocaleProvider>
+            <HomePage />
+          </LocaleProvider>
+        } />
+        <Route path="/:locale/post/:slug" element={
+          <LocaleProvider>
+            <PostDetail />
+          </LocaleProvider>
+        } />
+      </Routes>
+    </ErrorBoundary>
   )
 }
 
