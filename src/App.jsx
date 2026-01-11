@@ -176,8 +176,6 @@ function HomePage() {
         {/* Useful Apps Section */}
         <div id="useful-apps" className="mt-6 sm:mt-12 scroll-mt-20 sm:scroll-mt-24">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-2xl font-bold text-gray-900">{t('usefulApps')}</h2>
-            <ShareButton sectionId="useful-apps" sectionTitle={t('usefulApps')} />
           </div>
           <UsefulApps />
         </div>

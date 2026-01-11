@@ -81,7 +81,7 @@ const translations = {
     readMore: 'Read More',
     readLess: 'Read Less',
     usefulApps: 'Useful Apps & Websites',
-    usefulAppsSubtitle: 'Helpful tools for Welcome to the Netherlands',
+    usefulAppsSubtitle: 'Helpful tools for Living in the Netherlands',
     inviteFamilyAndFriends: 'Invite Family and Friends',
     heroTitle: 'Your Complete Guide to Moving to the Netherlands',
     heroDescription: 'ExpatsFriends is a comprehensive platform that provides all the information and resources you need for a successful move to the Netherlands. From complete immigration timeline to useful apps and step-by-step guides.',

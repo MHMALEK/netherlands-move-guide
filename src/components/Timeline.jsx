@@ -34,20 +34,20 @@ function Timeline({ steps, phases, onToggle }) {
   let globalIndex = 0
 
   return (
-    <div className="bg-white/80 backdrop-blur-xl rounded-2xl sm:rounded-3xl shadow-xl border border-gray-100/50 p-4 sm:p-6">
+    <div className="bg-white/80 backdrop-blur-xl rounded-xl sm:rounded-2xl shadow-lg border border-gray-100/50 p-3 sm:p-4">
       {/* Enhanced Header Section */}
-      <div className="mb-6 sm:mb-10 pb-4 sm:pb-8 border-b border-gray-200/60">
-        <div className={`flex flex-col gap-2 sm:gap-3 ${isRTL ? 'text-right' : 'text-left'}`}>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 bg-clip-text text-transparent">
+      <div className="mb-4 sm:mb-6 pb-3 sm:pb-4 border-b border-gray-200/60">
+        <div className={`flex flex-col gap-1.5 sm:gap-2 ${isRTL ? 'text-right' : 'text-left'}`}>
+          <h2 className="text-xl sm:text-2xl md:text-3xl font-bold bg-gradient-to-r from-gray-900 via-blue-800 to-gray-900 bg-clip-text text-transparent">
             {t('timeline')}
           </h2>
-          <p className="text-sm sm:text-base md:text-lg text-gray-700 leading-relaxed max-w-3xl">
+          <p className="text-xs sm:text-sm md:text-base text-gray-700 leading-relaxed max-w-3xl">
             {t('timelineDescription')}
           </p>
         </div>
       </div>
 
-      <div className="space-y-8">
+      <div className="space-y-5 sm:space-y-6">
         {phaseOrder.map(phaseId => {
           const phaseSteps = stepsByPhase[phaseId] || []
           if (phaseSteps.length === 0) return null
@@ -68,7 +68,7 @@ function Timeline({ steps, phases, onToggle }) {
                 {phaseInfo.mainImage ? (
                   <div className="relative">
                     {/* Background Image with Overlay */}
-                    <div className="relative h-56 overflow-hidden">
+                    <div className="relative h-40 sm:h-48 overflow-hidden">
                       <img
                         src={urlFor(phaseInfo.mainImage).width(1200).url()}
                         alt={phaseInfo.title}
@@ -77,24 +77,24 @@ function Timeline({ steps, phases, onToggle }) {
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent"></div>
                       
                       {/* Content Overlay */}
-                      <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-                        <div className={`flex items-center gap-4 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
+                      <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4 text-white">
+                        <div className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
                           <div className="flex-1">
-                            <h3 className="text-2xl font-bold mb-1">
+                            <h3 className="text-lg sm:text-xl font-bold mb-0.5">
                               {phaseInfo.title}
                             </h3>
-                            <p className="text-sm text-white/80">
+                            <p className="text-xs sm:text-sm text-white/80">
                               {phaseSteps.length} {t('tasksToDo')}
                             </p>
                           </div>
-                          <div className="w-14 h-14 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-3xl flex-shrink-0">
+                          <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-lg sm:rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-xl sm:text-2xl flex-shrink-0">
                             {phaseInfo.emoji}
                           </div>
                         </div>
                         
                         {/* Main Text */}
                         {phaseInfo.mainText && (
-                          <p className="text-white/90 text-xl leading-relaxed mt-3">
+                          <p className="text-white/90 text-sm sm:text-base leading-relaxed mt-2">
                             {phaseInfo.mainText}
                           </p>
                         )}
@@ -103,24 +103,24 @@ function Timeline({ steps, phases, onToggle }) {
                   </div>
                 ) : (
                   /* Enhanced Phase Header without Image */
-                  <div className="p-4">
-                    <div className={`flex items-center gap-4 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
+                  <div className="p-3 sm:p-4">
+                    <div className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
                       <div className="flex-1">
-                        <h3 className="text-xl font-bold text-gray-900 mb-1">
+                        <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-0.5">
                           {phaseInfo.title}
                         </h3>
-                        <p className="text-sm text-gray-600 font-medium">
+                        <p className="text-xs sm:text-sm text-gray-600 font-medium">
                           {phaseSteps.length} {t('tasksToDo')}
                         </p>
                       </div>
-                      <div className="w-14 h-14 rounded-2xl bg-white/80 backdrop-blur-sm shadow-lg flex items-center justify-center text-2xl border border-gray-200/50 flex-shrink-0">
+                      <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-white/80 backdrop-blur-sm shadow-md flex items-center justify-center text-xl sm:text-2xl border border-gray-200/50 flex-shrink-0">
                         {phaseInfo.emoji}
                       </div>
                     </div>
                     
                     {/* Main Text */}
                     {phaseInfo.mainText && (
-                      <p className="text-gray-700 text-xs leading-relaxed mt-2">
+                      <p className="text-gray-700 text-xs leading-relaxed mt-1.5">
                         {phaseInfo.mainText}
                       </p>
                     )}
@@ -129,8 +129,8 @@ function Timeline({ steps, phases, onToggle }) {
                 
                 {/* Phase Description - Always visible, no expand/collapse */}
                 {phaseInfo.description && Array.isArray(phaseInfo.description) && phaseInfo.description.length > 0 && (
-                  <div className={`${phaseInfo.mainImage ? 'bg-white/10 backdrop-blur-sm mx-4 mb-4' : ''} rounded-xl`}>
-                    <div className={`prose prose-sm max-w-none ${phaseInfo.mainImage ? 'text-white/90' : 'text-gray-700'}`}>
+                  <div className={`${phaseInfo.mainImage ? 'bg-white/10 backdrop-blur-sm mx-3 sm:mx-4 mb-3 sm:mb-4' : ''} rounded-lg sm:rounded-xl`}>
+                    <div className={`prose prose-xs sm:prose-sm max-w-none ${phaseInfo.mainImage ? 'text-white/90' : 'text-gray-700'}`}>
                       <PortableText
                         value={phaseInfo.description}
                         components={{
@@ -194,7 +194,7 @@ function Timeline({ steps, phases, onToggle }) {
               </div>
 
               {/* Steps in this phase */}
-              <div className="space-y-4 mt-5">
+              <div className="space-y-3 sm:space-y-4 mt-3 sm:mt-4">
                 {phaseSteps.map((step, phaseIndex) => {
                   const currentIndex = globalIndex++
                   const isLastInPhase = phaseIndex === phaseSteps.length - 1
@@ -203,13 +203,13 @@ function Timeline({ steps, phases, onToggle }) {
                     <div key={step.id} id={`step-${step.id}`} className="relative scroll-mt-24">
                       {/* Timeline line */}
                       {!isLastInPhase && (
-                        <div className={`absolute top-14 bottom-0 w-0.5 bg-gradient-to-b from-gray-300 to-gray-200 ${isRTL ? 'right-6' : 'left-6'}`}></div>
+                        <div className={`absolute top-10 sm:top-12 bottom-0 w-0.5 bg-gradient-to-b from-gray-300 to-gray-200 ${isRTL ? 'right-4 sm:right-5' : 'left-4 sm:left-5'}`}></div>
                       )}
                       
-                      <div className="relative flex items-start gap-5">
+                      <div className="relative flex items-start gap-3 sm:gap-4">
                         {/* Enhanced Timeline dot - on right for RTL, left for LTR */}
-                        <div className={`flex-shrink-0 relative z-10 w-12 h-12 rounded-xl flex items-center justify-center shadow-lg transition-all duration-300 bg-white text-gray-700 border-2 border-gray-300 shadow-md ${isRTL ? 'order-2' : 'order-1'}`}>
-                          <span className="font-bold text-base leading-none flex items-center justify-center">{currentIndex + 1}</span>
+                        <div className={`flex-shrink-0 relative z-10 w-8 h-8 sm:w-10 sm:h-10 rounded-lg sm:rounded-xl flex items-center justify-center shadow-md transition-all duration-300 bg-white text-gray-700 border-2 border-gray-300 ${isRTL ? 'order-2' : 'order-1'}`}>
+                          <span className="font-bold text-xs sm:text-sm leading-none flex items-center justify-center">{currentIndex + 1}</span>
                         </div>
 
                         {/* Content Card */}
@@ -244,8 +244,8 @@ function Timeline({ steps, phases, onToggle }) {
                               
                               {/* Deadline Badge - Below Title */}
                               {step.deadline && (
-                                <div className={`mb-3 inline-flex items-center gap-1.5 px-3 py-1 bg-amber-50 text-amber-700 rounded-full text-xs font-medium border border-amber-200 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
-                                  <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <div className={`mb-2 sm:mb-3 inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 sm:py-1 bg-amber-50 text-amber-700 rounded-full text-xs font-medium border border-amber-200 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
+                                  <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                                   </svg>
                                   <span>{step.deadline}</span>
@@ -255,7 +255,7 @@ function Timeline({ steps, phases, onToggle }) {
                               {/* Summary */}
                               {step.summary && (
                                 <div className={`${isRTL ? 'text-right' : 'text-left'}`}>
-                                  <p className="text-gray-600 text-sm leading-relaxed mb-3">
+                                  <p className="text-gray-600 text-xs sm:text-sm leading-relaxed mb-2 sm:mb-3">
                                     {step.summary}
                                   </p>
                                 </div>
@@ -265,7 +265,7 @@ function Timeline({ steps, phases, onToggle }) {
                               {(step.description || step.tip || step.warning || step.image || step.moreInfoLink) && (
                                 <button
                                   onClick={() => onToggle(step.id)}
-                                  className={`mt-4 w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg font-semibold text-sm transition-all duration-300 shadow-sm ${
+                                  className={`mt-2 sm:mt-3 w-full flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-md sm:rounded-lg font-semibold text-xs sm:text-sm transition-all duration-300 shadow-sm ${
                                     step.expanded
                                       ? 'bg-gray-100 text-gray-700 hover:bg-gray-200 border border-gray-200'
                                       : 'bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 hover:border-blue-300'
@@ -306,10 +306,10 @@ function Timeline({ steps, phases, onToggle }) {
                                       value={step.description}
                           components={{
                             block: {
-                                          h1: ({children}) => <h1 className="text-2xl font-bold mt-6 mb-3 text-gray-900">{children}</h1>,
-                                          h2: ({children}) => <h2 className="text-xl font-bold mt-5 mb-2 text-gray-900">{children}</h2>,
-                                          h3: ({children}) => <h3 className="text-lg font-bold mt-4 mb-2 text-gray-900">{children}</h3>,
-                                          normal: ({children}) => <p className="mb-3 leading-relaxed text-gray-700">{children}</p>,
+                                          h1: ({children}) => <h1 className="text-xl sm:text-2xl font-bold mt-4 sm:mt-6 mb-2 sm:mb-3 text-gray-900">{children}</h1>,
+                                          h2: ({children}) => <h2 className="text-lg sm:text-xl font-bold mt-3 sm:mt-5 mb-1.5 sm:mb-2 text-gray-900">{children}</h2>,
+                                          h3: ({children}) => <h3 className="text-base sm:text-lg font-bold mt-3 sm:mt-4 mb-1.5 sm:mb-2 text-gray-900">{children}</h3>,
+                                          normal: ({children}) => <p className="mb-2 sm:mb-3 leading-relaxed text-sm sm:text-base text-gray-700">{children}</p>,
                               blockquote: ({children}) => (
                                             <blockquote className="border-r-4 border-blue-400 pr-4 my-3 italic text-gray-600 bg-blue-50 py-2 rounded">
                                   {children}
@@ -360,20 +360,20 @@ function Timeline({ steps, phases, onToggle }) {
 
                                 {/* What Happens If I Don't Do This? - Prominent Warning */}
                                 {step.warning && (
-                                  <div className="relative overflow-hidden bg-gradient-to-br from-red-500 to-orange-500 rounded-lg border border-red-400 shadow-md">
+                                  <div className="relative overflow-hidden bg-gradient-to-br from-red-500 to-orange-500 rounded-md sm:rounded-lg border border-red-400 shadow-sm">
                                     <div className="absolute inset-0 bg-gradient-to-br from-white/10 to-transparent"></div>
-                                    <div className="relative p-3 text-white">
-                                      <div className={`flex items-start gap-3 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
-                                        <div className="flex-shrink-0 w-10 h-10 rounded-lg bg-white/20 backdrop-blur-sm flex items-center justify-center border border-white/30">
-                                          <span className="text-2xl">⚠️</span>
+                                    <div className="relative p-2.5 sm:p-3 text-white">
+                                      <div className={`flex items-start gap-2 sm:gap-3 ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
+                                        <div className="flex-shrink-0 w-8 h-8 sm:w-10 sm:h-10 rounded-md sm:rounded-lg bg-white/20 backdrop-blur-sm flex items-center justify-center border border-white/30">
+                                          <span className="text-lg sm:text-xl">⚠️</span>
                                         </div>
                                         <div className={`flex-1 ${isRTL ? 'text-right' : 'text-left'}`}>
                                           {step.warningTitle && (
-                                            <h4 className="text-base font-bold mb-1.5">
+                                            <h4 className="text-sm sm:text-base font-bold mb-1 sm:mb-1.5">
                                               {step.warningTitle}
                                             </h4>
                                           )}
-                                          <p className={`text-white/95 text-sm leading-relaxed ${step.warningTitle ? '' : 'mt-0'}`}>
+                                          <p className={`text-white/95 text-xs sm:text-sm leading-relaxed ${step.warningTitle ? '' : 'mt-0'}`}>
                                             {step.warning}
                                           </p>
                                         </div>
@@ -384,12 +384,12 @@ function Timeline({ steps, phases, onToggle }) {
 
                                 {/* Tip Card */}
                                 {step.tip && (
-                                  <div className={`flex items-start gap-2.5 p-3 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg ${isRTL ? 'border-l-4 border-blue-400' : 'border-r-4 border-blue-400'} ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
-                                    <div className="flex-shrink-0 w-7 h-7 rounded-full bg-blue-100 flex items-center justify-center">
-                                      <span className="text-base">🧠</span>
+                                  <div className={`flex items-start gap-2 sm:gap-2.5 p-2.5 sm:p-3 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-md sm:rounded-lg ${isRTL ? 'border-l-4 border-blue-400' : 'border-r-4 border-blue-400'} ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}>
+                                    <div className="flex-shrink-0 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-blue-100 flex items-center justify-center">
+                                      <span className="text-sm sm:text-base">🧠</span>
                                     </div>
                                     <div className={`flex-1 ${isRTL ? 'text-right' : 'text-left'}`}>
-                                      <strong className="block text-blue-900 font-semibold mb-1 text-xs">{t('tipForImmigrants')}</strong>
+                                      <strong className="block text-blue-900 font-semibold mb-0.5 sm:mb-1 text-xs">{t('tipForImmigrants')}</strong>
                                       <p className="text-blue-800 text-xs leading-relaxed">{step.tip}</p>
                                     </div>
                                   </div>
@@ -397,12 +397,12 @@ function Timeline({ steps, phases, onToggle }) {
 
                                 {/* More Info Link */}
                                 {step.moreInfoLink && step.moreInfoLink.url && (
-                                  <div className="border-t border-gray-200 pt-4">
+                                  <div className="border-t border-gray-200 pt-3 sm:pt-4">
                                     <a
                                       href={step.moreInfoLink.url}
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className={`inline-flex items-center gap-2 px-4 py-3 bg-gradient-to-r from-blue-50 to-indigo-50 hover:from-blue-100 hover:to-indigo-100 text-blue-700 font-semibold rounded-xl transition-all duration-200 shadow-sm hover:shadow-md border border-blue-200 group ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}
+                                      className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 bg-gradient-to-r from-blue-50 to-indigo-50 hover:from-blue-100 hover:to-indigo-100 text-blue-700 font-semibold text-xs sm:text-sm rounded-lg sm:rounded-xl transition-all duration-200 shadow-sm hover:shadow-md border border-blue-200 group ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}
                                     >
                                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
