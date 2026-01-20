@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import Timeline from './components/Timeline'
+import TimelineHorizontal from './components/TimelineHorizontal'
 import ImportantTopics from './components/ImportantTopics'
 import UsefulApps from './components/UsefulApps'
 import PostDetail from './pages/PostDetail'
@@ -122,10 +123,10 @@ function HomePage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50/30 to-gray-50">
+      <div className="min-h-screen bg-gray-50">
         <MetaTags />
         <Navigation />
-        <div className={`max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 md:py-8 ${isRTL ? 'lg:pr-72' : 'lg:pl-72'}`}>
+        <div className={`max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 md:py-8 lg:py-10 ${isRTL ? 'lg:pr-72' : 'lg:pl-72'}`}>
           <LoadingSkeleton />
         </div>
       </div>
@@ -133,7 +134,7 @@ function HomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-blue-50/30 to-gray-50">
+    <div className="min-h-screen bg-gray-50">
       <MetaTags />
       <StructuredData steps={steps} phases={phases} />
       <Navigation />
@@ -145,7 +146,7 @@ function HomePage() {
 
         {/* Search Bar */}
         {!loading && steps.length > 0 && (
-          <div className="mb-6 sm:mb-8">
+          <div className="mb-6 sm:mb-8 md:mb-10">
             <SearchBar items={steps} onItemClick={handleSearchItemClick} />
           </div>
         )}
@@ -159,12 +160,30 @@ function HomePage() {
             <p>{t('noChecklist')}</p>
           </div>
         ) : (
-          <div id="immigration-timeline" className="mb-6 sm:mb-12 scroll-mt-20 sm:scroll-mt-24">
-            <Timeline 
-              steps={steps} 
-              phases={phases}
-              onToggle={toggleStepExpanded}
-            />
+          <div id="immigration-timeline" className="mb-8 sm:mb-12 md:mb-16 scroll-mt-20 sm:scroll-mt-24 space-y-12 sm:space-y-16">
+            {/* Horizontal Timeline */}
+            <div>
+              <div className="mb-4 sm:mb-6 pb-3 sm:pb-4 border-b border-gray-200">
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Horizontal Timeline</h2>
+              </div>
+              <TimelineHorizontal 
+                steps={steps} 
+                phases={phases}
+                onToggle={toggleStepExpanded}
+              />
+            </div>
+            
+            {/* Vertical Timeline */}
+            <div>
+              <div className="mb-4 sm:mb-6 pb-3 sm:pb-4 border-b border-gray-200">
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Vertical Timeline</h2>
+              </div>
+              <Timeline 
+                steps={steps} 
+                phases={phases}
+                onToggle={toggleStepExpanded}
+              />
+            </div>
           </div>
         )}
 
@@ -174,7 +193,7 @@ function HomePage() {
         </div> */}
 
         {/* Useful Apps Section */}
-        <div id="useful-apps" className="mt-6 sm:mt-12 scroll-mt-20 sm:scroll-mt-24">
+        <div id="useful-apps" className="mt-12 sm:mt-16 scroll-mt-20 sm:scroll-mt-24">
           <div className="flex items-center justify-between mb-4">
           </div>
           <UsefulApps />

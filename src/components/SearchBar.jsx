@@ -51,9 +51,9 @@ function SearchBar({ items, onItemClick }) {
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder={t('searchPlaceholder')}
           className={`
-            w-full px-4 py-2.5 pl-10 pr-10 rounded-lg border border-gray-300
-            focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
-            text-sm sm:text-base
+            w-full px-4 py-3 pl-10 pr-10 rounded-lg border border-gray-300 bg-white shadow-sm
+            focus:outline-none focus:ring-2 focus:ring-gray-400 focus:border-gray-400
+            text-sm transition-all
             ${isRTL ? 'text-right' : 'text-left'}
           `}
         />
@@ -79,13 +79,13 @@ function SearchBar({ items, onItemClick }) {
 
       {/* Search Results Dropdown */}
       {searchQuery && filteredItems.length > 0 && (
-        <div className="absolute z-50 w-full mt-2 bg-white rounded-lg shadow-xl border border-gray-200 max-h-96 overflow-y-auto">
+        <div className="absolute z-50 w-full mt-2 bg-white rounded-lg border border-gray-200 shadow-lg max-h-96 overflow-y-auto">
           {filteredItems.map((item) => (
             <button
               key={item.id}
               onClick={() => handleItemClick(item)}
               className={`
-                w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors
+                w-full px-4 py-3 hover:bg-gray-50 transition-colors
                 border-b border-gray-100 last:border-b-0
                 ${isRTL ? 'text-right' : 'text-left'}
               `}
@@ -100,7 +100,7 @@ function SearchBar({ items, onItemClick }) {
       )}
 
       {searchQuery && filteredItems.length === 0 && (
-        <div className="absolute z-50 w-full mt-2 bg-white rounded-lg shadow-xl border border-gray-200 p-4 text-center text-gray-500">
+        <div className="absolute z-50 w-full mt-2 bg-white rounded border border-gray-200 shadow-lg p-4 text-center text-gray-500">
           {t('noResults')}
         </div>
       )}
