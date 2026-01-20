@@ -4,7 +4,7 @@ import { fetchArticles, fetchArticleCategories, urlFor } from '../services/api'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
 
-function Articles() {
+function Articles({ guideCategoryId = null }) {
   const { language, isRTL } = useLocale()
   const t = useTranslations(language)
   const [articles, setArticles] = useState([])
@@ -18,7 +18,7 @@ function Articles() {
       setLoading(true)
       try {
         const [articlesData, categoriesData] = await Promise.all([
-          fetchArticles(language),
+          fetchArticles(language, null, guideCategoryId),
           fetchArticleCategories(language)
         ])
         setArticles(articlesData)
@@ -30,14 +30,14 @@ function Articles() {
       }
     }
     loadData()
-  }, [language])
+  }, [language, guideCategoryId])
 
   useEffect(() => {
     const loadFilteredArticles = async () => {
       if (selectedCategory === null) return
       setLoading(true)
       try {
-        const articlesData = await fetchArticles(language, selectedCategory)
+        const articlesData = await fetchArticles(language, selectedCategory, guideCategoryId)
         setArticles(articlesData)
       } catch (error) {
         console.error('Error loading filtered articles:', error)
@@ -46,7 +46,7 @@ function Articles() {
       }
     }
     loadFilteredArticles()
-  }, [selectedCategory, language])
+  }, [selectedCategory, language, guideCategoryId])
 
   // Handle ESC key to close modal
   useEffect(() => {

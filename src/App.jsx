@@ -6,6 +6,7 @@ import ImportantTopics from './components/ImportantTopics'
 import UsefulApps from './components/UsefulApps'
 import Articles from './components/Articles'
 import PostDetail from './pages/PostDetail'
+import Guides from './pages/Guides'
 import MetaTags from './components/MetaTags'
 import Navigation from './components/Navigation'
 import Sidebar from './components/Sidebar'
@@ -17,7 +18,9 @@ import SearchBar from './components/SearchBar'
 import ShareButton from './components/ShareButton'
 import ExportButton from './components/ExportButton'
 import StructuredData from './components/StructuredData'
-import { fetchChecklistItems, fetchPhases } from './services/api'
+import RequirementsSelector from './components/RequirementsSelector'
+import UserTypeSelector from './components/UserTypeSelector'
+import { fetchChecklistItems, fetchPhases, fetchRequirements } from './services/api'
 import { useLocale } from './contexts/LocaleContext'
 import { useTranslations } from './utils/translations'
 import { LocaleProvider } from './contexts/LocaleContext'
@@ -33,6 +36,28 @@ function HomePage() {
   const [steps, setSteps] = useState([])
   const [loading, setLoading] = useState(true)
   const [phases, setPhases] = useState({ byId: {}, order: [] })
+  const [selectedRequirement, setSelectedRequirement] = useState(null)
+  const [requirements, setRequirements] = useState([])
+  const [selectedGuideCategory, setSelectedGuideCategory] = useState(null)
+
+  // Load requirements and set default
+  useEffect(() => {
+    const loadRequirements = async () => {
+      try {
+        const reqs = await fetchRequirements(language, country)
+        setRequirements(reqs)
+        
+        // Set default requirement if available
+        const defaultReq = reqs.find(r => r.isDefault)
+        if (defaultReq) {
+          setSelectedRequirement(defaultReq)
+        }
+      } catch (error) {
+        console.error('Error loading requirements:', error)
+      }
+    }
+    loadRequirements()
+  }, [language, country])
 
   // Load phases and checklist items
   useEffect(() => {
@@ -40,10 +65,15 @@ function HomePage() {
       try {
         setLoading(true)
         
+        const requirementId = selectedRequirement?._id || null
+        
+        // Get guideCategory ID if selected
+        const guideCategoryId = selectedGuideCategory?._id || null
+        
         // Fetch phases and checklist items in parallel
         const [phasesData, items] = await Promise.all([
-          fetchPhases(language, country),
-          fetchChecklistItems(language, country)
+          fetchPhases(language, country, requirementId, guideCategoryId),
+          fetchChecklistItems(language, country, requirementId, guideCategoryId)
         ])
         
         setPhases(phasesData)
@@ -97,7 +127,7 @@ function HomePage() {
     }
     
     loadData()
-  }, [language, country])
+  }, [language, country, selectedRequirement, selectedGuideCategory])
 
   const toggleStepExpanded = (id) => {
     setSteps(steps.map(step => 
@@ -144,6 +174,24 @@ function HomePage() {
       <div className={`max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 md:py-8 ${isRTL ? 'lg:pr-72' : 'lg:pl-72'}`}>
         {/* Hero Section */}
         <Hero />
+
+        {/* User Type Selector (Guide Category) */}
+        <div className="mb-6 sm:mb-8">
+          <UserTypeSelector
+            selectedCategory={selectedGuideCategory}
+            onSelectCategory={setSelectedGuideCategory}
+          />
+        </div>
+
+        {/* Requirements Selector */}
+        {requirements.length > 0 && (
+          <div className="mb-6 sm:mb-8">
+            <RequirementsSelector
+              selectedRequirement={selectedRequirement}
+              onSelectRequirement={setSelectedRequirement}
+            />
+          </div>
+        )}
 
         {/* Search Bar */}
         {!loading && steps.length > 0 && (
@@ -201,7 +249,7 @@ function HomePage() {
         </div>
 
         {/* Articles Section */}
-        <Articles />
+        <Articles guideCategoryId={selectedGuideCategory?._id || null} />
       </div>
     </div>
   )
@@ -222,6 +270,11 @@ function App() {
         <Route path="/:locale/post/:slug" element={
           <LocaleProvider>
             <PostDetail />
+          </LocaleProvider>
+        } />
+        <Route path="/:locale/guides" element={
+          <LocaleProvider>
+            <Guides />
           </LocaleProvider>
         } />
       </Routes>

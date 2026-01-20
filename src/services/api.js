@@ -5,10 +5,24 @@ import {sanityClient, urlFor} from '../lib/sanity'
 export {urlFor}
 
 // Fetch all posts
-export const fetchPosts = async (language = 'fa') => {
+export const fetchPosts = async (language = 'fa', guideCategoryId = null) => {
   try {
-    // Try case-insensitive language match first, then without language filter
-    let query = `*[_type == "post" && (language == $language || language == $languageUpper || language match $languageMatch)] | order(publishedAt desc) {
+    // First try with selected language only
+    let query = `*[_type == "post" && (language == $language || language == $languageUpper || language match $languageMatch)`
+    const params = { 
+      language, 
+      languageUpper: language.toUpperCase(), 
+      languageMatch: `${language}*`
+    }
+    
+    // Add guideCategory filter if provided
+    // If guideCategory is selected, ONLY show posts with that category (exclude general ones)
+    if (guideCategoryId) {
+      query += ` && guideCategory._ref == $guideCategoryId`
+      params.guideCategoryId = guideCategoryId
+    }
+    
+    query += `] | order(publishedAt desc) {
       _id,
       title,
       slug,
@@ -24,17 +38,38 @@ export const fetchPosts = async (language = 'fa') => {
       body
     }`
     
-    const languageUpper = language.toUpperCase()
-    const languageMatch = `${language}*`
+    let posts = await sanityClient.fetch(query, params)
     
-    let posts = await sanityClient.fetch(query, { 
-      language, 
-      languageUpper, 
-      languageMatch 
-    })
+    // If no results found and guideCategory is selected, try again with English as fallback
+    if ((!posts || posts.length === 0) && guideCategoryId) {
+      let fallbackQuery = `*[_type == "post" && (language == "en" || language == "EN" || !defined(language))`
+      const fallbackParams = {}
+      
+      // Apply guideCategory filter
+      fallbackQuery += ` && guideCategory._ref == $guideCategoryId`
+      fallbackParams.guideCategoryId = guideCategoryId
+      
+      fallbackQuery += `] | order(publishedAt desc) {
+        _id,
+        title,
+        slug,
+        excerpt,
+        mainImage,
+        publishedAt,
+        language,
+        "category": category->title,
+        "categorySlug": category->slug.current,
+        tags,
+        "countries": countries[]->name,
+        content,
+        body
+      }`
+      
+      posts = await sanityClient.fetch(fallbackQuery, fallbackParams)
+    }
     
-    // If no posts found, try without language filter
-    if (!posts || posts.length === 0) {
+    // If still no posts found (and no guideCategory), try without language filter (legacy fallback)
+    if ((!posts || posts.length === 0) && !guideCategoryId) {
       console.log('No posts found with language filter, trying without language filter...')
       query = `*[_type == "post"] | order(publishedAt desc) {
         _id,
@@ -150,117 +185,36 @@ export const fetchCategories = async (language = 'fa') => {
   }
 }
 
-// Fetch guide categories
-export const fetchGuideCategories = async (language = 'fa') => {
-  try {
-    const query = `*[_type == "guideCategory" && (language == $language || language == $languageUpper)] | order(title asc) {
-      _id,
-      title,
-      slug,
-      description
-    }`
-    
-    const languageUpper = language.toUpperCase()
-    let categories = await sanityClient.fetch(query, { language, languageUpper })
-    
-    // If no results, try without language filter
-    if (!categories || categories.length === 0) {
-      const queryNoLang = `*[_type == "guideCategory"] | order(title asc) {
-        _id,
-        title,
-        slug,
-        description
-      }`
-      categories = await sanityClient.fetch(queryNoLang)
-    }
-    
-    return categories || []
-  } catch (error) {
-    console.error('Error fetching guide categories:', error)
-    return []
-  }
-}
-
-// Fetch guides by category
-export const fetchGuidesByCategory = async (categorySlug, language = 'fa') => {
-  try {
-    const query = `*[_type == "guide" && category->slug.current == $categorySlug && (language == $language || language == $languageUpper)] | order(publishedAt desc) {
-      _id,
-      title,
-      slug,
-      description,
-      "category": category->title,
-      "categorySlug": category->slug.current,
-      "countries": countries[]->name,
-      "posts": posts[] | order(order asc) {
-        order,
-        note,
-        "post": post-> {
-          _id,
-          title,
-          slug,
-          mainImage,
-          content,
-          body,
-          sources,
-          "countries": countries[]->name
-        }
-      }
-    }`
-    
-    const languageUpper = language.toUpperCase()
-    let guides = await sanityClient.fetch(query, { categorySlug, language, languageUpper })
-    
-    // If no results, try without language filter
-    if (!guides || guides.length === 0) {
-      const queryNoLang = `*[_type == "guide" && category->slug.current == $categorySlug] | order(publishedAt desc) {
-        _id,
-        title,
-        slug,
-        description,
-        "category": category->title,
-        "categorySlug": category->slug.current,
-        "countries": countries[]->name,
-        "posts": posts[] | order(order asc) {
-          order,
-          note,
-          "post": post-> {
-            _id,
-            title,
-            slug,
-            mainImage,
-            content,
-            body,
-            sources,
-            "countries": countries[]->name
-          }
-        }
-      }`
-      guides = await sanityClient.fetch(queryNoLang, { categorySlug })
-    }
-    
-    return guides || []
-  } catch (error) {
-    console.error('Error fetching guides:', error)
-    return []
-  }
-}
-
 // Fetch all guides (for category selection)
-export const fetchAllGuides = async (language = 'fa') => {
+export const fetchAllGuides = async (language = 'fa', country = null) => {
   try {
-    const query = `*[_type == "guide" && (language == $language || language == $languageUpper)] | order(publishedAt desc) {
+    let query = `*[_type == "guide" && (language == $language || language == $languageUpper)`
+    const params = { language, languageUpper: language.toUpperCase() }
+    
+    // Add country filter if provided
+    if (country) {
+      query += ` && (count(countries) == 0 || $country in countries[]->code)`
+      params.country = country
+    }
+    
+    query += `] | order(publishedAt desc) {
       _id,
       title,
       slug,
       description,
-      "category": category->title,
-      "categorySlug": category->slug.current,
+      featuredImage,
+      "category": category-> {
+        _id,
+        title,
+        slug
+      },
+      "phaseIds": phases[]->_id,
+      "countries": countries[]->name,
+      "countryCodes": countries[]->code,
       language
     }`
     
-    const languageUpper = language.toUpperCase()
-    let guides = await sanityClient.fetch(query, { language, languageUpper })
+    let guides = await sanityClient.fetch(query, params)
     
     if (!guides || guides.length === 0) {
       const queryNoLang = `*[_type == "guide"] | order(publishedAt desc) {
@@ -268,8 +222,15 @@ export const fetchAllGuides = async (language = 'fa') => {
         title,
         slug,
         description,
-        "category": category->title,
-        "categorySlug": category->slug.current,
+        featuredImage,
+        "category": category-> {
+          _id,
+          title,
+          slug
+        },
+        "phaseIds": phases[]->_id,
+        "countries": countries[]->name,
+        "countryCodes": countries[]->code,
         language
       }`
       guides = await sanityClient.fetch(queryNoLang)
@@ -282,16 +243,139 @@ export const fetchAllGuides = async (language = 'fa') => {
   }
 }
 
-// Fetch all checklist items grouped by phase
-export const fetchChecklistItems = async (language = 'fa', country = null) => {
+// Fetch guide categories
+// eslint-disable-next-line no-unused-vars
+export const fetchGuideCategories = async (language = 'fa', country = null) => {
   try {
-    // Build query with language and optional country filter
-    // Country filter: include items with matching country OR items with no country (general content)
-    let query = `*[_type == "checklistItem" && (language == $language || language == $languageUpper)`
-    const params = { language, languageUpper: language.toUpperCase() }
+    // Fetch all guide categories (including drafts) without strict language filtering
+    // This allows categories to show regardless of language setting
+    const query = `*[_type == "guideCategory"] | order(title asc) {
+      _id,
+      title,
+      slug,
+      description,
+      icon
+    }`
+    
+    // Use raw perspective to include drafts, and disable CDN to avoid caching issues
+    // Create a client instance with raw perspective
+    const clientWithRaw = sanityClient.withConfig({ 
+      useCdn: false,
+      perspective: 'raw' 
+    })
+    let categories = await clientWithRaw.fetch(query)
+    
+    return categories || []
+  } catch (error) {
+    console.error('Error fetching guide categories:', error)
+    return []
+  }
+}
+
+// Fetch guides by category
+export const fetchGuidesByCategory = async (categorySlug, language = 'fa', country = null) => {
+  try {
+    let query = `*[_type == "guide" && category->slug.current == $categorySlug && (language == $language || language == $languageUpper)`
+    const params = { categorySlug, language, languageUpper: language.toUpperCase() }
     
     // Add country filter if provided
-    // Include items that match the country OR items with no countries set (general content)
+    if (country) {
+      query += ` && (count(countries) == 0 || $country in countries[]->code)`
+      params.country = country
+    }
+    
+    query += `] | order(publishedAt desc) {
+      _id,
+      title,
+      slug,
+      description,
+      featuredImage,
+      "category": category-> {
+        _id,
+        title,
+        slug
+      },
+      "phaseIds": phases[]->_id,
+      "posts": posts[]-> {
+        _id,
+        title,
+        slug,
+        mainImage,
+        excerpt,
+        publishedAt
+      },
+      "articles": articles[]-> {
+        _id,
+        title,
+        slug,
+        mainImage,
+        shortDesc,
+        publishedAt
+      },
+      "countries": countries[]->name,
+      "countryCodes": countries[]->code
+    }`
+    
+    let guides = await sanityClient.fetch(query, params)
+    
+    // If no results, try without language filter
+    if (!guides || guides.length === 0) {
+      let queryNoLang = `*[_type == "guide" && category->slug.current == $categorySlug`
+      const paramsNoLang = { categorySlug }
+      
+      if (country) {
+        queryNoLang += ` && (count(countries) == 0 || $country in countries[]->code)`
+        paramsNoLang.country = country
+      }
+      
+      queryNoLang += `] | order(publishedAt desc) {
+        _id,
+        title,
+        slug,
+        description,
+        featuredImage,
+        "category": category-> {
+          _id,
+          title,
+          slug
+        },
+        "phaseIds": phases[]->_id,
+        "posts": posts[]-> {
+          _id,
+          title,
+          slug,
+          mainImage,
+          excerpt,
+          publishedAt
+        },
+        "articles": articles[]-> {
+          _id,
+          title,
+          slug,
+          mainImage,
+          shortDesc,
+          publishedAt
+        },
+        "countries": countries[]->name,
+        "countryCodes": countries[]->code
+      }`
+      guides = await sanityClient.fetch(queryNoLang, paramsNoLang)
+    }
+    
+    return guides || []
+  } catch (error) {
+    console.error('Error fetching guides by category:', error)
+    return []
+  }
+}
+
+// Fetch guide items grouped by phase
+export const fetchGuideItems = async (guideId, language = 'fa', country = null) => {
+  try {
+    let query = `*[_type == "guideItem" && guide._ref == $guideId && (language == $language || language == $languageUpper)`
+    const params = { guideId, language, languageUpper: language.toUpperCase() }
+    
+    // Add country filter if provided
     if (country) {
       query += ` && (count(countries) == 0 || $country in countries[]->code)`
       params.country = country
@@ -305,7 +389,255 @@ export const fetchChecklistItems = async (language = 'fa', country = null) => {
       summary,
       "phase": coalesce(phase->id, phase),
       "phaseRef": phase._ref,
+      order,
+      deadline,
+      warning,
+      warningTitle,
+      tip,
+      description,
+      moreInfoLink,
+      "countries": countries[]->name,
+      "countryCodes": countries[]->code
+    }`
+    
+    let items = await sanityClient.fetch(query, params)
+    
+    // Group by phase
+    const groupedByPhase = {}
+    items.forEach(item => {
+      if (!item.phase) {
+        console.warn('Guide item missing phase:', item._id, item.title)
+        return
+      }
+      
+      const phaseId = item.phase
+      if (!groupedByPhase[phaseId]) {
+        groupedByPhase[phaseId] = []
+      }
+      groupedByPhase[phaseId].push(item)
+    })
+    
+    return groupedByPhase
+  } catch (error) {
+    console.error('Error fetching guide items:', error)
+    return {}
+  }
+}
+
+// Fetch a single guide by slug with full details
+export const fetchGuideBySlug = async (slug, language = 'fa', country = null) => {
+  try {
+    let query = `*[_type == "guide" && slug.current == $slug && (language == $language || language == $languageUpper)`
+    const params = { slug, language, languageUpper: language.toUpperCase() }
+    
+    // Add country filter if provided
+    if (country) {
+      query += ` && (count(countries) == 0 || $country in countries[]->code)`
+      params.country = country
+    }
+    
+    query += `][0] {
+      _id,
+      title,
+      slug,
+      description,
+      featuredImage,
+      "category": category-> {
+        _id,
+        title,
+        slug,
+        icon
+      },
+      "phaseIds": phases[]->_id,
+      "posts": posts[]-> {
+        _id,
+        title,
+        slug,
+        mainImage,
+        excerpt,
+        publishedAt,
+        "category": category->title
+      },
+      "articles": articles[]-> {
+        _id,
+        title,
+        slug,
+        mainImage,
+        shortDesc,
+        publishedAt,
+        "category": category->title
+      },
+      "countries": countries[]->name,
+      "countryCodes": countries[]->code,
+      publishedAt
+    }`
+    
+    const guide = await sanityClient.fetch(query, params)
+    
+    if (!guide) {
+      // Try without language filter
+      let queryNoLang = `*[_type == "guide" && slug.current == $slug`
+      const paramsNoLang = { slug }
+      
+      if (country) {
+        queryNoLang += ` && (count(countries) == 0 || $country in countries[]->code)`
+        paramsNoLang.country = country
+      }
+      
+      queryNoLang += `][0] {
+        _id,
+        title,
+        slug,
+        description,
+        featuredImage,
+        "category": category-> {
+          _id,
+          title,
+          slug,
+          icon
+        },
+        "phaseIds": phases[]->_id,
+        "posts": posts[]-> {
+          _id,
+          title,
+          slug,
+          mainImage,
+          excerpt,
+          publishedAt,
+          "category": category->title
+        },
+        "articles": articles[]-> {
+          _id,
+          title,
+          slug,
+          mainImage,
+          shortDesc,
+          publishedAt,
+          "category": category->title
+        },
+        "countries": countries[]->name,
+        "countryCodes": countries[]->code,
+        publishedAt
+      }`
+      return await sanityClient.fetch(queryNoLang, paramsNoLang)
+    }
+    
+    return guide
+  } catch (error) {
+    console.error('Error fetching guide by slug:', error)
+    return null
+  }
+}
+
+// Fetch full guide timeline (guide + phases + items + posts + articles)
+export const fetchGuideTimeline = async (guideId, language = 'fa', country = null) => {
+  try {
+    // Fetch guide details
+    const guide = await sanityClient.fetch(
+      `*[_type == "guide" && _id == $guideId][0] {
+        _id,
+        title,
+        slug,
+        description,
+        featuredImage,
+        "category": category-> {
+          _id,
+          title,
+          slug,
+          icon
+        },
+        "phaseIds": phases[]->_id,
+        "posts": posts[]-> {
+          _id,
+          title,
+          slug,
+          mainImage,
+          excerpt,
+          publishedAt,
+          "category": category->title
+        },
+        "articles": articles[]-> {
+          _id,
+          title,
+          slug,
+          mainImage,
+          shortDesc,
+          publishedAt,
+          "category": category->title
+        },
+        "countries": countries[]->name,
+        "countryCodes": countries[]->code,
+        publishedAt
+      }`,
+      { guideId }
+    )
+    
+    if (!guide) {
+      return null
+    }
+    
+    // Fetch phases and guide items for this guide
+    const [phases, items] = await Promise.all([
+      fetchPhases(language, country, guideId),
+      fetchGuideItems(guideId, language, country)
+    ])
+    
+    return {
+      guide,
+      phases,
+      items,
+      posts: guide.posts || [],
+      articles: guide.articles || []
+    }
+  } catch (error) {
+    console.error('Error fetching guide timeline:', error)
+    return null
+  }
+}
+
+// Fetch all checklist items grouped by phase
+export const fetchChecklistItems = async (language = 'fa', country = null, requirementId = null, guideCategoryId = null) => {
+  try {
+    // Build query with language and optional country filter
+    // First try with selected language only, then fall back to English if no results
+    let query = `*[_type == "checklistItem" && (language == $language || language == $languageUpper)`
+    const params = { language, languageUpper: language.toUpperCase() }
+    
+    // Add country filter if provided
+    // Include items that match the country OR items with no countries set (general content)
+    if (country) {
+      query += ` && (count(countries) == 0 || $country in countries[]->code)`
+      params.country = country
+    }
+    
+    // Add requirement filter if provided
+    // Include items that match the requirement OR items with no requirement (general items)
+    if (requirementId) {
+      query += ` && (!defined(requirement) || requirement._ref == $requirementId)`
+      params.requirementId = requirementId
+    }
+    
+    // Add guideCategory filter if provided
+    // If guideCategory is selected, ONLY show items with that category (exclude general ones)
+    if (guideCategoryId) {
+      query += ` && guideCategory._ref == $guideCategoryId`
+      params.guideCategoryId = guideCategoryId
+    }
+    
+    query += `] | order(order asc) {
+      _id,
+      title,
+      mainImage,
+      color,
+      summary,
+      "phase": coalesce(phase->id, phase),
+      "phaseRef": phase._ref,
       "isPhaseRef": defined(phase._ref),
+      "requirement": requirement-> {
+        _id,
+        title,
+        slug
+      },
       order,
       deadline,
       warning,
@@ -319,6 +651,56 @@ export const fetchChecklistItems = async (language = 'fa', country = null) => {
     }`
     
     let items = await sanityClient.fetch(query, params)
+    
+    // If no results found and guideCategory is selected, try again with English as fallback
+    if ((!items || items.length === 0) && guideCategoryId) {
+      let fallbackQuery = `*[_type == "checklistItem" && (language == "en" || language == "EN" || !defined(language))`
+      const fallbackParams = {}
+      
+      // Apply same country filter
+      if (country) {
+        fallbackQuery += ` && (count(countries) == 0 || $country in countries[]->code)`
+        fallbackParams.country = country
+      }
+      
+      // Apply same requirement filter
+      if (requirementId) {
+        fallbackQuery += ` && (!defined(requirement) || requirement._ref == $requirementId)`
+        fallbackParams.requirementId = requirementId
+      }
+      
+      // Apply guideCategory filter
+      fallbackQuery += ` && guideCategory._ref == $guideCategoryId`
+      fallbackParams.guideCategoryId = guideCategoryId
+      
+      fallbackQuery += `] | order(order asc) {
+        _id,
+        title,
+        mainImage,
+        color,
+        summary,
+        "phase": coalesce(phase->id, phase),
+        "phaseRef": phase._ref,
+        "isPhaseRef": defined(phase._ref),
+        "requirement": requirement-> {
+          _id,
+          title,
+          slug
+        },
+        order,
+        deadline,
+        warning,
+        tip,
+        description,
+        content,
+        moreInfoLink,
+        sources,
+        "countries": countries[]->name,
+        "countryCodes": countries[]->code
+      }`
+      
+      items = await sanityClient.fetch(fallbackQuery, fallbackParams)
+    }
     
     // Group by phase
     const groupedByPhase = {}
@@ -344,26 +726,141 @@ export const fetchChecklistItems = async (language = 'fa', country = null) => {
 
 // Fetch all phases
 // eslint-disable-next-line no-unused-vars
-export const fetchPhases = async (language = 'fa', country = null) => {
+export const fetchPhases = async (language = 'fa', country = null, requirementOrGuideId = null, guideCategoryId = null) => {
   try {
-    // Build query with language filter (phases typically don't have country filter)
-    // country parameter kept for API consistency but not used in query
-    const query = `*[_type == "phase" && (language == $language || language == $languageUpper)] | order(order asc) {
-      _id,
-      id,
-      title,
-      mainText,
-      mainImage,
-      emoji,
-      bgColor,
-      borderColor,
-      order,
-      description,
-      moreInfoLink
-    }`
+    // If requirementOrGuideId is provided, fetch phases from that requirement or guide
+    // Otherwise, fetch all phases
+    let query
+    const params = { language, languageUpper: language.toUpperCase() }
+    let phaseIds = null // Store phaseIds for fallback query
     
-    const languageUpper = language.toUpperCase()
-    let phases = await sanityClient.fetch(query, { language, languageUpper })
+    if (requirementOrGuideId) {
+      // Check if it's a requirement or guide
+      const requirementQuery = `*[_type == "requirement" && _id == $id][0] {
+        "phaseIds": phases[]->_id,
+        _type
+      }`
+      const guideQuery = `*[_type == "guide" && _id == $id][0] {
+        "phaseIds": phases[]->_id,
+        _type
+      }`
+      
+      const [requirement, guide] = await Promise.all([
+        sanityClient.fetch(requirementQuery, { id: requirementOrGuideId }),
+        sanityClient.fetch(guideQuery, { id: requirementOrGuideId })
+      ])
+      
+      const entity = requirement || guide
+      phaseIds = entity?.phaseIds
+      
+      if (phaseIds && phaseIds.length > 0) {
+        // Entity has specific phases, fetch only those (optionally filtered by guideCategory)
+        query = `*[_type == "phase" && (language == $language || language == $languageUpper) && _id in $phaseIds`
+        params.phaseIds = phaseIds
+        
+        // Add guideCategory filter if provided
+        if (guideCategoryId) {
+          query += ` && guideCategory._ref == $guideCategoryId`
+          params.guideCategoryId = guideCategoryId
+        }
+        
+        query += `] | order(order asc) {
+          _id,
+          id,
+          title,
+          mainText,
+          mainImage,
+          emoji,
+          bgColor,
+          borderColor,
+          order,
+          description,
+          moreInfoLink
+        }`
+      } else {
+        // Entity doesn't specify phases, fetch all phases (optionally filtered by guideCategory)
+        query = `*[_type == "phase" && (language == $language || language == $languageUpper)`
+        
+        // Add guideCategory filter if provided
+        if (guideCategoryId) {
+          query += ` && guideCategory._ref == $guideCategoryId`
+          params.guideCategoryId = guideCategoryId
+        }
+        
+        query += `] | order(order asc) {
+          _id,
+          id,
+          title,
+          mainText,
+          mainImage,
+          emoji,
+          bgColor,
+          borderColor,
+          order,
+          description,
+          moreInfoLink
+        }`
+      }
+    } else {
+      // No requirement/guide specified, fetch all phases (optionally filtered by guideCategory)
+      query = `*[_type == "phase" && (language == $language || language == $languageUpper)`
+      
+      // Add guideCategory filter if provided
+      // If guideCategory is selected, ONLY show phases with that category (exclude general ones)
+      if (guideCategoryId) {
+        query += ` && guideCategory._ref == $guideCategoryId`
+        params.guideCategoryId = guideCategoryId
+      }
+      
+      query += `] | order(order asc) {
+        _id,
+        id,
+        title,
+        mainText,
+        mainImage,
+        emoji,
+        bgColor,
+        borderColor,
+        order,
+        description,
+        moreInfoLink
+      }`
+    }
+    
+    let phases = await sanityClient.fetch(query, params)
+    
+    // If no results found and guideCategory is selected, try again with English as fallback
+    if ((!phases || phases.length === 0) && guideCategoryId) {
+      let fallbackQuery
+      const fallbackParams = {}
+      
+      if (requirementOrGuideId && phaseIds && phaseIds.length > 0) {
+        fallbackQuery = `*[_type == "phase" && (language == "en" || language == "EN" || !defined(language)) && _id in $phaseIds`
+        fallbackParams.phaseIds = phaseIds
+      } else {
+        fallbackQuery = `*[_type == "phase" && (language == "en" || language == "EN" || !defined(language))`
+      }
+      
+      // Apply guideCategory filter
+      fallbackQuery += ` && guideCategory._ref == $guideCategoryId`
+      fallbackParams.guideCategoryId = guideCategoryId
+      
+      fallbackQuery += `] | order(order asc) {
+        _id,
+        id,
+        title,
+        mainText,
+        mainImage,
+        emoji,
+        bgColor,
+        borderColor,
+        order,
+        description,
+        moreInfoLink
+      }`
+      
+      phases = await sanityClient.fetch(fallbackQuery, fallbackParams)
+    }
     
     // Convert to object keyed by phase id for easy lookup
     const phasesMap = {}
@@ -394,6 +891,134 @@ export const fetchPhases = async (language = 'fa', country = null) => {
   } catch (error) {
     console.error('Error fetching phases:', error)
     return { byId: {}, order: [] }
+  }
+}
+
+// Fetch all requirements
+export const fetchRequirements = async (language = 'fa', country = null) => {
+  try {
+    let query = `*[_type == "requirement" && (language == $language || language == $languageUpper)`
+    const params = { language, languageUpper: language.toUpperCase() }
+    
+    // Add country filter if provided
+    if (country) {
+      query += ` && (count(countries) == 0 || $country in countries[]->code)`
+      params.country = country
+    }
+    
+    query += `] | order(order asc, title asc) {
+      _id,
+      title,
+      slug,
+      description,
+      icon,
+      featuredImage,
+      "category": category-> {
+        _id,
+        title,
+        slug
+      },
+      tags,
+      "phaseIds": phases[]->_id,
+      "countries": countries[]->name,
+      "countryCodes": countries[]->code,
+      isDefault,
+      order
+    }`
+    
+    const requirements = await sanityClient.fetch(query, params)
+    return requirements || []
+  } catch (error) {
+    console.error('Error fetching requirements:', error)
+    return []
+  }
+}
+
+// Fetch a single requirement by slug
+export const fetchRequirementBySlug = async (slug, language = 'fa', country = null) => {
+  try {
+    let query = `*[_type == "requirement" && slug.current == $slug && (language == $language || language == $languageUpper)`
+    const params = { slug, language, languageUpper: language.toUpperCase() }
+    
+    // Add country filter if provided
+    if (country) {
+      query += ` && (count(countries) == 0 || $country in countries[]->code)`
+      params.country = country
+    }
+    
+    query += `][0] {
+      _id,
+      title,
+      slug,
+      description,
+      icon,
+      featuredImage,
+      "category": category-> {
+        _id,
+        title,
+        slug
+      },
+      tags,
+      "phaseIds": phases[]->_id,
+      "countries": countries[]->name,
+      "countryCodes": countries[]->code,
+      isDefault,
+      order
+    }`
+    
+    const requirement = await sanityClient.fetch(query, params)
+    return requirement || null
+  } catch (error) {
+    console.error('Error fetching requirement by slug:', error)
+    return null
+  }
+}
+
+// Fetch timeline for a specific requirement (phases + checklist items)
+export const fetchRequirementTimeline = async (requirementId, language = 'fa', country = null) => {
+  try {
+    // Fetch requirement details
+    const requirement = await sanityClient.fetch(
+      `*[_type == "requirement" && _id == $requirementId][0] {
+        _id,
+        title,
+        slug,
+        description,
+        icon,
+        featuredImage,
+        "category": category-> {
+          _id,
+          title,
+          slug
+        },
+        tags,
+        "phaseIds": phases[]->_id,
+        "countries": countries[]->name,
+        "countryCodes": countries[]->code,
+        isDefault,
+        order
+      }`,
+      { requirementId }
+    )
+    
+    if (!requirement) {
+      return null
+    }
+    
+    // Fetch phases and checklist items for this requirement
+    const [phases, items] = await Promise.all([
+      fetchPhases(language, country, requirementId),
+      fetchChecklistItems(language, country, requirementId)
+    ])
+    
+    return {
+      requirement,
+      phases,
+      items
+    }
+  } catch (error) {
+    console.error('Error fetching requirement timeline:', error)
+    return null
   }
 }
 
@@ -565,9 +1190,9 @@ export const fetchArticleCategories = async (language = 'fa') => {
 }
 
 // Fetch all articles
-export const fetchArticles = async (language = 'fa', categorySlug = null) => {
+export const fetchArticles = async (language = 'fa', categorySlug = null, guideCategoryId = null) => {
   try {
-    // Try with language filter first (including null language)
+    // First try with selected language only
     let query = `*[_type == "article" && (language == $language || language == $languageUpper || !defined(language))`
     const params = { language, languageUpper: language.toUpperCase() }
     
@@ -575,6 +1200,13 @@ export const fetchArticles = async (language = 'fa', categorySlug = null) => {
     if (categorySlug) {
       query += ` && $categorySlug in categories[]->slug.current`
       params.categorySlug = categorySlug
+    }
+    
+    // Add guideCategory filter if provided
+    // If guideCategory is selected, ONLY show articles with that category (exclude general ones)
+    if (guideCategoryId) {
+      query += ` && guideCategory._ref == $guideCategoryId`
+      params.guideCategoryId = guideCategoryId
     }
     
     query += `] | order(publishedAt desc) {
@@ -598,6 +1230,44 @@ export const fetchArticles = async (language = 'fa', categorySlug = null) => {
     }`
     
     let articles = await sanityClient.fetch(query, params)
+    
+    // If no results found and guideCategory is selected, try again with English as fallback
+    if ((!articles || articles.length === 0) && guideCategoryId) {
+      let fallbackQuery = `*[_type == "article" && (language == "en" || language == "EN" || !defined(language))`
+      const fallbackParams = {}
+      
+      // Apply same category filter
+      if (categorySlug) {
+        fallbackQuery += ` && $categorySlug in categories[]->slug.current`
+        fallbackParams.categorySlug = categorySlug
+      }
+      
+      // Apply guideCategory filter
+      fallbackQuery += ` && guideCategory._ref == $guideCategoryId`
+      fallbackParams.guideCategoryId = guideCategoryId
+      
+      fallbackQuery += `] | order(publishedAt desc) {
+        _id,
+        title,
+        slug,
+        shortDesc,
+        longDesc,
+        mainImage,
+        source,
+        tags,
+        publishedAt,
+        language,
+        "categories": categories[]-> {
+          _id,
+          title,
+          slug,
+          description,
+          icon
+        }
+      }`
+      
+      articles = await sanityClient.fetch(fallbackQuery, fallbackParams)
+    }
     
     // If no results, try without language filter at all
     if (!articles || articles.length === 0) {
