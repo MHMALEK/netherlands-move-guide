@@ -20,7 +20,8 @@ function UsefulApps() {
     const loadApps = async () => {
       try {
         setLoading(true)
-        const apps = await fetchUsefulApps(language, country)
+        // Don't filter by country - show all apps to everyone
+        const apps = await fetchUsefulApps(language, null)
         setAppsByCategory(apps)
         
         // Set first category as selected by default
@@ -175,8 +176,11 @@ function UsefulApps() {
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
             {t('usefulApps')}
           </h2>
-          <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+          <p className="text-sm sm:text-base text-gray-600 leading-relaxed mb-2">
             {t('usefulAppsSubtitle')}
+          </p>
+          <p className="text-xs sm:text-sm text-gray-500 italic">
+            Available to everyone - no personalization needed
           </p>
         </div>
       </div>

@@ -1023,18 +1023,12 @@ export const fetchRequirementTimeline = async (requirementId, language = 'fa', c
 }
 
 // Fetch all useful apps grouped by category
+// Apps are static and shown to everyone regardless of country/user type
 export const fetchUsefulApps = async (language = 'fa', country = null) => {
   try {
-    // Build query with language and optional country filter
-    let query = `*[_type == "usefulApp" && (language == $language || language == $languageUpper)`
+    // Build query with language filter only (no country filter - apps are static)
+    let query = `*[_type == "usefulApp" && (language == $language || language == $languageUpper || !defined(language))`
     const params = { language, languageUpper: language.toUpperCase() }
-    
-    // Add country filter if provided
-    // Include apps that match the country OR apps with no countries set (general content)
-    if (country) {
-      query += ` && (count(countries) == 0 || $country in countries[]->code)`
-      params.country = country
-    }
     
     query += `] | order(order asc) {
       _id,
@@ -1057,17 +1051,9 @@ export const fetchUsefulApps = async (language = 'fa', country = null) => {
     
     let apps = await sanityClient.fetch(query, params)
     
-    // If no results, try without language filter
+    // If no results, try without language filter (show all apps)
     if (!apps || apps.length === 0) {
-      let queryNoLang = `*[_type == "usefulApp"`
-      const paramsNoLang = {}
-      
-      if (country) {
-        queryNoLang += ` && (count(countries) == 0 || $country in countries[]->code)`
-        paramsNoLang.country = country
-      }
-      
-      queryNoLang += `] | order(order asc) {
+      query = `*[_type == "usefulApp"] | order(order asc) {
         _id,
         title,
         description,
@@ -1086,7 +1072,7 @@ export const fetchUsefulApps = async (language = 'fa', country = null) => {
         "countryCodes": countries[]->code
       }`
       
-      apps = await sanityClient.fetch(queryNoLang, paramsNoLang)
+      apps = await sanityClient.fetch(query)
     }
     
     // Group apps by category

@@ -175,23 +175,68 @@ function HomePage() {
         {/* Hero Section */}
         <Hero />
 
-        {/* User Type Selector (Guide Category) */}
-        <div className="mb-6 sm:mb-8">
-          <UserTypeSelector
-            selectedCategory={selectedGuideCategory}
-            onSelectCategory={setSelectedGuideCategory}
-          />
-        </div>
+        {/* Personalization Section */}
+        <div className="mb-8 sm:mb-10 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 rounded-2xl p-6 sm:p-8 border border-blue-200/50 shadow-lg relative overflow-hidden">
+          {/* Decorative Elements */}
+          <div className="absolute top-0 right-0 w-32 h-32 bg-blue-200 rounded-full mix-blend-multiply filter blur-2xl opacity-30 -z-10"></div>
+          <div className="absolute bottom-0 left-0 w-32 h-32 bg-purple-200 rounded-full mix-blend-multiply filter blur-2xl opacity-30 -z-10"></div>
+          
+          <div className="mb-6 relative">
+            <div className="flex items-center gap-3 mb-3">
+              <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-md">
+                <span className="text-xl">✨</span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-bold text-gray-900">
+                Personalize Your Experience
+              </h2>
+            </div>
+            <p className="text-sm sm:text-base text-gray-600 ml-13 sm:ml-14">
+              Select your profile and requirements to see personalized timelines and articles. Apps and websites are available to everyone.
+            </p>
+          </div>
 
-        {/* Requirements Selector */}
-        {requirements.length > 0 && (
-          <div className="mb-6 sm:mb-8">
-            <RequirementsSelector
-              selectedRequirement={selectedRequirement}
-              onSelectRequirement={setSelectedRequirement}
+          {/* User Type Selector (Guide Category) */}
+          <div className="mb-6">
+            <UserTypeSelector
+              selectedCategory={selectedGuideCategory}
+              onSelectCategory={setSelectedGuideCategory}
             />
           </div>
-        )}
+
+          {/* Requirements Selector */}
+          {requirements.length > 0 && (
+            <div>
+              <RequirementsSelector
+                selectedRequirement={selectedRequirement}
+                onSelectRequirement={setSelectedRequirement}
+              />
+            </div>
+          )}
+
+          {/* Current Selection Summary */}
+          {(selectedGuideCategory || selectedRequirement) && (
+            <div className="mt-6 pt-6 border-t border-blue-200/50">
+              <div className="flex flex-wrap items-center gap-3">
+                <span className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+                  <span className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                  Active filters:
+                </span>
+                {selectedGuideCategory && (
+                  <span className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-100 to-blue-200 text-blue-800 rounded-xl font-medium shadow-sm border border-blue-300/50">
+                    {selectedGuideCategory.icon && <span className="text-lg">{selectedGuideCategory.icon}</span>}
+                    <span>{selectedGuideCategory.title}</span>
+                  </span>
+                )}
+                {selectedRequirement && (
+                  <span className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-indigo-100 to-indigo-200 text-indigo-800 rounded-xl font-medium shadow-sm border border-indigo-300/50">
+                    {selectedRequirement.icon && <span className="text-lg">{selectedRequirement.icon}</span>}
+                    <span>{selectedRequirement.title}</span>
+                  </span>
+                )}
+              </div>
+            </div>
+          )}
+        </div>
 
         {/* Search Bar */}
         {!loading && steps.length > 0 && (
@@ -210,10 +255,29 @@ function HomePage() {
           </div>
         ) : (
           <div id="immigration-timeline" className="mb-8 sm:mb-12 md:mb-16 scroll-mt-20 sm:scroll-mt-24 space-y-12 sm:space-y-16">
+            {/* Section Header */}
+            <div className="text-center mb-8 sm:mb-10">
+              <div className="inline-flex items-center gap-3 mb-4">
+                <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
+                  <span className="text-2xl">📅</span>
+                </div>
+                <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">
+                  {t('timeline')}
+                </h2>
+              </div>
+              <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
+                {t('timelineDescription')}
+              </p>
+            </div>
+
             {/* Horizontal Timeline */}
-            <div>
-              <div className="mb-4 sm:mb-6 pb-3 sm:pb-4 border-b border-gray-200">
-                <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Horizontal Timeline</h2>
+            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-lg border border-gray-200">
+              <div className="mb-6 pb-4 border-b border-gray-200">
+                <h3 className="text-xl sm:text-2xl font-bold text-gray-900 flex items-center gap-3">
+                  <span className="text-2xl">➡️</span>
+                  Horizontal Timeline
+                </h3>
+                <p className="text-sm text-gray-600 mt-2">Quick overview of all phases</p>
               </div>
               <TimelineHorizontal 
                 steps={steps} 
@@ -223,9 +287,13 @@ function HomePage() {
             </div>
             
             {/* Vertical Timeline */}
-            <div>
-              <div className="mb-4 sm:mb-6 pb-3 sm:pb-4 border-b border-gray-200">
-                <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Vertical Timeline</h2>
+            <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-lg border border-gray-200">
+              <div className="mb-6 pb-4 border-b border-gray-200">
+                <h3 className="text-xl sm:text-2xl font-bold text-gray-900 flex items-center gap-3">
+                  <span className="text-2xl">⬇️</span>
+                  Detailed Timeline
+                </h3>
+                <p className="text-sm text-gray-600 mt-2">Comprehensive step-by-step guide</p>
               </div>
               <Timeline 
                 steps={steps} 
@@ -249,7 +317,9 @@ function HomePage() {
         </div>
 
         {/* Articles Section */}
-        <Articles guideCategoryId={selectedGuideCategory?._id || null} />
+        <div id="articles" className="scroll-mt-20 sm:scroll-mt-24">
+          <Articles guideCategoryId={selectedGuideCategory?._id || null} />
+        </div>
       </div>
     </div>
   )

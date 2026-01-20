@@ -90,7 +90,7 @@ function Articles({ guideCategoryId = null }) {
   }
 
   return (
-    <div id="articles" className="mt-12 sm:mt-16 scroll-mt-20 sm:scroll-mt-24">
+    <div className="mt-12 sm:mt-16">
       <div className="mb-6 sm:mb-8">
         <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-4 sm:mb-6 text-center">
           {t('articles') || 'Articles'}

@@ -38,12 +38,12 @@ function RequirementsSelector({ selectedRequirement, onSelectRequirement }) {
 
   return (
     <div className="mb-6 sm:mb-8">
-      <div className="mb-3 sm:mb-4">
-        <h3 className="text-base sm:text-lg font-semibold text-gray-900 mb-1">
+      <div className="mb-4 sm:mb-5">
+        <h3 className="text-lg sm:text-xl font-bold text-gray-900 mb-2">
           Select Timeline:
         </h3>
-        <p className="text-xs sm:text-sm text-gray-600">
-          Choose a specific requirement to view its timeline
+        <p className="text-sm sm:text-base text-gray-600">
+          Choose a specific requirement to view its personalized timeline
         </p>
       </div>
       

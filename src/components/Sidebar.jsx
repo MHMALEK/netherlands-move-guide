@@ -8,27 +8,35 @@ function Sidebar() {
   const [isOpen, setIsOpen] = useState(false)
 
   const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId)
-    if (element) {
-      const offset = 100 // Offset for sticky header
-      const elementPosition = element.getBoundingClientRect().top
-      const offsetPosition = elementPosition + window.pageYOffset - offset
-
+    if (sectionId === 'top') {
       window.scrollTo({
-        top: offsetPosition,
+        top: 0,
         behavior: 'smooth'
       })
-      // Close sidebar on mobile after clicking
-      if (window.innerWidth < 1024) {
-        setIsOpen(false)
+    } else {
+      const element = document.getElementById(sectionId)
+      if (element) {
+        const offset = 100 // Offset for sticky header
+        const elementPosition = element.getBoundingClientRect().top
+        const offsetPosition = elementPosition + window.pageYOffset - offset
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth'
+        })
       }
+    }
+    // Close sidebar on mobile after clicking
+    if (window.innerWidth < 1024) {
+      setIsOpen(false)
     }
   }
 
   const navItems = [
+    { id: 'top', label: 'Home', icon: '🏠' },
     { id: 'immigration-timeline', label: t('timeline'), icon: '📅' },
+    { id: 'articles', label: t('articles'), icon: '📰' },
     { id: 'useful-apps', label: t('usefulApps'), icon: '📱' },
-    { id: 'invite-friends', label: t('inviteFamilyAndFriends'), icon: '👥', isPlaceholder: true },
   ]
 
   return (
@@ -68,6 +76,12 @@ function Sidebar() {
         `}
       >
         <div className="p-5 sm:p-6">
+          {/* Sidebar Header */}
+          <div className="mb-6 pb-4 border-b border-gray-200">
+            <h2 className="text-lg font-bold text-gray-900">Navigation</h2>
+            <p className="text-xs text-gray-500 mt-1">Quick access to all sections</p>
+          </div>
+
           {/* Navigation Items */}
           <nav className="space-y-2">
             {navItems.map((item) => (
@@ -77,7 +91,6 @@ function Sidebar() {
                   if (!item.isPlaceholder) {
                     scrollToSection(item.id)
                   }
-                  // Placeholder: Feature coming soon
                 }}
                 className={`
                   w-full flex items-center gap-3 px-4 py-3 rounded-lg
@@ -85,7 +98,7 @@ function Sidebar() {
                   transition-all touch-manipulation
                   ${item.isPlaceholder 
                     ? 'text-gray-400 cursor-not-allowed' 
-                    : 'text-gray-700 hover:bg-gray-50 hover:shadow-sm'
+                    : 'text-gray-700 hover:bg-blue-50 hover:text-blue-700 hover:shadow-sm active:bg-blue-100'
                   }
                   ${isRTL ? 'flex-row-reverse text-right' : 'flex-row text-left'}
                 `}
