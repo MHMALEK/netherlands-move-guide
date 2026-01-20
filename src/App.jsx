@@ -4,6 +4,7 @@ import Timeline from './components/Timeline'
 import TimelineHorizontal from './components/TimelineHorizontal'
 import ImportantTopics from './components/ImportantTopics'
 import UsefulApps from './components/UsefulApps'
+import Articles from './components/Articles'
 import PostDetail from './pages/PostDetail'
 import MetaTags from './components/MetaTags'
 import Navigation from './components/Navigation'
@@ -198,6 +199,9 @@ function HomePage() {
           </div>
           <UsefulApps />
         </div>
+
+        {/* Articles Section */}
+        <Articles />
       </div>
     </div>
   )

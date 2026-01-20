@@ -530,3 +530,169 @@ export const deleteDocument = async (documentId) => {
   }
 }
 
+// Fetch all article categories
+export const fetchArticleCategories = async (language = 'fa') => {
+  try {
+    // Try with language filter first (including null language)
+    const query = `*[_type == "articleCategory" && (language == $language || language == $languageUpper || !defined(language))] | order(title asc) {
+      _id,
+      title,
+      slug,
+      description,
+      icon
+    }`
+    
+    const languageUpper = language.toUpperCase()
+    let categories = await sanityClient.fetch(query, { language, languageUpper })
+    
+    // If no results, try without language filter
+    if (!categories || categories.length === 0) {
+      const queryNoLang = `*[_type == "articleCategory"] | order(title asc) {
+        _id,
+        title,
+        slug,
+        description,
+        icon
+      }`
+      categories = await sanityClient.fetch(queryNoLang)
+    }
+    
+    return categories || []
+  } catch (error) {
+    console.error('Error fetching article categories:', error)
+    return []
+  }
+}
+
+// Fetch all articles
+export const fetchArticles = async (language = 'fa', categorySlug = null) => {
+  try {
+    // Try with language filter first (including null language)
+    let query = `*[_type == "article" && (language == $language || language == $languageUpper || !defined(language))`
+    const params = { language, languageUpper: language.toUpperCase() }
+    
+    // Add category filter if provided
+    if (categorySlug) {
+      query += ` && $categorySlug in categories[]->slug.current`
+      params.categorySlug = categorySlug
+    }
+    
+    query += `] | order(publishedAt desc) {
+      _id,
+      title,
+      slug,
+      shortDesc,
+      longDesc,
+      mainImage,
+      source,
+      tags,
+      publishedAt,
+      language,
+      "categories": categories[]-> {
+        _id,
+        title,
+        slug,
+        description,
+        icon
+      }
+    }`
+    
+    let articles = await sanityClient.fetch(query, params)
+    
+    // If no results, try without language filter at all
+    if (!articles || articles.length === 0) {
+      let queryNoLang = `*[_type == "article"`
+      const paramsNoLang = {}
+      
+      if (categorySlug) {
+        queryNoLang += ` && $categorySlug in categories[]->slug.current`
+        paramsNoLang.categorySlug = categorySlug
+      }
+      
+      queryNoLang += `] | order(publishedAt desc) {
+        _id,
+        title,
+        slug,
+        shortDesc,
+        longDesc,
+        mainImage,
+        source,
+        tags,
+        publishedAt,
+        language,
+        "categories": categories[]-> {
+          _id,
+          title,
+          slug,
+          description,
+          icon
+        }
+      }`
+      articles = await sanityClient.fetch(queryNoLang, paramsNoLang)
+    }
+    
+    return articles || []
+  } catch (error) {
+    console.error('Error fetching articles:', error)
+    return []
+  }
+}
+
+// Fetch a single article by slug
+export const fetchArticleBySlug = async (slug, language = 'fa') => {
+  try {
+    // Try with language filter first (including null language)
+    let query = `*[_type == "article" && slug.current == $slug && (language == $language || language == $languageUpper || !defined(language))][0] {
+      _id,
+      title,
+      slug,
+      shortDesc,
+      longDesc,
+      mainImage,
+      source,
+      tags,
+      publishedAt,
+      language,
+      "categories": categories[]-> {
+        _id,
+        title,
+        slug,
+        description,
+        icon
+      }
+    }`
+    
+    const languageUpper = language.toUpperCase()
+    let article = await sanityClient.fetch(query, { slug, language, languageUpper })
+    
+    // If not found with language filter, try without
+    if (!article) {
+      const queryNoLang = `*[_type == "article" && slug.current == $slug][0] {
+        _id,
+        title,
+        slug,
+        shortDesc,
+        longDesc,
+        mainImage,
+        source,
+        tags,
+        publishedAt,
+        language,
+        "categories": categories[]-> {
+          _id,
+          title,
+          slug,
+          description,
+          icon
+        }
+      }`
+      article = await sanityClient.fetch(queryNoLang, { slug })
+    }
+    
+    return article
+  } catch (error) {
+    console.error('Error fetching article:', error)
+    throw error
+  }
+}
+

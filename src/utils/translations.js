@@ -52,6 +52,10 @@ const translations = {
     searchPlaceholder: 'جستجوی آیتم‌های خط زمانی...',
     noResults: 'نتیجه‌ای یافت نشد',
     exportChecklist: 'خروجی PDF',
+    articles: 'مقالات',
+    allCategories: 'همه دسته‌بندی‌ها',
+    noArticles: 'مقاله‌ای یافت نشد',
+    source: 'منبع',
   },
   en: {
     loading: 'Loading...',
@@ -105,6 +109,10 @@ const translations = {
     searchPlaceholder: 'Search timeline items...',
     noResults: 'No results found',
     exportChecklist: 'Export PDF',
+    articles: 'Articles',
+    allCategories: 'All Categories',
+    noArticles: 'No articles found',
+    source: 'Source',
   },
   fr: {
     loading: 'Chargement...',
@@ -158,6 +166,10 @@ const translations = {
     searchPlaceholder: 'Rechercher des éléments de chronologie...',
     noResults: 'Aucun résultat trouvé',
     exportChecklist: 'Exporter PDF',
+    articles: 'Articles',
+    allCategories: 'Toutes les catégories',
+    noArticles: 'Aucun article trouvé',
+    source: 'Source',
   },
 }
 
