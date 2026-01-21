@@ -754,9 +754,15 @@ export const fetchPhases = async (language = 'fa', country = null, requirementOr
       phaseIds = entity?.phaseIds
       
       if (phaseIds && phaseIds.length > 0) {
-        // Entity has specific phases, fetch only those (optionally filtered by guideCategory)
+        // Entity has specific phases, fetch only those (optionally filtered by guideCategory and country)
         query = `*[_type == "phase" && (language == $language || language == $languageUpper) && _id in $phaseIds`
         params.phaseIds = phaseIds
+        
+        // Add country filter if provided
+        if (country) {
+          query += ` && (count(countries) == 0 || $country in countries[]->code)`
+          params.country = country
+        }
         
         // Add guideCategory filter if provided
         if (guideCategoryId) {
@@ -778,8 +784,14 @@ export const fetchPhases = async (language = 'fa', country = null, requirementOr
           moreInfoLink
         }`
       } else {
-        // Entity doesn't specify phases, fetch all phases (optionally filtered by guideCategory)
+        // Entity doesn't specify phases, fetch all phases (optionally filtered by guideCategory and country)
         query = `*[_type == "phase" && (language == $language || language == $languageUpper)`
+        
+        // Add country filter if provided
+        if (country) {
+          query += ` && (count(countries) == 0 || $country in countries[]->code)`
+          params.country = country
+        }
         
         // Add guideCategory filter if provided
         if (guideCategoryId) {
@@ -802,8 +814,14 @@ export const fetchPhases = async (language = 'fa', country = null, requirementOr
         }`
       }
     } else {
-      // No requirement/guide specified, fetch all phases (optionally filtered by guideCategory)
+      // No requirement/guide specified, fetch all phases (optionally filtered by guideCategory and country)
       query = `*[_type == "phase" && (language == $language || language == $languageUpper)`
+      
+      // Add country filter if provided
+      if (country) {
+        query += ` && (count(countries) == 0 || $country in countries[]->code)`
+        params.country = country
+      }
       
       // Add guideCategory filter if provided
       // If guideCategory is selected, ONLY show phases with that category (exclude general ones)
@@ -839,6 +857,12 @@ export const fetchPhases = async (language = 'fa', country = null, requirementOr
         fallbackParams.phaseIds = phaseIds
       } else {
         fallbackQuery = `*[_type == "phase" && (language == "en" || language == "EN" || !defined(language))`
+      }
+      
+      // Apply country filter
+      if (country) {
+        fallbackQuery += ` && (count(countries) == 0 || $country in countries[]->code)`
+        fallbackParams.country = country
       }
       
       // Apply guideCategory filter
@@ -1024,6 +1048,7 @@ export const fetchRequirementTimeline = async (requirementId, language = 'fa', c
 
 // Fetch all useful apps grouped by category
 // Apps are static and shown to everyone regardless of country/user type
+// eslint-disable-next-line no-unused-vars
 export const fetchUsefulApps = async (language = 'fa', country = null) => {
   try {
     // Build query with language filter only (no country filter - apps are static)
@@ -1141,6 +1166,40 @@ export const deleteDocument = async (documentId) => {
   }
 }
 
+// Fetch all countries
+export const fetchCountries = async () => {
+  try {
+    const query = `*[_type == "country"] | order(name asc) {
+      _id,
+      name,
+      code,
+      flag,
+      description
+    }`
+    
+    const countries = await sanityClient.fetch(query)
+    
+    // Deduplicate by country code (keep first occurrence)
+    if (countries && countries.length > 0) {
+      const seen = new Set()
+      const unique = []
+      for (const country of countries) {
+        const key = country.code?.toUpperCase() || country.name
+        if (!seen.has(key)) {
+          seen.add(key)
+          unique.push(country)
+        }
+      }
+      return unique
+    }
+    
+    return countries || []
+  } catch (error) {
+    console.error('Error fetching countries:', error)
+    return []
+  }
+}
+
 // Fetch all article categories
 export const fetchArticleCategories = async (language = 'fa') => {
   try {
@@ -1176,7 +1235,7 @@ export const fetchArticleCategories = async (language = 'fa') => {
 }
 
 // Fetch all articles
-export const fetchArticles = async (language = 'fa', categorySlug = null, guideCategoryId = null) => {
+export const fetchArticles = async (language = 'fa', categorySlug = null, guideCategoryId = null, country = null) => {
   try {
     // First try with selected language only
     let query = `*[_type == "article" && (language == $language || language == $languageUpper || !defined(language))`
@@ -1186,6 +1245,13 @@ export const fetchArticles = async (language = 'fa', categorySlug = null, guideC
     if (categorySlug) {
       query += ` && $categorySlug in categories[]->slug.current`
       params.categorySlug = categorySlug
+    }
+    
+    // Add country filter if provided
+    // Include articles that match the country OR articles with no countries set (global content)
+    if (country) {
+      query += ` && (count(countries) == 0 || $countryCode in countries[]->code)`
+      params.countryCode = country
     }
     
     // Add guideCategory filter if provided
@@ -1228,6 +1294,12 @@ export const fetchArticles = async (language = 'fa', categorySlug = null, guideC
         fallbackParams.categorySlug = categorySlug
       }
       
+      // Apply same country filter
+      if (country) {
+        fallbackQuery += ` && (count(countries) == 0 || $countryCode in countries[]->code)`
+        fallbackParams.countryCode = country
+      }
+      
       // Apply guideCategory filter
       fallbackQuery += ` && guideCategory._ref == $guideCategoryId`
       fallbackParams.guideCategoryId = guideCategoryId
@@ -1263,6 +1335,12 @@ export const fetchArticles = async (language = 'fa', categorySlug = null, guideC
       if (categorySlug) {
         queryNoLang += ` && $categorySlug in categories[]->slug.current`
         paramsNoLang.categorySlug = categorySlug
+      }
+      
+      // Apply country filter if provided
+      if (country) {
+        queryNoLang += ` && (count(countries) == 0 || $countryCode in countries[]->code)`
+        paramsNoLang.countryCode = country
       }
       
       queryNoLang += `] | order(publishedAt desc) {

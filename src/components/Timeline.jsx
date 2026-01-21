@@ -34,10 +34,9 @@ function Timeline({ steps, phases, onToggle }) {
     <div>
       {/* Timeline Container - Centered line */}
       <div className="relative max-w-6xl mx-auto">
-        {/* Vertical Timeline Line - Centered */}
-        <div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-0.5 sm:w-1 bg-gradient-to-b from-gray-200 via-gray-300 to-gray-200"></div>
-
-        <div className="space-y-12 sm:space-y-16">
+        <div className="space-y-12 sm:space-y-16 relative">
+          {/* Vertical Timeline Line - Centered, only covers the phases, stops before completion */}
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-0.5 sm:w-1 bg-gradient-to-b from-gray-200 via-gray-300 to-gray-200" style={{ height: 'calc(100% - 15rem)' }}></div>
           {phaseOrder.map((phaseId, phaseIndex) => {
           const phaseSteps = stepsByPhase[phaseId] || []
           if (phaseSteps.length === 0) return null
@@ -48,6 +47,7 @@ function Timeline({ steps, phases, onToggle }) {
           }
 
             const colorScheme = phaseColors[phaseIndex % phaseColors.length]
+            const isLastPhase = phaseIndex === phaseOrder.length - 1
 
           return (
               <div key={phaseId} className="relative">
@@ -77,11 +77,12 @@ function Timeline({ steps, phases, onToggle }) {
                   {phaseSteps.map((step, stepIndex) => {
                     const isEven = stepIndex % 2 === 0
                     const alignLeft = isRTL ? !isEven : isEven
+                    const isLastStep = stepIndex === phaseSteps.length - 1 && isLastPhase
 
                   return (
                       <div key={step.id} id={`step-${step.id}`} className="relative">
                         {/* Step Marker - On timeline */}
-                        <div className={`absolute left-1/2 -translate-x-1/2 top-2 sm:top-3 w-3 h-3 sm:w-4 sm:h-4 rounded-full ${colorScheme.marker} border-2 border-white z-10 shadow-md`}></div>
+                        <div className={`absolute left-1/2 -translate-x-1/2 top-2 sm:top-3 w-3 h-3 sm:w-4 sm:h-4 rounded-full ${colorScheme.marker} border-2 border-white z-10 shadow-md ${isLastStep ? 'ring-2 ring-gray-300' : ''}`}></div>
                         
                         {/* Step Content Card - Alternating sides on desktop, centered on mobile */}
                         <div className={`flex ${alignLeft ? 'justify-start' : 'justify-end'}`}>
@@ -278,6 +279,32 @@ function Timeline({ steps, phases, onToggle }) {
             </div>
           )
         })}
+        
+        {/* Timeline Completion Indicator */}
+        {phaseOrder.length > 0 && (
+          <div className="relative pt-12 sm:pt-16 pb-8">
+            {/* Horizontal Dashed Line - Full width at the top */}
+            <div className="absolute left-0 right-0 top-0 border-t-2 border-dashed border-gray-300"></div>
+            
+            {/* Completion Marker - Green circle with checkmark, centered on dashed line */}
+            <div className="absolute left-1/2 -translate-x-1/2 -top-5 sm:-top-7 w-10 h-10 sm:w-14 sm:h-14 rounded-full bg-gradient-to-br from-green-500 to-emerald-600 border-4 border-white flex items-center justify-center z-10 shadow-lg">
+              <svg className="w-6 h-6 sm:w-8 sm:h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            
+            {/* Completion Message - Below the dashed line, no vertical line */}
+            <div className="text-center pt-8 sm:pt-12">
+              <h3 className="text-xl sm:text-2xl font-bold text-gray-900 mb-2 flex items-center justify-center gap-2 sm:gap-3">
+                <span className="text-2xl sm:text-3xl">🎉</span>
+                <span>Timeline Complete!</span>
+              </h3>
+              <p className="text-sm sm:text-base text-gray-600">
+                You've reached the end of your immigration journey timeline
+              </p>
+            </div>
+          </div>
+        )}
         </div>
       </div>
     </div>
