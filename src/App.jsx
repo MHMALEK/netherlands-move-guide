@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Routes, Route, Navigate } from 'react-router-dom'
+import { Routes, Route, Navigate, useNavigate } from 'react-router-dom'
 import Timeline from './components/Timeline'
 import TimelineHorizontal from './components/TimelineHorizontal'
 import ImportantTopics from './components/ImportantTopics'
@@ -7,6 +7,7 @@ import UsefulApps from './components/UsefulApps'
 import Articles from './components/Articles'
 import PostDetail from './pages/PostDetail'
 import Guides from './pages/Guides'
+import Wizard from './pages/Wizard'
 import MetaTags from './components/MetaTags'
 import Navigation from './components/Navigation'
 import Sidebar from './components/Sidebar'
@@ -19,7 +20,7 @@ import ShareButton from './components/ShareButton'
 import ExportButton from './components/ExportButton'
 import StructuredData from './components/StructuredData'
 import PersonalizationWizard from './components/PersonalizationWizard'
-import { fetchChecklistItems, fetchPhases } from './services/api'
+import { fetchChecklistItems, fetchPhases, fetchGuideCategories } from './services/api'
 import { useLocale } from './contexts/LocaleContext'
 import { useTranslations } from './utils/translations'
 import { LocaleProvider } from './contexts/LocaleContext'
@@ -32,12 +33,34 @@ initAnalytics()
 function HomePage() {
   const { language, country, isRTL } = useLocale()
   const t = useTranslations(language)
+  const navigate = useNavigate()
   const [steps, setSteps] = useState([])
   const [loading, setLoading] = useState(true)
   const [phases, setPhases] = useState({ byId: {}, order: [] })
-  const [selectedRequirement, setSelectedRequirement] = useState(null)
+  const [selectedRequirement] = useState(null)
   const [selectedGuideCategory, setSelectedGuideCategory] = useState(null)
   const [selectedCountry, setSelectedCountry] = useState(null)
+
+  // Get selections from URL params
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const countryParam = params.get('country')
+    const categoryParam = params.get('category')
+    
+    if (countryParam) {
+      setSelectedCountry(countryParam)
+    }
+    
+    if (categoryParam) {
+      // Fetch category by ID and set it
+      fetchGuideCategories(language, countryParam).then(cats => {
+        const cat = cats.find(c => c._id === categoryParam)
+        if (cat) {
+          setSelectedGuideCategory(cat)
+        }
+      })
+    }
+  }, [language, selectedCountry])
 
   // Load phases and checklist items
   useEffect(() => {
@@ -110,7 +133,7 @@ function HomePage() {
     }
     
     loadData()
-  }, [language, country, selectedRequirement, selectedGuideCategory])
+  }, [language, country, selectedRequirement, selectedGuideCategory, selectedCountry])
 
   const toggleStepExpanded = (id) => {
     setSteps(steps.map(step => 
@@ -160,17 +183,41 @@ function HomePage() {
 
         {/* Unified Timeline Section Container */}
         <div className=" overflow-hidden mb-8 sm:mb-12 md:mb-16">
-          {/* Personalization Wizard */}
-          <div className="border-b border-gray-200">
-            <PersonalizationWizard
-              selectedCategory={selectedGuideCategory}
-              onSelectCategory={setSelectedGuideCategory}
-              selectedRequirement={selectedRequirement}
-              onSelectRequirement={setSelectedRequirement}
-              selectedCountry={selectedCountry}
-              onSelectCountry={setSelectedCountry}
-            />
-          </div>
+            {/* Personalization Wizard - Compact view for changing selections */}
+            {selectedCountry || selectedGuideCategory ? (
+              <div className="border-b border-gray-200 px-6 sm:px-8 py-4">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center">
+                      <span className="text-xl">✓</span>
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-semibold text-gray-900">Personalization Active</h3>
+                      <p className="text-xs text-gray-600">
+                        {selectedCountry && `Country: ${selectedCountry}`}
+                        {selectedCountry && selectedGuideCategory && ' • '}
+                        {selectedGuideCategory && `Type: ${selectedGuideCategory.title}`}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => navigate(`/${language}/wizard`)}
+                    className="px-4 py-2 text-sm font-medium text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors"
+                  >
+                    Change
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="border-b border-gray-200 px-6 sm:px-8 py-4 text-center">
+                <button
+                  onClick={() => navigate(`/${language}/wizard`)}
+                  className="px-6 py-3 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
+                >
+                  Personalize Your Guide
+                </button>
+              </div>
+            )}
 
           {/* Search Bar */}
           {!loading && steps.length > 0 && (
@@ -245,9 +292,14 @@ function App() {
   return (
     <ErrorBoundary>
       <Routes>
-        {/* Redirect root to /ir by default */}
-        <Route path="/" element={<Navigate to="/ir" replace />} />
+        {/* Redirect root to global wizard by default */}
+        <Route path="/" element={<Navigate to="/global/wizard" replace />} />
         {/* Locale-based routes - wrap with LocaleProvider to access route params */}
+        <Route path="/:locale/wizard" element={
+          <LocaleProvider>
+            <Wizard />
+          </LocaleProvider>
+        } />
         <Route path="/:locale" element={
           <LocaleProvider>
             <HomePage />

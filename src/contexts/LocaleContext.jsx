@@ -14,8 +14,8 @@ const LOCALE_CONFIG = {
   nl: { language: 'nl', country: 'NL', name: 'Netherlands', direction: 'ltr' },
 }
 
-// Default locale fallback
-const DEFAULT_LOCALE = 'ir'
+// Default locale fallback - use global instead of ir
+const DEFAULT_LOCALE = 'global'
 
 const LocaleContext = createContext(null)
 
