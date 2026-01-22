@@ -10,7 +10,7 @@ function StructuredData({ steps, phases }) {
     const structuredData = {
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      "name": "ExpatsFriends",
+      "name": "moveto.nl",
       "description": t('heroDescription'),
       "url": window.location.origin,
       "applicationCategory": "ReferenceApplication",

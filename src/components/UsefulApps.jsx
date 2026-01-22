@@ -12,9 +12,7 @@ function UsefulApps() {
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategoryId, setSelectedCategoryId] = useState(null)
   const categoryRefs = useRef({})
-  const scrollContainerRef = useRef(null)
-  const [showRightArrow, setShowRightArrow] = useState(false)
-  const [showLeftArrow, setShowLeftArrow] = useState(false)
+  const categoriesSectionRef = useRef(null)
 
   useEffect(() => {
     const loadApps = async () => {
@@ -40,19 +38,45 @@ function UsefulApps() {
     loadApps()
   }, [language, country])
 
-  // Scroll to category
+  // Scroll to category apps section quickly
   const scrollToCategory = (categoryId) => {
     const element = categoryRefs.current[categoryId]
     if (element) {
-      const headerOffset = 200 // Increased offset to account for sticky header
+      const headerOffset = 120 // Offset to account for header and sticky button
       const elementPosition = element.getBoundingClientRect().top
       const offsetPosition = elementPosition + window.pageYOffset - headerOffset
 
       window.scrollTo({
-        top: offsetPosition,
+        top: Math.max(0, offsetPosition),
         behavior: 'smooth'
       })
     }
+  }
+
+  // Scroll back to categories section quickly
+  const scrollToCategories = () => {
+    if (categoriesSectionRef.current) {
+      const headerOffset = 100
+      const elementPosition = categoriesSectionRef.current.getBoundingClientRect().top
+      const offsetPosition = elementPosition + window.pageYOffset - headerOffset
+
+      window.scrollTo({
+        top: Math.max(0, offsetPosition),
+        behavior: 'smooth'
+      })
+    }
+  }
+
+  // Handle category selection with immediate scroll
+  const handleCategorySelect = (categoryId) => {
+    setSelectedCategoryId(categoryId)
+    setSearchQuery('')
+    // Use requestAnimationFrame to ensure DOM update before scrolling
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        scrollToCategory(categoryId)
+      }, 50)
+    })
   }
 
   // Filter apps based on selected category and search query
@@ -66,21 +90,24 @@ function UsefulApps() {
       }
     }
     
-    // Apply search filter
-    if (!searchQuery.trim()) {
-      return categoriesToShow
-    }
-    
-    const query = searchQuery.toLowerCase()
+    const query = searchQuery.toLowerCase().trim()
     const filtered = {}
     
     Object.entries(categoriesToShow).forEach(([categoryId, categoryData]) => {
-      const filteredApps = categoryData.apps.filter(app => 
-        app.title?.toLowerCase().includes(query) ||
-        app.description?.toLowerCase().includes(query) ||
-        app.tags?.some(tag => tag.toLowerCase().includes(query)) ||
-        categoryData.category?.title?.toLowerCase().includes(query)
-      )
+      let filteredApps = categoryData.apps
+      
+      // Apply search filter
+      if (query) {
+        filteredApps = filteredApps.filter(app => 
+          app.title?.toLowerCase().includes(query) ||
+          app.description?.toLowerCase().includes(query) ||
+          app.tags?.some(tag => tag.toLowerCase().includes(query)) ||
+          categoryData.category?.title?.toLowerCase().includes(query)
+        )
+      }
+      
+      // Sort apps by order (default)
+      filteredApps = [...filteredApps].sort((a, b) => (a.order || 0) - (b.order || 0))
       
       if (filteredApps.length > 0) {
         filtered[categoryId] = {
@@ -98,71 +125,64 @@ function UsefulApps() {
   // Get all categories for the navigation (not filtered)
   const allCategoryEntries = Object.entries(appsByCategory)
 
-  // Check scroll position for arrow indicators
-  useEffect(() => {
-    const checkScroll = () => {
-      const container = scrollContainerRef.current
-      if (!container) return
-
-      const { scrollLeft, scrollWidth, clientWidth } = container
-      
-      if (isRTL) {
-        // For RTL, scrollLeft works differently
-        setShowLeftArrow(scrollLeft > 0)
-        setShowRightArrow(scrollLeft < scrollWidth - clientWidth - 1)
-      } else {
-        // For LTR
-        setShowRightArrow(scrollLeft < scrollWidth - clientWidth - 1)
-        setShowLeftArrow(scrollLeft > 0)
-      }
-    }
-
-    const container = scrollContainerRef.current
-    if (container) {
-      checkScroll()
-      container.addEventListener('scroll', checkScroll)
-      window.addEventListener('resize', checkScroll)
-      
-      return () => {
-        container.removeEventListener('scroll', checkScroll)
-        window.removeEventListener('resize', checkScroll)
-      }
-    }
-  }, [allCategoryEntries.length, isRTL])
-
-  // Scroll functions
-  const scrollLeft = () => {
-    const container = scrollContainerRef.current
-    if (container) {
-      const scrollAmount = isRTL ? 300 : -300
-      container.scrollBy({ left: scrollAmount, behavior: 'smooth' })
-    }
-  }
-
-  const scrollRight = () => {
-    const container = scrollContainerRef.current
-    if (container) {
-      const scrollAmount = isRTL ? -300 : 300
-      container.scrollBy({ left: scrollAmount, behavior: 'smooth' })
-    }
-  }
-
   if (loading) {
     return (
-      <div className="text-center py-16">
-        <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-gray-200 border-t-gray-900 mb-4"></div>
-        <p className="text-gray-600">{t('loading')}</p>
+      <div>
+        <div className="mb-8 pb-6 border-b border-gray-200">
+          <div className={`${isRTL ? 'text-right' : 'text-left'}`}>
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+              {t('usefulApps')}
+            </h2>
+            <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+              {t('usefulAppsSubtitle')}
+            </p>
+          </div>
+        </div>
+        <div className="text-center py-20">
+          <div className="inline-block animate-spin rounded-full h-12 w-12 border-4 border-gray-200 border-t-gray-900 mb-4"></div>
+          <p className="text-gray-600">{t('loading')}</p>
+        </div>
       </div>
     )
   }
   
-  if (categoryEntries.length === 0) {
+  if (categoryEntries.length === 0 && !loading) {
     return (
       <div>
-        <h2 className="text-2xl font-bold text-gray-900 mb-2">{t('usefulApps')}</h2>
-        <p className="text-sm text-gray-600 mb-8">{t('usefulAppsSubtitle')}</p>
-        <div className="text-center py-16 text-gray-500">
-          <p>{t('noAppsFound')}</p>
+        <div className="mb-8 pb-6 border-b border-gray-200">
+          <div className={`${isRTL ? 'text-right' : 'text-left'}`}>
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
+              {t('usefulApps')}
+            </h2>
+            <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+              {t('usefulAppsSubtitle')}
+            </p>
+          </div>
+        </div>
+        <div className="text-center py-20">
+          <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gray-100 mb-6">
+            <svg className="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+          </div>
+          <h3 className="text-xl font-semibold text-gray-900 mb-2">{t('noAppsFound')}</h3>
+          <p className="text-gray-500 mb-6">
+            {searchQuery 
+              ? t('noResults') || 'No results found'
+              : t('noAppsFound')
+            }
+          </p>
+          {searchQuery && (
+            <button
+              onClick={() => {
+                setSearchQuery('')
+                setSelectedCategoryId(null)
+              }}
+              className="px-6 py-3 bg-gray-900 text-white rounded-lg font-medium hover:bg-gray-800 transition-colors"
+            >
+              {t('clearFilters') || 'Clear filters'}
+            </button>
+          )}
         </div>
       </div>
     )
@@ -176,18 +196,16 @@ function UsefulApps() {
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
             {t('usefulApps')}
           </h2>
-          <p className="text-sm sm:text-base text-gray-600 leading-relaxed mb-2">
+          <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
             {t('usefulAppsSubtitle')}
-          </p>
-          <p className="text-xs sm:text-sm text-gray-500 italic">
-            Available to everyone - no personalization needed
           </p>
         </div>
       </div>
       
       <div>
-            {/* Search Bar */}
-            <div className="mb-8">
+            {/* Search and Filters Bar */}
+            <div className="mb-8 space-y-4">
+              {/* Search Bar */}
               <div className="relative">
                   <div className={`absolute inset-y-0 ${isRTL ? 'right-0 pr-4' : 'left-0 pl-4'} flex items-center pointer-events-none`}>
                     <svg className="h-5 w-5 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -214,91 +232,161 @@ function UsefulApps() {
               </div>
             </div>
 
-            {/* Category Navigation */}
-            <div className="mb-8">
-              <div className="sticky top-4 z-10 bg-white border border-gray-200 rounded-lg shadow-sm p-4">
-                <h3 className="text-sm font-semibold text-gray-700 mb-4">
-                  {t('categories') || 'Categories'}
-                </h3>
-                <div className="relative">
-                  {/* Left Arrow */}
-                  {showLeftArrow && (
+            {/* Category Navigation - Grid Layout */}
+            <div ref={categoriesSectionRef} className="mb-10 scroll-mt-24">
+              <div className="mb-6">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-lg font-bold text-gray-900">
+                    {t('categories') || 'Categories'}
+                  </h3>
+                  {selectedCategoryId && (
                     <button
-                      onClick={scrollLeft}
-                        className={`absolute top-1/2 -translate-y-1/2 ${isRTL ? 'right-0' : 'left-0'} z-20 w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:bg-gray-50 transition-colors`}
-                      aria-label="Scroll left"
+                      onClick={() => {
+                        setSelectedCategoryId(null)
+                        setSearchQuery('')
+                      }}
+                      className="text-sm font-medium text-gray-600 hover:text-gray-900 underline transition-colors"
                     >
-                      <svg 
-                        className={`w-4 h-4 text-gray-700 ${isRTL ? 'rotate-180' : ''}`}
-                        fill="none" 
-                        viewBox="0 0 24 24" 
-                        stroke="currentColor"
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                      </svg>
+                      {t('showAllCategories') || 'Show All'}
                     </button>
                   )}
-
-                  {/* Right Arrow */}
-                  {showRightArrow && (
-                    <button
-                      onClick={scrollRight}
-                        className={`absolute top-1/2 -translate-y-1/2 ${isRTL ? 'left-0' : 'right-0'} z-20 w-8 h-8 rounded-full bg-white border border-gray-200 flex items-center justify-center hover:bg-gray-50 transition-colors`}
-                      aria-label="Scroll right"
-                    >
-                      <svg 
-                        className={`w-4 h-4 text-gray-700 ${isRTL ? 'rotate-180' : ''}`}
-                        fill="none" 
-                        viewBox="0 0 24 24" 
-                        stroke="currentColor"
-                      >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                      </svg>
-                    </button>
-                  )}
-                  
-                  <div 
-                    ref={scrollContainerRef}
-                    className={`p-2 flex gap-3 overflow-x-auto pb-2 hide-scrollbar ${isRTL ? 'flex-row-reverse' : ''} ${showLeftArrow ? (isRTL ? 'pr-10' : 'pl-10') : ''} ${showRightArrow ? (isRTL ? 'pl-10' : 'pr-10') : ''}`}
-                  >
-                    {allCategoryEntries.map(([categoryId, categoryData]) => {
-                    const { category, apps } = categoryData
-                    const isSelected = selectedCategoryId === categoryId
-                    
-                    return (
-                      <button
-                        key={categoryId}
-                        onClick={() => {
-                          setSelectedCategoryId(categoryId)
-                          setSearchQuery('')
-                          scrollToCategory(categoryId)
-                        }}
-                        className={`flex-shrink-0 px-5 py-3 rounded-xl border-2 transition-all duration-200 ${
-                          isSelected
-                            ? 'bg-gray-900 text-white border-gray-900 shadow-md hover:bg-gray-800'
-                            : 'bg-white text-gray-700 border-gray-200 hover:border-gray-300 hover:bg-gray-50 hover:shadow-md shadow-sm'
-                        }`}
-                      >
-                        <div className="flex items-center gap-3">
-                          {category?.icon && (
-                            <span className="text-xl">{category.icon}</span>
-                          )}
-                          <div>
-                            <div className="font-semibold text-sm whitespace-nowrap">
-                              {category?.title || 'Uncategorized'}
-                            </div>
-                            <div className={`text-xs mt-1 font-medium ${isSelected ? 'text-gray-300' : 'text-gray-500'}`}>
-                              {apps.length} {apps.length === 1 ? 'app' : 'apps'}
-                            </div>
-                          </div>
-                        </div>
-                      </button>
-                    )
-                  })}
-                  </div>
                 </div>
+                <p className="text-sm text-gray-600">
+                  {t('selectCategoryToFilter') || 'Select a category to filter apps, or view all'}
+                </p>
+              </div>
+
+              {/* Categories Grid - All visible in one view */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                {/* All Categories Card */}
+                <button
+                  onClick={() => {
+                    setSelectedCategoryId(null)
+                    setSearchQuery('')
+                    // Scroll to categories if we're scrolled down
+                    if (window.scrollY > 300) {
+                      scrollToCategories()
+                    }
+                  }}
+                  className={`group relative p-6 rounded-2xl border-2 transition-all duration-300 text-left ${isRTL ? 'text-right' : 'text-left'} ${
+                    !selectedCategoryId
+                      ? 'bg-gradient-to-br from-gray-900 to-gray-800 text-white border-gray-900 shadow-xl transform scale-105'
+                      : 'bg-white text-gray-900 border-gray-200 hover:border-gray-400 hover:shadow-lg hover:scale-105 shadow-sm'
+                  }`}
+                >
+                  <div className="flex items-start justify-between mb-4">
+                    <div className={`w-14 h-14 rounded-xl flex items-center justify-center text-2xl ${
+                      !selectedCategoryId 
+                        ? 'bg-white/20 backdrop-blur-sm' 
+                        : 'bg-gradient-to-br from-gray-100 to-gray-200'
+                    }`}>
+                      📱
+                    </div>
+                    {!selectedCategoryId && (
+                      <div className="absolute top-4 right-4">
+                        <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                        </svg>
+                      </div>
+                    )}
+                  </div>
+                  <h4 className={`text-lg font-bold mb-2 ${!selectedCategoryId ? 'text-white' : 'text-gray-900'}`}>
+                    {t('allCategories') || 'All Categories'}
+                  </h4>
+                  <p className={`text-sm mb-3 ${!selectedCategoryId ? 'text-gray-200' : 'text-gray-600'}`}>
+                    {t('viewAllApps') || 'View all apps across all categories'}
+                  </p>
+                  <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg font-semibold text-sm ${
+                    !selectedCategoryId 
+                      ? 'bg-white/20 text-white' 
+                      : 'bg-gray-100 text-gray-700'
+                  }`}>
+                    <span>{allCategoryEntries.reduce((sum, [, data]) => sum + data.apps.length, 0)}</span>
+                    <span>{t('apps') || 'apps'}</span>
+                  </div>
+                </button>
+
+                {/* Individual Category Cards */}
+                {allCategoryEntries.map(([categoryId, categoryData]) => {
+                  const { category, apps } = categoryData
+                  const isSelected = selectedCategoryId === categoryId
+                  
+                  return (
+                    <button
+                      key={categoryId}
+                      onClick={() => handleCategorySelect(categoryId)}
+                      className={`group relative p-6 rounded-2xl border-2 transition-all duration-300 text-left ${isRTL ? 'text-right' : 'text-left'} ${
+                        isSelected
+                          ? 'bg-gradient-to-br from-gray-900 to-gray-800 text-white border-gray-900 shadow-xl transform scale-105'
+                          : 'bg-white text-gray-900 border-gray-200 hover:border-gray-400 hover:shadow-lg hover:scale-105 shadow-sm'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between mb-4">
+                        <div className={`w-14 h-14 rounded-xl flex items-center justify-center text-2xl ${
+                          isSelected 
+                            ? 'bg-white/20 backdrop-blur-sm' 
+                            : 'bg-gradient-to-br from-gray-100 to-gray-200'
+                        }`}>
+                          {category?.icon || '📦'}
+                        </div>
+                        {isSelected && (
+                          <div className="absolute top-4 right-4">
+                            <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                            </svg>
+                          </div>
+                        )}
+                      </div>
+                      <h4 className={`text-lg font-bold mb-2 line-clamp-1 ${isSelected ? 'text-white' : 'text-gray-900'}`}>
+                        {category?.title || 'Uncategorized'}
+                      </h4>
+                      {category?.description && (
+                        <p className={`text-sm mb-3 line-clamp-2 ${isSelected ? 'text-gray-200' : 'text-gray-600'}`}>
+                          {category.description}
+                        </p>
+                      )}
+                      <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg font-semibold text-sm ${
+                        isSelected 
+                          ? 'bg-white/20 text-white' 
+                          : 'bg-gray-100 text-gray-700'
+                      }`}>
+                        <span>{apps.length}</span>
+                        <span>{apps.length === 1 ? (t('app') || 'app') : (t('apps') || 'apps')}</span>
+                      </div>
+                    </button>
+                  )
+                })}
               </div>
             </div>
+
+              {/* Back to Categories Button - Sticky */}
+              {selectedCategoryId && (
+                <div className="sticky top-4 z-20 mb-6 animate-fadeIn">
+                  <button
+                    onClick={() => {
+                      setSelectedCategoryId(null)
+                      setSearchQuery('')
+                      scrollToCategories()
+                    }}
+                    className={`w-full ${isRTL ? 'text-right' : 'text-left'} flex items-center gap-3 px-6 py-4 bg-gradient-to-r from-gray-900 to-gray-800 text-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02] group`}
+                  >
+                    <svg 
+                      className={`w-5 h-5 transition-transform ${isRTL ? 'rotate-180' : ''} group-hover:-translate-x-1 ${isRTL ? 'group-hover:translate-x-1' : ''}`}
+                      fill="none" 
+                      stroke="currentColor" 
+                      viewBox="0 0 24 24"
+                    >
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                    </svg>
+                    <span className="font-semibold text-base">
+                      {t('backToCategories') || 'Back to Categories'}
+                    </span>
+                    <span className={`ml-auto text-sm opacity-80 ${isRTL ? 'mr-auto ml-0' : ''}`}>
+                      {t('viewAllCategories') || 'View all categories'}
+                    </span>
+                  </button>
+                </div>
+              )}
 
               {/* All Categories View */}
               <div className="space-y-12">
@@ -344,23 +432,24 @@ function UsefulApps() {
                               href={app.websiteLink}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="group bg-white border border-gray-200 rounded-xl p-6 shadow-sm hover:shadow-lg hover:border-gray-300 transition-all duration-300 flex flex-col"
+                              className="group bg-white border-2 border-gray-200 rounded-2xl p-6 shadow-sm hover:shadow-xl hover:border-gray-400 transition-all duration-300 flex flex-col transform hover:-translate-y-1"
                             >
                               <div className={`flex ${isRTL ? 'flex-row-reverse' : ''} gap-4 mb-4`}>
                                 {/* App Icon */}
                                 {app.icon ? (
                                   <div className="flex-shrink-0">
-                                    <div className="w-16 h-16 rounded-xl overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200 border border-gray-200 shadow-sm group-hover:shadow-md transition-shadow">
+                                    <div className="w-20 h-20 rounded-2xl overflow-hidden bg-gradient-to-br from-gray-50 to-gray-100 border-2 border-gray-200 shadow-md group-hover:shadow-lg transition-all group-hover:scale-105">
                                       <img
-                                        src={urlFor(app.icon).width(80).height(80).url()}
+                                        src={urlFor(app.icon).width(100).height(100).url()}
                                         alt={app.title}
-                                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                        className="w-full h-full object-cover"
+                                        loading="lazy"
                                       />
                                     </div>
                                   </div>
                                 ) : (
-                                  <div className="flex-shrink-0 w-16 h-16 rounded-xl bg-gradient-to-br from-gray-100 to-gray-200 border border-gray-200 flex items-center justify-center">
-                                    <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <div className="flex-shrink-0 w-20 h-20 rounded-2xl bg-gradient-to-br from-gray-50 to-gray-100 border-2 border-gray-200 flex items-center justify-center shadow-md">
+                                    <svg className="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
                                     </svg>
                                   </div>
@@ -383,38 +472,40 @@ function UsefulApps() {
                               {/* Tags */}
                               {app.tags && app.tags.length > 0 && (
                                 <div className={`flex flex-wrap gap-2 mb-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
-                                  {app.tags.slice(0, 3).map((tag, tagIndex) => (
+                                  {app.tags.slice(0, 4).map((tag, tagIndex) => (
                                     <span
                                       key={tagIndex}
-                                      className="px-2.5 py-1 text-xs font-medium bg-gray-100 text-gray-700 rounded-md border border-gray-200 hover:bg-gray-200 transition-colors"
+                                      className="px-3 py-1.5 text-xs font-medium bg-gray-100 text-gray-700 rounded-lg border border-gray-200 hover:bg-gray-200 transition-colors cursor-default"
                                     >
                                       {tag}
                                     </span>
                                   ))}
-                                  {app.tags.length > 3 && (
-                                    <span className="px-2.5 py-1 text-xs font-medium bg-gray-50 text-gray-600 rounded-md border border-gray-200">
-                                      +{app.tags.length - 3}
+                                  {app.tags.length > 4 && (
+                                    <span className="px-3 py-1.5 text-xs font-medium bg-gray-50 text-gray-600 rounded-lg border border-gray-200">
+                                      +{app.tags.length - 4}
                                     </span>
                                   )}
                                 </div>
                               )}
                               
                               {/* Visit Link */}
-                              <div className={`mt-auto flex items-center gap-2 text-sm font-semibold text-gray-900 group-hover:text-gray-700 transition-colors ${isRTL ? 'flex-row-reverse' : ''}`}>
-                                <span>{t('visitWebsite')}</span>
-                                <svg 
-                                  className={`w-4 h-4 transition-transform group-hover:translate-x-1 ${isRTL ? 'rotate-180 group-hover:-translate-x-1' : ''}`}
-                                  fill="none" 
-                                  stroke="currentColor" 
-                                  viewBox="0 0 24 24"
-                                >
-                                      <path 
-                                        strokeLinecap="round" 
-                                        strokeLinejoin="round" 
-                                        strokeWidth={2} 
-                                        d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" 
-                                      />
-                                    </svg>
+                              <div className={`mt-auto pt-4 border-t border-gray-100 flex items-center ${isRTL ? 'flex-row-reverse' : ''}`}>
+                                <div className={`flex items-center gap-2 text-sm font-semibold text-gray-900 group-hover:text-gray-700 transition-colors ${isRTL ? 'flex-row-reverse' : ''}`}>
+                                  <span>{t('visitWebsite')}</span>
+                                  <svg 
+                                    className={`w-4 h-4 transition-transform group-hover:translate-x-1 ${isRTL ? 'rotate-180 group-hover:-translate-x-1' : ''}`}
+                                    fill="none" 
+                                    stroke="currentColor" 
+                                    viewBox="0 0 24 24"
+                                  >
+                                    <path 
+                                      strokeLinecap="round" 
+                                      strokeLinejoin="round" 
+                                      strokeWidth={2} 
+                                      d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" 
+                                    />
+                                  </svg>
+                                </div>
                               </div>
                             </a>
                           ))}

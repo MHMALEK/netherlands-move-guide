@@ -20,7 +20,7 @@ import ShareButton from './components/ShareButton'
 import ExportButton from './components/ExportButton'
 import StructuredData from './components/StructuredData'
 import PersonalizationWizard from './components/PersonalizationWizard'
-import { fetchChecklistItems, fetchPhases, fetchGuideCategories } from './services/api'
+import { fetchChecklistItems, fetchPhases, fetchGuideCategories, fetchRequirements } from './services/api'
 import { useLocale } from './contexts/LocaleContext'
 import { useTranslations } from './utils/translations'
 import { LocaleProvider } from './contexts/LocaleContext'
@@ -37,7 +37,7 @@ function HomePage() {
   const [steps, setSteps] = useState([])
   const [loading, setLoading] = useState(true)
   const [phases, setPhases] = useState({ byId: {}, order: [] })
-  const [selectedRequirement] = useState(null)
+  const [selectedRequirement, setSelectedRequirement] = useState(null)
   const [selectedGuideCategory, setSelectedGuideCategory] = useState(null)
   const [selectedCountry, setSelectedCountry] = useState(null)
 
@@ -46,6 +46,7 @@ function HomePage() {
     const params = new URLSearchParams(window.location.search)
     const countryParam = params.get('country')
     const categoryParam = params.get('category')
+    const requirementParam = params.get('requirement')
     
     if (countryParam) {
       setSelectedCountry(countryParam)
@@ -60,7 +61,17 @@ function HomePage() {
         }
       })
     }
-  }, [language, selectedCountry])
+    
+    if (requirementParam) {
+      // Fetch requirement by ID and set it
+      fetchRequirements(language, countryParam).then(reqs => {
+        const req = reqs.find(r => r._id === requirementParam)
+        if (req) {
+          setSelectedRequirement(req)
+        }
+      })
+    }
+  }, [language])
 
   // Load phases and checklist items
   useEffect(() => {
@@ -177,85 +188,86 @@ function HomePage() {
       <Navigation />
       <Sidebar />
       <BackToTop />
-      <div className={`max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 md:py-8 ${isRTL ? 'lg:pr-72' : 'lg:pl-72'}`}>
-        {/* Hero Section */}
-        <Hero />
-
-        {/* Unified Timeline Section Container */}
-        <div className=" overflow-hidden mb-8 sm:mb-12 md:mb-16">
-            {/* Personalization Wizard - Compact view for changing selections */}
-            {selectedCountry || selectedGuideCategory ? (
-              <div className="border-b border-gray-200 px-6 sm:px-8 py-4">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center">
-                      <span className="text-xl">✓</span>
-                    </div>
-                    <div>
-                      <h3 className="text-sm font-semibold text-gray-900">Personalization Active</h3>
-                      <p className="text-xs text-gray-600">
-                        {selectedCountry && `Country: ${selectedCountry}`}
-                        {selectedCountry && selectedGuideCategory && ' • '}
-                        {selectedGuideCategory && `Type: ${selectedGuideCategory.title}`}
-                      </p>
-                    </div>
+      <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 ${isRTL ? 'lg:pr-72' : 'lg:pl-72'}`}>
+        {/* Personalization Status Bar */}
+        {(selectedCountry || selectedGuideCategory) && (
+          <div className="mb-8">
+            <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-4">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center">
+                    <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
                   </div>
-                  <button
-                    onClick={() => navigate(`/${language}/wizard`)}
-                    className="px-4 py-2 text-sm font-medium text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors"
-                  >
-                    Change
-                  </button>
+                  <div>
+                    <h3 className="text-sm font-semibold text-gray-900">Personalized Guide</h3>
+                    <p className="text-xs text-gray-500 mt-0.5">
+                      {selectedCountry && selectedCountry}
+                      {selectedCountry && selectedGuideCategory && ' • '}
+                      {selectedGuideCategory && selectedGuideCategory.title}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            ) : (
-              <div className="border-b border-gray-200 px-6 sm:px-8 py-4 text-center">
                 <button
                   onClick={() => navigate(`/${language}/wizard`)}
-                  className="px-6 py-3 bg-gradient-to-r from-blue-500 to-indigo-600 text-white font-semibold rounded-lg shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200"
+                  className="px-3 py-1.5 text-xs font-medium text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-md transition-colors"
                 >
-                  Personalize Your Guide
+                  Change
                 </button>
               </div>
-            )}
-
-          {/* Search Bar */}
-          {!loading && steps.length > 0 && (
-            <div className="px-6 sm:px-8 py-4 sm:py-6 border-b border-gray-200 bg-gray-50">
-              <SearchBar items={steps} onItemClick={handleSearchItemClick} />
             </div>
-          )}
+          </div>
+        )}
 
-          {/* Timeline Content */}
-          <div id="immigration-timeline" className="scroll-mt-20 sm:scroll-mt-24">
+        {/* Main Content Sections */}
+        <div className="space-y-8 sm:space-y-10 pb-12">
+          {/* Timeline Section */}
+          <section id="immigration-timeline" className="scroll-mt-20 sm:scroll-mt-24">
             {loading ? (
-              <div className="text-center py-12 text-gray-500">
-                <p>{t('loading')}</p>
+              <div className="text-center py-16">
+                <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+                <p className="text-gray-600">{t('loading')}</p>
               </div>
             ) : steps.length === 0 ? (
-              <div className="text-center py-12 text-gray-500">
-                <p>{t('noChecklist')}</p>
+              <div className="text-center py-16">
+                <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                </div>
+                <p className="text-gray-600">{t('noChecklist')}</p>
               </div>
             ) : (
-              <div>
+              <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
                 {/* Section Header */}
-                <div className="text-center px-6 sm:px-8 pt-8 sm:pt-10 pb-6 sm:pb-8">
-                  <div className="inline-flex items-center gap-3 mb-4">
-                    <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
-                      <span className="text-2xl">📅</span>
+                <div className="bg-gray-50 px-6 sm:px-8 py-5 border-b border-gray-200">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center">
+                        <span className="text-xl">📅</span>
+                      </div>
+                      <div>
+                        <h2 className="text-xl sm:text-2xl font-bold text-gray-900">
+                          {t('timeline')}
+                        </h2>
+                        <p className="text-xs text-gray-500 mt-0.5 hidden sm:block">
+                          {t('timelineDescription')}
+                        </p>
+                      </div>
                     </div>
-                    <h2 className="text-3xl sm:text-4xl font-bold text-gray-900">
-                      {t('timeline')}
-                    </h2>
                   </div>
-                  <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
-                    {t('timelineDescription')}
-                  </p>
+                  
+                  {/* Search Bar */}
+                  {!loading && steps.length > 0 && (
+                    <div>
+                      <SearchBar items={steps} onItemClick={handleSearchItemClick} />
+                    </div>
+                  )}
                 </div>
 
-                {/* Timeline */}
-                <div className="px-6 sm:px-8 pb-6 sm:pb-8">
-                  <p className="text-sm text-gray-600 mb-6 text-center">Comprehensive step-by-step guide</p>
+                {/* Timeline Content */}
+                <div className="p-6 sm:p-8">
                   <Timeline 
                     steps={steps} 
                     phases={phases}
@@ -264,25 +276,48 @@ function HomePage() {
                 </div>
               </div>
             )}
-          </div>
-        </div>
+          </section>
 
-        {/* Important Topics Section
-        <div className="mt-12">
-          <ImportantTopics />
-        </div> */}
-
-        {/* Useful Apps Section */}
-        <div id="useful-apps" className="mt-12 sm:mt-16 scroll-mt-20 sm:scroll-mt-24">
-          <div className="flex items-center justify-between mb-4">
-          </div>
-          <UsefulApps />
-        </div>
-
-            {/* Articles Section */}
-            <div id="articles" className="scroll-mt-20 sm:scroll-mt-24">
-              <Articles guideCategoryId={selectedGuideCategory?._id || null} country={selectedCountry || country} />
+          {/* Useful Apps Section */}
+          <section id="useful-apps" className="scroll-mt-20 sm:scroll-mt-24">
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+              <div className="bg-gray-50 px-6 sm:px-8 py-5 border-b border-gray-200">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-600 rounded-lg flex items-center justify-center">
+                    <span className="text-xl">📱</span>
+                  </div>
+                  <div>
+                    <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Useful Apps</h2>
+                    <p className="text-xs text-gray-500 mt-0.5 hidden sm:block">Essential apps for your move to the Netherlands</p>
+                  </div>
+                </div>
+              </div>
+              <div className="p-6 sm:p-8">
+                <UsefulApps />
+              </div>
             </div>
+          </section>
+
+          {/* Articles Section */}
+          <section id="articles" className="scroll-mt-20 sm:scroll-mt-24">
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+              <div className="bg-gray-50 px-6 sm:px-8 py-5 border-b border-gray-200">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-blue-600 rounded-lg flex items-center justify-center">
+                    <span className="text-xl">📚</span>
+                  </div>
+                  <div>
+                    <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Articles & Guides</h2>
+                    <p className="text-xs text-gray-500 mt-0.5 hidden sm:block">Helpful articles and resources for your journey</p>
+                  </div>
+                </div>
+              </div>
+              <div className="p-6 sm:p-8">
+                <Articles guideCategoryId={selectedGuideCategory?._id || null} country={selectedCountry || country} />
+              </div>
+            </div>
+          </section>
+        </div>
       </div>
     </div>
   )

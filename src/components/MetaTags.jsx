@@ -9,9 +9,9 @@ const metaDescriptions = {
 }
 
 const metaTitles = {
-  fa: 'ExpatsFriends - Welcome to the Netherlands',
-  en: 'ExpatsFriends - Welcome to the Netherlands',
-  fr: 'ExpatsFriends - Guide pour vivre aux Pays-Bas',
+  fa: 'moveto.nl - Welcome to the Netherlands',
+  en: 'moveto.nl - Welcome to the Netherlands',
+  fr: 'moveto.nl - Guide pour vivre aux Pays-Bas',
 }
 
 function MetaTags() {
@@ -45,7 +45,7 @@ function MetaTags() {
     // Update Open Graph tags
     updateMetaTag('og:title', title, true)
     updateMetaTag('og:description', description, true)
-    updateMetaTag('og:site_name', 'ExpatsFriends', true)
+    updateMetaTag('og:site_name', 'moveto.nl', true)
     
     // Update Twitter tags
     updateMetaTag('twitter:title', title, true)

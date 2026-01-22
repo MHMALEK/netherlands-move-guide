@@ -618,9 +618,9 @@ export const fetchChecklistItems = async (language = 'fa', country = null, requi
     }
     
     // Add guideCategory filter if provided
-    // If guideCategory is selected, ONLY show items with that category (exclude general ones)
+    // If guideCategory is selected, show items that have this category directly OR through their phase
     if (guideCategoryId) {
-      query += ` && guideCategory._ref == $guideCategoryId`
+      query += ` && (guideCategory._ref == $guideCategoryId || phase->guideCategory._ref == $guideCategoryId)`
       params.guideCategoryId = guideCategoryId
     }
     
@@ -669,8 +669,8 @@ export const fetchChecklistItems = async (language = 'fa', country = null, requi
         fallbackParams.requirementId = requirementId
       }
       
-      // Apply guideCategory filter
-      fallbackQuery += ` && guideCategory._ref == $guideCategoryId`
+      // Apply guideCategory filter (check both item's category and phase's category)
+      fallbackQuery += ` && (guideCategory._ref == $guideCategoryId || phase->guideCategory._ref == $guideCategoryId)`
       fallbackParams.guideCategoryId = guideCategoryId
       
       fallbackQuery += `] | order(order asc) {
