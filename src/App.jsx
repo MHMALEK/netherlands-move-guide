@@ -174,7 +174,7 @@ function HomePage() {
       <div className="min-h-screen bg-gray-50">
         <MetaTags />
         <Navigation />
-        <div className={`max-w-7xl mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 md:py-8 lg:py-10 ${isRTL ? 'lg:pr-72' : 'lg:pl-72'}`}>
+        <div className={`mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 md:py-8 lg:py-10 ${isRTL ? 'lg:pr-72' : 'lg:pl-72'}`}>
           <LoadingSkeleton />
         </div>
       </div>
@@ -188,14 +188,14 @@ function HomePage() {
       <Navigation />
       <Sidebar />
       <BackToTop />
-      <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 ${isRTL ? 'lg:pr-72' : 'lg:pl-72'}`}>
+      <div className={`mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 ${isRTL ? 'lg:pr-72' : 'lg:pl-72'}`}>
         {/* Personalization Status Bar */}
         {(selectedCountry || selectedGuideCategory) && (
           <div className="mb-8">
             <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-4">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center">
+                  <div className="w-9 h-9 bg-gray-900 rounded-lg flex items-center justify-center">
                     <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
@@ -211,7 +211,7 @@ function HomePage() {
                 </div>
                 <button
                   onClick={() => navigate(`/${language}/wizard`)}
-                  className="px-3 py-1.5 text-xs font-medium text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-md transition-colors"
+                  className="px-3 py-1.5 text-xs font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded-md transition-colors"
                 >
                   Change
                 </button>
@@ -226,7 +226,7 @@ function HomePage() {
           <section id="immigration-timeline" className="scroll-mt-20 sm:scroll-mt-24">
             {loading ? (
               <div className="text-center py-16">
-                <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+                <div className="w-8 h-8 border-2 border-gray-400 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
                 <p className="text-gray-600">{t('loading')}</p>
               </div>
             ) : steps.length === 0 ? (
@@ -244,7 +244,7 @@ function HomePage() {
                 <div className="bg-gray-50 px-6 sm:px-8 py-5 border-b border-gray-200">
                   <div className="flex items-center justify-between mb-4">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center">
+                      <div className="w-10 h-10 bg-gray-100 border border-gray-200 rounded-lg flex items-center justify-center">
                         <span className="text-xl">📅</span>
                       </div>
                       <div>
@@ -267,7 +267,7 @@ function HomePage() {
                 </div>
 
                 {/* Timeline Content */}
-                <div className="p-6 sm:p-8">
+                <div className="sm:p-8">
                   <Timeline 
                     steps={steps} 
                     phases={phases}
@@ -283,7 +283,7 @@ function HomePage() {
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
               <div className="bg-gray-50 px-6 sm:px-8 py-5 border-b border-gray-200">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-600 rounded-lg flex items-center justify-center">
+                  <div className="w-10 h-10 bg-gray-100 border border-gray-200 rounded-lg flex items-center justify-center">
                     <span className="text-xl">📱</span>
                   </div>
                   <div>
@@ -303,7 +303,7 @@ function HomePage() {
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
               <div className="bg-gray-50 px-6 sm:px-8 py-5 border-b border-gray-200">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-gradient-to-br from-indigo-500 to-blue-600 rounded-lg flex items-center justify-center">
+                  <div className="w-10 h-10 bg-gray-100 border border-gray-200 rounded-lg flex items-center justify-center">
                     <span className="text-xl">📚</span>
                   </div>
                   <div>

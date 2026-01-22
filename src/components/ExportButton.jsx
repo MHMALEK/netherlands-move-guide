@@ -14,7 +14,7 @@ function ExportButton({ steps, phases }) {
       <!DOCTYPE html>
       <html>
         <head>
-          <title>${t('timeline')} - moveto.nl</title>
+          <title>${t('timeline')} - hometo.nl</title>
           <style>
             @media print {
               body { font-family: Arial, sans-serif; padding: 20px; }
@@ -29,7 +29,7 @@ function ExportButton({ steps, phases }) {
           </style>
         </head>
         <body>
-          <h1>${t('timeline')} - moveto.nl</h1>
+          <h1>${t('timeline')} - hometo.nl</h1>
           <p>${new Date().toLocaleDateString(language === 'fa' ? 'fa-IR' : language === 'fr' ? 'fr-FR' : 'en-US')}</p>
     `
     

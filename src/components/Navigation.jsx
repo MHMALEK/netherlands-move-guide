@@ -1,20 +1,16 @@
 
-import { useLocale } from '../contexts/LocaleContext'
-
 function Navigation() {
-  const { isRTL } = useLocale()
-  
   return (
     <nav className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
-      <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 ${isRTL ? 'lg:pr-72' : 'lg:pl-72'}`}>
+      <div className="mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-14 sm:h-16">
           {/* Brand Name */}
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center shadow-md">
-              <span className="text-white text-lg font-bold">M</span>
+            <div className="w-8 h-8 bg-gray-900 rounded-lg flex items-center justify-center">
+              <span className="text-white text-lg font-bold">H</span>
             </div>
             <span className="text-lg sm:text-xl font-bold text-gray-900">
-              moveto.nl
+              hometo.nl
             </span>
           </div>
 

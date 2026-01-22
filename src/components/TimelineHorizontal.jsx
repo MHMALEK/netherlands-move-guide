@@ -119,7 +119,7 @@ function TimelineHorizontal({ steps, phases, onToggle }) {
                                 {(step.description || step.tip || step.warning || step.moreInfoLink) && (
                                   <button
                                     onClick={() => onToggle(step.id)}
-                                    className={`w-full inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 sm:py-2 text-[10px] sm:text-xs font-medium ${colorScheme.text} ${colorScheme.bg} border ${colorScheme.border} rounded-md sm:rounded-lg ${colorScheme.hover} transition-all shadow-sm hover:shadow-md`}
+                                    className="w-full inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1.5 sm:py-2 text-[10px] sm:text-xs font-medium text-gray-700 bg-gray-50 border border-gray-300 rounded-md sm:rounded-lg hover:bg-gray-100 transition-all shadow-sm hover:shadow-md"
                                   >
                                     <span>{step.expanded ? t('less') : t('moreInfo')}</span>
                                     <svg 
@@ -242,7 +242,7 @@ function TimelineHorizontal({ steps, phases, onToggle }) {
                                           href={step.moreInfoLink.url}
                                           target="_blank"
                                           rel="noopener noreferrer"
-                                          className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white ${colorScheme.marker} rounded-lg hover:opacity-90 transition-all shadow-sm hover:shadow-md ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}
+                                          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 border border-gray-300 rounded-lg hover:bg-gray-200 transition-all shadow-sm hover:shadow-md"
                                         >
                                           <span>{step.moreInfoLink.title || t('moreInfo')}</span>
                                           <svg 

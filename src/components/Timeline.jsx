@@ -19,15 +19,15 @@ function Timeline({ steps, phases, onToggle }) {
 
   const phaseOrder = phases.order || []
 
-  // Enhanced color scheme for phases with gradients
+  // Simple monochromatic color scheme
   const phaseColors = [
-    { bg: 'bg-gradient-to-br from-blue-50 to-blue-100/50', border: 'border-blue-400', marker: 'bg-gradient-to-br from-blue-500 to-blue-600', text: 'text-blue-900', hover: 'hover:from-blue-100 hover:to-blue-200/50' },
-    { bg: 'bg-gradient-to-br from-green-50 to-green-100/50', border: 'border-green-400', marker: 'bg-gradient-to-br from-green-500 to-green-600', text: 'text-green-900', hover: 'hover:from-green-100 hover:to-green-200/50' },
-    { bg: 'bg-gradient-to-br from-purple-50 to-purple-100/50', border: 'border-purple-400', marker: 'bg-gradient-to-br from-purple-500 to-purple-600', text: 'text-purple-900', hover: 'hover:from-purple-100 hover:to-purple-200/50' },
-    { bg: 'bg-gradient-to-br from-orange-50 to-orange-100/50', border: 'border-orange-400', marker: 'bg-gradient-to-br from-orange-500 to-orange-600', text: 'text-orange-900', hover: 'hover:from-orange-100 hover:to-orange-200/50' },
-    { bg: 'bg-gradient-to-br from-pink-50 to-pink-100/50', border: 'border-pink-400', marker: 'bg-gradient-to-br from-pink-500 to-pink-600', text: 'text-pink-900', hover: 'hover:from-pink-100 hover:to-pink-200/50' },
-    { bg: 'bg-gradient-to-br from-indigo-50 to-indigo-100/50', border: 'border-indigo-400', marker: 'bg-gradient-to-br from-indigo-500 to-indigo-600', text: 'text-indigo-900', hover: 'hover:from-indigo-100 hover:to-indigo-200/50' },
-    { bg: 'bg-gradient-to-br from-teal-50 to-teal-100/50', border: 'border-teal-400', marker: 'bg-gradient-to-br from-teal-500 to-teal-600', text: 'text-teal-900', hover: 'hover:from-teal-100 hover:to-teal-200/50' },
+    { bg: 'bg-gray-50', border: 'border-gray-300', marker: 'bg-gray-600', text: 'text-gray-900', hover: 'hover:bg-gray-100' },
+    { bg: 'bg-gray-50', border: 'border-gray-300', marker: 'bg-gray-600', text: 'text-gray-900', hover: 'hover:bg-gray-100' },
+    { bg: 'bg-gray-50', border: 'border-gray-300', marker: 'bg-gray-600', text: 'text-gray-900', hover: 'hover:bg-gray-100' },
+    { bg: 'bg-gray-50', border: 'border-gray-300', marker: 'bg-gray-600', text: 'text-gray-900', hover: 'hover:bg-gray-100' },
+    { bg: 'bg-gray-50', border: 'border-gray-300', marker: 'bg-gray-600', text: 'text-gray-900', hover: 'hover:bg-gray-100' },
+    { bg: 'bg-gray-50', border: 'border-gray-300', marker: 'bg-gray-600', text: 'text-gray-900', hover: 'hover:bg-gray-100' },
+    { bg: 'bg-gray-50', border: 'border-gray-300', marker: 'bg-gray-600', text: 'text-gray-900', hover: 'hover:bg-gray-100' },
   ]
 
   return (
@@ -35,8 +35,8 @@ function Timeline({ steps, phases, onToggle }) {
       {/* Timeline Container - Centered line */}
       <div className="relative max-w-6xl mx-auto px-3 sm:px-4 md:px-6">
         <div className="space-y-8 sm:space-y-10 md:space-y-12 relative">
-          {/* Vertical Timeline Line - Enhanced with shadow */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-0.5 sm:w-1 bg-gradient-to-b from-gray-300 via-gray-400 to-gray-300 shadow-sm" style={{ height: 'calc(100% - 8rem)' }}></div>
+          {/* Vertical Timeline Line - stops before completion section, starts after first phase marker */}
+          <div className="absolute top-16 sm:top-20 md:top-24 left-1/2 -translate-x-1/2 w-0.5 sm:w-1 bg-gray-300" style={{ height: 'calc(100% - 20rem)' }}></div>
           {phaseOrder.map((phaseId, phaseIndex) => {
           const phaseSteps = stepsByPhase[phaseId] || []
           if (phaseSteps.length === 0) return null
@@ -51,19 +51,16 @@ function Timeline({ steps, phases, onToggle }) {
 
           return (
               <div key={phaseId} className="relative">
-                {/* Phase Marker - Enhanced with ring and better shadow */}
-                <div className={`absolute left-1/2 -translate-x-1/2 top-0 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full ${colorScheme.marker} border-2 sm:border-3 md:border-4 border-white flex items-center justify-center z-10 shadow-xl ring-2 sm:ring-4 ring-white/50`}>
-                  {phaseInfo.emoji ? (
-                    <span className="text-lg sm:text-xl md:text-2xl drop-shadow-sm">{phaseInfo.emoji}</span>
-                  ) : (
-                    <div className="w-2.5 h-2.5 sm:w-3 sm:h-3 md:w-3.5 md:h-3.5 rounded-full bg-white shadow-inner"></div>
-                  )}
-                </div>
-
-                {/* Phase Header Section - Enhanced with better styling */}
-                <div className="text-center mb-5 sm:mb-6 md:mb-8 pt-10 sm:pt-12 md:pt-16">
-                  <div className={`inline-block p-4 sm:p-5 md:p-7 rounded-xl sm:rounded-2xl ${colorScheme.bg} border-2 ${colorScheme.border} shadow-md hover:shadow-lg transition-all duration-300 max-w-2xl mx-2 sm:mx-4 backdrop-blur-sm`}>
-                    <h3 className={`text-lg sm:text-xl md:text-2xl font-bold ${colorScheme.text} mb-1.5 sm:mb-2 md:mb-3 tracking-tight`}>
+                {/* Phase Header Section */}
+                <div className="text-center mb-8 sm:mb-10 md:mb-12 pt-6 sm:pt-8 md:pt-10">
+                  <div className="w-full p-4 sm:p-5 md:p-7 bg-white relative">
+                    {/* Phase Icon on top center of box */}
+                    {phaseInfo.emoji && (
+                      <div className="absolute left-1/2 -translate-x-1/2 -top-5 sm:-top-6 md:-top-7 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-white border-2 border-gray-200 flex items-center justify-center z-10 shadow-sm">
+                        <span className="text-lg sm:text-xl md:text-2xl">{phaseInfo.emoji}</span>
+                      </div>
+                    )}
+                    <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 mb-1.5 sm:mb-2 md:mb-3 tracking-tight">
                               {phaseInfo.title}
                             </h3>
                     <p className="text-[10px] sm:text-xs md:text-sm font-semibold text-gray-700 uppercase tracking-wider">
@@ -81,21 +78,21 @@ function Timeline({ steps, phases, onToggle }) {
 
                   return (
                       <div key={step.id} id={`step-${step.id}`} className="relative group">
-                        {/* Step Marker - Hidden on mobile, visible on tablet+ */}
-                        <div className={`hidden sm:block absolute left-1/2 -translate-x-1/2 top-2.5 md:top-3 w-4 h-4 md:w-5 md:h-5 rounded-full ${colorScheme.marker} border-[3px] border-white z-10 shadow-lg ring-2 ring-white/80 transition-all group-hover:scale-125 ${isLastStep ? 'ring-4 ring-gray-200' : ''}`}></div>
+                        {/* Step Marker - Centered on timeline line, vertically aligned with box center */}
+                        <div className={`hidden sm:block absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-4 h-4 md:w-5 md:h-5 rounded-full ${colorScheme.marker} border-[3px] border-white z-10 shadow-lg ring-2 ring-white/80 transition-all group-hover:scale-125 ${isLastStep ? 'ring-4 ring-gray-200' : ''}`}></div>
                         
                         {/* Step Content Card - Enhanced styling */}
                         <div className={`flex ${alignLeft ? 'justify-start' : 'justify-end'}`}>
-                          <div className={`w-full sm:w-[calc(50%-2rem)] md:w-[calc(50%-2.5rem)] ${alignLeft ? 'sm:pr-8 md:pr-10' : 'sm:pl-8 md:pl-10'} px-3 sm:px-4 md:px-0`}>
-                            <div className="bg-white border-2 border-gray-200 rounded-xl p-4 sm:p-5 md:p-6 shadow-md hover:shadow-xl hover:border-gray-400 transition-all duration-300 hover:-translate-y-0.5 backdrop-blur-sm">
+                          <div className={`w-full sm:w-[calc(50%-1rem)] md:w-[calc(50%-1.25rem)] ${alignLeft ? 'sm:pr-2 md:pr-2.5' : 'sm:pl-2 md:pl-2.5'} px-3 sm:px-4 md:px-0`}>
+                            <div className="p-4 sm:p-5 md:p-6 border border-gray-200 rounded-lg shadow-sm">
                               {/* Title */}
                               <h4 className={`text-sm sm:text-base md:text-lg font-bold text-gray-900 mb-2.5 sm:mb-3 md:mb-4 leading-tight ${isRTL ? 'text-right' : 'text-left'}`}>
                                 {step.title}
                               </h4>
                               
-                              {/* Deadline - Enhanced styling */}
+                              {/* Deadline */}
                               {step.deadline && (
-                                <div className="mb-2.5 sm:mb-3 md:mb-4 inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 md:px-4 py-1 sm:py-1.5 md:py-2 bg-gradient-to-r from-amber-50 to-amber-100/50 border border-amber-300 rounded-full text-[10px] sm:text-xs font-semibold text-amber-800 shadow-sm">
+                                <div className="mb-2.5 sm:mb-3 md:mb-4 inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 md:px-4 py-1 sm:py-1.5 md:py-2 bg-amber-50 border border-amber-300 rounded-full text-[10px] sm:text-xs font-semibold text-amber-800">
                                   <svg className="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-3.5 md:h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                                   </svg>
@@ -126,7 +123,7 @@ function Timeline({ steps, phases, onToggle }) {
                               {(step.description || step.tip || step.warning || step.moreInfoLink) && (
                                 <button
                                   onClick={() => onToggle(step.id)}
-                                  className={`inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 text-xs sm:text-sm font-semibold ${colorScheme.text} ${colorScheme.bg} border-2 ${colorScheme.border} rounded-lg sm:rounded-xl hover:shadow-md hover:scale-105 transition-all duration-200 ${isRTL ? 'flex-row-reverse' : ''}`}
+                                  className="inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 text-xs sm:text-sm font-semibold text-gray-700 bg-gray-50 border border-gray-300 rounded-lg sm:rounded-xl hover:bg-gray-100 hover:shadow-sm transition-all duration-200"
                                 >
                                   <span>{step.expanded ? t('less') : t('moreInfo')}</span>
                                   <svg 
@@ -168,7 +165,7 @@ function Timeline({ steps, phases, onToggle }) {
                                   href={value?.href}
                                   target={value?.blank ? '_blank' : '_self'}
                                   rel={value?.blank ? 'noopener noreferrer' : undefined}
-                                                className="text-blue-600 hover:text-blue-800 underline"
+                                                className="text-gray-700 hover:text-gray-900 underline"
                                 >
                                   {children}
                                 </a>
@@ -227,16 +224,16 @@ function Timeline({ steps, phases, onToggle }) {
 
                                   {/* Tip */}
                                 {step.tip && (
-                                    <div className={`p-3 sm:p-4 bg-blue-50 border-l-4 border-blue-400 rounded-lg ${isRTL ? 'text-right border-l-0 border-r-4' : 'text-left'}`}>
+                                    <div className={`p-3 sm:p-4 bg-gray-50 border-l-4 border-gray-400 rounded-lg ${isRTL ? 'text-right border-l-0 border-r-4' : 'text-left'}`}>
                                       <div className="flex items-start gap-2 sm:gap-3">
-                                        <div className="flex-shrink-0 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-blue-100 flex items-center justify-center">
-                                          <svg className="w-3 h-3 sm:w-4 sm:h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <div className="flex-shrink-0 w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-gray-200 flex items-center justify-center">
+                                          <svg className="w-3 h-3 sm:w-4 sm:h-4 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                                           </svg>
                                         </div>
                                         <div className="flex-1">
-                                          <strong className="block text-xs sm:text-sm font-semibold text-blue-900 mb-1">{t('tipForImmigrants')}</strong>
-                                          <p className="text-xs sm:text-sm text-blue-800 leading-relaxed">{step.tip}</p>
+                                          <strong className="block text-xs sm:text-sm font-semibold text-gray-900 mb-1">{t('tipForImmigrants')}</strong>
+                                          <p className="text-xs sm:text-sm text-gray-700 leading-relaxed">{step.tip}</p>
                                     </div>
                                     </div>
                                   </div>
@@ -249,7 +246,7 @@ function Timeline({ steps, phases, onToggle }) {
                                       href={step.moreInfoLink.url}
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                        className={`inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-white ${colorScheme.marker} rounded-md sm:rounded-lg hover:opacity-90 transition-all shadow-sm hover:shadow-md ${isRTL ? 'flex-row-reverse' : 'flex-row'}`}
+                                        className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-gray-700 bg-gray-100 border border-gray-300 rounded-md sm:rounded-lg hover:bg-gray-200 transition-all shadow-sm hover:shadow-md"
                                     >
                                       <span>{step.moreInfoLink.title || t('moreInfo')}</span>
                                       <svg 
@@ -284,11 +281,11 @@ function Timeline({ steps, phases, onToggle }) {
         {/* Timeline Completion Indicator - Enhanced */}
         {phaseOrder.length > 0 && (
           <div className="relative pt-8 sm:pt-10 md:pt-12 pb-8 sm:pb-10">
-            {/* Horizontal Dashed Line - Enhanced */}
-            <div className="absolute left-0 right-0 top-0 border-t-2 border-dashed border-gray-400 shadow-sm"></div>
+            {/* Horizontal Dashed Line */}
+            <div className="absolute left-0 right-0 top-0 border-t-2 border-dashed border-gray-300"></div>
             
-            {/* Completion Marker - Enhanced with ring */}
-            <div className="absolute left-1/2 -translate-x-1/2 -top-4 sm:-top-5 md:-top-6 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-gradient-to-br from-green-500 via-green-600 to-emerald-600 border-3 sm:border-4 border-white flex items-center justify-center z-10 shadow-xl ring-2 sm:ring-4 ring-green-100">
+            {/* Completion Marker */}
+            <div className="absolute left-1/2 -translate-x-1/2 -top-4 sm:-top-5 md:-top-6 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-green-600 border-3 sm:border-4 border-white flex items-center justify-center z-10 shadow-md">
               <svg className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-white drop-shadow-sm" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3.5} d="M5 13l4 4L19 7" />
               </svg>

@@ -33,7 +33,6 @@ function Sidebar() {
   }
 
   const navItems = [
-    { id: 'top', label: 'Home', icon: '🏠' },
     { id: 'immigration-timeline', label: t('timeline'), icon: '📅' },
     { id: 'articles', label: t('articles'), icon: '📰' },
     { id: 'useful-apps', label: t('usefulApps'), icon: '📱' },
