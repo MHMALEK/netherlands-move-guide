@@ -1,6 +1,7 @@
 import { createContext, useContext, useMemo, useState } from 'react'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
+import { CalendarDays, Newspaper, Smartphone, iconClass } from './icons'
 
 const MobileSidebarContext = createContext(null)
 
@@ -65,9 +66,9 @@ function Sidebar() {
   }
 
   const navItems = [
-    { id: 'immigration-timeline', label: t('timeline'), icon: '📅' },
-    { id: 'articles', label: t('articles'), icon: '📰' },
-    { id: 'useful-apps', label: t('usefulApps'), icon: '📱' },
+    { id: 'immigration-timeline', label: t('timeline'), Icon: CalendarDays },
+    { id: 'articles', label: t('articles'), Icon: Newspaper },
+    { id: 'useful-apps', label: t('usefulApps'), Icon: Smartphone },
   ]
 
   return (
@@ -98,7 +99,9 @@ function Sidebar() {
           </div>
 
           <nav className="space-y-2">
-            {navItems.map((item) => (
+            {navItems.map((item) => {
+              const NavIcon = item.Icon
+              return (
               <button
                 key={item.id}
                 type="button"
@@ -119,10 +122,11 @@ function Sidebar() {
                 `}
                 disabled={item.isPlaceholder}
               >
-                <span className="text-xl">{item.icon}</span>
+                <NavIcon className={iconClass.sidebar} strokeWidth={2} aria-hidden />
                 <span>{item.label}</span>
               </button>
-            ))}
+              )
+            })}
           </nav>
         </div>
       </aside>

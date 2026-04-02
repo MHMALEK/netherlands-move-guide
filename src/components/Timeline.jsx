@@ -2,6 +2,7 @@ import { PortableText } from '@portabletext/react'
 import { urlFor } from '../services/api'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
+import { PartyPopper, PhaseOrEmojiIcon, iconClass } from './icons'
 
 function Timeline({ steps, phases, onToggle }) {
   const { language, isRTL } = useLocale()
@@ -33,7 +34,7 @@ function Timeline({ steps, phases, onToggle }) {
   return (
     <div>
       {/* Timeline Container - Centered line */}
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-4 md:px-6">
+      <div className="relative max-w-6xl mx-auto px-2 sm:px-4 md:px-6">
         <div className="space-y-8 sm:space-y-10 md:space-y-12 relative">
           {/* Center spine only sm+ (markers hidden on mobile; avoids misaligned line vs full-width cards) */}
           <div
@@ -56,22 +57,25 @@ function Timeline({ steps, phases, onToggle }) {
           return (
               <div key={phaseId} className="relative">
                 {/* Phase Header Section */}
-                <div className="text-center mb-8 sm:mb-10 md:mb-12 pt-6 sm:pt-8 md:pt-10">
-                  <div className="w-full p-4 sm:p-5 md:p-7 bg-white relative">
-                    {/* Phase Icon on top center of box */}
+                <div className="text-center mb-8 sm:mb-10 md:mb-12 pt-6 sm:pt-8 md:pt-10 px-0 sm:px-0">
+                  <div
+                    className={`w-full bg-white relative ${
+                      phaseInfo.emoji ? 'pt-8 sm:pt-9 md:pt-10 px-2 sm:px-5 md:px-7 pb-4 sm:pb-5 md:pb-7' : 'px-2 py-4 sm:p-5 md:p-7'
+                    }`}
+                  >
                     {phaseInfo.emoji && (
-                      <div className="absolute left-1/2 -translate-x-1/2 -top-5 sm:-top-6 md:-top-7 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-white border-2 border-gray-200 flex items-center justify-center z-10 shadow-sm">
-                        <span className="text-lg sm:text-xl md:text-2xl">{phaseInfo.emoji}</span>
+                      <div className="absolute left-1/2 -translate-x-1/2 -top-5 sm:-top-6 md:-top-7 w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-white border-2 border-gray-200 flex items-center justify-center z-10 shadow-sm p-1 sm:p-1.5">
+                        <PhaseOrEmojiIcon value={phaseInfo.emoji} className={iconClass.timelinePhase} strokeWidth={2} />
                       </div>
                     )}
-                    <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 mb-1.5 sm:mb-2 md:mb-3 tracking-tight">
-                              {phaseInfo.title}
-                            </h3>
+                    <h3 className="text-base sm:text-xl md:text-2xl font-bold text-gray-900 mb-1.5 sm:mb-2 md:mb-3 tracking-tight leading-snug px-0.5">
+                      {phaseInfo.title}
+                    </h3>
                     <p className="text-[10px] sm:text-xs md:text-sm font-semibold text-gray-700 uppercase tracking-wider">
-                              {phaseSteps.length} {t('tasksToDo')}
-                            </p>
-                          </div>
-                        </div>
+                      {phaseSteps.length} {t('tasksToDo')}
+                    </p>
+                  </div>
+                </div>
                         
                 {/* Steps in this phase - Alternating sides on desktop, centered on mobile */}
                 <div className="space-y-4 sm:space-y-5 md:space-y-6">
@@ -87,8 +91,8 @@ function Timeline({ steps, phases, onToggle }) {
                         
                         {/* Step Content Card - Enhanced styling */}
                         <div className={`flex ${alignLeft ? 'justify-start' : 'justify-end'}`}>
-                          <div className={`w-full sm:w-[calc(50%-1rem)] md:w-[calc(50%-1.25rem)] ${alignLeft ? 'sm:pr-2 md:pr-2.5' : 'sm:pl-2 md:pl-2.5'} px-3 sm:px-4 md:px-0`}>
-                            <div className="p-4 sm:p-5 md:p-6 border border-gray-200 rounded-lg shadow-sm">
+                          <div className={`w-full sm:w-[calc(50%-1rem)] md:w-[calc(50%-1.25rem)] ${alignLeft ? 'sm:pr-2 md:pr-2.5' : 'sm:pl-2 md:pl-2.5'} px-0 sm:px-4 md:px-0`}>
+                            <div className="px-3.5 py-4 sm:p-5 md:p-6 border border-gray-200 rounded-lg shadow-sm">
                               {/* Title */}
                               <h4 className={`text-sm sm:text-base md:text-lg font-bold text-gray-900 mb-2.5 sm:mb-3 md:mb-4 leading-tight ${isRTL ? 'text-right' : 'text-left'}`}>
                                 {step.title}
@@ -298,7 +302,7 @@ function Timeline({ steps, phases, onToggle }) {
             {/* Completion Message - Enhanced styling */}
             <div className="text-center pt-8 sm:pt-10 md:pt-12">
               <h3 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 mb-3 sm:mb-4 flex items-center justify-center gap-2 sm:gap-3 md:gap-4">
-                <span className="text-2xl sm:text-3xl md:text-4xl animate-bounce">🎉</span>
+                <PartyPopper className="size-8 sm:size-10 md:size-12 text-amber-500 shrink-0 animate-bounce" strokeWidth={2} aria-hidden />
                 <span>Timeline Complete!</span>
               </h3>
               <p className="text-sm sm:text-base md:text-lg text-gray-700 font-medium">

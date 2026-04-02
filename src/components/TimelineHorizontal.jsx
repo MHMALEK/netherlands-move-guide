@@ -2,6 +2,7 @@ import { PortableText } from '@portabletext/react'
 import { urlFor } from '../services/api'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
+import { PhaseOrEmojiIcon } from './icons'
 
 function TimelineHorizontal({ steps, phases, onToggle }) {
   const { language, isRTL } = useLocale()
@@ -67,7 +68,11 @@ function TimelineHorizontal({ steps, phases, onToggle }) {
                       {/* Phase Marker on Timeline - Positioned at bottom of header, overlapping timeline */}
                       <div className={`absolute -bottom-3 sm:-bottom-4 left-1/2 -translate-x-1/2 w-6 h-6 sm:w-8 sm:h-8 rounded-full ${colorScheme.marker} border-2 sm:border-4 border-white flex items-center justify-center z-10 shadow-lg`}>
                         {phaseInfo.emoji ? (
-                          <span className="text-sm sm:text-lg">{phaseInfo.emoji}</span>
+                          <PhaseOrEmojiIcon
+                            value={phaseInfo.emoji}
+                            className="size-3.5 sm:size-[1.15rem] text-white"
+                            strokeWidth={2.5}
+                          />
                         ) : (
                           <div className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-white"></div>
                         )}

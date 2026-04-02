@@ -14,7 +14,8 @@ import LoadingSkeleton from './components/LoadingSkeleton'
 import ErrorBoundary from './components/ErrorBoundary'
 import SearchBar from './components/SearchBar'
 import StructuredData from './components/StructuredData'
-import { fetchChecklistItems, fetchPhases, fetchHeroContentCounts } from './services/api'
+import { BookOpen, CalendarDays, Smartphone, iconClass } from './components/icons'
+import { fetchChecklistItems, fetchPhases } from './services/api'
 import { useLocale } from './contexts/LocaleContext'
 import { useTranslations } from './utils/translations'
 import { LocaleProvider } from './contexts/LocaleContext'
@@ -167,14 +168,14 @@ function HomePage() {
             ) : (
               <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
                 {/* Section Header */}
-                <div className="bg-gray-50 px-6 sm:px-8 py-5 border-b border-gray-200">
+                <div className="bg-gray-50 px-3 sm:px-6 md:px-8 py-4 sm:py-5 border-b border-gray-200">
                   <div className="flex items-center justify-between mb-4">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-gray-100 border border-gray-200 rounded-lg flex items-center justify-center">
-                        <span className="text-xl">📅</span>
+                    <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
+                      <div className="shrink-0 w-10 h-10 sm:w-11 sm:h-11 bg-gray-100 border border-gray-200 rounded-lg flex items-center justify-center p-1.5 sm:p-2">
+                        <CalendarDays className={iconClass.sectionBox} strokeWidth={2} aria-hidden />
                       </div>
-                      <div>
-                        <h2 className="text-xl sm:text-2xl font-bold text-gray-900">
+                      <div className="min-w-0 pt-0.5 sm:pt-0">
+                        <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 leading-tight">
                           {t('timeline')}
                         </h2>
                         <p className="text-xs text-gray-500 mt-0.5 hidden sm:block">
@@ -192,8 +193,8 @@ function HomePage() {
                   )}
                 </div>
 
-                {/* Timeline Content */}
-                <div className="p-4 sm:p-8">
+                {/* Timeline Content — minimal horizontal padding on mobile so step cards use full card width */}
+                <div className="px-0 pt-2 pb-3 sm:p-8">
                   <Timeline 
                     steps={steps} 
                     phases={phases}
@@ -207,18 +208,18 @@ function HomePage() {
           {/* Useful Apps Section */}
           <section id="useful-apps" className="scroll-mt-20 sm:scroll-mt-24">
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-              <div className="bg-gray-50 px-6 sm:px-8 py-5 border-b border-gray-200">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-gray-100 border border-gray-200 rounded-lg flex items-center justify-center">
-                    <span className="text-xl">📱</span>
+              <div className="bg-gray-50 px-3 sm:px-6 md:px-8 py-4 sm:py-5 border-b border-gray-200">
+                <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0">
+                  <div className="shrink-0 w-10 h-10 sm:w-11 sm:h-11 bg-gray-100 border border-gray-200 rounded-lg flex items-center justify-center p-1.5 sm:p-2">
+                    <Smartphone className={iconClass.sectionBox} strokeWidth={2} aria-hidden />
                   </div>
-                  <div>
-                    <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Useful Apps</h2>
+                  <div className="min-w-0 pt-0.5 sm:pt-0">
+                    <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 leading-tight">Useful Apps</h2>
                     <p className="text-xs text-gray-500 mt-0.5 hidden sm:block">Essential apps for your move to the Netherlands</p>
                   </div>
                 </div>
               </div>
-              <div className="p-6 sm:p-8">
+              <div className="p-4 sm:p-6 md:p-8">
                 <UsefulApps />
               </div>
             </div>
@@ -227,18 +228,18 @@ function HomePage() {
           {/* Articles Section */}
           <section id="articles" className="scroll-mt-20 sm:scroll-mt-24">
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-              <div className="bg-gray-50 px-6 sm:px-8 py-5 border-b border-gray-200">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 bg-gray-100 border border-gray-200 rounded-lg flex items-center justify-center">
-                    <span className="text-xl">📚</span>
+              <div className="bg-gray-50 px-3 sm:px-6 md:px-8 py-4 sm:py-5 border-b border-gray-200">
+                <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0">
+                  <div className="shrink-0 w-10 h-10 sm:w-11 sm:h-11 bg-gray-100 border border-gray-200 rounded-lg flex items-center justify-center p-1.5 sm:p-2">
+                    <BookOpen className={iconClass.sectionBox} strokeWidth={2} aria-hidden />
                   </div>
-                  <div>
-                    <h2 className="text-xl sm:text-2xl font-bold text-gray-900">Articles & Guides</h2>
+                  <div className="min-w-0 pt-0.5 sm:pt-0">
+                    <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 leading-tight">Articles & Guides</h2>
                     <p className="text-xs text-gray-500 mt-0.5 hidden sm:block">Helpful articles and resources for your journey</p>
                   </div>
                 </div>
               </div>
-              <div className="p-6 sm:p-8">
+              <div className="p-4 sm:p-6 md:p-8">
                 <Articles guideCategoryId={null} country={country} />
               </div>
             </div>

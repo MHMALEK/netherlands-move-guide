@@ -1,15 +1,24 @@
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
+import {
+  BookOpen,
+  CalendarDays,
+  Clock,
+  ListChecks,
+  Newspaper,
+  Smartphone,
+  iconClass,
+} from './icons'
 
 function Hero() {
   const { language, isRTL } = useLocale()
   const t = useTranslations(language)
 
   const features = [
-    { icon: '📋', text: t('heroFeature1'), color: 'bg-gray-600' },
-    { icon: '📱', text: t('heroFeature2'), color: 'bg-gray-600' },
-    { icon: '📚', text: t('heroFeature3'), color: 'bg-gray-600' },
-    { icon: '⏰', text: t('heroFeature4'), color: 'bg-gray-600' },
+    { Icon: ListChecks, text: t('heroFeature1'), color: 'bg-gray-600' },
+    { Icon: Smartphone, text: t('heroFeature2'), color: 'bg-gray-600' },
+    { Icon: BookOpen, text: t('heroFeature3'), color: 'bg-gray-600' },
+    { Icon: Clock, text: t('heroFeature4'), color: 'bg-gray-600' },
   ]
 
   const scrollToTimeline = () => {
@@ -40,42 +49,42 @@ function Hero() {
             </div>
 
             {/* Main Heading */}
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-gray-900 leading-tight">
+            <h1 className="text-[1.65rem] leading-snug sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 sm:leading-tight">
               {t('heroTitle')}
             </h1>
 
             {/* Description */}
-            <p className="text-lg sm:text-xl text-gray-600 leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-lg md:text-xl text-gray-600 leading-relaxed max-w-2xl">
               {t('heroDescription')}
             </p>
 
             {/* Key Stats */}
-            <div className="flex flex-wrap gap-6 pt-4">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-gray-100 border border-gray-200 rounded-xl flex items-center justify-center">
-                  <span className="text-2xl">📅</span>
+            <div className="flex flex-wrap gap-4 sm:gap-6 pt-2 sm:pt-4">
+              <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <div className="shrink-0 w-11 h-11 sm:w-12 sm:h-12 bg-gray-100 border border-gray-200 rounded-xl flex items-center justify-center p-1.5 sm:p-2">
+                  <CalendarDays className={iconClass.heroStat} strokeWidth={2} aria-hidden />
                 </div>
-                <div>
-                  <div className="text-2xl font-bold text-gray-900">100+</div>
-                  <div className="text-xs text-gray-600">Timeline Steps</div>
-                </div>
-              </div>
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-gray-100 border border-gray-200 rounded-xl flex items-center justify-center">
-                  <span className="text-2xl">📱</span>
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-gray-900">50+</div>
-                  <div className="text-xs text-gray-600">Useful Apps</div>
+                <div className="min-w-0">
+                  <div className="text-xl sm:text-2xl font-bold text-gray-900 tabular-nums">100+</div>
+                  <div className="text-[11px] sm:text-xs text-gray-600 leading-tight">Timeline Steps</div>
                 </div>
               </div>
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-gray-100 border border-gray-200 rounded-xl flex items-center justify-center">
-                  <span className="text-2xl">📰</span>
+              <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <div className="shrink-0 w-11 h-11 sm:w-12 sm:h-12 bg-gray-100 border border-gray-200 rounded-xl flex items-center justify-center p-1.5 sm:p-2">
+                  <Smartphone className={iconClass.heroStat} strokeWidth={2} aria-hidden />
                 </div>
-                <div>
-                  <div className="text-2xl font-bold text-gray-900">100+</div>
-                  <div className="text-xs text-gray-600">Articles</div>
+                <div className="min-w-0">
+                  <div className="text-xl sm:text-2xl font-bold text-gray-900 tabular-nums">50+</div>
+                  <div className="text-[11px] sm:text-xs text-gray-600 leading-tight">Useful Apps</div>
+                </div>
+              </div>
+              <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <div className="shrink-0 w-11 h-11 sm:w-12 sm:h-12 bg-gray-100 border border-gray-200 rounded-xl flex items-center justify-center p-1.5 sm:p-2">
+                  <Newspaper className={iconClass.heroStat} strokeWidth={2} aria-hidden />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-xl sm:text-2xl font-bold text-gray-900 tabular-nums">100+</div>
+                  <div className="text-[11px] sm:text-xs text-gray-600 leading-tight">Articles</div>
                 </div>
               </div>
             </div>
@@ -115,21 +124,24 @@ function Hero() {
 
           {/* Right Column - Features Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-5">
-            {features.map((feature, index) => (
+            {features.map((feature, index) => {
+              const { Icon } = feature
+              return (
               <div
                 key={index}
                 className={`group relative p-6 bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 ${isRTL ? 'text-right' : 'text-left'}`}
               >
                 <div className="relative flex flex-col gap-3">
                   <div className={`w-14 h-14 ${feature.color} rounded-xl flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-300`}>
-                    <span className="text-2xl">{feature.icon}</span>
+                    <Icon className={iconClass.heroFeature} strokeWidth={2} aria-hidden />
                   </div>
                   <p className="text-sm sm:text-base font-medium text-gray-700 leading-relaxed">
                     {feature.text}
                   </p>
                 </div>
               </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </div>

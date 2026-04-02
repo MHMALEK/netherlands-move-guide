@@ -3,6 +3,7 @@ import { PortableText } from '@portabletext/react'
 import { fetchArticles, fetchArticleCategories, urlFor } from '../services/api'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
+import { PhaseOrEmojiIcon } from './icons'
 
 function Articles({ guideCategoryId = null, country: selectedCountry = null }) {
   const { language, country: localeCountry, isRTL } = useLocale()
@@ -122,7 +123,9 @@ function Articles({ guideCategoryId = null, country: selectedCountry = null }) {
                       : 'bg-white text-gray-700 border-2 border-gray-200 hover:border-gray-300 hover:bg-gray-50 shadow-sm hover:shadow-md'
                   }`}
                 >
-                  {category.icon && <span className="text-lg">{category.icon}</span>}
+                  {category.icon && (
+                    <PhaseOrEmojiIcon value={category.icon} className="size-5 text-current" strokeWidth={2} />
+                  )}
                   <span>{category.title || 'Uncategorized'}</span>
                 </button>
               ))}
@@ -171,7 +174,9 @@ function Articles({ guideCategoryId = null, country: selectedCountry = null }) {
                           key={category._id}
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold bg-white/95 backdrop-blur-sm text-gray-800 rounded-full shadow-sm border border-gray-200/50"
                         >
-                          {category.icon && <span className="text-sm">{category.icon}</span>}
+                          {category.icon && (
+                            <PhaseOrEmojiIcon value={category.icon} className="size-4 text-gray-800" strokeWidth={2} />
+                          )}
                           <span>{category.title || 'Uncategorized'}</span>
                         </span>
                       ))}
@@ -294,7 +299,9 @@ function Articles({ guideCategoryId = null, country: selectedCountry = null }) {
                           key={category._id}
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold bg-gray-100 text-gray-800 rounded-full border border-gray-200"
                         >
-                          {category.icon && <span className="text-base">{category.icon}</span>}
+                          {category.icon && (
+                            <PhaseOrEmojiIcon value={category.icon} className="size-5 text-gray-800" strokeWidth={2} />
+                          )}
                           <span>{category.title || 'Uncategorized'}</span>
                         </span>
                       ))}

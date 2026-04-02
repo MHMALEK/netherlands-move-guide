@@ -3,6 +3,7 @@ import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
 import { fetchUsefulApps } from '../services/api'
 import { urlFor } from '../services/api'
+import { PhaseOrEmojiIcon, Smartphone } from './icons'
 
 function UsefulApps() {
   const { language, country, isRTL } = useLocale()
@@ -275,12 +276,16 @@ function UsefulApps() {
                   }`}
                 >
                   <div className="flex items-start justify-between mb-4">
-                    <div className={`w-14 h-14 rounded-xl flex items-center justify-center text-2xl ${
+                    <div className={`w-14 h-14 rounded-xl flex items-center justify-center ${
                       !selectedCategoryId 
                         ? 'bg-white/20 backdrop-blur-sm' 
                         : 'bg-gradient-to-br from-gray-100 to-gray-200'
                     }`}>
-                      📱
+                      <Smartphone
+                        className={`size-8 ${!selectedCategoryId ? 'text-white' : 'text-gray-700'}`}
+                        strokeWidth={2}
+                        aria-hidden
+                      />
                     </div>
                     {!selectedCategoryId && (
                       <div className="absolute top-4 right-4">
@@ -322,12 +327,16 @@ function UsefulApps() {
                       }`}
                     >
                       <div className="flex items-start justify-between mb-4">
-                        <div className={`w-14 h-14 rounded-xl flex items-center justify-center text-2xl ${
+                        <div className={`w-14 h-14 rounded-xl flex items-center justify-center ${
                           isSelected 
                             ? 'bg-white/20 backdrop-blur-sm' 
                             : 'bg-gradient-to-br from-gray-100 to-gray-200'
                         }`}>
-                          {category?.icon || '📦'}
+                          <PhaseOrEmojiIcon
+                            value={category?.icon || '📦'}
+                            className={`size-8 ${isSelected ? 'text-white' : 'text-gray-700'}`}
+                            strokeWidth={2}
+                          />
                         </div>
                         {isSelected && (
                           <div className="absolute top-4 right-4">

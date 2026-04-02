@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { fetchRequirements } from '../services/api'
 import { useLocale } from '../contexts/LocaleContext'
 import { urlFor } from '../services/api'
+import { PhaseOrEmojiIcon } from './icons'
 
 function RequirementsSelector({ selectedRequirement, onSelectRequirement }) {
   const { language, country } = useLocale()
@@ -71,7 +72,9 @@ function RequirementsSelector({ selectedRequirement, onSelectRequirement }) {
                 : 'bg-white border-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-50'
             }`}
           >
-            {req.icon && <span className="text-base">{req.icon}</span>}
+            {req.icon && (
+              <PhaseOrEmojiIcon value={req.icon} className="size-4 text-current" strokeWidth={2} />
+            )}
             <span>{req.title}</span>
             {req.isDefault && (
               <span className="text-[10px] bg-blue-100 text-blue-700 px-1.5 py-0.5 rounded">

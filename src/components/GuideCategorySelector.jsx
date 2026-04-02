@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { fetchGuideCategories } from '../services/api'
 import { useLocale } from '../contexts/LocaleContext'
+import { PhaseOrEmojiIcon } from './icons'
 
 function GuideCategorySelector({ selectedCategory, onSelectCategory }) {
   const { language, country } = useLocale()
@@ -70,7 +71,9 @@ function GuideCategorySelector({ selectedCategory, onSelectCategory }) {
                 : 'bg-white border-gray-300 text-gray-700 hover:border-gray-400 hover:bg-gray-50'
             }`}
           >
-            {cat.icon && <span className="text-base">{cat.icon}</span>}
+            {cat.icon && (
+              <PhaseOrEmojiIcon value={cat.icon} className="size-4 text-current" strokeWidth={2} />
+            )}
             <span>{cat.title}</span>
           </button>
         ))}
@@ -81,7 +84,7 @@ function GuideCategorySelector({ selectedCategory, onSelectCategory }) {
         <div className="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg">
           <div className="flex items-start gap-3">
             {selectedCategory.icon && (
-              <span className="text-2xl">{selectedCategory.icon}</span>
+              <PhaseOrEmojiIcon value={selectedCategory.icon} className="size-8 text-blue-800" strokeWidth={2} />
             )}
             <div className="flex-1 min-w-0">
               <h4 className="text-sm sm:text-base font-semibold text-gray-900 mb-1">

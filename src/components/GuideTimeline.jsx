@@ -5,6 +5,7 @@ import Timeline from './Timeline'
 import TimelineHorizontal from './TimelineHorizontal'
 import { urlFor } from '../services/api'
 import { Link } from 'react-router-dom'
+import { PhaseOrEmojiIcon } from './icons'
 
 function GuideTimeline({ guide }) {
   const { language, country } = useLocale()
@@ -131,7 +132,7 @@ function GuideTimeline({ guide }) {
             {guide.category && (
               <div className="flex items-center gap-2 mb-3">
                 {guide.category.icon && (
-                  <span className="text-lg">{guide.category.icon}</span>
+                  <PhaseOrEmojiIcon value={guide.category.icon} className="size-5 text-gray-700" strokeWidth={2} />
                 )}
                 <span className="text-sm text-gray-600">{guide.category.title}</span>
               </div>

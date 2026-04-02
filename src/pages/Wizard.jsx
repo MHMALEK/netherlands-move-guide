@@ -2,6 +2,13 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { fetchGuideCategories, fetchRequirements, fetchCountries } from '../services/api'
 import { useLocale } from '../contexts/LocaleContext'
+import {
+  ClipboardList,
+  Flag,
+  Globe,
+  PhaseOrEmojiIcon,
+  User,
+} from '../components/icons'
 
 function Wizard() {
   const { language } = useLocale()
@@ -87,7 +94,7 @@ function Wizard() {
         {/* Hero Section */}
         <div className="text-center mb-12 animate-fade-in">
           <div className="inline-flex items-center justify-center w-20 h-20 bg-gray-100 border border-gray-200 rounded-2xl mb-6 transform hover:scale-105 transition-transform">
-            <span className="text-4xl">🇳🇱</span>
+            <Flag className="size-11 sm:size-12 text-red-600" strokeWidth={2} aria-hidden />
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-4">
             Welcome to Your Netherlands Move Guide
@@ -108,7 +115,7 @@ function Wizard() {
           <div className="grid md:grid-cols-3 gap-6">
             <div className="text-center">
               <div className="w-16 h-16 bg-gray-100 border border-gray-200 rounded-xl flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl">🌍</span>
+                <Globe className="size-8 text-gray-700" strokeWidth={2} aria-hidden />
               </div>
               <h3 className="font-semibold text-gray-900 mb-2">1. Select Your Country</h3>
               <p className="text-sm text-gray-600">
@@ -118,7 +125,7 @@ function Wizard() {
             
             <div className="text-center">
               <div className="w-16 h-16 bg-gray-100 border border-gray-200 rounded-xl flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl">👤</span>
+                <User className="size-8 text-gray-700" strokeWidth={2} aria-hidden />
               </div>
               <h3 className="font-semibold text-gray-900 mb-2">2. Choose Your Profile</h3>
               <p className="text-sm text-gray-600">
@@ -128,7 +135,7 @@ function Wizard() {
             
             <div className="text-center">
               <div className="w-16 h-16 bg-gray-100 border border-gray-200 rounded-xl flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl">📋</span>
+                <ClipboardList className="size-8 text-gray-700" strokeWidth={2} aria-hidden />
               </div>
               <h3 className="font-semibold text-gray-900 mb-2">3. Get Your Guide</h3>
               <p className="text-sm text-gray-600">
@@ -157,9 +164,7 @@ function Wizard() {
           <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-8 sm:p-10 animate-fade-in">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 bg-gray-100 border border-gray-200 rounded-xl flex items-center justify-center">
-                <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
+                <Globe className="size-5 text-gray-700" strokeWidth={2} aria-hidden />
               </div>
               <div>
                 <h2 className="text-xl font-bold text-gray-900">
@@ -184,7 +189,9 @@ function Wizard() {
                     </svg>
                   </div>
                 )}
-                <div className="text-4xl mb-3 transform group-hover:scale-110 transition-transform">🌍</div>
+                <div className="flex justify-center mb-3 transform group-hover:scale-110 transition-transform">
+                  <PhaseOrEmojiIcon value="🌍" className="size-11 text-gray-800" strokeWidth={2} />
+                </div>
                 <div className="text-sm font-semibold text-gray-900">Global</div>
               </button>
 
@@ -205,7 +212,9 @@ function Wizard() {
                       </svg>
                     </div>
                   )}
-                  <div className="text-4xl mb-3 transform group-hover:scale-110 transition-transform">{country.flag || '🌍'}</div>
+                  <div className="flex justify-center mb-3 transform group-hover:scale-110 transition-transform">
+                    <PhaseOrEmojiIcon value={country.flag || '🌍'} className="size-11 text-gray-800" strokeWidth={2} />
+                  </div>
                   <div className="text-sm font-semibold text-gray-900">{country.name}</div>
                 </button>
               ))}
@@ -236,9 +245,7 @@ function Wizard() {
           <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-8 sm:p-10 animate-fade-in">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 bg-gray-100 border border-gray-200 rounded-xl flex items-center justify-center">
-                <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                </svg>
+                <User className="size-5 text-gray-700" strokeWidth={2} aria-hidden />
               </div>
               <div>
                 <h2 className="text-xl font-bold text-gray-900">
@@ -265,7 +272,9 @@ function Wizard() {
                       </svg>
                     </div>
                   )}
-                  <div className="text-4xl mb-3 transform group-hover:scale-110 transition-transform">{cat.icon || '👤'}</div>
+                  <div className="flex justify-center mb-3 transform group-hover:scale-110 transition-transform">
+                    <PhaseOrEmojiIcon value={cat.icon || '👤'} className="size-11 text-gray-800" strokeWidth={2} />
+                  </div>
                   <div className="text-sm font-semibold text-gray-900 mb-1">{cat.title}</div>
                   {cat.description && (
                     <div className="text-xs text-gray-600 mt-1 line-clamp-2 leading-relaxed">{cat.description}</div>
@@ -299,9 +308,7 @@ function Wizard() {
           <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-8 sm:p-10 animate-fade-in">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 bg-gray-100 border border-gray-200 rounded-xl flex items-center justify-center">
-                <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                </svg>
+                <ClipboardList className="size-5 text-gray-700" strokeWidth={2} aria-hidden />
               </div>
               <div>
                 <h2 className="text-xl font-bold text-gray-900">
@@ -326,7 +333,9 @@ function Wizard() {
                     </svg>
                   </div>
                 )}
-                <div className="text-3xl mb-3 transform group-hover:scale-110 transition-transform">📋</div>
+                <div className="flex justify-center mb-3 transform group-hover:scale-110 transition-transform">
+                  <ClipboardList className="size-10 text-gray-800" strokeWidth={2} aria-hidden />
+                </div>
                 <div className="text-sm font-semibold text-gray-900 mb-1">All Requirements</div>
                 <div className="text-xs text-gray-600 leading-relaxed">View all timelines and requirements</div>
               </button>
@@ -348,7 +357,9 @@ function Wizard() {
                       </svg>
                     </div>
                   )}
-                  <div className="text-3xl mb-3 transform group-hover:scale-110 transition-transform">{req.icon || '📝'}</div>
+                  <div className="flex justify-center mb-3 transform group-hover:scale-110 transition-transform">
+                    <PhaseOrEmojiIcon value={req.icon || '📝'} className="size-10 text-gray-800" strokeWidth={2} />
+                  </div>
                   <div className="text-sm font-semibold text-gray-900 mb-1">{req.title}</div>
                   {req.description && (
                     <div className="text-xs text-gray-600 mt-1 line-clamp-2 leading-relaxed">{req.description}</div>
