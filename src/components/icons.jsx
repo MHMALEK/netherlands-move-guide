@@ -116,7 +116,8 @@ const PHASE_EMOJI_MAP = {
 function resolveEmojiLookup(raw) {
   if (typeof raw !== 'string') return raw
   const trimmed = raw.trim()
-  const withoutVs = trimmed.replace(/\uFE0F/g, '')
+  // Strip emoji vs text presentation so 🏛️ / 🏛︎ / bare U+1F3DB all match the same map keys
+  const withoutVs = trimmed.replace(/[\uFE0F\uFE0E]/g, '')
   const candidates = [trimmed, withoutVs, `${withoutVs}\uFE0F`]
   for (const k of candidates) {
     if (PHASE_EMOJI_MAP[k]) return PHASE_EMOJI_MAP[k]
