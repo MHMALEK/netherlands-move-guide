@@ -412,8 +412,8 @@ function UsefulApps() {
                       <div className="mb-8 pb-6 border-b-2 border-gray-200">
                         <div className="flex items-start gap-4">
                           {category?.icon && (
-                            <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-gray-100 to-gray-200 border border-gray-200 flex items-center justify-center text-2xl shadow-sm">
-                              {category.icon}
+                            <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-gradient-to-br from-gray-100 to-gray-200 border border-gray-200 flex items-center justify-center text-gray-900 shadow-sm [&_svg]:size-6">
+                              <PhaseOrEmojiIcon value={category.icon} className="size-6 shrink-0" strokeWidth={2} />
                             </div>
                           )}
                           <div className="flex-1">

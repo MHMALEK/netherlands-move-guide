@@ -11,7 +11,6 @@ import Hero from './components/Hero'
 import BackToTop from './components/BackToTop'
 import LoadingSkeleton from './components/LoadingSkeleton'
 import ErrorBoundary from './components/ErrorBoundary'
-import SearchBar from './components/SearchBar'
 import StructuredData from './components/StructuredData'
 import { CalendarDays, Smartphone, iconClass } from './components/icons'
 import { fetchChecklistItems, fetchPhases } from './services/api'
@@ -106,23 +105,6 @@ function HomePage() {
     ))
   }
 
-  const handleSearchItemClick = (item) => {
-    // Find the item in steps and expand it, then scroll to it
-    const step = steps.find(s => s.id === item.id)
-    if (step) {
-      toggleStepExpanded(item.id)
-      setTimeout(() => {
-        const element = document.getElementById(`step-${item.id}`)
-        if (element) {
-          const offset = 120
-          const elementPosition = element.getBoundingClientRect().top
-          const offsetPosition = elementPosition + window.pageYOffset - offset
-          window.scrollTo({ top: offsetPosition, behavior: 'smooth' })
-        }
-      }, 100)
-    }
-  }
-
   if (loading) {
     return (
       <div className="min-h-screen bg-gray-50">
@@ -183,13 +165,6 @@ function HomePage() {
                       </div>
                     </div>
                   </div>
-                  
-                  {/* Search Bar */}
-                  {!loading && steps.length > 0 && (
-                    <div>
-                      <SearchBar items={steps} onItemClick={handleSearchItemClick} />
-                    </div>
-                  )}
                 </div>
 
                 {/* Timeline Content — minimal horizontal padding on mobile so step cards use full card width */}

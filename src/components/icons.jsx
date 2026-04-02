@@ -1,12 +1,17 @@
 import {
   AlertTriangle,
+  Bike,
   BookOpen,
   Brain,
   Briefcase,
+  Building2,
+  Bus,
   CalendarDays,
+  CarTaxiFront,
   CheckCircle2,
   ClipboardList,
   Clock,
+  CreditCard,
   FileText,
   Flag,
   Globe,
@@ -20,13 +25,22 @@ import {
   Package,
   PartyPopper,
   Plane,
+  Plug,
+  Scale,
+  ShoppingCart,
   Smartphone,
   Sparkles,
   Star,
   Target,
+  TrainFront,
   User,
+  Users,
+  UtensilsCrossed,
   Wallet,
 } from 'lucide-react'
+
+/** Classical building (🏛️) without U+FE0F — common in CMS / copy-paste */
+const CLASSICAL_BUILDING = '\u{1F3DB}'
 
 /** Default classes for Lucide icons in UI (stroke-based). */
 export const iconClass = {
@@ -49,6 +63,11 @@ const PHASE_EMOJI_MAP = {
   '💼': Briefcase,
   '🎓': GraduationCap,
   '🏦': Landmark,
+  // Government / institutions (often 🏛️ in CMS; key may omit variation selector)
+  '🏛️': Landmark,
+  [CLASSICAL_BUILDING]: Landmark,
+  '🏢': Building2,
+  '🏬': Building2,
   '🏥': HeartPulse,
   '💰': Wallet,
   '🧠': Brain,
@@ -69,6 +88,40 @@ const PHASE_EMOJI_MAP = {
   '⏰': Clock,
   '🧳': Briefcase,
   '⭐': Star,
+  // Useful app categories & common CMS picks
+  '👬': Users,
+  '👥': Users,
+  '👭': Users,
+  '🧑‍🤝‍🧑': Users,
+  '🚄': TrainFront,
+  '🚆': TrainFront,
+  '🚇': TrainFront,
+  '🔌': Plug,
+  '💳': CreditCard,
+  '🛒': ShoppingCart,
+  '🚌': Bus,
+  '🚎': Bus,
+  '🚲': Bike,
+  '🛴': Bike,
+  '🚕': CarTaxiFront,
+  '🚖': CarTaxiFront,
+  '🥗': UtensilsCrossed,
+  '🍔': UtensilsCrossed,
+  '🍕': UtensilsCrossed,
+  '🥡': UtensilsCrossed,
+  '⚖️': Scale,
+  '⚖': Scale,
+}
+
+function resolveEmojiLookup(raw) {
+  if (typeof raw !== 'string') return raw
+  const trimmed = raw.trim()
+  const withoutVs = trimmed.replace(/\uFE0F/g, '')
+  const candidates = [trimmed, withoutVs, `${withoutVs}\uFE0F`]
+  for (const k of candidates) {
+    if (PHASE_EMOJI_MAP[k]) return PHASE_EMOJI_MAP[k]
+  }
+  return null
 }
 
 /**
@@ -76,8 +129,7 @@ const PHASE_EMOJI_MAP = {
  */
 export function PhaseOrEmojiIcon({ value, className = iconClass.timelinePhase, strokeWidth = 2 }) {
   if (value == null || value === '') return null
-  const key = typeof value === 'string' ? value.trim() : value
-  const Icon = PHASE_EMOJI_MAP[key]
+  const Icon = resolveEmojiLookup(typeof value === 'string' ? value : String(value))
   if (Icon) {
     return <Icon className={className} strokeWidth={strokeWidth} aria-hidden focusable="false" />
   }

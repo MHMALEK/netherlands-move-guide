@@ -64,7 +64,7 @@ function Hero() {
                   <CalendarDays className={iconClass.heroStat} strokeWidth={2} aria-hidden />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-xl sm:text-2xl font-bold text-gray-900 tabular-nums">100+</div>
+                  <div className="text-xl sm:text-2xl font-bold text-gray-900 tabular-nums">10+</div>
                   <div className="text-[11px] sm:text-xs text-gray-600 leading-tight">Timeline Steps</div>
                 </div>
               </div>
