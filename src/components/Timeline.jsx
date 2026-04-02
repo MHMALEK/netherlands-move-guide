@@ -33,10 +33,14 @@ function Timeline({ steps, phases, onToggle }) {
   return (
     <div>
       {/* Timeline Container - Centered line */}
-      <div className="relative max-w-6xl mx-auto px-3 sm:px-4 md:px-6">
+      <div className="relative max-w-6xl mx-auto px-4 sm:px-4 md:px-6">
         <div className="space-y-8 sm:space-y-10 md:space-y-12 relative">
-          {/* Vertical Timeline Line - stops before completion section, starts after first phase marker */}
-          <div className="absolute top-16 sm:top-20 md:top-24 left-1/2 -translate-x-1/2 w-0.5 sm:w-1 bg-gray-300" style={{ height: 'calc(100% - 20rem)' }}></div>
+          {/* Center spine only sm+ (markers hidden on mobile; avoids misaligned line vs full-width cards) */}
+          <div
+            className="hidden sm:block absolute top-16 sm:top-20 md:top-24 left-1/2 -translate-x-1/2 w-0.5 sm:w-1 bg-gray-300"
+            style={{ height: 'calc(100% - 20rem)' }}
+            aria-hidden="true"
+          />
           {phaseOrder.map((phaseId, phaseIndex) => {
           const phaseSteps = stepsByPhase[phaseId] || []
           if (phaseSteps.length === 0) return null

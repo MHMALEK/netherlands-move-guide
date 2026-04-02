@@ -7,14 +7,14 @@ import PostDetail from './pages/PostDetail'
 import Guides from './pages/Guides'
 import MetaTags from './components/MetaTags'
 import Navigation from './components/Navigation'
-import Sidebar from './components/Sidebar'
+import Sidebar, { SidebarProvider } from './components/Sidebar'
 import Hero from './components/Hero'
 import BackToTop from './components/BackToTop'
 import LoadingSkeleton from './components/LoadingSkeleton'
 import ErrorBoundary from './components/ErrorBoundary'
 import SearchBar from './components/SearchBar'
 import StructuredData from './components/StructuredData'
-import { fetchChecklistItems, fetchPhases } from './services/api'
+import { fetchChecklistItems, fetchPhases, fetchHeroContentCounts } from './services/api'
 import { useLocale } from './contexts/LocaleContext'
 import { useTranslations } from './utils/translations'
 import { LocaleProvider } from './contexts/LocaleContext'
@@ -128,6 +128,7 @@ function HomePage() {
       <div className="min-h-screen bg-gray-50">
         <MetaTags />
         <Navigation />
+        <Sidebar />
         <div className={`mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 md:py-8 lg:py-10 ${isRTL ? 'lg:pr-72' : 'lg:pl-72'}`}>
           <LoadingSkeleton />
         </div>
@@ -192,7 +193,7 @@ function HomePage() {
                 </div>
 
                 {/* Timeline Content */}
-                <div className="sm:p-8">
+                <div className="p-4 sm:p-8">
                   <Timeline 
                     steps={steps} 
                     phases={phases}
@@ -251,6 +252,7 @@ function HomePage() {
 function App() {
   return (
     <ErrorBoundary>
+      <SidebarProvider>
       <Routes>
         <Route path="/" element={<Navigate to="/global" replace />} />
         <Route path="/:locale/wizard" element={
@@ -274,6 +276,7 @@ function App() {
           </LocaleProvider>
         } />
       </Routes>
+      </SidebarProvider>
     </ErrorBoundary>
   )
 }
