@@ -1,13 +1,10 @@
 import { useState, useEffect } from 'react'
-import { Routes, Route, Navigate, useNavigate } from 'react-router-dom'
+import { Routes, Route, Navigate, useParams } from 'react-router-dom'
 import Timeline from './components/Timeline'
-import TimelineHorizontal from './components/TimelineHorizontal'
-import ImportantTopics from './components/ImportantTopics'
 import UsefulApps from './components/UsefulApps'
 import Articles from './components/Articles'
 import PostDetail from './pages/PostDetail'
 import Guides from './pages/Guides'
-import Wizard from './pages/Wizard'
 import MetaTags from './components/MetaTags'
 import Navigation from './components/Navigation'
 import Sidebar from './components/Sidebar'
@@ -16,11 +13,8 @@ import BackToTop from './components/BackToTop'
 import LoadingSkeleton from './components/LoadingSkeleton'
 import ErrorBoundary from './components/ErrorBoundary'
 import SearchBar from './components/SearchBar'
-import ShareButton from './components/ShareButton'
-import ExportButton from './components/ExportButton'
 import StructuredData from './components/StructuredData'
-import PersonalizationWizard from './components/PersonalizationWizard'
-import { fetchChecklistItems, fetchPhases, fetchGuideCategories, fetchRequirements } from './services/api'
+import { fetchChecklistItems, fetchPhases } from './services/api'
 import { useLocale } from './contexts/LocaleContext'
 import { useTranslations } from './utils/translations'
 import { LocaleProvider } from './contexts/LocaleContext'
@@ -30,67 +24,27 @@ import './App.css'
 // Initialize analytics
 initAnalytics()
 
+function LegacyWizardRedirect() {
+  const { locale } = useParams()
+  return <Navigate to={`/${locale}`} replace />
+}
+
 function HomePage() {
   const { language, country, isRTL } = useLocale()
   const t = useTranslations(language)
-  const navigate = useNavigate()
   const [steps, setSteps] = useState([])
   const [loading, setLoading] = useState(true)
   const [phases, setPhases] = useState({ byId: {}, order: [] })
-  const [selectedRequirement, setSelectedRequirement] = useState(null)
-  const [selectedGuideCategory, setSelectedGuideCategory] = useState(null)
-  const [selectedCountry, setSelectedCountry] = useState(null)
 
-  // Get selections from URL params
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search)
-    const countryParam = params.get('country')
-    const categoryParam = params.get('category')
-    const requirementParam = params.get('requirement')
-    
-    if (countryParam) {
-      setSelectedCountry(countryParam)
-    }
-    
-    if (categoryParam) {
-      // Fetch category by ID and set it
-      fetchGuideCategories(language, countryParam).then(cats => {
-        const cat = cats.find(c => c._id === categoryParam)
-        if (cat) {
-          setSelectedGuideCategory(cat)
-        }
-      })
-    }
-    
-    if (requirementParam) {
-      // Fetch requirement by ID and set it
-      fetchRequirements(language, countryParam).then(reqs => {
-        const req = reqs.find(r => r._id === requirementParam)
-        if (req) {
-          setSelectedRequirement(req)
-        }
-      })
-    }
-  }, [language])
-
-  // Load phases and checklist items
+  // Load phases and checklist items (locale only — no wizard filters)
   useEffect(() => {
     const loadData = async () => {
       try {
         setLoading(true)
-        
-        const requirementId = selectedRequirement?._id || null
-        
-        // Get guideCategory ID if selected
-        const guideCategoryId = selectedGuideCategory?._id || null
-        
-        // Use selected country or fallback to locale country
-        const countryCode = selectedCountry || country
-        
-        // Fetch phases and checklist items in parallel
+
         const [phasesData, items] = await Promise.all([
-          fetchPhases(language, countryCode, requirementId, guideCategoryId),
-          fetchChecklistItems(language, countryCode, requirementId, guideCategoryId)
+          fetchPhases(language, country, null, null),
+          fetchChecklistItems(language, country, null, null)
         ])
         
         setPhases(phasesData)
@@ -144,7 +98,7 @@ function HomePage() {
     }
     
     loadData()
-  }, [language, country, selectedRequirement, selectedGuideCategory, selectedCountry])
+  }, [language, country])
 
   const toggleStepExpanded = (id) => {
     setSteps(steps.map(step => 
@@ -189,36 +143,7 @@ function HomePage() {
       <Sidebar />
       <BackToTop />
       <div className={`mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 ${isRTL ? 'lg:pr-72' : 'lg:pl-72'}`}>
-        {/* Personalization Status Bar */}
-        {(selectedCountry || selectedGuideCategory) && (
-          <div className="mb-8">
-            <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-4">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 bg-gray-900 rounded-lg flex items-center justify-center">
-                    <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-semibold text-gray-900">Personalized Guide</h3>
-                    <p className="text-xs text-gray-500 mt-0.5">
-                      {selectedCountry && selectedCountry}
-                      {selectedCountry && selectedGuideCategory && ' • '}
-                      {selectedGuideCategory && selectedGuideCategory.title}
-                    </p>
-                  </div>
-                </div>
-                <button
-                  onClick={() => navigate(`/${language}/wizard`)}
-                  className="px-3 py-1.5 text-xs font-medium text-gray-700 hover:text-gray-900 hover:bg-gray-100 rounded-md transition-colors"
-                >
-                  Change
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
+        <Hero />
 
         {/* Main Content Sections */}
         <div className="space-y-8 sm:space-y-10 pb-12">
@@ -313,7 +238,7 @@ function HomePage() {
                 </div>
               </div>
               <div className="p-6 sm:p-8">
-                <Articles guideCategoryId={selectedGuideCategory?._id || null} country={selectedCountry || country} />
+                <Articles guideCategoryId={null} country={country} />
               </div>
             </div>
           </section>
@@ -327,12 +252,10 @@ function App() {
   return (
     <ErrorBoundary>
       <Routes>
-        {/* Redirect root to global wizard by default */}
-        <Route path="/" element={<Navigate to="/global/wizard" replace />} />
-        {/* Locale-based routes - wrap with LocaleProvider to access route params */}
+        <Route path="/" element={<Navigate to="/global" replace />} />
         <Route path="/:locale/wizard" element={
           <LocaleProvider>
-            <Wizard />
+            <LegacyWizardRedirect />
           </LocaleProvider>
         } />
         <Route path="/:locale" element={
