@@ -5,7 +5,6 @@ import {
   CalendarDays,
   Clock,
   ListChecks,
-  Newspaper,
   Smartphone,
   iconClass,
 } from './icons'
@@ -78,15 +77,6 @@ function Hero() {
                   <div className="text-[11px] sm:text-xs text-gray-600 leading-tight">Useful Apps</div>
                 </div>
               </div>
-              <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                <div className="shrink-0 w-11 h-11 sm:w-12 sm:h-12 bg-gray-100 border border-gray-200 rounded-xl flex items-center justify-center p-1.5 sm:p-2">
-                  <Newspaper className={iconClass.heroStat} strokeWidth={2} aria-hidden />
-                </div>
-                <div className="min-w-0">
-                  <div className="text-xl sm:text-2xl font-bold text-gray-900 tabular-nums">100+</div>
-                  <div className="text-[11px] sm:text-xs text-gray-600 leading-tight">Articles</div>
-                </div>
-              </div>
             </div>
 
             {/* Call to Action */}
@@ -106,8 +96,9 @@ function Hero() {
                 </svg>
               </button>
               <button
+                type="button"
                 onClick={() => {
-                  const element = document.getElementById('articles')
+                  const element = document.getElementById('useful-apps')
                   if (element) {
                     const offset = 100
                     const elementPosition = element.getBoundingClientRect().top
@@ -117,7 +108,7 @@ function Hero() {
                 }}
                 className="px-8 py-4 text-base font-semibold text-gray-700 bg-white border border-gray-300 rounded-xl hover:border-gray-400 hover:text-gray-900 shadow-sm hover:shadow-md transition-all duration-200"
               >
-                Explore Articles
+                {t('usefulApps')}
               </button>
             </div>
           </div>

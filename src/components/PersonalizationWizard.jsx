@@ -1,6 +1,16 @@
 import { useState, useEffect } from 'react'
 import { fetchGuideCategories, fetchRequirements, fetchCountries, fetchPhases, fetchChecklistItems } from '../services/api'
 import { useLocale } from '../contexts/LocaleContext'
+import {
+  ClipboardList,
+  Flag,
+  Globe,
+  PartyPopper,
+  PhaseOrEmojiIcon,
+  Star,
+  Target,
+  User,
+} from './icons'
 
 function PersonalizationWizard({ 
   selectedCategory, 
@@ -138,7 +148,7 @@ function PersonalizationWizard({
           <div className="flex items-start justify-between mb-6">
             <div className="flex items-start gap-4 flex-1">
               <div className="w-14 h-14 bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600 rounded-2xl flex items-center justify-center shadow-lg transform hover:scale-105 transition-transform">
-                <span className="text-3xl">🎯</span>
+                <Target className="size-8 text-white" strokeWidth={2} aria-hidden />
               </div>
               <div className="flex-1">
                 <h3 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
@@ -220,7 +230,10 @@ function PersonalizationWizard({
                   </svg>
                 </div>
                 <div className="flex-1">
-                  <h5 className="font-bold text-gray-900 mb-2 text-lg">Selection Complete! 🎉</h5>
+                  <h5 className="font-bold text-gray-900 mb-2 text-lg flex items-center gap-2 flex-wrap">
+                    <span>Selection Complete!</span>
+                    <PartyPopper className="size-6 text-amber-500 shrink-0" strokeWidth={2} aria-hidden />
+                  </h5>
                   <p className="text-sm text-gray-700 mb-3 leading-relaxed">
                     Your personalized content is ready. Scroll down to explore your customized timeline with <strong>{previewData.phases} phases</strong> and <strong>{previewData.items} checklist items</strong>.
                   </p>
@@ -250,7 +263,7 @@ function PersonalizationWizard({
             <div className="bg-white/60 backdrop-blur-sm rounded-xl p-5 border border-gray-200/50">
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-                  <span className="text-xl">🌍</span>
+                  <Globe className="size-5 text-blue-700" strokeWidth={2} aria-hidden />
                 </div>
                 <div>
                   <h4 className="text-lg font-bold text-gray-900">
@@ -261,7 +274,11 @@ function PersonalizationWizard({
               </div>
               <p className="text-sm text-gray-700 leading-relaxed mb-4 pl-13">
                 Choose your source country to see content tailored to your origin. This helps us show you country-specific 
-                requirements, timelines, and important information. Destination: <strong className="text-blue-600">Netherlands 🇳🇱</strong>
+                requirements, timelines, and important information. Destination:{' '}
+                <strong className="text-blue-600 inline-flex items-center gap-1">
+                  Netherlands
+                  <Flag className="size-4 text-red-600 shrink-0" strokeWidth={2} aria-hidden />
+                </strong>
               </p>
               <div className="bg-blue-50/50 rounded-lg p-3 border border-blue-100">
                 <div className="flex items-start gap-2">
@@ -294,7 +311,7 @@ function PersonalizationWizard({
                       ? 'bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-md'
                       : 'bg-gray-100 text-gray-600 group-hover:bg-blue-100 group-hover:text-blue-600 group-hover:scale-110'
                   }`}>
-                    <span className="text-3xl">🌍</span>
+                    <PhaseOrEmojiIcon value="🌍" className="size-8 text-current" strokeWidth={2} />
                   </div>
                   <div className="w-full">
                     <h5 className="font-bold text-gray-900 mb-1.5 text-base">Global</h5>
@@ -330,7 +347,7 @@ function PersonalizationWizard({
                         ? 'bg-gradient-to-br from-blue-500 to-indigo-600 text-white shadow-md'
                         : 'bg-gray-100 text-gray-600 group-hover:bg-blue-100 group-hover:text-blue-600 group-hover:scale-110'
                     }`}>
-                      <span className="text-3xl">{country.flag || '🌍'}</span>
+                      <PhaseOrEmojiIcon value={country.flag || '🌍'} className="size-8 text-current" strokeWidth={2} />
                     </div>
                     <div className="w-full">
                       <h5 className="font-bold text-gray-900 mb-1.5 text-base">{country.name}</h5>
@@ -358,7 +375,7 @@ function PersonalizationWizard({
             <div className="bg-white/60 backdrop-blur-sm rounded-xl p-5 border border-gray-200/50">
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-10 h-10 bg-indigo-100 rounded-lg flex items-center justify-center">
-                  <span className="text-xl">👤</span>
+                  <User className="size-5 text-indigo-700" strokeWidth={2} aria-hidden />
                 </div>
                 <div>
                   <h4 className="text-lg font-bold text-gray-900">
@@ -406,7 +423,7 @@ function PersonalizationWizard({
                         ? 'bg-gradient-to-br from-indigo-500 to-purple-600 text-white shadow-md'
                         : 'bg-gray-100 text-gray-600 group-hover:bg-indigo-100 group-hover:text-indigo-600 group-hover:scale-110'
                     }`}>
-                      <span className="text-3xl">{cat.icon || '👤'}</span>
+                      <PhaseOrEmojiIcon value={cat.icon || '👤'} className="size-8 text-current" strokeWidth={2} />
                     </div>
                     <div className="w-full">
                       <h5 className="font-bold text-gray-900 mb-1.5 text-base">{cat.title}</h5>
@@ -434,7 +451,7 @@ function PersonalizationWizard({
             <div className="bg-white/60 backdrop-blur-sm rounded-xl p-5 border border-gray-200/50">
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
-                  <span className="text-xl">📋</span>
+                  <ClipboardList className="size-5 text-purple-700" strokeWidth={2} aria-hidden />
                 </div>
                 <div>
                   <h4 className="text-lg font-bold text-gray-900">
@@ -477,7 +494,7 @@ function PersonalizationWizard({
                       ? 'bg-gradient-to-br from-purple-500 to-pink-600 text-white shadow-md'
                       : 'bg-gray-100 text-gray-600 group-hover:bg-purple-100 group-hover:text-purple-600 group-hover:scale-110'
                   }`}>
-                    <span className="text-3xl">📋</span>
+                    <ClipboardList className="size-8 text-current" strokeWidth={2} aria-hidden />
                   </div>
                   <div className="w-full">
                     <h5 className="font-bold text-gray-900 mb-1.5 text-base">All Requirements</h5>
@@ -512,14 +529,15 @@ function PersonalizationWizard({
                         ? 'bg-gradient-to-br from-purple-500 to-pink-600 text-white shadow-md'
                         : 'bg-gray-100 text-gray-600 group-hover:bg-purple-100 group-hover:text-purple-600 group-hover:scale-110'
                     }`}>
-                      <span className="text-3xl">{req.icon || '📝'}</span>
+                      <PhaseOrEmojiIcon value={req.icon || '📝'} className="size-8 text-current" strokeWidth={2} />
                     </div>
                     <div className="flex-1 w-full">
                       <div className="flex items-center gap-2 mb-1.5 flex-wrap">
                         <h5 className="font-bold text-gray-900 text-base">{req.title}</h5>
                         {req.isDefault && (
-                          <span className="text-[10px] bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full font-semibold border border-purple-200">
-                            ⭐ Default
+                          <span className="text-[10px] bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full font-semibold border border-purple-200 inline-flex items-center gap-1">
+                            <Star className="size-3 shrink-0" strokeWidth={2} aria-hidden />
+                            Default
                           </span>
                         )}
                       </div>

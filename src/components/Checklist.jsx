@@ -1,41 +1,49 @@
 import { useState } from 'react'
 import { PortableText } from '@portabletext/react'
+import { AlertTriangle, Brain, Clock, PhaseOrEmojiIcon } from './icons'
 
 const phaseLabels = {
-  'phase-0': { 
-    title: '🟡 Phase 0 — قبل از پرواز', 
-    bgColor: 'bg-yellow-50', 
-    borderColor: 'border-yellow-500' 
+  'phase-0': {
+    icon: '🟡',
+    title: 'Phase 0 — قبل از پرواز',
+    bgColor: 'bg-yellow-50',
+    borderColor: 'border-yellow-500',
   },
-  'phase-1': { 
-    title: '✈️ Phase 1 — روز 1 تا 7', 
-    bgColor: 'bg-blue-50', 
-    borderColor: 'border-blue-500' 
+  'phase-1': {
+    icon: '✈️',
+    title: 'Phase 1 — روز 1 تا 7',
+    bgColor: 'bg-blue-50',
+    borderColor: 'border-blue-500',
   },
-  'phase-2': { 
-    title: '💰 Phase 2 — بدون بانک', 
-    bgColor: 'bg-green-50', 
-    borderColor: 'border-green-500' 
+  'phase-2': {
+    icon: '💰',
+    title: 'Phase 2 — بدون بانک',
+    bgColor: 'bg-green-50',
+    borderColor: 'border-green-500',
   },
-  'phase-3': { 
-    title: '🏦 Phase 3 — بانک', 
-    bgColor: 'bg-purple-50', 
-    borderColor: 'border-purple-500' 
+  'phase-3': {
+    icon: '🏦',
+    title: 'Phase 3 — بانک',
+    bgColor: 'bg-purple-50',
+    borderColor: 'border-purple-500',
   },
-  'phase-4': { 
-    title: '🏥 Phase 4 — بیمه', 
-    bgColor: 'bg-red-50', 
-    borderColor: 'border-red-500' 
+  'phase-4': {
+    icon: '🏥',
+    title: 'Phase 4 — بیمه',
+    bgColor: 'bg-red-50',
+    borderColor: 'border-red-500',
   },
-  'phase-5': { 
-    title: '🏠 Phase 5 — خانه', 
-    bgColor: 'bg-orange-50', 
-    borderColor: 'border-orange-500' 
+  'phase-5': {
+    icon: '🏠',
+    title: 'Phase 5 — خانه',
+    bgColor: 'bg-orange-50',
+    borderColor: 'border-orange-500',
   },
-  'phase-6': { 
-    title: '🧠 Phase 6 — شوک مهاجرت', 
-    bgColor: 'bg-pink-50', 
-    borderColor: 'border-pink-500' 
+  'phase-6': {
+    icon: '🧠',
+    title: 'Phase 6 — شوک مهاجرت',
+    bgColor: 'bg-pink-50',
+    borderColor: 'border-pink-500',
   },
 }
 
@@ -57,10 +65,11 @@ function Checklist({ items, completedItems = [], onToggleItem }) {
         const phaseItems = items[phase] || []
         if (phaseItems.length === 0) return null
 
-        const phaseInfo = phaseLabels[phase] || { 
-          title: phase, 
-          bgColor: 'bg-gray-50', 
-          borderColor: 'border-gray-500' 
+        const phaseInfo = phaseLabels[phase] || {
+          icon: null,
+          title: phase,
+          bgColor: 'bg-gray-50',
+          borderColor: 'border-gray-500',
         }
         const completedInPhase = phaseItems.filter(item => 
           completedItems.includes(item._id)
@@ -70,8 +79,11 @@ function Checklist({ items, completedItems = [], onToggleItem }) {
           <div key={phase} className="bg-white rounded-lg shadow-md overflow-hidden">
             {/* Phase Header */}
             <div className={`${phaseInfo.bgColor} border-r-4 ${phaseInfo.borderColor} p-4`}>
-              <h2 className="text-xl font-bold text-gray-900 mb-1">
-                {phaseInfo.title}
+              <h2 className="text-xl font-bold text-gray-900 mb-1 flex items-center gap-2 flex-wrap">
+                {phaseInfo.icon && (
+                  <PhaseOrEmojiIcon value={phaseInfo.icon} className="size-7 text-gray-800 shrink-0" strokeWidth={2} />
+                )}
+                <span>{phaseInfo.title}</span>
               </h2>
               <p className="text-sm text-gray-600">
                 {completedInPhase} از {phaseItems.length} تکمیل شده
@@ -115,14 +127,14 @@ function Checklist({ items, completedItems = [], onToggleItem }) {
                         <div className="mt-2 space-y-2 text-sm">
                           {/* Deadline */}
                           <div className="flex items-center gap-2 text-gray-600">
-                            <span className="text-gray-400">⏳</span>
+                            <Clock className="size-4 text-gray-400 shrink-0" strokeWidth={2} aria-hidden />
                             <span>{item.deadline}</span>
                           </div>
 
                           {/* Warning */}
                           {item.warning && (
                             <div className="flex items-start gap-2 text-orange-700 bg-orange-50 p-2 rounded">
-                              <span className="text-orange-500 mt-0.5">⚠️</span>
+                              <AlertTriangle className="size-4 text-orange-500 mt-0.5 shrink-0" strokeWidth={2} aria-hidden />
                               <span>{item.warning}</span>
                             </div>
                           )}
@@ -130,7 +142,7 @@ function Checklist({ items, completedItems = [], onToggleItem }) {
                           {/* Tip */}
                           {item.tip && (
                             <div className="flex items-start gap-2 text-blue-700 bg-blue-50 p-2 rounded">
-                              <span className="text-blue-500 mt-0.5">🧠</span>
+                              <Brain className="size-4 text-blue-500 mt-0.5 shrink-0" strokeWidth={2} aria-hidden />
                               <span className="font-medium">نکته مهاجر ایرانی:</span>
                               <span>{item.tip}</span>
                             </div>

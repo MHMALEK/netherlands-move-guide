@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react'
 import { Routes, Route, Navigate, useParams } from 'react-router-dom'
 import Timeline from './components/Timeline'
 import UsefulApps from './components/UsefulApps'
-import Articles from './components/Articles'
 import PostDetail from './pages/PostDetail'
 import Guides from './pages/Guides'
 import MetaTags from './components/MetaTags'
@@ -14,7 +13,7 @@ import LoadingSkeleton from './components/LoadingSkeleton'
 import ErrorBoundary from './components/ErrorBoundary'
 import SearchBar from './components/SearchBar'
 import StructuredData from './components/StructuredData'
-import { BookOpen, CalendarDays, Smartphone, iconClass } from './components/icons'
+import { CalendarDays, Smartphone, iconClass } from './components/icons'
 import { fetchChecklistItems, fetchPhases } from './services/api'
 import { useLocale } from './contexts/LocaleContext'
 import { useTranslations } from './utils/translations'
@@ -221,26 +220,6 @@ function HomePage() {
               </div>
               <div className="p-4 sm:p-6 md:p-8">
                 <UsefulApps />
-              </div>
-            </div>
-          </section>
-
-          {/* Articles Section */}
-          <section id="articles" className="scroll-mt-20 sm:scroll-mt-24">
-            <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-              <div className="bg-gray-50 px-3 sm:px-6 md:px-8 py-4 sm:py-5 border-b border-gray-200">
-                <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0">
-                  <div className="shrink-0 w-10 h-10 sm:w-11 sm:h-11 bg-gray-100 border border-gray-200 rounded-lg flex items-center justify-center p-1.5 sm:p-2">
-                    <BookOpen className={iconClass.sectionBox} strokeWidth={2} aria-hidden />
-                  </div>
-                  <div className="min-w-0 pt-0.5 sm:pt-0">
-                    <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 leading-tight">Articles & Guides</h2>
-                    <p className="text-xs text-gray-500 mt-0.5 hidden sm:block">Helpful articles and resources for your journey</p>
-                  </div>
-                </div>
-              </div>
-              <div className="p-4 sm:p-6 md:p-8">
-                <Articles guideCategoryId={null} country={country} />
               </div>
             </div>
           </section>

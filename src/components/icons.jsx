@@ -22,6 +22,7 @@ import {
   Plane,
   Smartphone,
   Sparkles,
+  Star,
   Target,
   User,
   Wallet,
@@ -67,6 +68,7 @@ const PHASE_EMOJI_MAP = {
   '📍': MapPin,
   '⏰': Clock,
   '🧳': Briefcase,
+  '⭐': Star,
 }
 
 /**
@@ -110,6 +112,7 @@ export {
   Plane,
   Smartphone,
   Sparkles,
+  Star,
   Target,
   User,
   Wallet,

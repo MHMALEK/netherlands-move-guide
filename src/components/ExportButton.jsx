@@ -46,10 +46,10 @@ function ExportButton({ steps, phases }) {
         htmlContent += `
           <div class="item">
             <h3>${index + 1}. ${step.title}</h3>
-            ${step.deadline ? `<p class="deadline">⏳ ${step.deadline}</p>` : ''}
+            ${step.deadline ? `<p class="deadline"><strong>Deadline:</strong> ${step.deadline}</p>` : ''}
             ${step.summary ? `<p>${step.summary}</p>` : ''}
-            ${step.warning ? `<div class="warning">⚠️ ${step.warning}</div>` : ''}
-            ${step.tip ? `<div class="tip">🧠 ${t('tipForImmigrants')}: ${step.tip}</div>` : ''}
+            ${step.warning ? `<div class="warning"><strong>Warning:</strong> ${step.warning}</div>` : ''}
+            ${step.tip ? `<div class="tip"><strong>${t('tipForImmigrants')}:</strong> ${step.tip}</div>` : ''}
           </div>
         `
       })
