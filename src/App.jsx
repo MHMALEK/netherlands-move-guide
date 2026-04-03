@@ -3,6 +3,7 @@ import { Routes, Route, Navigate, useParams } from "react-router-dom";
 import Timeline from "./components/Timeline";
 import TimelineHorizontal from "./components/TimelineHorizontal";
 import UsefulApps from "./components/UsefulApps";
+import UsefulWebResources from "./components/UsefulWebResources";
 import OfficialSourceLinks from "./components/OfficialSourceLinks";
 import PostDetail from "./pages/PostDetail";
 import Guides from "./pages/Guides";
@@ -14,7 +15,7 @@ import BackToTop from "./components/BackToTop";
 import LoadingSkeleton from "./components/LoadingSkeleton";
 import ErrorBoundary from "./components/ErrorBoundary";
 import StructuredData from "./components/StructuredData";
-import { CalendarDays, Landmark, Smartphone, iconClass } from "./components/icons";
+import { CalendarDays, Globe, Landmark, Smartphone, iconClass } from "./components/icons";
 import { fetchChecklistItems, fetchPhases } from "./services/api";
 import { useLocale } from "./contexts/LocaleContext";
 import { useTranslations } from "./utils/translations";
@@ -176,31 +177,28 @@ function HomePage() {
               </div>
             ) : (
               <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-                {/* Section Header */}
-                <div className="bg-gray-50 px-3 sm:px-6 md:px-8 py-4 sm:py-5 border-b border-gray-200">
-                  <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between mb-4">
-                    <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
-                      <div className="shrink-0 w-10 h-10 sm:w-11 sm:h-11 bg-gray-100 border border-gray-200 rounded-lg flex items-center justify-center p-1.5 sm:p-2">
-                        <CalendarDays
-                          className={iconClass.sectionBox}
-                          strokeWidth={2}
-                          aria-hidden
-                        />
-                      </div>
-                      <div className="min-w-0 pt-0.5 sm:pt-0">
-                        <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 leading-tight">
-                          {t("timeline")}
-                        </h2>
-                        <p className="text-xs text-gray-500 mt-0.5 hidden sm:block">
-                          {t("timelineDescription")}
-                        </p>
-                      </div>
+                {/* Section Header — same surface as body; hairline divider only */}
+                <div className="bg-white px-4 sm:px-6 md:px-8 pt-5 sm:pt-6 pb-4 border-b border-gray-100">
+                  <div className="flex items-start sm:items-center gap-3 min-w-0">
+                    <div className="shrink-0 w-10 h-10 sm:w-11 sm:h-11 bg-gray-50 rounded-lg flex items-center justify-center p-1.5 sm:p-2">
+                      <CalendarDays
+                        className={iconClass.sectionBox}
+                        strokeWidth={2}
+                        aria-hidden
+                      />
+                    </div>
+                    <div className="min-w-0 pt-0.5 sm:pt-0">
+                      <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 leading-tight">
+                        {t("timeline")}
+                      </h2>
+                      <p className="text-xs text-gray-500 mt-1 hidden sm:block leading-relaxed">
+                        {t("timelineDescription")}
+                      </p>
                     </div>
                   </div>
                 </div>
 
-                {/* Timeline Content — minimal horizontal padding on mobile so step cards use full card width */}
-                <div className="px-0 pt-2 pb-3 sm:p-8">
+                <div className="px-3 sm:px-6 md:px-8 pt-4 pb-5 sm:pt-6 sm:pb-8">
                   {timelineView === "horizontal" ? (
                     <TimelineHorizontal
                       steps={steps}
@@ -225,9 +223,9 @@ function HomePage() {
             className="scroll-mt-20 sm:scroll-mt-24"
           >
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-              <div className="bg-gray-50 px-3 sm:px-6 md:px-8 py-4 sm:py-5 border-b border-gray-200">
-                <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0">
-                  <div className="shrink-0 w-10 h-10 sm:w-11 sm:h-11 bg-gray-100 border border-gray-200 rounded-lg flex items-center justify-center p-1.5 sm:p-2">
+              <div className="bg-white px-4 sm:px-6 md:px-8 pt-5 sm:pt-6 pb-4 border-b border-gray-100">
+                <div className="flex items-start sm:items-center gap-3 min-w-0">
+                  <div className="shrink-0 w-10 h-10 sm:w-11 sm:h-11 bg-gray-50 rounded-lg flex items-center justify-center p-1.5 sm:p-2">
                     <Landmark
                       className={iconClass.sectionBox}
                       strokeWidth={2}
@@ -250,12 +248,43 @@ function HomePage() {
             </div>
           </section>
 
+          {/* Useful websites — expat guides, communities, news (not official) */}
+          <section
+            id="useful-websites"
+            className="scroll-mt-20 sm:scroll-mt-24"
+          >
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+              <div className="bg-white px-4 sm:px-6 md:px-8 pt-5 sm:pt-6 pb-4 border-b border-gray-100">
+                <div className="flex items-start sm:items-center gap-3 min-w-0">
+                  <div className="shrink-0 w-10 h-10 sm:w-11 sm:h-11 bg-gray-50 rounded-lg flex items-center justify-center p-1.5 sm:p-2">
+                    <Globe
+                      className={iconClass.sectionBox}
+                      strokeWidth={2}
+                      aria-hidden
+                    />
+                  </div>
+                  <div className="min-w-0 pt-0.5 sm:pt-0">
+                    <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 leading-tight">
+                      {t("usefulWebsites")}
+                    </h2>
+                    <p className="text-xs text-gray-500 mt-0.5 hidden sm:block">
+                      {t("usefulWebsitesSubtitle")}
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div className="p-4 sm:p-6 md:p-8 bg-gradient-to-b from-slate-50/90 via-white to-white">
+                <UsefulWebResources />
+              </div>
+            </div>
+          </section>
+
           {/* Useful Apps Section */}
           <section id="useful-apps" className="scroll-mt-20 sm:scroll-mt-24">
             <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
-              <div className="bg-gray-50 px-3 sm:px-6 md:px-8 py-4 sm:py-5 border-b border-gray-200">
-                <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0">
-                  <div className="shrink-0 w-10 h-10 sm:w-11 sm:h-11 bg-gray-100 border border-gray-200 rounded-lg flex items-center justify-center p-1.5 sm:p-2">
+              <div className="bg-white px-4 sm:px-6 md:px-8 pt-5 sm:pt-6 pb-4 border-b border-gray-100">
+                <div className="flex items-start sm:items-center gap-3 min-w-0">
+                  <div className="shrink-0 w-10 h-10 sm:w-11 sm:h-11 bg-gray-50 rounded-lg flex items-center justify-center p-1.5 sm:p-2">
                     <Smartphone
                       className={iconClass.sectionBox}
                       strokeWidth={2}

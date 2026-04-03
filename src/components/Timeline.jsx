@@ -2,13 +2,15 @@ import { PortableText } from '@portabletext/react'
 import { urlFor } from '../services/api'
 import { useLocale } from '../contexts/LocaleContext'
 import { useChecklistProgress } from '../contexts/ChecklistProgressContext'
+import StepDoneCheckbox from './StepDoneCheckbox'
 import { useTranslations } from '../utils/translations'
-import { PartyPopper, PhaseOrEmojiIcon, iconClass } from './icons'
+import { CheckCircle2, PartyPopper, PhaseOrEmojiIcon, iconClass } from './icons'
 
 function Timeline({ steps, phases, onToggle }) {
   const { language, isRTL } = useLocale()
   const t = useTranslations(language)
-  const { toggleStep, isDone } = useChecklistProgress()
+  const { toggleStep, isDone, isPhaseComplete, getPhaseProgress } =
+    useChecklistProgress()
   
   // Group steps by phase
   const stepsByPhase = {}
@@ -35,7 +37,7 @@ function Timeline({ steps, phases, onToggle }) {
 
   return (
     <div>
-      <div className="relative max-w-6xl mx-auto px-2 sm:px-4 md:px-6">
+      <div className="relative max-w-6xl mx-auto px-0">
         <div className="space-y-8 sm:space-y-10 md:space-y-12 relative">
           {/* Center spine only sm+ (markers hidden on mobile; avoids misaligned line vs full-width cards) */}
           <div
@@ -52,7 +54,9 @@ function Timeline({ steps, phases, onToggle }) {
             emoji: ''
           }
 
-            const doneInPhase = phaseSteps.filter((s) => isDone(s.id)).length
+            const { done: doneInPhase, total: totalInPhase } =
+              getPhaseProgress(phaseId)
+            const phaseComplete = isPhaseComplete(phaseId)
 
             const colorScheme = phaseColors[phaseIndex % phaseColors.length]
             const isLastPhase = phaseIndex === phaseOrder.length - 1
@@ -62,22 +66,50 @@ function Timeline({ steps, phases, onToggle }) {
                 {/* Phase Header Section */}
                 <div className="text-center mb-8 sm:mb-10 md:mb-12 pt-6 sm:pt-8 md:pt-10 px-0 sm:px-0">
                   <div
-                    className={`w-full bg-white relative ${
+                    className={`w-full relative transition-colors duration-300 rounded-2xl border-2 ${
+                      phaseComplete
+                        ? 'border-emerald-200 bg-emerald-50/70'
+                        : 'border-transparent bg-white'
+                    } ${
                       phaseInfo.emoji ? 'pt-8 sm:pt-9 md:pt-10 px-2 sm:px-5 md:px-7 pb-4 sm:pb-5 md:pb-7' : 'px-2 py-4 sm:p-5 md:p-7'
                     }`}
                   >
                     {phaseInfo.emoji && (
-                      <div className="absolute left-1/2 -translate-x-1/2 -top-5 sm:-top-6 md:-top-7 w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full bg-white border-2 border-gray-200 flex items-center justify-center z-10 shadow-sm p-1 sm:p-1.5">
-                        <PhaseOrEmojiIcon value={phaseInfo.emoji} className={iconClass.timelinePhase} strokeWidth={2} />
+                      <div
+                        className={`absolute left-1/2 -translate-x-1/2 -top-5 sm:-top-6 md:-top-7 w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center z-10 shadow-sm p-1 sm:p-1.5 border-2 ${
+                          phaseComplete
+                            ? 'bg-emerald-50 border-emerald-300'
+                            : 'bg-white border-gray-200'
+                        }`}
+                      >
+                        {phaseComplete ? (
+                          <CheckCircle2 className="size-6 sm:size-7 md:size-8 text-emerald-600" strokeWidth={2} aria-hidden />
+                        ) : (
+                          <PhaseOrEmojiIcon value={phaseInfo.emoji} className={iconClass.timelinePhase} strokeWidth={2} />
+                        )}
                       </div>
                     )}
-                    <h3 className="text-base sm:text-xl md:text-2xl font-bold text-gray-900 mb-1.5 sm:mb-2 md:mb-3 tracking-tight leading-snug px-0.5">
-                      {phaseInfo.title}
-                    </h3>
-                    <p className="text-[10px] sm:text-xs md:text-sm font-semibold text-gray-700 uppercase tracking-wider">
-                      {doneInPhase > 0
-                        ? `${doneInPhase}/${phaseSteps.length} ${t('phaseTasksDone')} · ${phaseSteps.length} ${t('tasksToDo')}`
-                        : `${phaseSteps.length} ${t('tasksToDo')}`}
+                    <div className="flex flex-col items-center gap-2 sm:gap-2.5">
+                      <h3 className="text-base sm:text-xl md:text-2xl font-bold text-gray-900 tracking-tight leading-snug px-0.5">
+                        {phaseInfo.title}
+                      </h3>
+                      {phaseComplete ? (
+                        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600 text-white px-3 py-1 text-[10px] sm:text-xs font-bold uppercase tracking-wide">
+                          <CheckCircle2 className="size-3.5 sm:size-4 shrink-0" strokeWidth={2.5} aria-hidden />
+                          {t('phaseCompleteBadge')}
+                        </span>
+                      ) : null}
+                    </div>
+                    <p
+                      className={`mt-2 sm:mt-2.5 text-[10px] sm:text-xs md:text-sm font-semibold uppercase tracking-wider ${
+                        phaseComplete ? 'text-emerald-800 normal-case font-medium' : 'text-gray-700'
+                      }`}
+                    >
+                      {phaseComplete
+                        ? t('phaseCompleteHint')
+                        : t('phaseSectionProgress')
+                            .replace('{done}', String(doneInPhase))
+                            .replace('{total}', String(totalInPhase))}
                     </p>
                   </div>
                 </div>
@@ -102,21 +134,18 @@ function Timeline({ steps, phases, onToggle }) {
                         {/* Step Content Card - Enhanced styling */}
                         <div className={`flex ${alignLeft ? 'justify-start' : 'justify-end'}`}>
                             <div className={`w-full sm:w-[calc(50%-1rem)] md:w-[calc(50%-1.25rem)] ${alignLeft ? 'sm:pr-2 md:pr-2.5' : 'sm:pl-2 md:pl-2.5'} px-0 sm:px-4 md:px-0`}>
-                            <div className={`px-3.5 py-4 sm:p-5 md:p-6 border rounded-lg shadow-sm transition-colors ${stepDone ? 'border-emerald-200 bg-emerald-50/40' : 'border-gray-200 bg-white'}`}>
-                              <div className={`flex items-start gap-3 mb-2.5 sm:mb-3 md:mb-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
-                                <label className="shrink-0 pt-0.5 cursor-pointer touch-manipulation">
-                                  <input
-                                    type="checkbox"
-                                    checked={stepDone}
-                                    onChange={() => toggleStep(step.id)}
-                                    className="size-4 sm:size-[1.125rem] rounded border-gray-300 text-emerald-600 focus:ring-emerald-600"
-                                    aria-label={`${t('markStepDone')}: ${step.title}`}
-                                  />
-                                </label>
-                                <h4 className={`min-w-0 flex-1 text-sm sm:text-base md:text-lg font-bold leading-tight ${isRTL ? 'text-right' : 'text-left'} ${stepDone ? 'text-gray-500 line-through' : 'text-gray-900'}`}>
-                                  {step.title}
-                                </h4>
-                              </div>
+                            <div className={`relative px-3.5 py-4 sm:p-5 md:p-6 border rounded-lg shadow-sm transition-colors ${stepDone ? 'border-emerald-200 bg-emerald-50/40' : 'border-gray-200 bg-white'}`}>
+                              <StepDoneCheckbox
+                                className="absolute top-2 end-2 sm:top-2.5 sm:end-2.5 md:top-3 md:end-3 z-[5]"
+                                checked={stepDone}
+                                onChange={() => toggleStep(step.id)}
+                                ariaLabel={`${t('markStepDone')}: ${step.title}`}
+                              />
+                              <h4
+                                className={`min-w-0 pe-11 sm:pe-12 md:pe-14 mb-2.5 sm:mb-3 md:mb-4 text-sm sm:text-base md:text-lg font-bold leading-tight ${isRTL ? 'text-right' : 'text-left'} ${stepDone ? 'text-gray-500 line-through' : 'text-gray-900'}`}
+                              >
+                                {step.title}
+                              </h4>
                               
                               {/* Deadline */}
                               {step.deadline && (

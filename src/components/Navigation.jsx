@@ -1,4 +1,4 @@
-import { CalendarDays, Landmark, Smartphone } from './icons'
+import { CalendarDays, Globe, Landmark, Smartphone } from './icons'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
 import { scrollToSection } from '../utils/scrollToSection'
@@ -39,6 +39,7 @@ function Navigation() {
   const navItems = [
     { id: 'immigration-timeline', label: t('timeline'), icon: CalendarDays },
     { id: 'official-sources', label: t('officialSources'), icon: Landmark },
+    { id: 'useful-websites', label: t('usefulWebsitesNavShort'), icon: Globe },
     { id: 'useful-apps', label: t('usefulApps'), icon: Smartphone },
   ]
 

@@ -69,15 +69,49 @@ export function ChecklistProgressProvider({ steps, children }) {
 
   const isDone = useCallback((id) => completedIds.has(id), [completedIds])
 
+  const isPhaseComplete = useCallback(
+    (phaseId) => {
+      const list = (steps ?? []).filter(
+        (s) => (s.phase || 'unknown') === phaseId,
+      )
+      if (list.length === 0) return false
+      return list.every((s) => completedIds.has(s.id))
+    },
+    [steps, completedIds],
+  )
+
+  const getPhaseProgress = useCallback(
+    (phaseId) => {
+      const list = (steps ?? []).filter(
+        (s) => (s.phase || 'unknown') === phaseId,
+      )
+      let done = 0
+      for (const s of list) {
+        if (completedIds.has(s.id)) done += 1
+      }
+      return { done, total: list.length }
+    },
+    [steps, completedIds],
+  )
+
   const value = useMemo(
     () => ({
       completedIds,
       toggleStep,
       isDone,
+      isPhaseComplete,
+      getPhaseProgress,
       completedCount: completedIds.size,
       totalCount: steps?.length ?? 0,
     }),
-    [completedIds, toggleStep, isDone, steps?.length],
+    [
+      completedIds,
+      toggleStep,
+      isDone,
+      isPhaseComplete,
+      getPhaseProgress,
+      steps?.length,
+    ],
   )
 
   return (

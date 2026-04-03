@@ -3,6 +3,8 @@ import { useLocale } from '../contexts/LocaleContext'
 import { useChecklistProgress } from '../contexts/ChecklistProgressContext'
 import { useTranslations } from '../utils/translations'
 import { scrollToSection } from '../utils/scrollToSection'
+import { CheckCircle2 } from './icons'
+import StepDoneCheckbox from './StepDoneCheckbox'
 
 const MobileSidebarContext = createContext(null)
 
@@ -41,7 +43,14 @@ function Sidebar({ steps = [], phases = { order: [], byId: {} } }) {
   const { language, isRTL } = useLocale()
   const t = useTranslations(language)
   const { isOpen, close } = useMobileSidebar()
-  const { toggleStep, isDone, completedCount, totalCount } = useChecklistProgress()
+  const {
+    toggleStep,
+    isDone,
+    isPhaseComplete,
+    getPhaseProgress,
+    completedCount,
+    totalCount,
+  } = useChecklistProgress()
 
   const phaseOrder = phases.order || []
 
@@ -120,11 +129,44 @@ function Sidebar({ steps = [], phases = { order: [], byId: {} } }) {
               const phaseSteps = stepsByPhase[phaseId] || []
               if (phaseSteps.length === 0) return null
               const phaseTitle = phases.byId?.[phaseId]?.title || phaseId
+              const phaseDone = isPhaseComplete(phaseId)
+              const { done: phaseDoneCount, total: phaseTotal } =
+                getPhaseProgress(phaseId)
+              const ratioLabel = t('phaseProgressRatio')
+                .replace('{done}', String(phaseDoneCount))
+                .replace('{total}', String(phaseTotal))
+              const progressTitle = t('phaseSectionProgress')
+                .replace('{done}', String(phaseDoneCount))
+                .replace('{total}', String(phaseTotal))
               return (
                 <div key={phaseId}>
-                  <h3 className="text-[11px] font-semibold uppercase tracking-wide text-gray-400 mb-2 px-1">
-                    {phaseTitle}
-                  </h3>
+                  <div
+                    className={`flex items-center gap-2 mb-2 px-1 ${isRTL ? 'flex-row-reverse' : ''}`}
+                  >
+                    <h3
+                      className={`text-[11px] font-semibold uppercase tracking-wide flex-1 min-w-0 ${
+                        phaseDone ? 'text-emerald-700' : 'text-gray-400'
+                      }`}
+                    >
+                      {phaseTitle}
+                    </h3>
+                    {phaseDone ? (
+                      <span
+                        className="inline-flex items-center gap-0.5 shrink-0 rounded-full bg-emerald-100 text-emerald-800 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide"
+                        title={t('phaseCompleteHint')}
+                      >
+                        <CheckCircle2 className="size-3" strokeWidth={2.5} aria-hidden />
+                        {t('phaseCompleteBadge')}
+                      </span>
+                    ) : phaseTotal > 0 ? (
+                      <span
+                        className="shrink-0 rounded-md bg-gray-100 px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-gray-600"
+                        title={progressTitle}
+                      >
+                        {ratioLabel}
+                      </span>
+                    ) : null}
+                  </div>
                   <ul className="space-y-0.5">
                     {phaseSteps.map((step) => {
                       const done = isDone(step.id)
@@ -132,23 +174,18 @@ function Sidebar({ steps = [], phases = { order: [], byId: {} } }) {
                         <li key={step.id}>
                           <div
                             className={`
-                              flex items-start gap-2 rounded-lg px-2 py-1.5 transition-colors
+                              flex items-center gap-1.5 rounded-lg ps-1 pe-2 py-1 transition-colors
                               ${isRTL ? 'flex-row-reverse' : ''}
                               hover:bg-gray-50
                             `}
                           >
-                            <label
-                              className="shrink-0 pt-0.5 cursor-pointer touch-manipulation"
-                              onClick={(e) => e.stopPropagation()}
-                            >
-                              <input
-                                type="checkbox"
-                                checked={done}
-                                onChange={() => toggleStep(step.id)}
-                                className="size-4 rounded border-gray-300 text-gray-900 focus:ring-gray-900"
-                                aria-label={`${t('markStepDone')}: ${step.title}`}
-                              />
-                            </label>
+                            <StepDoneCheckbox
+                              density="compact"
+                              checked={done}
+                              onChange={() => toggleStep(step.id)}
+                              ariaLabel={`${t('markStepDone')}: ${step.title}`}
+                              className="min-h-10 min-w-10 shrink-0 -ms-0.5"
+                            />
                             <button
                               type="button"
                               onClick={() =>
