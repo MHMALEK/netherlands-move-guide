@@ -33,7 +33,6 @@ function Timeline({ steps, phases, onToggle }) {
 
   return (
     <div>
-      {/* Timeline Container - Centered line */}
       <div className="relative max-w-6xl mx-auto px-2 sm:px-4 md:px-6">
         <div className="space-y-8 sm:space-y-10 md:space-y-12 relative">
           {/* Center spine only sm+ (markers hidden on mobile; avoids misaligned line vs full-width cards) */}
@@ -85,7 +84,11 @@ function Timeline({ steps, phases, onToggle }) {
                     const isLastStep = stepIndex === phaseSteps.length - 1 && isLastPhase
 
                   return (
-                      <div key={step.id} id={`step-${step.id}`} className="relative group">
+                      <div
+                        key={step.id}
+                        id={`step-${step.id}`}
+                        className="relative group scroll-mt-24 sm:scroll-mt-28"
+                      >
                         {/* Step Marker - Centered on timeline line, vertically aligned with box center */}
                         <div className={`hidden sm:block absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-4 h-4 md:w-5 md:h-5 rounded-full ${colorScheme.marker} border-[3px] border-white z-10 shadow-lg ring-2 ring-white/80 transition-all group-hover:scale-125 ${isLastStep ? 'ring-4 ring-gray-200' : ''}`}></div>
                         

@@ -1,7 +1,7 @@
 import { createContext, useContext, useMemo, useState } from 'react'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
-import { CalendarDays, Smartphone, iconClass } from './icons'
+import { CalendarDays, Landmark, Smartphone, Star, iconClass } from './icons'
 
 const MobileSidebarContext = createContext(null)
 
@@ -66,7 +66,9 @@ function Sidebar() {
   }
 
   const navItems = [
+    { id: 'important-steps', label: t('importantStepsNavShort'), Icon: Star },
     { id: 'immigration-timeline', label: t('timeline'), Icon: CalendarDays },
+    { id: 'official-sources', label: t('officialSources'), Icon: Landmark },
     { id: 'useful-apps', label: t('usefulApps'), Icon: Smartphone },
   ]
 

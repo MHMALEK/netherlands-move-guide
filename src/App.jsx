@@ -1,109 +1,121 @@
-import { useState, useEffect } from 'react'
-import { Routes, Route, Navigate, useParams } from 'react-router-dom'
-import Timeline from './components/Timeline'
-import UsefulApps from './components/UsefulApps'
-import PostDetail from './pages/PostDetail'
-import Guides from './pages/Guides'
-import MetaTags from './components/MetaTags'
-import Navigation from './components/Navigation'
-import Sidebar, { SidebarProvider } from './components/Sidebar'
-import Hero from './components/Hero'
-import BackToTop from './components/BackToTop'
-import LoadingSkeleton from './components/LoadingSkeleton'
-import ErrorBoundary from './components/ErrorBoundary'
-import StructuredData from './components/StructuredData'
-import { CalendarDays, Smartphone, iconClass } from './components/icons'
-import { fetchChecklistItems, fetchPhases } from './services/api'
-import { useLocale } from './contexts/LocaleContext'
-import { useTranslations } from './utils/translations'
-import { LocaleProvider } from './contexts/LocaleContext'
-import { initAnalytics } from './utils/analytics'
-import './App.css'
+import { useState, useEffect } from "react";
+import { Routes, Route, Navigate, useParams } from "react-router-dom";
+import Timeline from "./components/Timeline";
+import TimelineHorizontal from "./components/TimelineHorizontal";
+import UsefulApps from "./components/UsefulApps";
+import OfficialSourceLinks from "./components/OfficialSourceLinks";
+import ImportantSteps from "./components/ImportantSteps";
+import PostDetail from "./pages/PostDetail";
+import Guides from "./pages/Guides";
+import MetaTags from "./components/MetaTags";
+import Navigation from "./components/Navigation";
+import Sidebar, { SidebarProvider } from "./components/Sidebar";
+import Hero from "./components/Hero";
+import BackToTop from "./components/BackToTop";
+import LoadingSkeleton from "./components/LoadingSkeleton";
+import ErrorBoundary from "./components/ErrorBoundary";
+import StructuredData from "./components/StructuredData";
+import { CalendarDays, Landmark, Smartphone, iconClass } from "./components/icons";
+import { fetchChecklistItems, fetchPhases } from "./services/api";
+import { useLocale } from "./contexts/LocaleContext";
+import { useTranslations } from "./utils/translations";
+import { LocaleProvider } from "./contexts/LocaleContext";
+import { initAnalytics } from "./utils/analytics";
+import "./App.css";
 
 // Initialize analytics
-initAnalytics()
+initAnalytics();
 
 function LegacyWizardRedirect() {
-  const { locale } = useParams()
-  return <Navigate to={`/${locale}`} replace />
+  const { locale } = useParams();
+  return <Navigate to={`/${locale}`} replace />;
 }
 
 function HomePage() {
-  const { language, country, isRTL } = useLocale()
-  const t = useTranslations(language)
-  const [steps, setSteps] = useState([])
-  const [loading, setLoading] = useState(true)
-  const [phases, setPhases] = useState({ byId: {}, order: [] })
+  const { language, country, isRTL } = useLocale();
+  const t = useTranslations(language);
+  const [steps, setSteps] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [phases, setPhases] = useState({ byId: {}, order: [] });
+  /** 'classic' is the default vertical timeline; 'horizontal' is the alternate full-line layout */
+  const [timelineView] = useState("classic");
 
   // Load phases and checklist items (locale only — no wizard filters)
   useEffect(() => {
     const loadData = async () => {
       try {
-        setLoading(true)
+        setLoading(true);
 
         const [phasesData, items] = await Promise.all([
           fetchPhases(language, country, null, null),
-          fetchChecklistItems(language, country, null, null)
-        ])
-        
-        setPhases(phasesData)
-        
+          fetchChecklistItems(language, country, null, null),
+        ]);
+
+        setPhases(phasesData);
+
         // Transform checklist items to steps format using phase order from API
-        const phaseOrder = phasesData.order || []
-        const transformedSteps = []
-        
-        phaseOrder.forEach(phaseId => {
-          const phaseItems = items[phaseId] || []
-          phaseItems.forEach(item => {
+        const phaseOrder = phasesData.order || [];
+        const transformedSteps = [];
+
+        phaseOrder.forEach((phaseId) => {
+          const phaseItems = items[phaseId] || [];
+          phaseItems.forEach((item) => {
             transformedSteps.push({
               id: item._id,
               title: item.title,
               mainImage: item.mainImage,
-              color: item.color || 'blue',
+              color: item.color || "blue",
               summary: item.summary,
               phase: item.phase,
               deadline: item.deadline,
               warning: item.warning,
               tip: item.tip,
+              important: item.important === true,
+              importanceRank:
+                typeof item.importanceRank === "number"
+                  ? item.importanceRank
+                  : null,
               description: item.description || item.content, // Use description, fallback to content for backward compatibility
               content: item.content,
               moreInfoLink: item.moreInfoLink,
               links: item.sources || [],
               expanded: false,
-              order: item.order || 0
-            })
-          })
-        })
-        
+              order: item.order || 0,
+            });
+          });
+        });
+
         // Sort by phase and order
         transformedSteps.sort((a, b) => {
-          const phaseOrderA = phaseOrder.indexOf(a.phase)
-          const phaseOrderB = phaseOrder.indexOf(b.phase)
+          const phaseOrderA = phaseOrder.indexOf(a.phase);
+          const phaseOrderB = phaseOrder.indexOf(b.phase);
           if (phaseOrderA !== phaseOrderB) {
-            return phaseOrderA - phaseOrderB
+            return phaseOrderA - phaseOrderB;
           }
-          return (a.order || 0) - (b.order || 0)
-        })
-        
-        setSteps(transformedSteps)
+          return (a.order || 0) - (b.order || 0);
+        });
+
+        setSteps(transformedSteps);
       } catch (error) {
-        console.error('Error loading data:', error)
-        setSteps([])
+        console.error("Error loading data:", error);
+        setSteps([]);
         // You could add error state here for better UX
         // setError(t('errorLoadingData'))
       } finally {
-        setLoading(false)
+        setLoading(false);
       }
-    }
-    
-    loadData()
-  }, [language, country])
+    };
+
+    loadData();
+  }, [language, country]);
 
   const toggleStepExpanded = (id) => {
-    setSteps(steps.map(step => 
-      step.id === id ? { ...step, expanded: !step.expanded } : step
-    ))
-  }
+    setSteps(
+      steps.map((step) =>
+        step.id === id ? { ...step, expanded: !step.expanded } : step,
+      ),
+    );
+  };
 
   if (loading) {
     return (
@@ -111,11 +123,13 @@ function HomePage() {
         <MetaTags />
         <Navigation />
         <Sidebar />
-        <div className={`mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 md:py-8 lg:py-10 ${isRTL ? 'lg:pr-72' : 'lg:pl-72'}`}>
+        <div
+          className={`mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 md:py-8 lg:py-10 ${isRTL ? "lg:pr-72" : "lg:pl-72"}`}
+        >
           <LoadingSkeleton />
         </div>
       </div>
-    )
+    );
   }
 
   return (
@@ -125,42 +139,63 @@ function HomePage() {
       <Navigation />
       <Sidebar />
       <BackToTop />
-      <div className={`mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 ${isRTL ? 'lg:pr-72' : 'lg:pl-72'}`}>
+      <div
+        className={`mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 ${isRTL ? "lg:pr-72" : "lg:pl-72"}`}
+      >
         <Hero />
 
         {/* Main Content Sections */}
         <div className="space-y-8 sm:space-y-10 pb-12">
+          <ImportantSteps steps={steps} phases={phases} />
+
           {/* Timeline Section */}
-          <section id="immigration-timeline" className="scroll-mt-20 sm:scroll-mt-24">
+          <section
+            id="immigration-timeline"
+            className="scroll-mt-20 sm:scroll-mt-24"
+          >
             {loading ? (
               <div className="text-center py-16">
                 <div className="w-8 h-8 border-2 border-gray-400 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-                <p className="text-gray-600">{t('loading')}</p>
+                <p className="text-gray-600">{t("loading")}</p>
               </div>
             ) : steps.length === 0 ? (
               <div className="text-center py-16">
                 <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <svg className="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  <svg
+                    className="w-8 h-8 text-gray-400"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth={2}
+                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
+                    />
                   </svg>
                 </div>
-                <p className="text-gray-600">{t('noChecklist')}</p>
+                <p className="text-gray-600">{t("noChecklist")}</p>
               </div>
             ) : (
               <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
                 {/* Section Header */}
                 <div className="bg-gray-50 px-3 sm:px-6 md:px-8 py-4 sm:py-5 border-b border-gray-200">
-                  <div className="flex items-center justify-between mb-4">
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between mb-4">
                     <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
                       <div className="shrink-0 w-10 h-10 sm:w-11 sm:h-11 bg-gray-100 border border-gray-200 rounded-lg flex items-center justify-center p-1.5 sm:p-2">
-                        <CalendarDays className={iconClass.sectionBox} strokeWidth={2} aria-hidden />
+                        <CalendarDays
+                          className={iconClass.sectionBox}
+                          strokeWidth={2}
+                          aria-hidden
+                        />
                       </div>
                       <div className="min-w-0 pt-0.5 sm:pt-0">
                         <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 leading-tight">
-                          {t('timeline')}
+                          {t("timeline")}
                         </h2>
                         <p className="text-xs text-gray-500 mt-0.5 hidden sm:block">
-                          {t('timelineDescription')}
+                          {t("timelineDescription")}
                         </p>
                       </div>
                     </div>
@@ -169,14 +204,53 @@ function HomePage() {
 
                 {/* Timeline Content — minimal horizontal padding on mobile so step cards use full card width */}
                 <div className="px-0 pt-2 pb-3 sm:p-8">
-                  <Timeline 
-                    steps={steps} 
-                    phases={phases}
-                    onToggle={toggleStepExpanded}
-                  />
+                  {timelineView === "horizontal" ? (
+                    <TimelineHorizontal
+                      steps={steps}
+                      phases={phases}
+                      onToggle={toggleStepExpanded}
+                    />
+                  ) : (
+                    <Timeline
+                      steps={steps}
+                      phases={phases}
+                      onToggle={toggleStepExpanded}
+                    />
+                  )}
                 </div>
               </div>
             )}
+          </section>
+
+          {/* Official sources — trust labels + government links */}
+          <section
+            id="official-sources"
+            className="scroll-mt-20 sm:scroll-mt-24"
+          >
+            <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+              <div className="bg-gray-50 px-3 sm:px-6 md:px-8 py-4 sm:py-5 border-b border-gray-200">
+                <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0">
+                  <div className="shrink-0 w-10 h-10 sm:w-11 sm:h-11 bg-gray-100 border border-gray-200 rounded-lg flex items-center justify-center p-1.5 sm:p-2">
+                    <Landmark
+                      className={iconClass.sectionBox}
+                      strokeWidth={2}
+                      aria-hidden
+                    />
+                  </div>
+                  <div className="min-w-0 pt-0.5 sm:pt-0">
+                    <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 leading-tight">
+                      {t("officialSources")}
+                    </h2>
+                    <p className="text-xs text-gray-500 mt-0.5 hidden sm:block">
+                      {t("officialSourcesSubtitle")}
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <div className="p-4 sm:p-6 md:p-8 bg-gradient-to-b from-slate-50/90 via-white to-white">
+                <OfficialSourceLinks />
+              </div>
+            </div>
           </section>
 
           {/* Useful Apps Section */}
@@ -185,11 +259,19 @@ function HomePage() {
               <div className="bg-gray-50 px-3 sm:px-6 md:px-8 py-4 sm:py-5 border-b border-gray-200">
                 <div className="flex items-start sm:items-center gap-2.5 sm:gap-3 min-w-0">
                   <div className="shrink-0 w-10 h-10 sm:w-11 sm:h-11 bg-gray-100 border border-gray-200 rounded-lg flex items-center justify-center p-1.5 sm:p-2">
-                    <Smartphone className={iconClass.sectionBox} strokeWidth={2} aria-hidden />
+                    <Smartphone
+                      className={iconClass.sectionBox}
+                      strokeWidth={2}
+                      aria-hidden
+                    />
                   </div>
                   <div className="min-w-0 pt-0.5 sm:pt-0">
-                    <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 leading-tight">Useful Apps</h2>
-                    <p className="text-xs text-gray-500 mt-0.5 hidden sm:block">Essential apps for your move to the Netherlands</p>
+                    <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 leading-tight">
+                      {t("usefulApps")}
+                    </h2>
+                    <p className="text-xs text-gray-500 mt-0.5 hidden sm:block">
+                      {t("usefulAppsSubtitle")}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -201,39 +283,51 @@ function HomePage() {
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 function App() {
   return (
     <ErrorBoundary>
       <SidebarProvider>
-      <Routes>
-        <Route path="/" element={<Navigate to="/global" replace />} />
-        <Route path="/:locale/wizard" element={
-          <LocaleProvider>
-            <LegacyWizardRedirect />
-          </LocaleProvider>
-        } />
-        <Route path="/:locale" element={
-          <LocaleProvider>
-            <HomePage />
-          </LocaleProvider>
-        } />
-        <Route path="/:locale/post/:slug" element={
-          <LocaleProvider>
-            <PostDetail />
-          </LocaleProvider>
-        } />
-        <Route path="/:locale/guides" element={
-          <LocaleProvider>
-            <Guides />
-          </LocaleProvider>
-        } />
-      </Routes>
+        <Routes>
+          <Route path="/" element={<Navigate to="/global" replace />} />
+          <Route
+            path="/:locale/wizard"
+            element={
+              <LocaleProvider>
+                <LegacyWizardRedirect />
+              </LocaleProvider>
+            }
+          />
+          <Route
+            path="/:locale"
+            element={
+              <LocaleProvider>
+                <HomePage />
+              </LocaleProvider>
+            }
+          />
+          <Route
+            path="/:locale/post/:slug"
+            element={
+              <LocaleProvider>
+                <PostDetail />
+              </LocaleProvider>
+            }
+          />
+          <Route
+            path="/:locale/guides"
+            element={
+              <LocaleProvider>
+                <Guides />
+              </LocaleProvider>
+            }
+          />
+        </Routes>
       </SidebarProvider>
     </ErrorBoundary>
-  )
+  );
 }
 
-export default App
+export default App;

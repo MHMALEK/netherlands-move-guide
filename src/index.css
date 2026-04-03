@@ -10,10 +10,9 @@
   }
 }
 
-/* Improve scrolling on mobile */
+/* Improve scrolling on mobile — no global scroll-behavior (avoids jank / “stuck” feel with hash links & iOS) */
 html {
   -webkit-overflow-scrolling: touch;
-  scroll-behavior: smooth;
 }
 
 /* Better text rendering on mobile */

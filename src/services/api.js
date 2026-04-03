@@ -595,12 +595,58 @@ export const fetchGuideTimeline = async (guideId, language = 'fa', country = nul
   }
 }
 
+/**
+ * When the same title exists twice in one phase (e.g. one doc with language "en" and one with
+ * no language), both match `!defined(language) || language == $lang` and the UI shows duplicates.
+ * Keep the document whose language matches the request; otherwise keep the language-agnostic one.
+ */
+function dedupeChecklistItemsByPhaseAndTitle(items, preferredLanguage) {
+  if (!items?.length) return items
+  const lang = preferredLanguage || 'en'
+  const upper = lang.toUpperCase()
+  const rank = (l) => {
+    if (l === lang || l === upper) return 2
+    if (l == null || l === '') return 1
+    return 0
+  }
+
+  const byKey = new Map()
+  for (const item of items) {
+    const titleNorm = (item.title || '').trim().toLowerCase()
+    const key = item.phase ? `${item.phase}::${titleNorm}` : `__nophase__::${item._id}`
+    const cur = byKey.get(key)
+    if (!cur) {
+      byKey.set(key, item)
+      continue
+    }
+    if (rank(item.language) > rank(cur.language)) {
+      byKey.set(key, item)
+    } else if (rank(item.language) === rank(cur.language) && item._id.localeCompare(cur._id) < 0) {
+      byKey.set(key, item)
+    }
+  }
+
+  const seen = new Set()
+  const out = []
+  for (const item of items) {
+    const titleNorm = (item.title || '').trim().toLowerCase()
+    const key = item.phase ? `${item.phase}::${titleNorm}` : `__nophase__::${item._id}`
+    const winner = byKey.get(key)
+    if (winner._id !== item._id) continue
+    if (seen.has(item._id)) continue
+    seen.add(item._id)
+    out.push(item)
+  }
+  return out
+}
+
 // Fetch all checklist items grouped by phase
 export const fetchChecklistItems = async (language = 'fa', country = null, requirementId = null, guideCategoryId = null) => {
   try {
     // Build query with language and optional country filter
     // First try with selected language only, then fall back to English if no results
-    let query = `*[_type == "checklistItem" && (language == $language || language == $languageUpper)`
+    // Items with no language are treated as global (same as en-only fallbacks elsewhere)
+    let query = `*[_type == "checklistItem" && (language == $language || language == $languageUpper || !defined(language))`
     const params = { language, languageUpper: language.toUpperCase() }
     
     // Add country filter if provided
@@ -627,6 +673,9 @@ export const fetchChecklistItems = async (language = 'fa', country = null, requi
     query += `] | order(order asc) {
       _id,
       title,
+      language,
+      important,
+      importanceRank,
       mainImage,
       color,
       summary,
@@ -651,6 +700,7 @@ export const fetchChecklistItems = async (language = 'fa', country = null, requi
     }`
     
     let items = await sanityClient.fetch(query, params)
+    items = dedupeChecklistItemsByPhaseAndTitle(items, language)
     
     // If no results found and guideCategory is selected, try again with English as fallback
     if ((!items || items.length === 0) && guideCategoryId) {
@@ -676,6 +726,9 @@ export const fetchChecklistItems = async (language = 'fa', country = null, requi
       fallbackQuery += `] | order(order asc) {
         _id,
         title,
+        language,
+        important,
+        importanceRank,
         mainImage,
         color,
         summary,
@@ -700,6 +753,7 @@ export const fetchChecklistItems = async (language = 'fa', country = null, requi
       }`
       
       items = await sanityClient.fetch(fallbackQuery, fallbackParams)
+      items = dedupeChecklistItemsByPhaseAndTitle(items, 'en')
     }
     
     // Group by phase
@@ -755,7 +809,7 @@ export const fetchPhases = async (language = 'fa', country = null, requirementOr
       
       if (phaseIds && phaseIds.length > 0) {
         // Entity has specific phases, fetch only those (optionally filtered by guideCategory and country)
-        query = `*[_type == "phase" && (language == $language || language == $languageUpper) && _id in $phaseIds`
+        query = `*[_type == "phase" && (language == $language || language == $languageUpper || !defined(language)) && _id in $phaseIds`
         params.phaseIds = phaseIds
         
         // Add country filter if provided
@@ -785,7 +839,7 @@ export const fetchPhases = async (language = 'fa', country = null, requirementOr
         }`
       } else {
         // Entity doesn't specify phases, fetch all phases (optionally filtered by guideCategory and country)
-        query = `*[_type == "phase" && (language == $language || language == $languageUpper)`
+        query = `*[_type == "phase" && (language == $language || language == $languageUpper || !defined(language))`
         
         // Add country filter if provided
         if (country) {
@@ -815,7 +869,7 @@ export const fetchPhases = async (language = 'fa', country = null, requirementOr
       }
     } else {
       // No requirement/guide specified, fetch all phases (optionally filtered by guideCategory and country)
-      query = `*[_type == "phase" && (language == $language || language == $languageUpper)`
+      query = `*[_type == "phase" && (language == $language || language == $languageUpper || !defined(language))`
       
       // Add country filter if provided
       if (country) {

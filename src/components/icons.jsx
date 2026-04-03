@@ -24,12 +24,14 @@ import {
   Newspaper,
   Package,
   PartyPopper,
+  PersonStanding,
   Plane,
   Plug,
   Scale,
   ShoppingCart,
   Smartphone,
   Sparkles,
+  Sprout,
   Star,
   Target,
   TrainFront,
@@ -60,6 +62,8 @@ const PHASE_EMOJI_MAP = {
   '📅': CalendarDays,
   '📋': ClipboardList,
   '🏠': Home,
+  '🚶': PersonStanding,
+  '🌱': Sprout,
   '💼': Briefcase,
   '🎓': GraduationCap,
   '🏦': Landmark,
@@ -122,6 +126,13 @@ function resolveEmojiLookup(raw) {
   for (const k of candidates) {
     if (PHASE_EMOJI_MAP[k]) return PHASE_EMOJI_MAP[k]
   }
+  // CMS often stores ZWJ sequences (e.g. 🚶‍♂️); map the leading glyph when it matches (e.g. 🚶)
+  const beforeZwj = withoutVs.split('\u200d')[0]
+  if (beforeZwj && beforeZwj !== withoutVs) {
+    for (const k of [beforeZwj, `${beforeZwj}\uFE0F`]) {
+      if (PHASE_EMOJI_MAP[k]) return PHASE_EMOJI_MAP[k]
+    }
+  }
   return null
 }
 
@@ -162,9 +173,11 @@ export {
   Newspaper,
   Package,
   PartyPopper,
+  PersonStanding,
   Plane,
   Smartphone,
   Sparkles,
+  Sprout,
   Star,
   Target,
   User,

@@ -14,10 +14,10 @@ function Hero() {
   const t = useTranslations(language)
 
   const features = [
-    { Icon: ListChecks, text: t('heroFeature1'), color: 'bg-gray-600' },
-    { Icon: Smartphone, text: t('heroFeature2'), color: 'bg-gray-600' },
-    { Icon: BookOpen, text: t('heroFeature3'), color: 'bg-gray-600' },
-    { Icon: Clock, text: t('heroFeature4'), color: 'bg-gray-600' },
+    // { Icon: ListChecks, text: t('heroFeature1'), color: 'bg-gray-600' },
+    // { Icon: Smartphone, text: t('heroFeature2'), color: 'bg-gray-600' },
+    // { Icon: BookOpen, text: t('heroFeature3'), color: 'bg-gray-600' },
+    // { Icon: Clock, text: t('heroFeature4'), color: 'bg-gray-600' },
   ]
 
   const scrollToTimeline = () => {
@@ -36,16 +36,10 @@ function Hero() {
       <div className="absolute inset-0 bg-gray-50 -z-10"></div>
 
       <div className={`max-w-6xl mx-auto relative ${isRTL ? 'text-right' : 'text-left'}`}>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-1 gap-8 lg:gap-12 items-center">
           {/* Left Column - Main Content */}
           <div className="space-y-6 sm:space-y-8">
             {/* Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 rounded-full shadow-sm">
-              <span className="w-2 h-2 bg-gray-600 rounded-full"></span>
-              <span className="text-sm font-medium text-gray-700">
-                Trusted by thousands of expats
-              </span>
-            </div>
 
             {/* Main Heading */}
             <h1 className="text-[1.65rem] leading-snug sm:text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 sm:leading-tight">
@@ -53,7 +47,7 @@ function Hero() {
             </h1>
 
             {/* Description */}
-            <p className="text-base sm:text-lg md:text-xl text-gray-600 leading-relaxed max-w-2xl">
+            <p className="text-base sm:text-lg md:text-xl text-gray-600 leading-relaxed ">
               {t('heroDescription')}
             </p>
 
@@ -114,26 +108,7 @@ function Hero() {
           </div>
 
           {/* Right Column - Features Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-5">
-            {features.map((feature, index) => {
-              const { Icon } = feature
-              return (
-              <div
-                key={index}
-                className={`group relative p-6 bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 transform hover:-translate-y-1 ${isRTL ? 'text-right' : 'text-left'}`}
-              >
-                <div className="relative flex flex-col gap-3">
-                  <div className={`w-14 h-14 ${feature.color} rounded-xl flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-300`}>
-                    <Icon className={iconClass.heroFeature} strokeWidth={2} aria-hidden />
-                  </div>
-                  <p className="text-sm sm:text-base font-medium text-gray-700 leading-relaxed">
-                    {feature.text}
-                  </p>
-                </div>
-              </div>
-              )
-            })}
-          </div>
+        
         </div>
       </div>
     </section>

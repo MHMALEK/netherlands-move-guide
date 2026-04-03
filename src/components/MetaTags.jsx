@@ -3,9 +3,9 @@ import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
 
 const metaDescriptions = {
-  fa: 'راهنمای جامع و گام‌به‌گام برای نقل‌مکان و شروع زندگی جدید در هلند. شامل چک‌لیست کامل، مراحل مهم، و منابع مفید برای مهاجران.',
-  en: 'Comprehensive step-by-step guide for moving and starting a new life in the Netherlands. Includes complete checklist, important phases, and useful resources for expats.',
-  fr: 'Guide complet étape par étape pour déménager et commencer une nouvelle vie aux Pays-Bas. Comprend une liste de contrôle complète, des phases importantes et des ressources utiles pour les expatriés.',
+  fa: 'پلتفرم رایگان اطلاعات برای نقل‌مکان به هلند: راهنمای عملی، خط زمانی گام‌به‌گام و منابع محلی—قبل از ورود و بعد از اسباب‌کشی.',
+  en: 'Free information for moving to the Netherlands: practical guidance, step-by-step timelines, and local resources—before you arrive and after you move.',
+  fr: 'Information gratuite pour s\'installer aux Pays-Bas : conseils pratiques, chronologies et ressources locales—avant l\'arrivée et après le déménagement.',
 }
 
 const metaTitles = {
