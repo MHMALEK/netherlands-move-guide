@@ -338,7 +338,7 @@ function TimelineHorizontal({ steps, phases, onToggle }) {
                 id={`phase-section-${phaseId}`}
                 className={`rounded-xl border overflow-hidden scroll-mt-24 shadow-sm transition-colors ${
                   phaseComplete
-                    ? 'border-emerald-200 bg-emerald-50/50'
+                    ? 'border-emerald-200 bg-emerald-50'
                     : 'border-gray-200 bg-white/80'
                 }`}
                 aria-labelledby={`phase-acc-${phaseId}`}

@@ -41,7 +41,7 @@ function Timeline({ steps, phases, onToggle }) {
         <div className="space-y-8 sm:space-y-10 md:space-y-12 relative">
           {/* Center spine only sm+ (markers hidden on mobile; avoids misaligned line vs full-width cards) */}
           <div
-            className="hidden sm:block absolute top-16 sm:top-20 md:top-24 left-1/2 -translate-x-1/2 w-0.5 sm:w-1 bg-gray-300"
+            className="hidden sm:block absolute z-0 top-16 sm:top-20 md:top-24 left-1/2 -translate-x-1/2 w-0.5 sm:w-1 bg-gray-300"
             style={{ height: 'calc(100% - 20rem)' }}
             aria-hidden="true"
           />
@@ -62,13 +62,13 @@ function Timeline({ steps, phases, onToggle }) {
             const isLastPhase = phaseIndex === phaseOrder.length - 1
 
           return (
-              <div key={phaseId} className="relative">
+              <div key={phaseId} className="relative z-[1]">
                 {/* Phase Header Section */}
                 <div className="text-center mb-8 sm:mb-10 md:mb-12 pt-6 sm:pt-8 md:pt-10 px-0 sm:px-0">
                   <div
                     className={`w-full relative transition-colors duration-300 rounded-2xl border-2 ${
                       phaseComplete
-                        ? 'border-emerald-200 bg-emerald-50/70'
+                        ? 'border-emerald-200 bg-emerald-50'
                         : 'border-transparent bg-white'
                     } ${
                       phaseInfo.emoji ? 'pt-8 sm:pt-9 md:pt-10 px-2 sm:px-5 md:px-7 pb-4 sm:pb-5 md:pb-7' : 'px-2 py-4 sm:p-5 md:p-7'
@@ -134,7 +134,7 @@ function Timeline({ steps, phases, onToggle }) {
                         {/* Step Content Card - Enhanced styling */}
                         <div className={`flex ${alignLeft ? 'justify-start' : 'justify-end'}`}>
                             <div className={`w-full sm:w-[calc(50%-1rem)] md:w-[calc(50%-1.25rem)] ${alignLeft ? 'sm:pr-2 md:pr-2.5' : 'sm:pl-2 md:pl-2.5'} px-0 sm:px-4 md:px-0`}>
-                            <div className={`relative px-3.5 py-4 sm:p-5 md:p-6 border rounded-lg shadow-sm transition-colors ${stepDone ? 'border-emerald-200 bg-emerald-50/40' : 'border-gray-200 bg-white'}`}>
+                            <div className={`relative z-[1] px-3.5 py-4 sm:p-5 md:p-6 border rounded-lg shadow-sm transition-colors ${stepDone ? 'border-emerald-200 bg-emerald-50' : 'border-gray-200 bg-white'}`}>
                               <StepDoneCheckbox
                                 className="absolute top-2 end-2 sm:top-2.5 sm:end-2.5 md:top-3 md:end-3 z-[5]"
                                 checked={stepDone}
