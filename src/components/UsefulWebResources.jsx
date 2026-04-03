@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { ExternalLink, Users, Info } from 'lucide-react'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
+import { trackEvent } from '../utils/analytics'
 
 const CATEGORY_IDS = ['community', 'guides', 'news']
 
@@ -342,6 +343,12 @@ function UsefulWebResources() {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent('useful_web_link_click', {
+                        link_id: item.id,
+                        category: item.category,
+                      })
+                    }
                     className={`inline-flex items-start gap-2 rounded-md text-gray-900 transition-colors hover:text-violet-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 ${isRTL ? 'flex-row-reverse' : ''}`}
                   >
                     <span className="min-w-0">{item.title[lang] || item.title.en}</span>
@@ -362,6 +369,12 @@ function UsefulWebResources() {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() =>
+                      trackEvent('useful_web_link_click', {
+                        link_id: item.id,
+                        category: item.category,
+                      })
+                    }
                     className="inline-flex items-center gap-1.5 rounded-lg bg-violet-700 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-violet-800 touch-manipulation"
                   >
                     {t('usefulWebVisit')}

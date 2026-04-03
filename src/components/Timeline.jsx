@@ -111,6 +111,27 @@ function Timeline({ steps, phases, onToggle }) {
                             .replace('{done}', String(doneInPhase))
                             .replace('{total}', String(totalInPhase))}
                     </p>
+                    {totalInPhase > 0 ? (
+                      <div
+                        className="mt-3 sm:mt-3.5 mx-auto h-1 max-w-[14rem] overflow-hidden rounded-full bg-gray-200/90"
+                        role="progressbar"
+                        aria-valuemin={0}
+                        aria-valuemax={totalInPhase}
+                        aria-valuenow={phaseComplete ? totalInPhase : doneInPhase}
+                        aria-label={t('phaseSectionProgress')
+                          .replace('{done}', String(doneInPhase))
+                          .replace('{total}', String(totalInPhase))}
+                      >
+                        <div
+                          className={`h-full rounded-full transition-all duration-300 ${phaseComplete ? 'bg-emerald-500' : 'bg-emerald-500/90'}`}
+                          style={{
+                            width: phaseComplete
+                              ? '100%'
+                              : `${Math.round((doneInPhase / totalInPhase) * 100)}%`,
+                          }}
+                        />
+                      </div>
+                    ) : null}
                   </div>
                 </div>
                         

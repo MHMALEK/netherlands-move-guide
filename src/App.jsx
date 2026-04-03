@@ -11,6 +11,8 @@ import MetaTags from "./components/MetaTags";
 import Navigation from "./components/Navigation";
 import Sidebar, { SidebarProvider } from "./components/Sidebar";
 import Hero from "./components/Hero";
+import ContinueChecklistBar from "./components/ContinueChecklistBar";
+import TimelineHeaderNext from "./components/TimelineHeaderNext";
 import BackToTop from "./components/BackToTop";
 import LoadingSkeleton from "./components/LoadingSkeleton";
 import ErrorBoundary from "./components/ErrorBoundary";
@@ -22,6 +24,8 @@ import { useTranslations } from "./utils/translations";
 import { LocaleProvider } from "./contexts/LocaleContext";
 import { ChecklistProgressProvider } from "./contexts/ChecklistProgressContext";
 import "./App.css";
+
+const SCROLL_RESTORE_KEY = "hometo.scrollY";
 
 function LegacyWizardRedirect() {
   const { locale } = useParams();
@@ -106,6 +110,38 @@ function HomePage() {
     loadData();
   }, [language, country]);
 
+  useEffect(() => {
+    const save = () => {
+      if (typeof window === "undefined") return;
+      if (document.visibilityState === "hidden") {
+        sessionStorage.setItem(SCROLL_RESTORE_KEY, String(window.scrollY));
+      }
+    };
+    const onPageHide = () => {
+      if (typeof window !== "undefined") {
+        sessionStorage.setItem(SCROLL_RESTORE_KEY, String(window.scrollY));
+      }
+    };
+    document.addEventListener("visibilitychange", save);
+    window.addEventListener("pagehide", onPageHide);
+    return () => {
+      document.removeEventListener("visibilitychange", save);
+      window.removeEventListener("pagehide", onPageHide);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (loading) return;
+    const raw = sessionStorage.getItem(SCROLL_RESTORE_KEY);
+    if (raw == null) return;
+    const y = parseInt(raw, 10);
+    sessionStorage.removeItem(SCROLL_RESTORE_KEY);
+    if (Number.isNaN(y)) return;
+    requestAnimationFrame(() => {
+      window.scrollTo(0, y);
+    });
+  }, [loading]);
+
   const toggleStepExpanded = (id) => {
     setSteps(
       steps.map((step) =>
@@ -142,6 +178,7 @@ function HomePage() {
         <div
           className={`mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 ${isRTL ? "lg:pr-72" : "lg:pl-72"}`}
         >
+        <ContinueChecklistBar />
         <Hero />
 
         {/* Main Content Sections */}
@@ -179,22 +216,25 @@ function HomePage() {
               <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
                 {/* Section Header — same surface as body; hairline divider only */}
                 <div className="bg-white px-4 sm:px-6 md:px-8 pt-5 sm:pt-6 pb-4 border-b border-gray-100">
-                  <div className="flex items-start sm:items-center gap-3 min-w-0">
-                    <div className="shrink-0 w-10 h-10 sm:w-11 sm:h-11 bg-gray-50 rounded-lg flex items-center justify-center p-1.5 sm:p-2">
-                      <CalendarDays
-                        className={iconClass.sectionBox}
-                        strokeWidth={2}
-                        aria-hidden
-                      />
+                  <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+                    <div className="flex items-start sm:items-center gap-3 min-w-0">
+                      <div className="shrink-0 w-10 h-10 sm:w-11 sm:h-11 bg-gray-50 rounded-lg flex items-center justify-center p-1.5 sm:p-2">
+                        <CalendarDays
+                          className={iconClass.sectionBox}
+                          strokeWidth={2}
+                          aria-hidden
+                        />
+                      </div>
+                      <div className="min-w-0 pt-0.5 sm:pt-0">
+                        <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 leading-tight">
+                          {t("timeline")}
+                        </h2>
+                        <p className="text-xs text-gray-500 mt-1 hidden sm:block leading-relaxed">
+                          {t("timelineDescription")}
+                        </p>
+                      </div>
                     </div>
-                    <div className="min-w-0 pt-0.5 sm:pt-0">
-                      <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900 leading-tight">
-                        {t("timeline")}
-                      </h2>
-                      <p className="text-xs text-gray-500 mt-1 hidden sm:block leading-relaxed">
-                        {t("timelineDescription")}
-                      </p>
-                    </div>
+                    <TimelineHeaderNext />
                   </div>
                 </div>
 

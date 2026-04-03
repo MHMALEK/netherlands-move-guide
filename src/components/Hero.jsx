@@ -1,13 +1,25 @@
 import { useLocale } from '../contexts/LocaleContext'
+import { useChecklistProgress } from '../contexts/ChecklistProgressContext'
 import { useTranslations } from '../utils/translations'
 import { scrollToSection } from '../utils/scrollToSection'
-import { CalendarDays, Landmark, Smartphone, iconClass } from './icons'
+import { trackEvent } from '../utils/analytics'
+import { CalendarDays, Globe, Landmark, Smartphone, iconClass } from './icons'
 
 const SCROLL_OPTS = { offset: 100 }
 
 function Hero() {
   const { language, isRTL } = useLocale()
   const t = useTranslations(language)
+  const { nextIncompleteStep, totalCount } = useChecklistProgress()
+
+  const goNextStep = () => {
+    if (!nextIncompleteStep) return
+    trackEvent('next_incomplete_jump', {
+      step_id: nextIncompleteStep.id,
+      source: 'hero',
+    })
+    scrollToSection(`step-${nextIncompleteStep.id}`, SCROLL_OPTS)
+  }
 
   return (
     <section
@@ -100,6 +112,17 @@ function Hero() {
                 </svg>
               </button>
 
+              {nextIncompleteStep && totalCount > 0 ? (
+                <button
+                  type="button"
+                  onClick={goNextStep}
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50/90 px-7 py-3.5 text-base font-semibold text-emerald-900 shadow-sm transition hover:border-emerald-300 hover:bg-emerald-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2"
+                >
+                  <CalendarDays className="size-5 shrink-0 text-emerald-700" strokeWidth={2} aria-hidden />
+                  {t('heroNextTask')}
+                </button>
+              ) : null}
+
               <button
                 type="button"
                 onClick={() => scrollToSection('useful-apps', SCROLL_OPTS)}
@@ -107,6 +130,15 @@ function Hero() {
               >
                 <Smartphone className="size-5 shrink-0 text-slate-500" strokeWidth={2} aria-hidden />
                 {t('usefulApps')}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => scrollToSection('useful-websites', SCROLL_OPTS)}
+                className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-7 py-3.5 text-base font-semibold text-slate-800 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2"
+              >
+                <Globe className="size-5 shrink-0 text-slate-500" strokeWidth={2} aria-hidden />
+                {t('usefulWebsitesNavShort')}
               </button>
 
               <button

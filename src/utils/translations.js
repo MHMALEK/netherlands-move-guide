@@ -125,6 +125,11 @@ const translations = {
     openChecklist: 'باز کردن چک‌لیست',
     phaseCompleteBadge: 'تمام شد',
     phaseCompleteHint: 'همهٔ مراحل این بخش انجام شده است.',
+    continueBarLabel: 'قدم بعدی:',
+    continueBarGo: 'برو',
+    continueBarAria: 'پرش به اولین وظیفهٔ انجام‌نشده در خط زمانی',
+    allChecklistDoneHint: 'همهٔ وظایف خط زمانی انجام شده است.',
+    heroNextTask: 'قدم بعدی در لیست',
   },
   en: {
     loading: 'Loading...',
@@ -251,6 +256,11 @@ const translations = {
     openChecklist: 'Open checklist',
     phaseCompleteBadge: 'Complete',
     phaseCompleteHint: 'All steps in this section are done.',
+    continueBarLabel: 'Next:',
+    continueBarGo: 'Go',
+    continueBarAria: 'Jump to the next incomplete step on the timeline',
+    allChecklistDoneHint: 'All timeline tasks are complete.',
+    heroNextTask: 'Next on your list',
   },
   fr: {
     loading: 'Chargement...',
@@ -377,6 +387,11 @@ const translations = {
     openChecklist: 'Ouvrir la liste',
     phaseCompleteBadge: 'Terminé',
     phaseCompleteHint: 'Toutes les étapes de cette section sont faites.',
+    continueBarLabel: 'Suivant :',
+    continueBarGo: 'Aller',
+    continueBarAria: 'Aller à la prochaine tâche non terminée sur la chronologie',
+    allChecklistDoneHint: 'Toutes les tâches de la chronologie sont terminées.',
+    heroNextTask: 'Prochaine étape',
   },
 }
 

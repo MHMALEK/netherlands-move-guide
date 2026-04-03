@@ -33,13 +33,13 @@ export default function StepDoneCheckbox({
       />
       <span
         className={`
-          flex ${box} shrink-0 items-center justify-center rounded-md border-2 bg-white shadow-sm
+          flex ${box} shrink-0 items-center justify-center rounded-md border-2
           transition-[border-color,background-color,box-shadow] duration-150
           peer-focus-visible:outline-none peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-500
           peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-white
           ${checked
             ? 'border-emerald-600 bg-emerald-600 shadow-md shadow-emerald-900/10'
-            : 'border-gray-300 group-hover:border-emerald-400/70 group-hover:shadow'}
+            : 'border-gray-300 bg-white shadow-sm group-hover:border-emerald-400/70 group-hover:shadow'}
         `}
         aria-hidden
       >

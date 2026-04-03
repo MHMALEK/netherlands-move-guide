@@ -2,6 +2,7 @@ import { CalendarDays, Globe, Landmark, Smartphone } from './icons'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
 import { scrollToSection } from '../utils/scrollToSection'
+import { trackEvent } from '../utils/analytics'
 import { useMobileSidebar } from './Sidebar'
 
 const SECTION_OFFSET = 100
@@ -11,12 +12,13 @@ function SectionLink({ sectionId, label, icon, onNavigate }) {
   return (
     <button
       type="button"
-      onClick={() =>
+      onClick={() => {
+        trackEvent('nav_section_click', { section_id: sectionId })
         scrollToSection(sectionId, {
           offset: SECTION_OFFSET,
           onAfter: onNavigate,
         })
-      }
+      }}
       className="inline-flex items-center gap-1.5 shrink-0 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors touch-manipulation whitespace-nowrap"
     >
       <Icon className="size-4 sm:size-[1.05rem] shrink-0 opacity-80" strokeWidth={2} aria-hidden />

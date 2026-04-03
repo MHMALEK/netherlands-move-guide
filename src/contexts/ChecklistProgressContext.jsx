@@ -8,6 +8,7 @@ import {
   useState,
 } from 'react'
 import { useLocale } from './LocaleContext'
+import { trackEvent } from '../utils/analytics'
 
 const ChecklistProgressContext = createContext(null)
 
@@ -57,10 +58,19 @@ export function ChecklistProgressProvider({ steps, children }) {
   const toggleStep = useCallback(
     (id) => {
       setCompletedIds((prev) => {
+        const wasDone = prev.has(id)
         const next = new Set(prev)
-        if (next.has(id)) next.delete(id)
+        if (wasDone) next.delete(id)
         else next.add(id)
         writeSet(storageKey, next)
+
+        queueMicrotask(() => {
+          trackEvent(
+            wasDone ? 'checklist_step_uncompleted' : 'checklist_step_completed',
+            { step_id: id },
+          )
+        })
+
         return next
       })
     },
@@ -94,6 +104,16 @@ export function ChecklistProgressProvider({ steps, children }) {
     [steps, completedIds],
   )
 
+  const nextIncompleteStep = useMemo(() => {
+    const list = steps ?? []
+    for (const s of list) {
+      if (!completedIds.has(s.id)) {
+        return { id: s.id, title: s.title }
+      }
+    }
+    return null
+  }, [steps, completedIds])
+
   const value = useMemo(
     () => ({
       completedIds,
@@ -101,6 +121,7 @@ export function ChecklistProgressProvider({ steps, children }) {
       isDone,
       isPhaseComplete,
       getPhaseProgress,
+      nextIncompleteStep,
       completedCount: completedIds.size,
       totalCount: steps?.length ?? 0,
     }),
@@ -110,6 +131,7 @@ export function ChecklistProgressProvider({ steps, children }) {
       isDone,
       isPhaseComplete,
       getPhaseProgress,
+      nextIncompleteStep,
       steps?.length,
     ],
   )

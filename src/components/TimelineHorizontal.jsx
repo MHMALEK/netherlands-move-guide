@@ -5,6 +5,7 @@ import { useLocale } from '../contexts/LocaleContext'
 import { useChecklistProgress } from '../contexts/ChecklistProgressContext'
 import StepDoneCheckbox from './StepDoneCheckbox'
 import { useTranslations } from '../utils/translations'
+import { trackEvent } from '../utils/analytics'
 import { CheckCircle2, PartyPopper, PhaseOrEmojiIcon, iconClass } from './icons'
 
 function portableTextComponents() {
@@ -191,8 +192,16 @@ function TimelineHorizontal({ steps, phases, onToggle }) {
   const togglePhaseExpanded = (phaseId) => {
     setExpandedPhases((prev) => {
       const next = new Set(prev)
-      if (next.has(phaseId)) next.delete(phaseId)
+      const wasOpen = next.has(phaseId)
+      if (wasOpen) next.delete(phaseId)
       else next.add(phaseId)
+      const expanded = next.has(phaseId)
+      queueMicrotask(() =>
+        trackEvent('timeline_phase_toggle', {
+          phase_id: phaseId,
+          expanded,
+        }),
+      )
       return next
     })
   }
@@ -389,6 +398,18 @@ function TimelineHorizontal({ steps, phases, onToggle }) {
                             .replace('{total}', String(totalInPhase))}
                       {!phaseComplete && !phaseOpen && ` · ${t('timelineHorizontalTapToExpand')}`}
                     </span>
+                    {totalInPhase > 0 ? (
+                      <span className="mt-2 block h-1 w-full max-w-[12rem] overflow-hidden rounded-full bg-gray-200/90 sm:max-w-[14rem]">
+                        <span
+                          className={`block h-full rounded-full transition-all duration-300 ${phaseComplete ? 'bg-emerald-500' : 'bg-emerald-500/90'}`}
+                          style={{
+                            width: phaseComplete
+                              ? '100%'
+                              : `${Math.round((doneInPhase / totalInPhase) * 100)}%`,
+                          }}
+                        />
+                      </span>
+                    ) : null}
                   </span>
                   <svg
                     className={`w-5 h-5 shrink-0 text-gray-500 transition-transform ${phaseOpen ? 'rotate-180' : ''}`}
