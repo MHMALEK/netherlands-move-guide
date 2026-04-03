@@ -1,8 +1,14 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
+import { PostHogProvider } from '@posthog/react'
 import './index.css'
 import App from './App.jsx'
+import {
+  posthogProjectToken,
+  posthogProviderOptions,
+  shouldEnablePostHog,
+} from './utils/analytics.js'
 
 // Register Service Worker for PWA
 if ('serviceWorker' in navigator) {
@@ -17,10 +23,20 @@ if ('serviceWorker' in navigator) {
   })
 }
 
+const app = (
+  <BrowserRouter>
+    <App />
+  </BrowserRouter>
+)
+
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
-      <App />
-    </BrowserRouter>
+    {shouldEnablePostHog ? (
+      <PostHogProvider apiKey={posthogProjectToken} options={posthogProviderOptions}>
+        {app}
+      </PostHogProvider>
+    ) : (
+      app
+    )}
   </StrictMode>,
 )

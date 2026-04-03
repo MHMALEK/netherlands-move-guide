@@ -20,10 +20,7 @@ import { fetchChecklistItems, fetchPhases } from "./services/api";
 import { useLocale } from "./contexts/LocaleContext";
 import { useTranslations } from "./utils/translations";
 import { LocaleProvider } from "./contexts/LocaleContext";
-import { initAnalytics } from "./utils/analytics";
 import "./App.css";
-
-initAnalytics();
 
 function LegacyWizardRedirect() {
   const { locale } = useParams();

@@ -1,43 +1,47 @@
 /**
- * PostHog (optional, env-driven).
+ * PostHog helpers for non-React code. Initialization is done by `PostHogProvider` in `main.jsx`
+ * (see PostHog React docs: https://posthog.com/docs/libraries/react ).
  *
- * VITE_POSTHOG_KEY=phc_...        (required to enable)
- * VITE_POSTHOG_HOST=...           (optional; EU: https://eu.i.posthog.com, US: https://us.i.posthog.com)
+ * Env (Vite) — official names:
+ *   VITE_PUBLIC_POSTHOG_PROJECT_TOKEN
+ *   VITE_PUBLIC_POSTHOG_HOST (e.g. https://eu.i.posthog.com)
  *
- * Loads in production only, unless VITE_ANALYTICS_ENABLED=true (for local testing).
+ * Legacy fallbacks (still supported):
+ *   VITE_POSTHOG_KEY, VITE_POSTHOG_HOST
+ *
+ * Production only unless VITE_ANALYTICS_ENABLED=true.
  */
 
 import posthog from 'posthog-js'
 
-const posthogKey = import.meta.env.VITE_POSTHOG_KEY?.trim() || ''
-const posthogHost =
-  import.meta.env.VITE_POSTHOG_HOST?.trim() || 'https://us.i.posthog.com'
+export const posthogProjectToken = (
+  import.meta.env.VITE_PUBLIC_POSTHOG_PROJECT_TOKEN ||
+  import.meta.env.VITE_POSTHOG_KEY ||
+  ''
+)
+  .trim()
+
+export const posthogApiHost = (
+  import.meta.env.VITE_PUBLIC_POSTHOG_HOST ||
+  import.meta.env.VITE_POSTHOG_HOST ||
+  'https://eu.i.posthog.com'
+)
+  .trim()
+
+/** @type {import('posthog-js').PostHogConfig} */
+export const posthogProviderOptions = {
+  api_host: posthogApiHost,
+  defaults: '2026-01-30',
+}
 
 const analyticsAllowed =
   import.meta.env.PROD || import.meta.env.VITE_ANALYTICS_ENABLED === 'true'
 
-let started = false
+export const shouldEnablePostHog =
+  analyticsAllowed && Boolean(posthogProjectToken)
 
 /**
- * Call once at app startup (e.g. from App.jsx).
- */
-export function initAnalytics() {
-  if (!analyticsAllowed || !posthogKey || started) return
-  started = true
-
-  posthog.init(posthogKey, {
-    api_host: posthogHost,
-    // Initial $pageview + pageviews on pushState/replaceState/popstate (React Router)
-    capture_pageview: 'history_change',
-    capture_pageleave: true,
-    persistence: 'localStorage',
-    autocapture: true,
-    person_profiles: 'identified_only',
-  })
-}
-
-/**
- * Manual pageview (e.g. hash-only URL changes). Prefer PostHog’s history capture for path-based SPA routes.
+ * Manual pageview (e.g. hash-only URL changes). React Router path changes are handled by PostHog defaults.
  * @param {string} path - pathname + search
  */
 export function trackPageView(path) {
@@ -57,7 +61,7 @@ export function trackEvent(eventName, properties = {}) {
 }
 
 export function isAnalyticsEnabled() {
-  return analyticsAllowed && Boolean(posthogKey)
+  return shouldEnablePostHog
 }
 
 export { posthog }
