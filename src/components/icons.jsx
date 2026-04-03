@@ -30,6 +30,7 @@ import {
   Scale,
   ShoppingCart,
   Smartphone,
+  Sofa,
   Sparkles,
   Sprout,
   Star,
@@ -43,6 +44,9 @@ import {
 
 /** Classical building (🏛️) without U+FE0F — common in CMS / copy-paste */
 const CLASSICAL_BUILDING = '\u{1F3DB}'
+
+/** Couch and lamp (🛋️) without U+FE0F */
+const SOFA_EMOJI = '\u{1F6CB}'
 
 /** Default classes for Lucide icons in UI (stroke-based). */
 export const iconClass = {
@@ -62,6 +66,8 @@ const PHASE_EMOJI_MAP = {
   '📅': CalendarDays,
   '📋': ClipboardList,
   '🏠': Home,
+  '🛋️': Sofa,
+  [SOFA_EMOJI]: Sofa,
   '🚶': PersonStanding,
   '🌱': Sprout,
   '💼': Briefcase,
