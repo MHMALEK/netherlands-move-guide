@@ -23,7 +23,6 @@ import { LocaleProvider } from "./contexts/LocaleContext";
 import { initAnalytics } from "./utils/analytics";
 import "./App.css";
 
-// Initialize analytics
 initAnalytics();
 
 function LegacyWizardRedirect() {
