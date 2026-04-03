@@ -4,7 +4,6 @@ import Timeline from "./components/Timeline";
 import TimelineHorizontal from "./components/TimelineHorizontal";
 import UsefulApps from "./components/UsefulApps";
 import OfficialSourceLinks from "./components/OfficialSourceLinks";
-import ImportantSteps from "./components/ImportantSteps";
 import PostDetail from "./pages/PostDetail";
 import Guides from "./pages/Guides";
 import MetaTags from "./components/MetaTags";
@@ -20,6 +19,7 @@ import { fetchChecklistItems, fetchPhases } from "./services/api";
 import { useLocale } from "./contexts/LocaleContext";
 import { useTranslations } from "./utils/translations";
 import { LocaleProvider } from "./contexts/LocaleContext";
+import { ChecklistProgressProvider } from "./contexts/ChecklistProgressContext";
 import "./App.css";
 
 function LegacyWizardRedirect() {
@@ -117,13 +117,15 @@ function HomePage() {
     return (
       <div className="min-h-screen bg-gray-50">
         <MetaTags />
-        <Navigation />
-        <Sidebar />
-        <div
-          className={`mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 md:py-8 lg:py-10 ${isRTL ? "lg:pr-72" : "lg:pl-72"}`}
-        >
-          <LoadingSkeleton />
-        </div>
+        <ChecklistProgressProvider steps={[]}>
+          <Navigation />
+          <Sidebar steps={[]} phases={{ order: [], byId: {} }} />
+          <div
+            className={`mx-auto px-3 sm:px-4 md:px-6 lg:px-8 py-4 sm:py-6 md:py-8 lg:py-10 ${isRTL ? "lg:pr-72" : "lg:pl-72"}`}
+          >
+            <LoadingSkeleton />
+          </div>
+        </ChecklistProgressProvider>
       </div>
     );
   }
@@ -132,18 +134,17 @@ function HomePage() {
     <div className="min-h-screen bg-gray-50">
       <MetaTags />
       <StructuredData steps={steps} phases={phases} />
-      <Navigation />
-      <Sidebar />
-      <BackToTop />
-      <div
-        className={`mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 ${isRTL ? "lg:pr-72" : "lg:pl-72"}`}
-      >
+      <ChecklistProgressProvider steps={steps}>
+        <Navigation />
+        <Sidebar steps={steps} phases={phases} />
+        <BackToTop />
+        <div
+          className={`mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8 ${isRTL ? "lg:pr-72" : "lg:pl-72"}`}
+        >
         <Hero />
 
         {/* Main Content Sections */}
         <div className="space-y-8 sm:space-y-10 pb-12">
-          <ImportantSteps steps={steps} phases={phases} />
-
           {/* Timeline Section */}
           <section
             id="immigration-timeline"
@@ -278,6 +279,7 @@ function HomePage() {
           </section>
         </div>
       </div>
+      </ChecklistProgressProvider>
     </div>
   );
 }

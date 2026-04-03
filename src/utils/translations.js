@@ -42,6 +42,9 @@ const translations = {
     heroFeature3: 'راهنماهای جامع و به‌روز',
     heroFeature4: 'مهلت‌های مهم و هشدارها',
     heroCTA: 'شروع کنید',
+    heroBadge: 'راهنمای رایگان · هلند',
+    heroStatTimeline: 'مراحل خط زمانی',
+    heroStatApps: 'اپ و وب‌سایت',
     noAppsFound: 'هیچ اپلیکیشنی یافت نشد',
     visitWebsite: 'بازدید از وب‌سایت',
     searchApps: 'جستجوی اپلیکیشن‌ها...',
@@ -96,16 +99,11 @@ const translations = {
     officialFilter_moneyWork: 'مالیات، کار و مزایا',
     officialFilter_digitalTransport: 'دیجیتال و حمل‌ونقل',
     officialSourcesOpensNewTab: 'در تب جدید باز می‌شود',
-    importantStepsTitle: 'مهم‌ترین مراحلی که باید انجام دهید',
-    importantStepsShort: 'اول این‌ها را جلو ببرید؛ بعد سراغ بقیهٔ خط زمانی بروید.',
-    importantStepsHintImportant:
-      'این‌ها در محتوا به‌عنوان «مهم» علامت خورده‌اند؛ با کلیک به همان بخش در خط زمانی می‌روید.',
-    importantStepsHintWarning:
-      'مراحلی که در خط زمانی هشدار دارند؛ ابتدا آن‌ها را ببینید، بعد بقیهٔ لیست را.',
-    importantStepsHintDefault:
-      'هنوز مرحلهٔ «مهم» یا هشدار مشخصی نیست — این‌ها چند قدم اول خط زمانی شماست.',
-    importantStepsSeeTimeline: 'خط زمانی کامل',
-    importantStepsNavShort: 'مراحل کلیدی',
+    sidebarChecklistAria: 'چک‌لیست پیشرفت شما',
+    sidebarChecklistHint: 'تیک بزنید یا روی عنوان بزنید تا به همان مرحله در خط زمانی بروید.',
+    markStepDone: 'علامت‌گذاری به‌عنوان انجام‌شده',
+    phaseTasksDone: 'انجام‌شده',
+    openChecklist: 'باز کردن چک‌لیست',
   },
   en: {
     loading: 'Loading...',
@@ -149,6 +147,9 @@ const translations = {
     heroFeature3: 'Comprehensive & Up-to-date Guides',
     heroFeature4: 'Important Deadlines & Warnings',
     heroCTA: 'Get Started',
+    heroBadge: 'Free guide · Netherlands',
+    heroStatTimeline: 'Timeline steps',
+    heroStatApps: 'Apps & websites',
     noAppsFound: 'No apps found',
     visitWebsite: 'Visit Website',
     searchApps: 'Search apps...',
@@ -203,16 +204,11 @@ const translations = {
     officialFilter_moneyWork: 'Tax, work & benefits',
     officialFilter_digitalTransport: 'Digital & transport',
     officialSourcesOpensNewTab: 'Opens in a new tab',
-    importantStepsTitle: 'Most important steps to follow',
-    importantStepsShort: 'Do these first—then work through the full timeline.',
-    importantStepsHintImportant:
-      'Marked as important in your content—click any item to jump to it in the full timeline.',
-    importantStepsHintWarning:
-      'These steps have a warning in the timeline—prioritise them, then work through the rest.',
-    importantStepsHintDefault:
-      'Nothing is flagged as important yet—these are the first milestones on your timeline.',
-    importantStepsSeeTimeline: 'Full timeline',
-    importantStepsNavShort: 'Key steps',
+    sidebarChecklistAria: 'Your progress checklist',
+    sidebarChecklistHint: 'Check items off or tap a title to jump to that step in the timeline.',
+    markStepDone: 'Mark as done',
+    phaseTasksDone: 'done',
+    openChecklist: 'Open checklist',
   },
   fr: {
     loading: 'Chargement...',
@@ -256,6 +252,9 @@ const translations = {
     heroFeature3: 'Guides complets et à jour',
     heroFeature4: 'Délais importants et avertissements',
     heroCTA: 'Commencer',
+    heroBadge: 'Guide gratuit · Pays-Bas',
+    heroStatTimeline: 'Étapes (chronologie)',
+    heroStatApps: 'Apps & sites utiles',
     noAppsFound: 'Aucune application trouvée',
     visitWebsite: 'Visiter le site Web',
     searchApps: 'Rechercher des applications...',
@@ -310,16 +309,11 @@ const translations = {
     officialFilter_moneyWork: 'Impôts, travail & prestations',
     officialFilter_digitalTransport: 'Numérique & transport',
     officialSourcesOpensNewTab: 'S’ouvre dans un nouvel onglet',
-    importantStepsTitle: 'Étapes les plus importantes',
-    importantStepsShort: 'Faites celles-ci en premier, puis la chronologie complète.',
-    importantStepsHintImportant:
-      'Marquées comme importantes dans le contenu—touchez une étape pour aller à la chronologie.',
-    importantStepsHintWarning:
-      'Ces étapes ont un avertissement dans la chronologie—traitez-les en priorité.',
-    importantStepsHintDefault:
-      'Rien n’est encore marqué comme important—voici les premiers jalons de la chronologie.',
-    importantStepsSeeTimeline: 'Chronologie complète',
-    importantStepsNavShort: 'Étapes clés',
+    sidebarChecklistAria: 'Votre liste de progression',
+    sidebarChecklistHint: 'Cochez une étape ou touchez le titre pour aller à cette étape dans la chronologie.',
+    markStepDone: 'Marquer comme fait',
+    phaseTasksDone: 'terminées',
+    openChecklist: 'Ouvrir la liste',
   },
 }
 

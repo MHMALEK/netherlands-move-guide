@@ -1,12 +1,14 @@
 import { PortableText } from '@portabletext/react'
 import { urlFor } from '../services/api'
 import { useLocale } from '../contexts/LocaleContext'
+import { useChecklistProgress } from '../contexts/ChecklistProgressContext'
 import { useTranslations } from '../utils/translations'
 import { PartyPopper, PhaseOrEmojiIcon, iconClass } from './icons'
 
 function Timeline({ steps, phases, onToggle }) {
   const { language, isRTL } = useLocale()
   const t = useTranslations(language)
+  const { toggleStep, isDone } = useChecklistProgress()
   
   // Group steps by phase
   const stepsByPhase = {}
@@ -50,6 +52,8 @@ function Timeline({ steps, phases, onToggle }) {
             emoji: ''
           }
 
+            const doneInPhase = phaseSteps.filter((s) => isDone(s.id)).length
+
             const colorScheme = phaseColors[phaseIndex % phaseColors.length]
             const isLastPhase = phaseIndex === phaseOrder.length - 1
 
@@ -71,7 +75,9 @@ function Timeline({ steps, phases, onToggle }) {
                       {phaseInfo.title}
                     </h3>
                     <p className="text-[10px] sm:text-xs md:text-sm font-semibold text-gray-700 uppercase tracking-wider">
-                      {phaseSteps.length} {t('tasksToDo')}
+                      {doneInPhase > 0
+                        ? `${doneInPhase}/${phaseSteps.length} ${t('phaseTasksDone')} · ${phaseSteps.length} ${t('tasksToDo')}`
+                        : `${phaseSteps.length} ${t('tasksToDo')}`}
                     </p>
                   </div>
                 </div>
@@ -82,6 +88,7 @@ function Timeline({ steps, phases, onToggle }) {
                     const isEven = stepIndex % 2 === 0
                     const alignLeft = isRTL ? !isEven : isEven
                     const isLastStep = stepIndex === phaseSteps.length - 1 && isLastPhase
+                    const stepDone = isDone(step.id)
 
                   return (
                       <div
@@ -90,16 +97,26 @@ function Timeline({ steps, phases, onToggle }) {
                         className="relative group scroll-mt-24 sm:scroll-mt-28"
                       >
                         {/* Step Marker - Centered on timeline line, vertically aligned with box center */}
-                        <div className={`hidden sm:block absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-4 h-4 md:w-5 md:h-5 rounded-full ${colorScheme.marker} border-[3px] border-white z-10 shadow-lg ring-2 ring-white/80 transition-all group-hover:scale-125 ${isLastStep ? 'ring-4 ring-gray-200' : ''}`}></div>
+                        <div className={`hidden sm:block absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 w-4 h-4 md:w-5 md:h-5 rounded-full ${stepDone ? 'bg-emerald-600' : colorScheme.marker} border-[3px] border-white z-10 shadow-lg ring-2 ring-white/80 transition-all group-hover:scale-125 ${isLastStep ? 'ring-4 ring-gray-200' : ''}`}></div>
                         
                         {/* Step Content Card - Enhanced styling */}
                         <div className={`flex ${alignLeft ? 'justify-start' : 'justify-end'}`}>
-                          <div className={`w-full sm:w-[calc(50%-1rem)] md:w-[calc(50%-1.25rem)] ${alignLeft ? 'sm:pr-2 md:pr-2.5' : 'sm:pl-2 md:pl-2.5'} px-0 sm:px-4 md:px-0`}>
-                            <div className="px-3.5 py-4 sm:p-5 md:p-6 border border-gray-200 rounded-lg shadow-sm">
-                              {/* Title */}
-                              <h4 className={`text-sm sm:text-base md:text-lg font-bold text-gray-900 mb-2.5 sm:mb-3 md:mb-4 leading-tight ${isRTL ? 'text-right' : 'text-left'}`}>
-                                {step.title}
-                              </h4>
+                            <div className={`w-full sm:w-[calc(50%-1rem)] md:w-[calc(50%-1.25rem)] ${alignLeft ? 'sm:pr-2 md:pr-2.5' : 'sm:pl-2 md:pl-2.5'} px-0 sm:px-4 md:px-0`}>
+                            <div className={`px-3.5 py-4 sm:p-5 md:p-6 border rounded-lg shadow-sm transition-colors ${stepDone ? 'border-emerald-200 bg-emerald-50/40' : 'border-gray-200 bg-white'}`}>
+                              <div className={`flex items-start gap-3 mb-2.5 sm:mb-3 md:mb-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                                <label className="shrink-0 pt-0.5 cursor-pointer touch-manipulation">
+                                  <input
+                                    type="checkbox"
+                                    checked={stepDone}
+                                    onChange={() => toggleStep(step.id)}
+                                    className="size-4 sm:size-[1.125rem] rounded border-gray-300 text-emerald-600 focus:ring-emerald-600"
+                                    aria-label={`${t('markStepDone')}: ${step.title}`}
+                                  />
+                                </label>
+                                <h4 className={`min-w-0 flex-1 text-sm sm:text-base md:text-lg font-bold leading-tight ${isRTL ? 'text-right' : 'text-left'} ${stepDone ? 'text-gray-500 line-through' : 'text-gray-900'}`}>
+                                  {step.title}
+                                </h4>
+                              </div>
                               
                               {/* Deadline */}
                               {step.deadline && (

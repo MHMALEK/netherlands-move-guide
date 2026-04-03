@@ -1,7 +1,8 @@
 import { createContext, useContext, useMemo, useState } from 'react'
 import { useLocale } from '../contexts/LocaleContext'
+import { useChecklistProgress } from '../contexts/ChecklistProgressContext'
 import { useTranslations } from '../utils/translations'
-import { CalendarDays, Landmark, Smartphone, Star, iconClass } from './icons'
+import { scrollToSection } from '../utils/scrollToSection'
 
 const MobileSidebarContext = createContext(null)
 
@@ -14,7 +15,7 @@ export function SidebarProvider({ children }) {
       toggle: () => setIsOpen((o) => !o),
       close: () => setIsOpen(false),
     }),
-    [isOpen]
+    [isOpen],
   )
   return (
     <MobileSidebarContext.Provider value={value}>
@@ -36,41 +37,29 @@ export function useMobileSidebar() {
   return ctx
 }
 
-function Sidebar() {
+function Sidebar({ steps = [], phases = { order: [], byId: {} } }) {
   const { language, isRTL } = useLocale()
   const t = useTranslations(language)
   const { isOpen, close } = useMobileSidebar()
+  const { toggleStep, isDone, completedCount, totalCount } = useChecklistProgress()
 
-  const scrollToSection = (sectionId) => {
-    if (sectionId === 'top') {
-      window.scrollTo({
-        top: 0,
-        behavior: 'smooth',
-      })
-    } else {
-      const element = document.getElementById(sectionId)
-      if (element) {
-        const offset = 100
-        const elementPosition = element.getBoundingClientRect().top
-        const offsetPosition = elementPosition + window.pageYOffset - offset
+  const phaseOrder = phases.order || []
 
-        window.scrollTo({
-          top: offsetPosition,
-          behavior: 'smooth',
-        })
-      }
-    }
-    if (window.innerWidth < 1024) {
+  const stepsByPhase = useMemo(() => {
+    const map = {}
+    steps.forEach((step) => {
+      const p = step.phase || 'unknown'
+      if (!map[p]) map[p] = []
+      map[p].push(step)
+    })
+    return map
+  }, [steps])
+
+  const afterNavigate = () => {
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
       close()
     }
   }
-
-  const navItems = [
-    { id: 'important-steps', label: t('importantStepsNavShort'), Icon: Star },
-    { id: 'immigration-timeline', label: t('timeline'), Icon: CalendarDays },
-    { id: 'official-sources', label: t('officialSources'), Icon: Landmark },
-    { id: 'useful-apps', label: t('usefulApps'), Icon: Smartphone },
-  ]
 
   return (
     <>
@@ -83,53 +72,108 @@ function Sidebar() {
       )}
 
       <aside
-        id="site-section-nav"
+        id="site-checklist-sidebar"
         className={`
           fixed top-14 sm:top-16 bottom-0 z-40
-          ${isRTL ? 'right-0' : 'left-0'}
-          w-72 sm:w-64 bg-white border-r border-gray-200
+          ${isRTL ? 'right-0 border-l' : 'left-0 border-r'}
+          w-[min(100vw-2rem,20rem)] sm:w-72 bg-white border-gray-200
           transform transition-transform duration-300 ease-in-out
           ${isOpen ? 'translate-x-0' : isRTL ? 'translate-x-full lg:translate-x-0' : '-translate-x-full lg:translate-x-0'}
-          overflow-y-auto
+          flex flex-col overflow-hidden
         `}
+        aria-label={t('sidebarChecklistAria')}
       >
-        <div className="p-5 sm:p-6">
-          <div className="mb-6 pb-4 border-b border-gray-200">
-            <h2 className="text-lg font-bold text-gray-900">Navigation</h2>
-            <p className="text-xs text-gray-500 mt-1">Quick access to all sections</p>
-          </div>
-
-          <nav className="space-y-2">
-            {navItems.map((item) => {
-              const NavIcon = item.Icon
-              return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => {
-                  if (!item.isPlaceholder) {
-                    scrollToSection(item.id)
-                  }
-                }}
-                className={`
-                  w-full flex items-center gap-3 px-4 py-3 rounded-lg
-                  text-sm font-medium
-                  transition-all touch-manipulation
-                  ${item.isPlaceholder
-                    ? 'text-gray-400 cursor-not-allowed'
-                    : 'text-gray-700 hover:bg-blue-50 hover:text-blue-700 hover:shadow-sm active:bg-blue-100'
-                  }
-                  ${isRTL ? 'flex-row-reverse text-right' : 'flex-row text-left'}
-                `}
-                disabled={item.isPlaceholder}
+        <div className="p-4 sm:p-5 border-b border-gray-200 shrink-0">
+          <h2 className="text-base font-bold text-gray-900">{t('todoList')}</h2>
+          <p className="text-xs text-gray-500 mt-1">{t('sidebarChecklistHint')}</p>
+          {totalCount > 0 ? (
+            <div className="mt-3">
+              <div className="flex justify-between text-xs font-medium text-gray-600 mb-1.5">
+                <span>{t('overallProgress')}</span>
+                <span>
+                  {completedCount}/{totalCount}
+                </span>
+              </div>
+              <div
+                className="h-2 rounded-full bg-gray-100 overflow-hidden"
+                role="progressbar"
+                aria-valuenow={completedCount}
+                aria-valuemin={0}
+                aria-valuemax={totalCount}
               >
-                <NavIcon className={iconClass.sidebar} strokeWidth={2} aria-hidden />
-                <span>{item.label}</span>
-              </button>
-              )
-            })}
-          </nav>
+                <div
+                  className="h-full rounded-full bg-emerald-500 transition-all duration-300"
+                  style={{
+                    width: `${Math.round((completedCount / totalCount) * 100)}%`,
+                  }}
+                />
+              </div>
+            </div>
+          ) : null}
         </div>
+
+        <nav className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-5">
+          {steps.length === 0 ? (
+            <p className="text-sm text-gray-500">{t('loading')}</p>
+          ) : (
+            phaseOrder.map((phaseId) => {
+              const phaseSteps = stepsByPhase[phaseId] || []
+              if (phaseSteps.length === 0) return null
+              const phaseTitle = phases.byId?.[phaseId]?.title || phaseId
+              return (
+                <div key={phaseId}>
+                  <h3 className="text-[11px] font-semibold uppercase tracking-wide text-gray-400 mb-2 px-1">
+                    {phaseTitle}
+                  </h3>
+                  <ul className="space-y-0.5">
+                    {phaseSteps.map((step) => {
+                      const done = isDone(step.id)
+                      return (
+                        <li key={step.id}>
+                          <div
+                            className={`
+                              flex items-start gap-2 rounded-lg px-2 py-1.5 transition-colors
+                              ${isRTL ? 'flex-row-reverse' : ''}
+                              hover:bg-gray-50
+                            `}
+                          >
+                            <label
+                              className="shrink-0 pt-0.5 cursor-pointer touch-manipulation"
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              <input
+                                type="checkbox"
+                                checked={done}
+                                onChange={() => toggleStep(step.id)}
+                                className="size-4 rounded border-gray-300 text-gray-900 focus:ring-gray-900"
+                                aria-label={`${t('markStepDone')}: ${step.title}`}
+                              />
+                            </label>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                scrollToSection(`step-${step.id}`, {
+                                  onAfter: afterNavigate,
+                                })
+                              }
+                              className={`
+                                min-w-0 flex-1 text-left text-sm leading-snug rounded-md py-0.5 -my-0.5
+                                ${isRTL ? 'text-right' : 'text-left'}
+                                ${done ? 'text-gray-500 line-through' : 'text-gray-800 font-medium'}
+                              `}
+                            >
+                              {step.title}
+                            </button>
+                          </div>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </div>
+              )
+            })
+          )}
+        </nav>
       </aside>
     </>
   )

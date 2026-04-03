@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { PortableText } from '@portabletext/react'
 import { urlFor } from '../services/api'
 import { useLocale } from '../contexts/LocaleContext'
+import { useChecklistProgress } from '../contexts/ChecklistProgressContext'
 import { useTranslations } from '../utils/translations'
 import { PartyPopper, PhaseOrEmojiIcon, iconClass } from './icons'
 
@@ -138,6 +139,7 @@ function StepExpandedContent({ step, t, isRTL }) {
 function TimelineHorizontal({ steps, phases, onToggle }) {
   const { language, isRTL } = useLocale()
   const t = useTranslations(language)
+  const { toggleStep, isDone } = useChecklistProgress()
 
   const stepsByPhase = {}
   steps.forEach((step) => {
@@ -309,6 +311,7 @@ function TimelineHorizontal({ steps, phases, onToggle }) {
             const accent = accentFor(phaseIndex)
             const phaseInfo = phases.byId[phaseId] || { title: phaseId, emoji: '' }
             const phaseOpen = expandedPhases.has(phaseId)
+            const doneInPhase = phaseSteps.filter((s) => isDone(s.id)).length
 
             return (
               <section
@@ -332,7 +335,9 @@ function TimelineHorizontal({ steps, phases, onToggle }) {
                   <span className="min-w-0 flex-1">
                     <span className="block text-sm sm:text-base font-bold text-gray-900">{phaseInfo.title}</span>
                     <span className="block text-xs text-gray-500 mt-0.5">
-                      {phaseSteps.length} {t('tasksToDo')}
+                      {doneInPhase > 0
+                        ? `${doneInPhase}/${phaseSteps.length} ${t('phaseTasksDone')} · ${phaseSteps.length} ${t('tasksToDo')}`
+                        : `${phaseSteps.length} ${t('tasksToDo')}`}
                       {!phaseOpen && ` · ${t('timelineHorizontalTapToExpand')}`}
                     </span>
                   </span>
@@ -351,24 +356,38 @@ function TimelineHorizontal({ steps, phases, onToggle }) {
                   <div className="border-t border-gray-100 px-2 sm:px-3 pb-3 pt-3 space-y-4 sm:space-y-5" role="list">
                     {phaseSteps.map((step, stepIndex) => {
                       const globalStepIndex = globalIndexByStepId.get(step.id)
+                      const stepDone = isDone(step.id)
 
                       return (
                         <article
                           key={step.id}
                           id={`step-${step.id}`}
                           role="listitem"
-                          className={`scroll-mt-24 rounded-lg border border-gray-200 bg-white overflow-hidden shadow-sm ${stepIndex > 0 ? 'pt-1' : ''}`}
+                          className={`scroll-mt-24 rounded-lg border overflow-hidden shadow-sm ${stepIndex > 0 ? 'pt-1' : ''} ${stepDone ? 'border-emerald-200 bg-emerald-50/30' : 'border-gray-200 bg-white'}`}
                         >
                           <div className={`flex flex-col sm:flex-row sm:items-stretch gap-3 sm:gap-4 p-3 sm:p-4 ${isRTL ? 'sm:flex-row-reverse' : ''}`}>
                             <div className="flex items-center gap-3 shrink-0">
                               <div
-                                className={`flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-xl ${accent.badge} text-white text-sm sm:text-base font-bold shadow-sm ring-2 ring-gray-100`}
+                                className={`flex items-center justify-center w-11 h-11 sm:w-12 sm:h-12 rounded-xl ${stepDone ? 'bg-emerald-600' : accent.badge} text-white text-sm sm:text-base font-bold shadow-sm ring-2 ring-gray-100`}
                               >
                                 {globalStepIndex}
                               </div>
                             </div>
                             <div className={`flex-1 min-w-0 ${isRTL ? 'text-right' : 'text-left'}`}>
-                              <h4 className="text-base sm:text-lg font-bold text-gray-900 leading-snug mb-2">{step.title}</h4>
+                              <div className={`flex items-start gap-2 mb-2 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                                <label className="shrink-0 pt-1 cursor-pointer touch-manipulation">
+                                  <input
+                                    type="checkbox"
+                                    checked={stepDone}
+                                    onChange={() => toggleStep(step.id)}
+                                    className="size-4 sm:size-[1.125rem] rounded border-gray-300 text-emerald-600 focus:ring-emerald-600"
+                                    aria-label={`${t('markStepDone')}: ${step.title}`}
+                                  />
+                                </label>
+                                <h4 className={`min-w-0 flex-1 text-base sm:text-lg font-bold leading-snug ${stepDone ? 'text-gray-500 line-through' : 'text-gray-900'}`}>
+                                  {step.title}
+                                </h4>
+                              </div>
                               {step.deadline && (
                                 <div className="mb-2 sm:mb-3 inline-flex items-center gap-1.5 px-2.5 py-1.5 bg-amber-50 border border-amber-200 rounded-full text-[10px] sm:text-xs font-semibold text-amber-900 w-fit max-w-full">
                                   <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">

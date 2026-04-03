@@ -1,7 +1,46 @@
+import { CalendarDays, Landmark, Smartphone } from './icons'
+import { useLocale } from '../contexts/LocaleContext'
+import { useTranslations } from '../utils/translations'
+import { scrollToSection } from '../utils/scrollToSection'
 import { useMobileSidebar } from './Sidebar'
 
+const SECTION_OFFSET = 100
+
+function SectionLink({ sectionId, label, icon, onNavigate }) {
+  const Icon = icon
+  return (
+    <button
+      type="button"
+      onClick={() =>
+        scrollToSection(sectionId, {
+          offset: SECTION_OFFSET,
+          onAfter: onNavigate,
+        })
+      }
+      className="inline-flex items-center gap-1.5 shrink-0 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors touch-manipulation whitespace-nowrap"
+    >
+      <Icon className="size-4 sm:size-[1.05rem] shrink-0 opacity-80" strokeWidth={2} aria-hidden />
+      {label}
+    </button>
+  )
+}
+
 function Navigation() {
-  const { isOpen, toggle } = useMobileSidebar()
+  const { language, isRTL } = useLocale()
+  const t = useTranslations(language)
+  const { isOpen, toggle, close } = useMobileSidebar()
+
+  const afterSectionNav = () => {
+    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+      close()
+    }
+  }
+
+  const navItems = [
+    { id: 'immigration-timeline', label: t('timeline'), icon: CalendarDays },
+    { id: 'official-sources', label: t('officialSources'), icon: Landmark },
+    { id: 'useful-apps', label: t('usefulApps'), icon: Smartphone },
+  ]
 
   return (
     <nav className="sticky top-0 z-[60] bg-white border-b border-gray-200 shadow-sm">
@@ -16,20 +55,35 @@ function Navigation() {
             </span>
           </div>
 
-          <div className="flex items-center gap-0.5 sm:gap-2 shrink-0">
+          {/* Desktop / tablet: section links */}
+          <div
+            className={`hidden md:flex items-center gap-0.5 lg:gap-1 flex-1 justify-center min-w-0 mx-2 ${isRTL ? 'flex-row-reverse' : ''}`}
+          >
+            {navItems.map((item) => (
+              <SectionLink
+                key={item.id}
+                sectionId={item.id}
+                label={item.label}
+                icon={item.icon}
+                onNavigate={afterSectionNav}
+              />
+            ))}
+          </div>
+
+          <div className={`flex items-center gap-0.5 sm:gap-2 shrink-0 ${isRTL ? 'flex-row-reverse' : ''}`}>
             <button
               type="button"
               onClick={toggle}
               className="lg:hidden inline-flex items-center justify-center size-10 sm:size-9 rounded-lg border border-gray-200 bg-white hover:bg-gray-50 transition-colors touch-manipulation"
               aria-expanded={isOpen}
-              aria-controls="site-section-nav"
-              aria-label="Toggle navigation menu"
+              aria-controls="site-checklist-sidebar"
+              aria-label={t('openChecklist')}
             >
               <svg className="w-[22px] h-[22px] sm:w-5 sm:h-5 text-gray-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 {isOpen ? (
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 ) : (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
                 )}
               </svg>
             </button>
@@ -47,6 +101,22 @@ function Navigation() {
               <span className="text-sm font-medium hidden sm:inline">GitHub</span>
             </a>
           </div>
+        </div>
+
+        {/* Mobile: horizontal section links */}
+        <div
+          className={`md:hidden flex overflow-x-auto pb-2 -mb-px gap-1 border-t border-gray-100 pt-2 ${isRTL ? 'flex-row-reverse' : ''}`}
+          style={{ WebkitOverflowScrolling: 'touch' }}
+        >
+          {navItems.map((item) => (
+            <SectionLink
+              key={item.id}
+              sectionId={item.id}
+              label={item.label}
+              icon={item.icon}
+              onNavigate={afterSectionNav}
+            />
+          ))}
         </div>
       </div>
     </nav>
