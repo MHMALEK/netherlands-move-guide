@@ -94,15 +94,38 @@ function Start() {
 
   return (
     <div className="min-h-screen bg-[#f4f1ea] text-stone-950">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-        <span className="text-sm font-semibold tracking-tight">hometo.nl</span>
-        <Link to="/global" className="text-xs text-stone-500 hover:text-stone-900 sm:text-sm">
-          Existing guide
-        </Link>
+      <header className="sticky top-0 z-20 border-b border-stone-200 bg-white">
+        <div className="h-1 bg-stone-900" aria-hidden />
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-stone-900 text-sm font-bold text-white">
+              H
+            </span>
+            <div className="min-w-0 leading-tight">
+              <div className="truncate text-base font-semibold tracking-tight">hometo.nl</div>
+              <div className="truncate text-xs text-stone-500">Start here, before and after you arrive</div>
+            </div>
+          </div>
+          <Link
+            to="/global"
+            className="shrink-0 rounded-full border border-stone-300 px-3 py-1.5 text-sm font-medium text-stone-700 hover:border-stone-900 hover:text-stone-950"
+          >
+            Current guide
+          </Link>
+        </div>
       </header>
 
-      <main className="mx-auto max-w-6xl px-4 pb-10 sm:px-6">
-        <section aria-label="In short" className="grid grid-cols-3 gap-2 sm:gap-3">
+      <main className="mx-auto max-w-6xl px-4 pb-10 pt-6 sm:px-6 sm:pt-8">
+        <div className="max-w-2xl">
+          <h1 className="text-3xl font-semibold tracking-tight text-stone-950 sm:text-5xl sm:leading-[1.05]">
+            What do you need?
+          </h1>
+          <p className="mt-3 max-w-xl text-base leading-relaxed text-stone-600 sm:text-lg">
+            Ask in your own words, or tap a guide. We open one we already stored, in order, with the official page.
+          </p>
+        </div>
+
+        <section aria-label="In short" className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
           <Insight
             figure="308k"
             label="people immigrated in 2025"
@@ -117,18 +140,12 @@ function Start() {
             label="stored steps, then the official page"
           />
         </section>
-        <p className="mt-2 text-[11px] text-stone-500">
-          Arrival figure: Statistics Netherlands, immigration 2025.
-        </p>
 
-        <div className="mt-4 grid items-start gap-4 lg:mt-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-8">
+        <div className="mt-6 grid items-start gap-4 lg:mt-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-8">
           <section>
-            <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
-              What do you need?
-            </h1>
-            <form onSubmit={onSubmit} className="mt-3">
-              <label htmlFor="need" className="sr-only">
-                What do you need?
+            <form onSubmit={onSubmit}>
+              <label htmlFor="need" className="mb-2 block text-sm font-medium text-stone-700">
+                Ask
               </label>
               <div className="flex flex-col gap-2 sm:flex-row">
                 <input
