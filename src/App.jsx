@@ -7,6 +7,7 @@ import UsefulWebResources from "./components/UsefulWebResources";
 import OfficialSourceLinks from "./components/OfficialSourceLinks";
 import PostDetail from "./pages/PostDetail";
 import Guides from "./pages/Guides";
+import Start from "./pages/Start";
 import MetaTags from "./components/MetaTags";
 import Navigation from "./components/Navigation";
 import Sidebar, { SidebarProvider } from "./components/Sidebar";
@@ -358,7 +359,8 @@ function App() {
     <ErrorBoundary>
       <SidebarProvider>
         <Routes>
-          <Route path="/" element={<Navigate to="/global" replace />} />
+          <Route path="/" element={<Navigate to="/start" replace />} />
+          <Route path="/start" element={<Start />} />
           <Route
             path="/:locale/wizard"
             element={
