@@ -1,4 +1,7 @@
+import { Link } from 'react-router-dom'
 import { urlFor } from '../services/api'
+import { applySettleInOfficial } from '../content/settleInLinks'
+import { readHowTo, readOfficialLink, readWhatToBring } from '../content/stepDetails'
 import { useScrollNextUndone } from '../hooks/useScrollNextUndone'
 import { useLocale } from '../contexts/LocaleContext'
 import { useChecklistProgress } from '../contexts/ChecklistProgressContext'
@@ -7,7 +10,57 @@ import StepDetails from './StepDetails'
 import { useTranslations } from '../utils/translations'
 import { CheckCircle2, PartyPopper, PhaseOrEmojiIcon, iconClass } from './icons'
 
-function Timeline({ steps, phases, onToggle }) {
+function stepHasMore(step) {
+  const shown = applySettleInOfficial(step)
+  return Boolean(
+    step.mainImage ||
+      step.tip ||
+      step.warning ||
+      readHowTo(shown) ||
+      readWhatToBring(shown) ||
+      readOfficialLink(shown),
+  )
+}
+
+function PhaseArticles({ articles }) {
+  const { language } = useLocale()
+  const t = useTranslations(language)
+  if (!articles?.length) return null
+
+  return (
+    <div className="relative z-10 mx-auto mt-10 max-w-3xl px-1 sm:mt-12">
+      <h3 className="text-center text-xs font-semibold uppercase tracking-wider text-gray-500">
+        {t('articles')}
+      </h3>
+      <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+        {articles.map((article) => (
+          <li key={article._id}>
+            <Link
+              to={`/articles/${typeof article.slug === 'string' ? article.slug : article.slug?.current || ''}`}
+              className="flex h-full gap-3 rounded-xl border border-gray-200 bg-white p-3 shadow-sm transition-colors hover:border-gray-300"
+            >
+              {article.mainImage ? (
+                <img
+                  src={urlFor(article.mainImage).width(160).height(160).fit('crop').url()}
+                  alt=""
+                  className="size-16 shrink-0 rounded-lg object-cover"
+                />
+              ) : null}
+              <span className="min-w-0 py-0.5">
+                <span className="block text-sm font-semibold leading-snug text-gray-900">{article.title}</span>
+                {article.excerpt ? (
+                  <span className="mt-1 line-clamp-2 block text-xs leading-relaxed text-gray-600">{article.excerpt}</span>
+                ) : null}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+function Timeline({ steps, phases, onToggle, articlesByPhase = {} }) {
   const { language, isRTL } = useLocale()
   const t = useTranslations(language)
   const { toggleStep, isDone, isPhaseComplete, getPhaseProgress } =
@@ -40,13 +93,7 @@ function Timeline({ steps, phases, onToggle }) {
   return (
     <div>
       <div className="relative max-w-6xl mx-auto px-0">
-        <div className="space-y-8 sm:space-y-10 md:space-y-12 relative">
-          {/* Center spine only sm+ (markers hidden on mobile; avoids misaligned line vs full-width cards) */}
-          <div
-            className="hidden sm:block absolute z-0 top-16 sm:top-20 md:top-24 left-1/2 -translate-x-1/2 w-0.5 sm:w-1 bg-gray-300"
-            style={{ height: 'calc(100% - 20rem)' }}
-            aria-hidden="true"
-          />
+        <div className="relative space-y-12 sm:space-y-16">
           {phaseOrder.map((phaseId, phaseIndex) => {
           const phaseSteps = stepsByPhase[phaseId] || []
           if (phaseSteps.length === 0) return null
@@ -66,22 +113,18 @@ function Timeline({ steps, phases, onToggle }) {
           return (
               <div key={phaseId} className="relative z-[1]">
                 {/* Phase Header Section */}
-                <div className="text-center mb-8 sm:mb-10 md:mb-12 pt-6 sm:pt-8 md:pt-10 px-0 sm:px-0">
+                <div className="relative z-10 mb-8 px-4 text-center sm:mb-10 sm:px-8">
                   <div
-                    className={`w-full relative transition-colors duration-300 rounded-2xl border-2 ${
-                      phaseComplete
-                        ? 'border-emerald-200 bg-emerald-50'
-                        : 'border-transparent bg-white'
-                    } ${
-                      phaseInfo.emoji ? 'pt-8 sm:pt-9 md:pt-10 px-2 sm:px-5 md:px-7 pb-4 sm:pb-5 md:pb-7' : 'px-2 py-4 sm:p-5 md:p-7'
+                    className={`mx-auto max-w-xl rounded-2xl px-4 py-6 sm:px-6 sm:py-8 ${
+                      phaseComplete ? 'border border-emerald-200 bg-emerald-50' : ''
                     }`}
                   >
                     {phaseInfo.emoji && (
                       <div
-                        className={`absolute left-1/2 -translate-x-1/2 -top-5 sm:-top-6 md:-top-7 w-11 h-11 sm:w-12 sm:h-12 md:w-14 md:h-14 rounded-full flex items-center justify-center z-10 shadow-sm p-1 sm:p-1.5 border-2 ${
+                        className={`mx-auto mb-4 flex size-12 items-center justify-center rounded-full border-2 p-1.5 shadow-sm sm:size-14 ${
                           phaseComplete
-                            ? 'bg-emerald-50 border-emerald-300'
-                            : 'bg-white border-gray-200'
+                            ? 'border-emerald-300 bg-emerald-50'
+                            : 'border-gray-200 bg-white'
                         }`}
                       >
                         {phaseComplete ? (
@@ -138,13 +181,18 @@ function Timeline({ steps, phases, onToggle }) {
                 </div>
                         
                 {/* Steps in this phase - Alternating sides on desktop, centered on mobile */}
-                <div className="space-y-4 sm:space-y-5 md:space-y-6">
+                <div className="relative space-y-6 sm:space-y-8 md:space-y-10">
+                  <div
+                    className="pointer-events-none absolute bottom-0 left-1/2 top-0 hidden w-px -translate-x-1/2 bg-gray-300 sm:block"
+                    aria-hidden="true"
+                  />
                   {phaseSteps.map((step, stepIndex) => {
                     const isEven = stepIndex % 2 === 0
                     const alignLeft = isRTL ? !isEven : isEven
                     const isLastStep = stepIndex === phaseSteps.length - 1 && isLastPhase
                     const stepDone = isDone(step.id)
                     const collapsed = stepDone && !step.expanded
+                    const more = stepHasMore(step)
 
                   return (
                       <div
@@ -157,7 +205,7 @@ function Timeline({ steps, phases, onToggle }) {
                         
                         {/* Step Content Card - Enhanced styling */}
                         <div className={`flex ${alignLeft ? 'justify-start' : 'justify-end'}`}>
-                            <div className={`w-full sm:w-[calc(50%-1rem)] md:w-[calc(50%-1.25rem)] ${alignLeft ? 'sm:pr-2 md:pr-2.5' : 'sm:pl-2 md:pl-2.5'} px-0 sm:px-4 md:px-0`}>
+                            <div className={`w-full sm:w-[calc(50%-2rem)] md:w-[calc(50%-2.75rem)] ${alignLeft ? 'sm:pr-3 md:pr-4' : 'sm:pl-3 md:pl-4'} px-0 sm:px-2`}>
                             <div className={`relative z-[1] px-3.5 py-4 sm:p-5 md:p-6 border rounded-lg shadow-sm transition-colors ${stepDone ? 'border-emerald-200 bg-emerald-50' : 'border-gray-200 bg-white'}`}>
                               <StepDoneCheckbox
                                 className="absolute top-2 end-2 sm:top-2.5 sm:end-2.5 md:top-3 md:end-3 z-[5]"
@@ -189,7 +237,7 @@ function Timeline({ steps, phases, onToggle }) {
                               )}
 
                               {/* Main Image - Enhanced with rounded corners and shadow */}
-                              {!collapsed && step.mainImage && (
+                              {step.expanded && step.mainImage && (
                                 <div className="mb-2.5 sm:mb-3 md:mb-4 rounded-lg overflow-hidden shadow-md hover:shadow-lg transition-shadow duration-300">
                                   <img
                                     src={urlFor(step.mainImage).width(800).url()}
@@ -199,15 +247,16 @@ function Timeline({ steps, phases, onToggle }) {
                                   />
                                 </div>
                               )}
-                              
-                              {collapsed ? null : <StepDetails step={step} />}
 
-                              {(step.tip || step.warning || stepDone) && (
+                              {step.expanded ? <StepDetails step={step} /> : null}
+
+                              {(more || stepDone) && (
                                 <button
+                                  type="button"
                                   onClick={() => onToggle(step.id)}
                                   className="mt-3 sm:mt-4 inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-5 md:px-6 py-2 sm:py-2.5 md:py-3 text-xs sm:text-sm font-semibold text-gray-700 bg-gray-50 border border-gray-300 rounded-lg sm:rounded-xl hover:bg-gray-100 hover:shadow-sm transition-all duration-200"
                                 >
-                                  <span>{step.expanded ? t('less') : t('moreInfo')}</span>
+                                  <span>{step.expanded ? t('less') : t('readMore')}</span>
                                   <svg 
                                     className={`w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4 transition-transform duration-300 ${step.expanded ? 'rotate-180' : ''}`}
                                     fill="none" 
@@ -270,6 +319,7 @@ function Timeline({ steps, phases, onToggle }) {
                   )
                 })}
               </div>
+              <PhaseArticles articles={articlesByPhase[phaseId] || []} />
             </div>
           )
         })}

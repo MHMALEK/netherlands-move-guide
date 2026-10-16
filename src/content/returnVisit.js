@@ -16,10 +16,3 @@ export function readSavedChoice() {
   }
 }
 
-/** Where a return visit opens. The chooser stays at /start. */
-export function pathForChoice(choice) {
-  if (choice?.type !== 'timeline') return '/start'
-  const timeline = timelineById(choice.id)
-  if (!timeline?.stored || !timeline.href) return '/start'
-  return timeline.href
-}

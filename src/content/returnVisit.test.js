@@ -1,17 +1,21 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { pathForChoice } from './returnVisit.js'
+import { readSavedChoice } from './returnVisit.js'
 
-test('a return visit opens the stored timeline', () => {
-  assert.equal(pathForChoice({ type: 'timeline', id: 'settle-in' }), '/global')
-  assert.equal(pathForChoice({ type: 'timeline', id: 'family-visit' }), '/family-visit')
-  assert.equal(pathForChoice({ type: 'timeline', id: 'bring-family' }), '/bring-family')
-  assert.equal(pathForChoice({ type: 'timeline', id: 'ind' }), '/ind')
-})
-
-test('no stored timeline opens the chooser', () => {
-  assert.equal(pathForChoice(null), '/start')
-  assert.equal(pathForChoice({ type: 'clarify', questionId: 'settle-or-ind' }), '/start')
-  assert.equal(pathForChoice({ type: 'none' }), '/start')
-  assert.equal(pathForChoice({ type: 'timeline', id: 'missing' }), '/start')
+test('a saved timeline choice is kept for the chooser', () => {
+  const store = new Map()
+  globalThis.localStorage = {
+    getItem: (key) => store.get(key) ?? null,
+    setItem: (key, value) => store.set(key, value),
+  }
+  localStorage.setItem(
+    'hometo.choice.v1',
+    JSON.stringify({ type: 'timeline', id: 'family-visit', questionId: null }),
+  )
+  assert.deepEqual(readSavedChoice(), {
+    type: 'timeline',
+    id: 'family-visit',
+    questionId: null,
+  })
+  delete globalThis.localStorage
 })

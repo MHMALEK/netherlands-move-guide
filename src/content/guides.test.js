@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { GUIDE_NAV } from './guides.js'
+import { TIMELINES } from './timelines.js'
+
+test('the guide list includes the chooser and every stored timeline', () => {
+  const hrefs = GUIDE_NAV.map((guide) => guide.href)
+  assert.equal(hrefs[0], '/start')
+  for (const timeline of TIMELINES) {
+    assert.equal(timeline.stored, true)
+    assert.ok(hrefs.includes(timeline.href))
+  }
+  assert.ok(hrefs.includes('/words'))
+  assert.ok(hrefs.includes('/urgent-help'))
+  assert.ok(hrefs.includes('/scams'))
+  assert.ok(hrefs.includes('/apps'))
+  assert.ok(hrefs.includes('/websites'))
+  assert.ok(hrefs.includes('/government'))
+  assert.ok(hrefs.includes('/articles'))
+  assert.ok(hrefs.includes('/guides'))
+})

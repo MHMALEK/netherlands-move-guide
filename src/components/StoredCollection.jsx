@@ -1,30 +1,15 @@
 import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import Navigation from './Navigation'
+import { LocaleProvider } from '../contexts/LocaleContext'
 
-function StoredCollection({ kicker, title, intro, items }) {
+function Collection({ kicker, title, intro, items }) {
   useEffect(() => {
     document.title = `${title} — hometo.nl`
   }, [title])
 
   return (
-    <div className="min-h-screen bg-[#f4f1ea] text-stone-950">
-      <header className="sticky top-0 z-20 border-b border-stone-200 bg-white">
-        <div className="h-1 bg-stone-900" aria-hidden />
-        <div className="mx-auto flex h-16 max-w-3xl items-center justify-between gap-4 px-4 sm:px-6">
-          <Link to="/start" className="flex min-w-0 items-center gap-3">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-stone-900 text-sm font-bold text-white">
-              H
-            </span>
-            <span className="truncate text-base font-semibold tracking-tight">hometo.nl</span>
-          </Link>
-          <Link
-            to="/start"
-            className="shrink-0 rounded-full border border-stone-300 px-3 py-1.5 text-sm font-medium text-stone-700 hover:border-stone-900 hover:text-stone-950"
-          >
-            What do you need?
-          </Link>
-        </div>
-      </header>
+    <div className="min-h-screen bg-gray-50 text-stone-950">
+      <Navigation showChecklist={false} />
 
       <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
         <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">{kicker}</p>
@@ -49,6 +34,14 @@ function StoredCollection({ kicker, title, intro, items }) {
         </ul>
       </main>
     </div>
+  )
+}
+
+function StoredCollection(props) {
+  return (
+    <LocaleProvider>
+      <Collection {...props} />
+    </LocaleProvider>
   )
 }
 

@@ -1,15 +1,20 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import ContinueChecklistBar from './ContinueChecklistBar'
+import Navigation from './Navigation'
+import Sidebar from './Sidebar'
 import StepDetails from './StepDetails'
 import StepDoneCheckbox from './StepDoneCheckbox'
 import { ChecklistProgressProvider, useChecklistProgress } from '../contexts/ChecklistProgressContext'
-import { LocaleProvider } from '../contexts/LocaleContext'
+import { LocaleProvider, useLocale } from '../contexts/LocaleContext'
 import { useScrollNextUndone } from '../hooks/useScrollNextUndone'
 
-function Guide({ kicker, title, intro, steps }) {
+function Guide({ kicker, title, intro, steps, notice = null }) {
+  const { isRTL } = useLocale()
   const { toggleStep, isDone } = useChecklistProgress()
   const [openIds, setOpenIds] = useState(() => new Set())
-  useScrollNextUndone(steps, 80)
+  const phasedSteps = steps.map((step) => ({ ...step, phase: 'steps' }))
+  const phases = { order: ['steps'], byId: { steps: { title: kicker } } }
+  useScrollNextUndone(steps, 120)
 
   const toggleOpen = (id) => {
     setOpenIds((prev) => {
@@ -25,30 +30,19 @@ function Guide({ kicker, title, intro, steps }) {
   }, [title])
 
   return (
-    <div className="min-h-screen bg-[#f4f1ea] text-stone-950">
-      <header className="sticky top-0 z-20 border-b border-stone-200 bg-white">
-        <div className="h-1 bg-stone-900" aria-hidden />
-        <div className="mx-auto flex h-16 max-w-3xl items-center justify-between gap-4 px-4 sm:px-6">
-          <Link to="/start" className="flex min-w-0 items-center gap-3">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-stone-900 text-sm font-bold text-white">
-              H
-            </span>
-            <span className="truncate text-base font-semibold tracking-tight">hometo.nl</span>
-          </Link>
-          <Link
-            to="/start"
-            className="shrink-0 rounded-full border border-stone-300 px-3 py-1.5 text-sm font-medium text-stone-700 hover:border-stone-900 hover:text-stone-950"
-          >
-            What do you need?
-          </Link>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">{kicker}</p>
-        <h1 className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
+    <div className="min-h-screen bg-gray-50 text-stone-950">
+      <Navigation />
+      <Sidebar steps={phasedSteps} phases={phases} />
+      <main className={`mx-auto px-4 pt-6 sm:px-6 sm:pt-8 ${isRTL ? 'lg:pr-72' : 'lg:pl-72'}`}>
+        <ContinueChecklistBar />
+        <div className="mx-auto max-w-3xl pb-12">
+        {kicker ? (
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">{kicker}</p>
+        ) : null}
+        <h1 className={`text-3xl font-semibold tracking-tight sm:text-4xl ${kicker ? 'mt-1' : ''}`}>{title}</h1>
         <p className="mt-3 max-w-xl text-base leading-relaxed text-stone-600">{intro}</p>
 
+        {notice ? <p className="mt-8 text-sm text-stone-500">{notice}</p> : (
         <ol className="mt-8 space-y-4">
           {steps.map((step, index) => {
             const done = isDone(step.id)
@@ -117,6 +111,8 @@ function Guide({ kicker, title, intro, steps }) {
             )
           })}
         </ol>
+        )}
+        </div>
       </main>
     </div>
   )
@@ -132,4 +128,5 @@ function StoredTimeline({ kicker, title, intro, steps, storageKey }) {
   )
 }
 
+export { Guide }
 export default StoredTimeline
