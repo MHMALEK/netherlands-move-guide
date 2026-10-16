@@ -396,6 +396,7 @@ export const fetchGuideItems = async (guideId, language = 'fa', country = null) 
       tip,
       description,
       moreInfoLink,
+      whatToBring,
       "countries": countries[]->name,
       "countryCodes": countries[]->code
     }`
@@ -694,6 +695,7 @@ export const fetchChecklistItems = async (language = 'fa', country = null, requi
       description,
       content,
       moreInfoLink,
+      whatToBring,
       sources,
       "countries": countries[]->name,
       "countryCodes": countries[]->code
@@ -747,6 +749,7 @@ export const fetchChecklistItems = async (language = 'fa', country = null, requi
         description,
         content,
         moreInfoLink,
+        whatToBring,
         sources,
         "countries": countries[]->name,
         "countryCodes": countries[]->code

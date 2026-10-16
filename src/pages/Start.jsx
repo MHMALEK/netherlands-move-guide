@@ -1,9 +1,8 @@
 import { useLayoutEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { CHOICE_KEY, readSavedChoice } from '../content/returnVisit'
 import { QUESTIONS, TIMELINES, timelineById } from '../content/timelines'
 import { matchTimeline } from '../content/matchTimeline'
-
-const CHOICE_KEY = 'hometo.choice.v1'
 
 const EXAMPLE_STEPS = [
   { title: 'Before arrival', detail: 'Right to stay, a bed, money that works here' },
@@ -11,20 +10,6 @@ const EXAMPLE_STEPS = [
   { title: 'BSN', detail: 'The number the rest of the steps need' },
   { title: 'DigiD and insurance', detail: 'Then a bank, a GP, daily life' },
 ]
-
-function readChoice() {
-  try {
-    const raw = localStorage.getItem(CHOICE_KEY)
-    if (!raw) return null
-    const saved = JSON.parse(raw)
-    if (saved?.type === 'timeline' && timelineById(saved.id)) return saved
-    if (saved?.type === 'clarify' && QUESTIONS[saved.questionId]) return saved
-    if (saved?.type === 'none') return saved
-    return null
-  } catch {
-    return null
-  }
-}
 
 async function ask(text) {
   try {
@@ -46,7 +31,7 @@ async function ask(text) {
 
 function Start() {
   const [text, setText] = useState('')
-  const [result, setResult] = useState(() => readChoice())
+  const [result, setResult] = useState(() => readSavedChoice())
   const [busy, setBusy] = useState(false)
 
   useLayoutEffect(() => {
@@ -202,10 +187,51 @@ function Start() {
                   No steps are stored for this yet.
                 </p>
               ) : null}
+              {timeline?.stored && timeline.href && timeline.id !== 'settle-in' ? (
+                <section className="rounded-2xl border border-stone-200 bg-white px-4 py-3">
+                  <h2 className="text-base font-semibold">{timeline.title}</h2>
+                  <p className="mt-1 text-sm text-stone-600">{timeline.summary}</p>
+                  <Link
+                    to={timeline.href}
+                    className="mt-3 inline-flex rounded-xl bg-stone-900 px-4 py-2.5 text-sm font-semibold text-white"
+                  >
+                    Open these steps
+                  </Link>
+                </section>
+              ) : null}
             </div>
           </section>
 
           <ExampleTimeline />
+          <nav className="mt-6" aria-label="Also stored">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">Also stored</p>
+            <ul className="mt-2 flex flex-wrap gap-2">
+              <li>
+                <Link
+                  to="/words"
+                  className="inline-flex rounded-full border border-stone-300 bg-white px-3 py-2 text-sm font-medium text-stone-800 hover:border-stone-900"
+                >
+                  Words on letters
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/urgent-help"
+                  className="inline-flex rounded-full border border-stone-300 bg-white px-3 py-2 text-sm font-medium text-stone-800 hover:border-stone-900"
+                >
+                  Urgent help
+                </Link>
+              </li>
+              <li>
+                <Link
+                  to="/scams"
+                  className="inline-flex rounded-full border border-stone-300 bg-white px-3 py-2 text-sm font-medium text-stone-800 hover:border-stone-900"
+                >
+                  Common scams
+                </Link>
+              </li>
+            </ul>
+          </nav>
         </div>
       </main>
     </div>

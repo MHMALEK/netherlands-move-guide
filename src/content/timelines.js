@@ -1,4 +1,4 @@
-/** Stored choices the chooser is allowed to return. Steps for three of them come later. */
+/** Stored choices the chooser is allowed to return. */
 export const TIMELINES = [
   {
     id: 'settle-in',
@@ -13,24 +13,24 @@ export const TIMELINES = [
     title: 'Family or friends visiting',
     suggestion: 'Family or friends are visiting',
     summary: 'A short stay with someone who lives here.',
-    stored: false,
-    href: null,
+    stored: true,
+    href: '/family-visit',
   },
   {
     id: 'bring-family',
     title: 'Bring a partner or family',
     suggestion: 'I want to bring my partner or family',
     summary: 'The steps for them to live here.',
-    stored: false,
-    href: null,
+    stored: true,
+    href: '/bring-family',
   },
   {
     id: 'ind',
     title: 'IND residence permit',
     suggestion: 'What is the residence-permit path?',
     summary: 'The residence-permit order, with each step pointing at IND.',
-    stored: false,
-    href: null,
+    stored: true,
+    href: '/ind',
   },
 ]
 

@@ -46,6 +46,7 @@ function GuideTimeline({ guide }) {
                 tip: item.tip,
                 description: item.description,
                 moreInfoLink: item.moreInfoLink,
+                whatToBring: item.whatToBring,
                 expanded: false,
                 order: item.order || 0
               })

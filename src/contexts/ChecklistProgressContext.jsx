@@ -31,9 +31,9 @@ function writeSet(key, set) {
   }
 }
 
-export function ChecklistProgressProvider({ steps, children }) {
+export function ChecklistProgressProvider({ steps, children, storageKey: storageKeyProp }) {
   const { locale } = useLocale()
-  const storageKey = `hometo.checklist.v1.${locale}`
+  const storageKey = storageKeyProp || `hometo.checklist.v1.${locale}`
   const [completedIds, setCompletedIds] = useState(() =>
     typeof window !== 'undefined' ? readSet(storageKey) : new Set(),
   )

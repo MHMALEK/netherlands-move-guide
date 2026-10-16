@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Routes, Route, Navigate, useParams } from "react-router-dom";
+import { pathForChoice, readSavedChoice } from "./content/returnVisit";
 import Timeline from "./components/Timeline";
 import TimelineHorizontal from "./components/TimelineHorizontal";
 import UsefulApps from "./components/UsefulApps";
@@ -8,6 +9,12 @@ import OfficialSourceLinks from "./components/OfficialSourceLinks";
 import PostDetail from "./pages/PostDetail";
 import Guides from "./pages/Guides";
 import Start from "./pages/Start";
+import FamilyVisit from "./pages/FamilyVisit";
+import BringFamily from "./pages/BringFamily";
+import Ind from "./pages/Ind";
+import Words from "./pages/Words";
+import UrgentHelp from "./pages/UrgentHelp";
+import Scams from "./pages/Scams";
 import MetaTags from "./components/MetaTags";
 import Navigation from "./components/Navigation";
 import Sidebar, { SidebarProvider } from "./components/Sidebar";
@@ -28,13 +35,18 @@ import "./App.css";
 
 const SCROLL_RESTORE_KEY = "hometo.scrollY";
 
+function ReturnHome() {
+  const path = pathForChoice(readSavedChoice());
+  return <Navigate to={path} replace />;
+}
+
 function LegacyWizardRedirect() {
   const { locale } = useParams();
   return <Navigate to={`/${locale}`} replace />;
 }
 
 function HomePage() {
-  const { language, country, isRTL } = useLocale();
+  const { language, country, isRTL, locale } = useLocale();
   const t = useTranslations(language);
   const [steps, setSteps] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -80,6 +92,7 @@ function HomePage() {
               description: item.description || item.content, // Use description, fallback to content for backward compatibility
               content: item.content,
               moreInfoLink: item.moreInfoLink,
+              whatToBring: item.whatToBring,
               links: item.sources || [],
               expanded: false,
               order: item.order || 0,
@@ -138,10 +151,12 @@ function HomePage() {
     const y = parseInt(raw, 10);
     sessionStorage.removeItem(SCROLL_RESTORE_KEY);
     if (Number.isNaN(y)) return;
+    const savedTicks = localStorage.getItem(`hometo.checklist.v1.${locale}`);
+    if (savedTicks && savedTicks !== "[]") return;
     requestAnimationFrame(() => {
       window.scrollTo(0, y);
     });
-  }, [loading]);
+  }, [loading, locale]);
 
   const toggleStepExpanded = (id) => {
     setSteps(
@@ -359,8 +374,14 @@ function App() {
     <ErrorBoundary>
       <SidebarProvider>
         <Routes>
-          <Route path="/" element={<Navigate to="/start" replace />} />
+          <Route path="/" element={<ReturnHome />} />
           <Route path="/start" element={<Start />} />
+          <Route path="/family-visit" element={<FamilyVisit />} />
+          <Route path="/bring-family" element={<BringFamily />} />
+          <Route path="/ind" element={<Ind />} />
+          <Route path="/words" element={<Words />} />
+          <Route path="/urgent-help" element={<UrgentHelp />} />
+          <Route path="/scams" element={<Scams />} />
           <Route
             path="/:locale/wizard"
             element={
