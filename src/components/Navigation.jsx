@@ -1,49 +1,13 @@
-import { CalendarDays, Globe, Landmark, Smartphone } from './icons'
+import GuideMenu from './GuideMenu'
+import AccountButton from './AccountButton'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
-import { scrollToSection } from '../utils/scrollToSection'
-import { trackEvent } from '../utils/analytics'
 import { useMobileSidebar } from './Sidebar'
 
-const SECTION_OFFSET = 100
-
-function SectionLink({ sectionId, label, icon, onNavigate }) {
-  const Icon = icon
-  return (
-    <button
-      type="button"
-      onClick={() => {
-        trackEvent('nav_section_click', { section_id: sectionId })
-        scrollToSection(sectionId, {
-          offset: SECTION_OFFSET,
-          onAfter: onNavigate,
-        })
-      }}
-      className="inline-flex items-center gap-1.5 shrink-0 px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-colors touch-manipulation whitespace-nowrap"
-    >
-      <Icon className="size-4 sm:size-[1.05rem] shrink-0 opacity-80" strokeWidth={2} aria-hidden />
-      {label}
-    </button>
-  )
-}
-
-function Navigation() {
-  const { language, isRTL } = useLocale()
+function Navigation({ showChecklist = true }) {
+  const { language } = useLocale()
   const t = useTranslations(language)
-  const { isOpen, toggle, close } = useMobileSidebar()
-
-  const afterSectionNav = () => {
-    if (typeof window !== 'undefined' && window.innerWidth < 1024) {
-      close()
-    }
-  }
-
-  const navItems = [
-    { id: 'immigration-timeline', label: t('timeline'), icon: CalendarDays },
-    { id: 'official-sources', label: t('officialSources'), icon: Landmark },
-    { id: 'useful-websites', label: t('usefulWebsitesNavShort'), icon: Globe },
-    { id: 'useful-apps', label: t('usefulApps'), icon: Smartphone },
-  ]
+  const { isOpen, toggle } = useMobileSidebar()
 
   return (
     <nav className="sticky top-0 z-[60] bg-white border-b border-gray-200 shadow-sm">
@@ -56,24 +20,11 @@ function Navigation() {
             <span className="text-base sm:text-lg md:text-xl font-bold text-gray-900 truncate leading-tight">
               hometo.nl
             </span>
+            <GuideMenu />
           </div>
 
-          {/* Desktop / tablet: section links */}
-          <div
-            className={`hidden md:flex items-center gap-0.5 lg:gap-1 flex-1 justify-center min-w-0 mx-2 ${isRTL ? 'flex-row-reverse' : ''}`}
-          >
-            {navItems.map((item) => (
-              <SectionLink
-                key={item.id}
-                sectionId={item.id}
-                label={item.label}
-                icon={item.icon}
-                onNavigate={afterSectionNav}
-              />
-            ))}
-          </div>
-
-          <div className={`flex items-center gap-0.5 sm:gap-2 shrink-0 ${isRTL ? 'flex-row-reverse' : ''}`}>
+          <div className="flex items-center gap-0.5 sm:gap-2 shrink-0">
+            {showChecklist ? (
             <button
               type="button"
               onClick={toggle}
@@ -90,6 +41,9 @@ function Navigation() {
                 )}
               </svg>
             </button>
+            ) : null}
+
+            <AccountButton />
 
             <a
               href="https://github.com/mhmalek/netherlands-move-guide"
@@ -105,25 +59,8 @@ function Navigation() {
             </a>
           </div>
         </div>
-
-        {/* Mobile: horizontal section links */}
-        <div
-          className={`md:hidden flex overflow-x-auto pb-2 -mb-px gap-1 border-t border-gray-100 pt-2 ${isRTL ? 'flex-row-reverse' : ''}`}
-          style={{ WebkitOverflowScrolling: 'touch' }}
-        >
-          {navItems.map((item) => (
-            <SectionLink
-              key={item.id}
-              sectionId={item.id}
-              label={item.label}
-              icon={item.icon}
-              onNavigate={afterSectionNav}
-            />
-          ))}
-        </div>
       </div>
     </nav>
   )
 }
-
 export default Navigation

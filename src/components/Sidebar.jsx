@@ -50,6 +50,7 @@ function Sidebar({ steps = [], phases = { order: [], byId: {} } }) {
     getPhaseProgress,
     completedCount,
     totalCount,
+    nextIncompleteStep,
   } = useChecklistProgress()
 
   const phaseOrder = phases.order || []
@@ -122,6 +123,26 @@ function Sidebar({ steps = [], phases = { order: [], byId: {} } }) {
         </div>
 
         <nav className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-5">
+          {nextIncompleteStep ? (
+            <div>
+              <h3 className="mb-2 px-1 text-[11px] font-semibold uppercase tracking-wide text-gray-900">
+                {t('continueBarLabel')}
+              </h3>
+              <button
+                type="button"
+                onClick={() =>
+                  scrollToSection(`step-${nextIncompleteStep.id}`, {
+                    onAfter: afterNavigate,
+                  })
+                }
+                className={`w-full rounded-lg px-2 py-1.5 text-sm font-medium text-gray-900 hover:bg-gray-50 ${
+                  isRTL ? 'text-right' : 'text-left'
+                }`}
+              >
+                {nextIncompleteStep.title}
+              </button>
+            </div>
+          ) : null}
           {steps.length === 0 ? (
             <p className="text-sm text-gray-500">{t('loading')}</p>
           ) : (
