@@ -1,13 +1,11 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { PLACES } from './places.js'
 import { SCAMS } from './scams.js'
 import { URGENT_HELP } from './urgentHelp.js'
 import { inLanguage, pageForStep, USEFUL_PAGES } from './usefulPages.js'
 
 test('every useful page has a title and a summary in each language', () => {
   for (const page of USEFUL_PAGES) {
-    assert.ok(PLACES[page.id], `${page.id} has a sign`)
     for (const language of ['en', 'fa', 'fr']) {
       assert.ok(page.short[language], `${page.id} short ${language}`)
       assert.ok(page.title[language], `${page.id} title ${language}`)

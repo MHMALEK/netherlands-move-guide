@@ -13,6 +13,7 @@ export const URGENT_HELP = [
   },
   {
     id: 'after-hours-doctor',
+    task: 'doctor',
     term: 'After-hours doctor',
     phones: ['112'],
     meaning:

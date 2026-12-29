@@ -1,16 +1,13 @@
-import { useLayoutEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
-import Navigation from '../components/Navigation'
-import StartTimeline from '../components/StartTimeline'
-import Sign from '../components/Sign'
-import UsefulPages from '../components/UsefulPages'
-import { ChevronDown, ChevronRight } from '../components/icons'
-import { readArrival } from '../content/personalDeadlines'
-import { CHOICE_KEY, readSavedChoice } from '../content/returnVisit'
-import { QUESTIONS, TIMELINES, timelineById } from '../content/timelines'
+import { ChevronRight } from 'lucide-react'
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import InfoSections, { LinkRow } from '../components/InfoSections'
+import PageTitle from '../components/PageTitle'
+import SearchField from '../components/SearchField'
+import { writeStage } from '../content/lists'
 import { matchTimeline } from '../content/matchTimeline'
-
-const OPTION_ROW = 'flex w-full items-center gap-4 px-4 py-4 text-left sm:px-5'
+import { QUESTIONS, START_OPTIONS, timelineById } from '../content/timelines'
+import { writeVisit } from '../content/visitMemory'
 
 async function ask(text) {
   try {
@@ -30,33 +27,43 @@ async function ask(text) {
   }
 }
 
-function saveChoice(id) {
-  try {
-    localStorage.setItem(CHOICE_KEY, JSON.stringify({ type: 'timeline', id, questionId: null }))
-  } catch {
-    /* private mode */
-  }
+function InfoSearch() {
+  const navigate = useNavigate()
+  const [query, setQuery] = useState('')
+  return (
+    <form
+      role="search"
+      className="flex gap-2"
+      onSubmit={(event) => {
+        event.preventDefault()
+        // Handed over in this tab, so the words do not end up in the address or in analytics.
+        writeVisit('/info', 'query', query.trim())
+        navigate('/info')
+      }}
+    >
+      <div className="min-w-0 flex-1">
+        <SearchField
+          id="start-search"
+          value={query}
+          onChange={setQuery}
+          label="Search the information"
+          placeholder="DigiD, bank, doctor…"
+        />
+      </div>
+      <button type="submit" className="h-12 rounded-xl bg-sign px-5 text-sm font-semibold text-white hover:bg-sign-dark">
+        Search
+      </button>
+    </form>
+  )
 }
 
-function Start() {
+function AskInWords() {
   const [text, setText] = useState('')
   const [answer, setAnswer] = useState(null)
   const [busy, setBusy] = useState(false)
-  const [settleOpen, setSettleOpen] = useState(
-    () => readSavedChoice()?.id === 'settle-in' || Boolean(readArrival()),
-  )
-
-  useLayoutEffect(() => {
-    const root = document.documentElement
-    const previous = { dir: root.getAttribute('dir'), lang: root.getAttribute('lang') }
-    root.setAttribute('dir', 'ltr')
-    root.setAttribute('lang', 'en')
-    document.title = 'What do you need? — hometo.nl'
-    return () => {
-      if (previous.dir) root.setAttribute('dir', previous.dir)
-      if (previous.lang) root.setAttribute('lang', previous.lang)
-    }
-  }, [])
+  const found = answer?.type === 'timeline' ? timelineById(answer.id) : null
+  const question = answer?.type === 'clarify' ? QUESTIONS[answer.questionId] : null
+  const answerWith = (id) => setAnswer({ type: 'timeline', id, questionId: null })
 
   const onSubmit = async (event) => {
     event.preventDefault()
@@ -70,159 +77,107 @@ function Start() {
     }
   }
 
-  const found = answer?.type === 'timeline' ? timelineById(answer.id) : null
-  const question = answer?.type === 'clarify' ? QUESTIONS[answer.questionId] : null
-  const answerWith = (id) => setAnswer({ type: 'timeline', id, questionId: null })
-
   return (
-    <div className="min-h-screen bg-gray-50 text-stone-950">
-      <Navigation showChecklist={false} />
-
-      <main className="mx-auto max-w-3xl px-4 pb-16 pt-8 sm:px-6 sm:pt-12">
-        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl sm:leading-[1.05]">
-          What do you need?
-        </h1>
-
-        <ul className="mt-6 space-y-3 sm:mt-8">
-          {TIMELINES.map((item) =>
-            item.id === 'settle-in' ? (
-              <li key={item.id} className="overflow-hidden rounded-2xl border border-stone-300 bg-white">
-                <h2>
-                  <button
-                    type="button"
-                    aria-expanded={settleOpen}
-                    aria-controls="settle-in-steps"
-                    onClick={() => {
-                      if (!settleOpen) saveChoice(item.id)
-                      setSettleOpen(!settleOpen)
-                    }}
-                    className={OPTION_ROW}
-                  >
-                    <Sign place={item.id} />
-                    <OptionText item={item} />
-                    <ChevronDown
-                      className={`size-5 shrink-0 text-stone-500 transition-transform ${settleOpen ? 'rotate-180' : ''}`}
-                      aria-hidden
-                    />
-                  </button>
-                </h2>
-                <div id="settle-in-steps" hidden={!settleOpen} className="border-t border-stone-200 px-4 py-4 sm:px-5">
-                  {settleOpen ? <StartTimeline /> : null}
-                  <Link
-                    to={item.href}
-                    className="mt-4 inline-flex rounded-xl bg-sign px-4 py-3 text-sm font-semibold text-white"
-                  >
-                    Open all steps
-                  </Link>
-                </div>
-              </li>
-            ) : (
-              <li key={item.id} className="rounded-2xl border border-stone-300 bg-white hover:border-sign">
-                <Link to={item.href} onClick={() => saveChoice(item.id)} className={OPTION_ROW}>
-                  <Sign place={item.id} />
-                  <OptionText item={item} />
-                  <ChevronRight className="size-5 shrink-0 text-stone-500" aria-hidden />
-                </Link>
-              </li>
-            ),
-          )}
-        </ul>
-
-        <details className="mt-6">
-          <summary className="inline-block cursor-pointer py-2 text-sm font-medium text-stone-700 underline underline-offset-2">
-            None of these? Ask in your own words
-          </summary>
-          <form onSubmit={onSubmit} className="mt-2">
-            <label htmlFor="need" className="sr-only">
-              Your question
-            </label>
-            <div className="flex flex-col gap-2 sm:flex-row">
-              <input
-                id="need"
-                value={text}
-                onChange={(event) => setText(event.target.value)}
-                placeholder="My parents want to visit"
-                className="min-w-0 flex-1 rounded-xl border border-stone-400 bg-white px-4 py-3 text-base outline-none ring-stone-900 placeholder:text-stone-500 focus:ring-2"
-                autoComplete="off"
-              />
-              <button
-                type="submit"
-                disabled={busy || !text.trim()}
-                className="rounded-xl bg-sign px-5 py-3 text-sm font-semibold text-white disabled:opacity-60"
-              >
-                {busy ? 'Looking…' : 'Find a guide'}
+    <details className="mt-4">
+      <summary className="inline-block cursor-pointer py-2 text-sm font-semibold text-sign">
+        None of these? Ask in your own words
+      </summary>
+      <form onSubmit={onSubmit} className="mt-2 flex gap-2">
+        <label htmlFor="need" className="sr-only">
+          Your question
+        </label>
+        <input
+          id="need"
+          value={text}
+          onChange={(event) => setText(event.target.value)}
+          placeholder="My parents want to visit"
+          className="h-12 min-w-0 flex-1 rounded-xl border border-gray-300 bg-white px-4 text-base outline-none placeholder:text-gray-600 focus:border-sign focus:ring-1 focus:ring-sign"
+          autoComplete="off"
+        />
+        <button
+          type="submit"
+          disabled={busy || !text.trim()}
+          className="h-12 rounded-xl bg-sign px-5 text-sm font-semibold text-white disabled:bg-gray-200 disabled:text-gray-600"
+        >
+          {busy ? 'Looking…' : 'Find'}
+        </button>
+      </form>
+      <div className="mt-3" aria-live="polite">
+        {question ? (
+          <section>
+            <h2 className="font-semibold">{question.prompt}</h2>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {question.options.map((option) => (
+                <button
+                  key={option.id}
+                  type="button"
+                  onClick={() => answerWith(option.id)}
+                  className="min-h-11 rounded-lg border border-gray-300 bg-white px-4 text-sm font-semibold text-sign hover:border-sign"
+                >
+                  {option.label}
+                </button>
+              ))}
+              <button type="button" onClick={() => answerWith(question.skipId)} className="min-h-11 px-2 text-sm text-gray-700 underline underline-offset-2">
+                Skip
               </button>
             </div>
-          </form>
-          <div className="mt-3" aria-live="polite">
-            {question ? (
-              <QuestionResult
-                question={question}
-                onChoose={answerWith}
-                onSkip={() => answerWith(question.skipId)}
-              />
-            ) : null}
-            {found ? (
-              <Link
-                to={found.href}
-                onClick={() => saveChoice(found.id)}
-                className="flex items-center justify-between gap-4 rounded-2xl border border-stone-900 bg-white px-4 py-4"
-              >
-                <span className="font-semibold">Open the guide: {found.title}</span>
-                <ChevronRight className="size-5 shrink-0" aria-hidden />
-              </Link>
-            ) : null}
-            {answer?.type === 'none' ? <NoneResult /> : null}
-          </div>
-        </details>
-
-        <UsefulPages />
-      </main>
-    </div>
-  )
-}
-
-function OptionText({ item }) {
-  return (
-    <span className="min-w-0 flex-1">
-      <span className="block text-lg font-semibold leading-snug">{item.option}</span>
-      <span className="mt-0.5 block text-sm font-normal leading-relaxed text-stone-600">{item.summary}</span>
-    </span>
-  )
-}
-
-function QuestionResult({ question, onChoose, onSkip }) {
-  return (
-    <section className="rounded-2xl border border-stone-200 bg-white p-4">
-      <h2 className="text-base font-semibold">{question.prompt}</h2>
-      <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-        {question.options.map((option) => (
-          <button
-            key={option.id}
-            type="button"
-            onClick={() => onChoose(option.id)}
-            className="rounded-xl border border-stone-300 px-3 py-2 text-left text-sm font-medium hover:border-stone-900"
-          >
-            {option.label}
-          </button>
-        ))}
+          </section>
+        ) : null}
+        {found ? (
+          <ul>
+            <LinkRow to={found.href} title={found.title} text={found.summary} />
+          </ul>
+        ) : null}
+        {answer?.type === 'none' ? (
+          <p className="text-gray-700">
+            <span className="font-semibold text-gray-950">We have no data yet.</span> Nothing stored matches that.
+          </p>
+        ) : null}
       </div>
-      <button
-        type="button"
-        onClick={onSkip}
-        className="mt-3 text-sm text-stone-500 underline-offset-2 hover:underline"
-      >
-        Skip
-      </button>
-    </section>
+    </details>
   )
 }
 
-function NoneResult() {
+function Start() {
+  const navigate = useNavigate()
   return (
-    <p className="rounded-2xl border border-dashed border-stone-300 bg-white px-4 py-3 text-sm text-stone-700">
-      <span className="font-semibold text-stone-950">We have no data yet.</span> Nothing stored matches that.
-    </p>
+    <>
+      <PageTitle title="What do you need?" intro="Free steps and official links for life in the Netherlands. No account needed." />
+
+      <ul className="mt-6 overflow-hidden rounded-2xl border border-gray-200 bg-white">
+        {START_OPTIONS.map((option) => (
+          <li key={option.option} className="border-t border-gray-200 first:border-t-0">
+            <button
+              type="button"
+              onClick={() => {
+                if (option.stage) writeStage(option.stage)
+                navigate(option.href)
+              }}
+              className="group flex min-h-16 w-full touch-manipulation items-center gap-3 px-4 py-3.5 text-start hover:bg-sign-tint"
+            >
+              <span className="min-w-0 flex-1">
+                <span className="block text-[1.0625rem] font-semibold leading-snug">{option.option}</span>
+                <span className="mt-0.5 block text-sm leading-relaxed text-gray-600">{option.summary}</span>
+              </span>
+              <ChevronRight className="size-5 shrink-0 text-gray-500" aria-hidden />
+            </button>
+          </li>
+        ))}
+      </ul>
+      <AskInWords />
+
+      <section aria-labelledby="look-up" className="mt-10">
+        <h2 id="look-up" className="text-2xl font-bold tracking-tight">
+          Or look something up
+        </h2>
+        <div className="mt-4">
+          <InfoSearch />
+        </div>
+        <div className="mt-2">
+          <InfoSections />
+        </div>
+      </section>
+    </>
   )
 }
 

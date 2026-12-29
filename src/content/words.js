@@ -2,6 +2,7 @@
 export const WORDS = [
   {
     id: 'bsn',
+    task: 'bsn',
     term: 'BSN',
     meaning:
       'The citizen service number. The government page says who receives one and what it is used for.',
@@ -12,6 +13,7 @@ export const WORDS = [
   },
   {
     id: 'digid',
+    task: 'digid',
     term: 'DigiD',
     meaning: 'The login for government services online. You apply on DigiD’s own page.',
     officialLink: {
@@ -21,6 +23,7 @@ export const WORDS = [
   },
   {
     id: 'gemeente',
+    task: 'municipality',
     term: 'Gemeente',
     meaning: 'The municipality where you live. Registration, and many letters, come from there.',
     officialLink: {
@@ -30,6 +33,7 @@ export const WORDS = [
   },
   {
     id: 'huisarts',
+    task: 'doctor',
     term: 'Huisarts',
     meaning:
       'The family doctor, the usual first stop for care. The government page on moving here explains finding one.',
@@ -40,6 +44,7 @@ export const WORDS = [
   },
   {
     id: 'eigen-risico',
+    task: 'health-insurance',
     term: 'Eigen risico',
     meaning: 'The health-insurance excess. The amount, and when it applies, stay on the government page.',
     officialLink: {
@@ -49,6 +54,7 @@ export const WORDS = [
   },
   {
     id: 'brp',
+    task: 'municipality',
     term: 'BRP',
     meaning:
       'The Personal Records Database. Municipality registration writes you into it. The government page describes what it holds.',
@@ -68,6 +74,7 @@ export const WORDS = [
   },
   {
     id: 'mvv',
+    task: 'visa',
     term: 'MVV',
     meaning: 'The entry visa for a longer stay, when one is required. IND’s page says when.',
     officialLink: {
@@ -77,6 +84,7 @@ export const WORDS = [
   },
   {
     id: 'belastingdienst',
+    task: 'salary-tax',
     term: 'Belastingdienst',
     meaning: 'The tax administration. Tax letters come from here.',
     officialLink: {

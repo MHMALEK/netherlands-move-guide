@@ -1,0 +1,63 @@
+import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useLocation, useNavigationType } from 'react-router-dom'
+import { openingPlace, readVisit, writeVisit } from '../content/visitMemory'
+
+const GIVE_UP_MS = 4000
+
+/** New pages open at the top, Back and the tabs open where the page was left, `#entry` opens at that entry. */
+function PagePlace() {
+  const { key, pathname, hash, state } = useLocation()
+  const isReturn = useNavigationType() === 'POP' || state?.keepPlace === true
+  const settling = useRef(false)
+
+  useEffect(() => {
+    window.history.scrollRestoration = 'manual'
+  }, [])
+
+  useLayoutEffect(() => {
+    const place = openingPlace({ isReturn, savedTop: readVisit(pathname, 'top'), hash })
+    const started = Date.now()
+    let timer = 0
+    settling.current = true
+
+    // Steps come from the network, so the page can be too short at first.
+    const settle = () => {
+      let there
+      if (place.id) {
+        const element = document.getElementById(place.id)
+        element?.scrollIntoView({ block: 'start' })
+        there = Boolean(element)
+      } else {
+        window.scrollTo(0, place.top)
+        there = Math.abs(window.scrollY - place.top) < 2
+      }
+      if (there || Date.now() - started > GIVE_UP_MS) settling.current = false
+      else timer = window.setTimeout(settle, 50)
+    }
+    const stop = () => {
+      window.clearTimeout(timer)
+      settling.current = false
+    }
+    settle()
+
+    const remember = () => {
+      if (!settling.current) writeVisit(pathname, 'top', Math.round(window.scrollY))
+    }
+    // The reader's own scroll wins over ours.
+    window.addEventListener('wheel', stop, { passive: true })
+    window.addEventListener('touchmove', stop, { passive: true })
+    window.addEventListener('keydown', stop)
+    window.addEventListener('scroll', remember, { passive: true })
+    return () => {
+      stop()
+      window.removeEventListener('wheel', stop)
+      window.removeEventListener('touchmove', stop)
+      window.removeEventListener('keydown', stop)
+      window.removeEventListener('scroll', remember)
+    }
+  }, [key, pathname, hash, isReturn])
+
+  return null
+}
+
+export default PagePlace

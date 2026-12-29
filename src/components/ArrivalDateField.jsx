@@ -133,7 +133,7 @@ function ArrivalDateField({ arrival, onArrivalChange }) {
           ref={openRef}
           type="button"
           onClick={() => setEditing(true)}
-          className="min-h-11 font-medium text-gray-700 underline underline-offset-2"
+          className="min-h-11 font-semibold text-sign underline-offset-4 hover:underline"
         >
           {t('datesChange')}
         </button>
@@ -147,12 +147,12 @@ function ArrivalDateField({ arrival, onArrivalChange }) {
         ref={openRef}
         type="button"
         onClick={() => setEditing(true)}
-        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-sign bg-sign px-5 text-sm font-semibold text-white hover:bg-sign-dark sm:w-auto"
+        className="flex min-h-11 items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 text-sm font-semibold text-sign hover:border-sign"
       >
         <CalendarDays className="size-5 shrink-0" aria-hidden />
         {t('datesAdd')}
       </button>
-      <p className="mt-2 text-xs leading-relaxed text-gray-600">{t('datesPrivacy')}</p>
+      <p className="mt-2 text-sm leading-relaxed text-gray-600">{t('datesPrivacy')}</p>
     </div>
   )
 }

@@ -176,11 +176,7 @@ body {
     display: none !important;
   }
   
-  nav,
-  aside,
-  button,
-  .sticky,
-  .fixed {
+  aside {
     display: none !important;
   }
   
@@ -206,14 +202,14 @@ body {
 
 /* Keyboard Navigation - Focus Styles */
 *:focus-visible {
-  outline: 2px solid #3b82f6;
+  outline: 2px solid #0A4DA2;
   outline-offset: 2px;
   border-radius: 4px;
 }
 
 button:focus-visible,
 a:focus-visible {
-  outline: 2px solid #3b82f6;
+  outline: 2px solid #0A4DA2;
   outline-offset: 2px;
 }
 
@@ -229,7 +225,7 @@ a:focus-visible {
   transform: translateX(-50%);
   top: 1rem;
   padding: 0.5rem 1rem;
-  background: #3b82f6;
+  background: #0A4DA2;
   color: white;
   text-decoration: none;
   border-radius: 0.5rem;

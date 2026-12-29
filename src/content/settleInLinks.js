@@ -123,3 +123,23 @@ export function applySettleInOfficial(step) {
   if (!readWhatToBring(step) && entry.whatToBring) next.whatToBring = entry.whatToBring
   return next
 }
+
+/** The shape the step components read, from a stored Sanity item. */
+export function toSettleInStep(item) {
+  return applySettleInOfficial({
+    language: item.language || 'en',
+    id: item._id,
+    title: item.title,
+    mainImage: item.mainImage,
+    summary: item.summary,
+    phase: item.phase,
+    deadline: item.deadline,
+    warning: item.warning,
+    warningTitle: item.warningTitle,
+    tip: item.tip,
+    description: item.description || item.content,
+    moreInfoLink: item.moreInfoLink,
+    whatToBring: item.whatToBring,
+    order: item.order || 0,
+  })
+}

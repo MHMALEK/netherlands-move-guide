@@ -3,7 +3,6 @@ export const TIMELINES = [
   {
     id: 'settle-in',
     title: 'Settle in',
-    option: 'I am moving, or just arrived',
     summary: 'Before you arrive, and the first weeks after.',
     stored: true,
     href: '/global',
@@ -11,7 +10,6 @@ export const TIMELINES = [
   {
     id: 'family-visit',
     title: 'Family or friends visiting',
-    option: 'Family or friends are visiting me',
     summary: 'A short stay with someone who lives here.',
     stored: true,
     href: '/family-visit',
@@ -19,7 +17,6 @@ export const TIMELINES = [
   {
     id: 'bring-family',
     title: 'Bring a partner or family',
-    option: 'I want to bring my partner or family',
     summary: 'The steps for them to live here.',
     stored: true,
     href: '/bring-family',
@@ -27,10 +24,40 @@ export const TIMELINES = [
   {
     id: 'ind',
     title: 'IND residence permit',
-    option: 'I need a residence permit',
     summary: 'The residence-permit order, with each step pointing at IND.',
     stored: true,
     href: '/ind',
+  },
+]
+
+/** The first page. Settle-in is asked as two moments, so the list opens on what matters then. */
+export const START_OPTIONS = [
+  {
+    option: 'I am moving to the Netherlands',
+    summary: 'What to arrange before you travel',
+    href: '/global',
+    stage: 'before',
+  },
+  {
+    option: 'I just arrived',
+    summary: 'Registration, bank, insurance, and the first weeks',
+    href: '/global',
+    stage: 'arrived',
+  },
+  {
+    option: 'I need a residence permit',
+    summary: 'The order of the steps at IND',
+    href: '/ind',
+  },
+  {
+    option: 'Family or friends are visiting me',
+    summary: 'A short stay with someone who lives here',
+    href: '/family-visit',
+  },
+  {
+    option: 'I want to bring my partner or family',
+    summary: 'The steps for them to live here',
+    href: '/bring-family',
   },
 ]
 

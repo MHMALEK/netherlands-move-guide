@@ -2,9 +2,7 @@ import { PortableText } from '@portabletext/react'
 import { Link } from 'react-router-dom'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
-import { Lightbulb } from 'lucide-react'
-import { AlertTriangle, Briefcase, ChevronRight } from './icons'
-import Sign from './Sign'
+import { ChevronRight, ExternalLink } from 'lucide-react'
 import { readHowTo, readOfficialLink, readWhatToBring } from '../content/stepDetails'
 import { readLines, splitHowTo } from '../content/stepSections'
 import { inLanguage, pageForStep } from '../content/usefulPages'
@@ -75,20 +73,19 @@ function LinkedText({ text }) {
   })
 }
 
-function FieldLabel({ children, icon: Icon = null }) {
+function FieldLabel({ children }) {
   return (
-    <p className="mb-1 flex items-center gap-1.5 text-sm font-semibold text-gray-900">
-      {Icon ? <Icon className="size-4 shrink-0" aria-hidden /> : null}
+    <p dir="auto" className="mb-1 text-sm font-semibold text-gray-950">
       {children}
     </p>
   )
 }
 
-function Lines({ label, lines, icon, box }) {
+function Lines({ label, lines }) {
   if (!lines.length) return null
   return (
-    <div className={`rounded-lg p-3 ${box}`}>
-      <FieldLabel icon={icon}>{label}</FieldLabel>
+    <div>
+      <FieldLabel>{label}</FieldLabel>
       <ul className="list-disc space-y-1 ps-5 text-sm leading-relaxed text-gray-700">
         {lines.map((line) => (
           <li key={line}>{line}</li>
@@ -98,8 +95,8 @@ function Lines({ label, lines, icon, box }) {
   )
 }
 
-/** What to do comes first. The background is there for whoever wants it. */
-function StepDetails({ step }) {
+/** What to do comes first. The background is there for whoever wants it. `deadline` is shown above it. */
+function StepDetails({ step, deadline = null }) {
   const { language } = useLocale()
   const t = useTranslations(language)
   const howTo = readHowTo(step)
@@ -113,10 +110,17 @@ function StepDetails({ step }) {
       ? splitHowTo(howTo.value, { hasDeadline: Boolean(step.deadline) })
       : { toDo: [], background: [] }
 
-  if (!howTo && !officialLink && !whatToBring && !related && !warnings.length && !tips.length) return null
-
   return (
-    <div className="mt-3 space-y-4 text-start">
+    // The steps are in English for now, also on the Persian list. Their labels are translated.
+    <div lang={step.language} dir={step.language === 'en' ? 'ltr' : undefined} className="space-y-4 text-start">
+      {step.summary ? <p className="leading-relaxed text-gray-800">{step.summary}</p> : null}
+      {deadline}
+      {!deadline && step.deadline ? (
+        <div>
+          <FieldLabel>{t('taskWhen')}</FieldLabel>
+          <p className="text-sm leading-relaxed text-gray-700">{step.deadline}</p>
+        </div>
+      ) : null}
       {howTo?.kind === 'text' ? (
         <div>
           <FieldLabel>{t('stepHowTo')}</FieldLabel>
@@ -136,8 +140,8 @@ function StepDetails({ step }) {
       ) : null}
 
       {whatToBring ? (
-        <div className="rounded-lg bg-[#E8F0FA] p-3">
-          <FieldLabel icon={Briefcase}>{t('stepWhatToBring')}</FieldLabel>
+        <div>
+          <FieldLabel>{t('stepWhatToBring')}</FieldLabel>
           <p className="whitespace-pre-line text-sm leading-relaxed text-gray-700">{whatToBring}</p>
         </div>
       ) : null}
@@ -150,26 +154,18 @@ function StepDetails({ step }) {
           className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-sign px-4 py-2 text-sm font-semibold text-white hover:bg-sign-dark"
         >
           <span>{officialLink.title || t('stepOfficialPage')}</span>
-          <svg className="size-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-            />
-          </svg>
+          <ExternalLink className="size-4 shrink-0" aria-hidden />
         </a>
       ) : null}
 
-      <Lines label={t('stepWatchOut')} lines={warnings} icon={AlertTriangle} box="bg-[#FCE8EB]" />
-      <Lines label={t('stepTips')} lines={tips} icon={Lightbulb} box="bg-[#E6F4EA]" />
+      <Lines label={t('stepWatchOut')} lines={warnings} />
+      <Lines label={t('stepTips')} lines={tips} />
 
       {related ? (
         <Link
           to={related.href}
-          className="flex min-h-11 items-center gap-1 text-sm font-semibold text-sign underline underline-offset-4"
+          className="flex min-h-11 items-center gap-1 text-sm font-semibold text-sign underline-offset-4 hover:underline"
         >
-          <Sign place={related.href.slice(1).split('#')[0]} size="small" className="me-1" />
           {inLanguage(related.title, language)}
           <ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden />
         </Link>
