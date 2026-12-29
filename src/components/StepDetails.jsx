@@ -1,8 +1,11 @@
 import { PortableText } from '@portabletext/react'
+import { Link } from 'react-router-dom'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
+import { ChevronRight } from './icons'
 import { readHowTo, readOfficialLink, readWhatToBring } from '../content/stepDetails'
 import { readLines, splitHowTo } from '../content/stepSections'
+import { inLanguage, pageForStep } from '../content/usefulPages'
 
 function StepHeading({ children }) {
   return <p className="mb-1 mt-4 text-sm font-semibold text-gray-900 first:mt-0">{children}</p>
@@ -95,6 +98,7 @@ function StepDetails({ step }) {
   const howTo = readHowTo(step)
   const officialLink = readOfficialLink(step)
   const whatToBring = readWhatToBring(step)
+  const related = pageForStep(step.title)
   const warnings = readLines(step.warning)
   const tips = readLines(step.tip)
   const { toDo, background } =
@@ -102,7 +106,7 @@ function StepDetails({ step }) {
       ? splitHowTo(howTo.value, { hasDeadline: Boolean(step.deadline) })
       : { toDo: [], background: [] }
 
-  if (!howTo && !officialLink && !whatToBring && !warnings.length && !tips.length) return null
+  if (!howTo && !officialLink && !whatToBring && !related && !warnings.length && !tips.length) return null
 
   return (
     <div className="mt-3 space-y-4 text-start">
@@ -152,6 +156,16 @@ function StepDetails({ step }) {
 
       <Lines label={t('stepWatchOut')} lines={warnings} />
       <Lines label={t('stepTips')} lines={tips} />
+
+      {related ? (
+        <Link
+          to={related.href}
+          className="flex min-h-11 items-center gap-1 text-sm font-semibold text-gray-900 underline underline-offset-4"
+        >
+          {inLanguage(related.title, language)}
+          <ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden />
+        </Link>
+      ) : null}
 
       {background.length ? (
         <details>

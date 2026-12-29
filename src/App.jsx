@@ -10,6 +10,7 @@ import UrgentHelp from "./pages/UrgentHelp";
 import Scams from "./pages/Scams";
 import NextSteps from "./components/NextSteps";
 import PersonalDates from "./components/PersonalDates";
+import UsefulPages from "./components/UsefulPages";
 import Timeline from "./components/Timeline";
 import Navigation from "./components/Navigation";
 import Sidebar, { SidebarProvider } from "./components/Sidebar";
@@ -185,6 +186,7 @@ function HomePage() {
                   arrival={arrival}
                   linkedStepId={linkedStepId}
                 />
+                <UsefulPages />
               </div>
             )}
           </section>

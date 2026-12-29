@@ -1,11 +1,20 @@
 import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import Navigation from './Navigation'
+import UsefulPages from './UsefulPages'
 import { LocaleProvider } from '../contexts/LocaleContext'
 
 function Collection({ kicker, title, intro, items }) {
+  const { hash } = useLocation()
+
   useEffect(() => {
     document.title = `${title} — hometo.nl`
   }, [title])
+
+  // `/scams#rental-fraud` opens at that entry.
+  useEffect(() => {
+    if (hash) document.getElementById(hash.slice(1))?.scrollIntoView()
+  }, [hash])
 
   return (
     <div className="min-h-screen bg-gray-50 text-stone-950">
@@ -18,7 +27,7 @@ function Collection({ kicker, title, intro, items }) {
 
         <ul className="mt-8 space-y-4">
           {items.map((item) => (
-            <li key={item.id} className="rounded-3xl border border-stone-200 bg-white p-4 shadow-sm sm:p-5">
+            <li key={item.id} id={item.id} className="scroll-mt-20 rounded-3xl border border-stone-200 bg-white p-4 shadow-sm sm:p-5">
               <h2 className="text-lg font-semibold leading-snug">{item.term}</h2>
               <p className="mt-2 text-sm leading-relaxed text-stone-700">{item.meaning}</p>
               <div className="mt-3 flex flex-wrap gap-2">
@@ -43,6 +52,7 @@ function Collection({ kicker, title, intro, items }) {
             </li>
           ))}
         </ul>
+        <UsefulPages />
       </main>
     </div>
   )

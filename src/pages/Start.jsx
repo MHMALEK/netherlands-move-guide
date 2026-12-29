@@ -2,6 +2,7 @@ import { useLayoutEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Navigation from '../components/Navigation'
 import StartTimeline from '../components/StartTimeline'
+import UsefulPages from '../components/UsefulPages'
 import { ChevronDown, ChevronRight } from '../components/icons'
 import { readArrival } from '../content/personalDeadlines'
 import { CHOICE_KEY, readSavedChoice } from '../content/returnVisit'
@@ -9,19 +10,6 @@ import { QUESTIONS, TIMELINES, timelineById } from '../content/timelines'
 import { matchTimeline } from '../content/matchTimeline'
 
 const OPTION_ROW = 'flex w-full items-center gap-4 px-4 py-4 text-left sm:px-5'
-
-const LOOK_UP = [
-  { href: '/apps', title: 'Dutch apps' },
-  { href: '/websites', title: 'Websites' },
-  { href: '/government', title: 'Government pages' },
-  { href: '/articles', title: 'Articles' },
-]
-
-const GET_HELP = [
-  { href: '/urgent-help', title: 'Urgent help' },
-  { href: '/scams', title: 'Common scams' },
-  { href: '/words', title: 'Words on Dutch letters' },
-]
 
 async function ask(text) {
   try {
@@ -185,37 +173,7 @@ function Start() {
           </div>
         </details>
 
-        <nav className="mt-10" aria-label="Look up">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">Look up</p>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {LOOK_UP.map((item) => (
-              <li key={item.href}>
-                <Link
-                  to={item.href}
-                  className="inline-flex rounded-full border border-stone-300 bg-white px-3 py-2 text-sm font-medium text-stone-800 hover:border-stone-900"
-                >
-                  {item.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <nav className="mt-8" aria-label="Get help">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">Get help</p>
-          <ul className="mt-3 flex flex-wrap gap-2">
-            {GET_HELP.map((item) => (
-              <li key={item.href}>
-                <Link
-                  to={item.href}
-                  className="inline-flex rounded-full border border-stone-300 bg-white px-3 py-2 text-sm font-medium text-stone-800 hover:border-stone-900"
-                >
-                  {item.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <UsefulPages />
       </main>
     </div>
   )

@@ -4,6 +4,7 @@ import Navigation from './Navigation'
 import Sidebar from './Sidebar'
 import StepDetails from './StepDetails'
 import StepDoneCheckbox from './StepDoneCheckbox'
+import UsefulPages from './UsefulPages'
 import { ChecklistProgressProvider, useChecklistProgress } from '../contexts/ChecklistProgressContext'
 import { LocaleProvider, useLocale } from '../contexts/LocaleContext'
 import { useScrollNextUndone } from '../hooks/useScrollNextUndone'
@@ -112,6 +113,7 @@ function Guide({ kicker, title, intro, steps, notice = null }) {
           })}
         </ol>
         )}
+        <UsefulPages />
         </div>
       </main>
     </div>

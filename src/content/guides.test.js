@@ -2,9 +2,10 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { GUIDE_NAV } from './guides.js'
 import { TIMELINES } from './timelines.js'
+import { USEFUL_PAGES } from './usefulPages.js'
 
-test('the guide list includes the chooser and every stored timeline', () => {
-  const hrefs = GUIDE_NAV.map((guide) => guide.href)
+test('the menu includes the chooser, every stored timeline and every useful page', () => {
+  const hrefs = [...GUIDE_NAV, ...USEFUL_PAGES].map((item) => item.href)
   assert.equal(hrefs[0], '/start')
   for (const timeline of TIMELINES) {
     assert.equal(timeline.stored, true)
