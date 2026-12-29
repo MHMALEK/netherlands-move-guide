@@ -15,5 +15,4 @@ export const GUIDE_NAV = [
   { id: 'websites', title: 'Websites', href: '/websites' },
   { id: 'government', title: 'Government pages', href: '/government' },
   { id: 'articles', title: 'Articles', href: '/articles' },
-  { id: 'guidelines', title: 'Guidelines', href: '/guides' },
 ]

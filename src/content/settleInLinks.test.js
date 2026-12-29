@@ -14,11 +14,29 @@ test('a step with no link gets the stored official page', () => {
 
 test('an existing official link stays', () => {
   const step = applySettleInOfficial({
+    title: 'BSN',
+    moreInfoLink: { title: 'Stored', url: 'https://example.nl' },
+  })
+  assert.equal(readOfficialLink(step).url, 'https://example.nl')
+  assert.equal(readOfficialLink(step).title, 'Stored')
+})
+
+test('a stored value that was wrong is replaced', () => {
+  const step = applySettleInOfficial({
     title: 'DigiD',
+    deadline: 'First month',
+    tip: 'You need a BSN and Dutch phone number to register.',
     moreInfoLink: { title: 'DigiD Registration', url: 'https://www.digid.nl' },
   })
-  assert.equal(readOfficialLink(step).url, 'https://www.digid.nl')
-  assert.equal(readOfficialLink(step).title, 'DigiD Registration')
+  assert.equal(readOfficialLink(step).url, 'https://www.digid.nl/en/apply-and-activate/apply-digid')
+  assert.match(step.tip, /foreign number works/)
+  assert.equal(step.deadline, 'First month')
+})
+
+test('every replaced field has a value to put in its place', () => {
+  for (const [title, entry] of Object.entries(SETTLE_IN_OFFICIAL)) {
+    for (const field of entry.replaces ?? []) assert.ok(entry[field], `${title}: ${field}`)
+  }
 })
 
 test('a stored what-to-bring is not replaced', () => {

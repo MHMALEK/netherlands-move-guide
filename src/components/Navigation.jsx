@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import GuideMenu from './GuideMenu'
 import AccountButton from './AccountButton'
 import { useLocale } from '../contexts/LocaleContext'
@@ -14,12 +15,12 @@ function Navigation({ showChecklist = true }) {
       <div className="mx-auto px-3 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between min-h-14 sm:min-h-16 h-14 sm:h-16 gap-2 sm:gap-3">
           <div className="flex items-center gap-2 min-w-0 flex-1 pr-1">
-            <div className="w-8 h-8 bg-gray-900 rounded-lg flex items-center justify-center shrink-0">
-              <span className="text-white text-sm sm:text-lg font-bold leading-none">H</span>
-            </div>
-            <span className="text-base sm:text-lg md:text-xl font-bold text-gray-900 truncate leading-tight">
-              hometo.nl
-            </span>
+            <Link to="/start" className="flex min-h-11 shrink-0 items-center gap-2 rounded-lg">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-gray-900 text-sm font-bold leading-none text-white sm:text-lg" aria-hidden>
+                H
+              </span>
+              <span className="text-base font-bold leading-tight text-gray-900 sm:text-lg md:text-xl">hometo.nl</span>
+            </Link>
             <GuideMenu />
           </div>
 
@@ -49,7 +50,7 @@ function Navigation({ showChecklist = true }) {
               href="https://github.com/mhmalek/netherlands-move-guide"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center sm:justify-start gap-2 text-gray-600 hover:text-gray-900 transition-colors size-10 sm:size-auto sm:p-0 rounded-lg sm:rounded-none hover:bg-gray-50 sm:hover:bg-transparent"
+              className="hidden items-center gap-2 text-gray-600 transition-colors hover:text-gray-900 sm:inline-flex"
               aria-label="GitHub Repository"
             >
               <svg className="w-[22px] h-[22px] sm:w-5 sm:h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">

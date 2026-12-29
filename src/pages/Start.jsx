@@ -15,13 +15,12 @@ const LOOK_UP = [
   { href: '/websites', title: 'Websites' },
   { href: '/government', title: 'Government pages' },
   { href: '/articles', title: 'Articles' },
-  { href: '/guides', title: 'Guidelines' },
 ]
 
-const ALSO_STORED = [
-  { href: '/words', title: 'Words on letters' },
+const GET_HELP = [
   { href: '/urgent-help', title: 'Urgent help' },
   { href: '/scams', title: 'Common scams' },
+  { href: '/words', title: 'Words on Dutch letters' },
 ]
 
 async function ask(text) {
@@ -202,10 +201,10 @@ function Start() {
           </ul>
         </nav>
 
-        <nav className="mt-8" aria-label="Also stored">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">Also stored</p>
+        <nav className="mt-8" aria-label="Get help">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">Get help</p>
           <ul className="mt-3 flex flex-wrap gap-2">
-            {ALSO_STORED.map((item) => (
+            {GET_HELP.map((item) => (
               <li key={item.href}>
                 <Link
                   to={item.href}

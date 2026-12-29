@@ -17,5 +17,5 @@ test('the guide list includes the chooser and every stored timeline', () => {
   assert.ok(hrefs.includes('/websites'))
   assert.ok(hrefs.includes('/government'))
   assert.ok(hrefs.includes('/articles'))
-  assert.ok(hrefs.includes('/guides'))
+  assert.equal(hrefs.includes('/guides'), false, 'nothing is stored there')
 })

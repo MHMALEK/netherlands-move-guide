@@ -6,7 +6,7 @@ function UrgentHelp() {
     <StoredCollection
       kicker="If something is wrong"
       title="Urgent help"
-      intro="Numbers and pages that already exist. There is no stored page for a bed tonight."
+      intro="Who to call, and the official page for each situation."
       items={URGENT_HELP}
     />
   )

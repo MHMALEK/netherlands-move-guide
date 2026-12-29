@@ -1,14 +1,18 @@
 import { PortableText } from '@portabletext/react'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
-import { applySettleInOfficial } from '../content/settleInLinks'
 import { readHowTo, readOfficialLink, readWhatToBring } from '../content/stepDetails'
+import { readLines, splitHowTo } from '../content/stepSections'
+
+function StepHeading({ children }) {
+  return <p className="mb-1 mt-4 text-sm font-semibold text-gray-900 first:mt-0">{children}</p>
+}
 
 const portableTextComponents = {
   block: {
-    h1: ({ children }) => <h1 className="text-lg font-semibold mt-4 mb-2 text-gray-900">{children}</h1>,
-    h2: ({ children }) => <h2 className="text-base font-semibold mt-3 mb-2 text-gray-900">{children}</h2>,
-    h3: ({ children }) => <h3 className="text-sm font-semibold mt-3 mb-1 text-gray-900">{children}</h3>,
+    h1: StepHeading,
+    h2: StepHeading,
+    h3: StepHeading,
     normal: ({ children }) => <p className="mb-2 leading-relaxed text-sm text-gray-700">{children}</p>,
     blockquote: ({ children }) => (
       <blockquote className="border-l-4 border-gray-300 pl-4 my-3 italic text-gray-600 bg-gray-50 py-2 rounded-r">
@@ -31,8 +35,8 @@ const portableTextComponents = {
     ),
   },
   list: {
-    bullet: ({ children }) => <ul className="list-disc mb-3 space-y-1 text-gray-700 list-inside">{children}</ul>,
-    number: ({ children }) => <ol className="list-decimal mb-3 space-y-1 text-gray-700 list-inside">{children}</ol>,
+    bullet: ({ children }) => <ul className="mb-2 list-disc space-y-1 ps-5 text-sm leading-relaxed text-gray-700">{children}</ul>,
+    number: ({ children }) => <ol className="mb-2 list-decimal space-y-1 ps-5 text-sm leading-relaxed text-gray-700">{children}</ol>,
   },
   types: {
     image: ({ value }) => {
@@ -67,50 +71,63 @@ function LinkedText({ text }) {
 }
 
 function FieldLabel({ children }) {
+  return <p className="mb-1 text-sm font-semibold text-gray-900">{children}</p>
+}
+
+function Lines({ label, lines }) {
+  if (!lines.length) return null
   return (
-    <p className="mb-1 text-[10px] sm:text-xs font-semibold uppercase tracking-wider text-gray-500">
-      {children}
-    </p>
+    <div>
+      <FieldLabel>{label}</FieldLabel>
+      <ul className="list-disc space-y-1 ps-5 text-sm leading-relaxed text-gray-700">
+        {lines.map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+    </div>
   )
 }
 
+/** What to do comes first. The background is there for whoever wants it. */
 function StepDetails({ step }) {
-  const { language, isRTL } = useLocale()
+  const { language } = useLocale()
   const t = useTranslations(language)
-  const shown = applySettleInOfficial(step)
-  const howTo = readHowTo(shown)
-  const officialLink = readOfficialLink(shown)
-  const whatToBring = readWhatToBring(shown)
+  const howTo = readHowTo(step)
+  const officialLink = readOfficialLink(step)
+  const whatToBring = readWhatToBring(step)
+  const warnings = readLines(step.warning)
+  const tips = readLines(step.tip)
+  const { toDo, background } =
+    howTo?.kind === 'blocks'
+      ? splitHowTo(howTo.value, { hasDeadline: Boolean(step.deadline) })
+      : { toDo: [], background: [] }
 
-  if (!howTo && !officialLink && !whatToBring) return null
-
-  const align = isRTL ? 'text-right' : 'text-left'
+  if (!howTo && !officialLink && !whatToBring && !warnings.length && !tips.length) return null
 
   return (
-    <div className={`mt-2.5 sm:mt-3 space-y-3 sm:space-y-4 ${align}`}>
-      {howTo ? (
+    <div className="mt-3 space-y-4 text-start">
+      {howTo?.kind === 'text' ? (
         <div>
           <FieldLabel>{t('stepHowTo')}</FieldLabel>
-          {howTo.kind === 'text' ? (
-            <div className="text-xs sm:text-sm text-gray-700 leading-relaxed space-y-2">
-              {howTo.text.split(/\n\n+/).map((paragraph, index) => (
-                <p key={index} className="whitespace-pre-line">
-                  <LinkedText text={paragraph} />
-                </p>
-              ))}
-            </div>
-          ) : (
-            <div className={`prose prose-sm max-w-none text-gray-700 ${isRTL ? 'prose-rtl' : 'prose-ltr'}`}>
-              <PortableText value={howTo.value} components={portableTextComponents} />
-            </div>
-          )}
+          <div className="space-y-2 text-sm leading-relaxed text-gray-700">
+            {howTo.text.split(/\n\n+/).map((paragraph, index) => (
+              <p key={index} className="whitespace-pre-line">
+                <LinkedText text={paragraph} />
+              </p>
+            ))}
+          </div>
+        </div>
+      ) : null}
+      {toDo.length ? (
+        <div>
+          <PortableText value={toDo} components={portableTextComponents} />
         </div>
       ) : null}
 
       {whatToBring ? (
         <div>
           <FieldLabel>{t('stepWhatToBring')}</FieldLabel>
-          <p className="text-xs sm:text-sm text-gray-700 leading-relaxed whitespace-pre-line">{whatToBring}</p>
+          <p className="whitespace-pre-line text-sm leading-relaxed text-gray-700">{whatToBring}</p>
         </div>
       ) : null}
 
@@ -119,10 +136,10 @@ function StepDetails({ step }) {
           href={officialLink.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 text-xs sm:text-sm font-medium text-gray-700 bg-gray-100 border border-gray-300 rounded-md sm:rounded-lg hover:bg-gray-200 transition-all shadow-sm hover:shadow-md"
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-gray-400 bg-white px-4 py-2 text-sm font-semibold text-gray-900 hover:border-gray-900"
         >
           <span>{officialLink.title || t('stepOfficialPage')}</span>
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <svg className="size-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -131,6 +148,20 @@ function StepDetails({ step }) {
             />
           </svg>
         </a>
+      ) : null}
+
+      <Lines label={t('stepWatchOut')} lines={warnings} />
+      <Lines label={t('stepTips')} lines={tips} />
+
+      {background.length ? (
+        <details>
+          <summary className="inline-block cursor-pointer py-2 text-sm font-medium text-gray-700 underline underline-offset-4">
+            {t('stepBackground')}
+          </summary>
+          <div className="mt-1">
+            <PortableText value={background} components={portableTextComponents} />
+          </div>
+        </details>
       ) : null}
     </div>
   )

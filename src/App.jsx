@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { Routes, Route, Navigate, useLocation, useParams } from "react-router-dom";
 import PostDetail from "./pages/PostDetail";
-import Guides from "./pages/Guides";
 import Start from "./pages/Start";
 import FamilyVisit from "./pages/FamilyVisit";
 import BringFamily from "./pages/BringFamily";
@@ -9,6 +8,7 @@ import Ind from "./pages/Ind";
 import Words from "./pages/Words";
 import UrgentHelp from "./pages/UrgentHelp";
 import Scams from "./pages/Scams";
+import NextSteps from "./components/NextSteps";
 import PersonalDates from "./components/PersonalDates";
 import Timeline from "./components/Timeline";
 import Navigation from "./components/Navigation";
@@ -16,12 +16,12 @@ import Sidebar, { SidebarProvider } from "./components/Sidebar";
 import BackToTop from "./components/BackToTop";
 import MetaTags from "./components/MetaTags";
 import ErrorBoundary from "./components/ErrorBoundary";
-import { CalendarDays, iconClass } from "./components/icons";
 import Blog from "./pages/Blog";
 import { AppsPage, GovernmentPage, WebsitesPage } from "./pages/References";
 import { fetchArticles, fetchChecklistItems, fetchPhases } from "./services/api";
 import { readArrival, writeArrival } from "./content/personalDeadlines";
-import { useLocale } from "./contexts/LocaleContext";
+import { getAvailableLocales, useLocale } from "./contexts/LocaleContext";
+import { applySettleInOfficial } from "./content/settleInLinks";
 import { scrollToSection } from "./utils/scrollToSection";
 import { useTranslations } from "./utils/translations";
 import { LocaleProvider } from "./contexts/LocaleContext";
@@ -31,6 +31,17 @@ import "./App.css";
 function LegacyWizardRedirect() {
   const { locale } = useParams();
   return <Navigate to={`/${locale}`} replace />;
+}
+
+/** `/anything-else` used to show the settle-in guide, as if the address were right. */
+function LocaleHome() {
+  const { locale } = useParams();
+  if (!getAvailableLocales().some(({ key }) => key === locale)) return <Navigate to="/start" replace />;
+  return (
+    <LocaleProvider>
+      <HomePage />
+    </LocaleProvider>
+  );
 }
 
 function stepIdFromHash(hash) {
@@ -80,7 +91,8 @@ function HomePage() {
         phaseOrder.forEach((phaseId) => {
           const phaseItems = items[phaseId] || [];
           phaseItems.forEach((item) => {
-            transformedSteps.push({
+            transformedSteps.push(applySettleInOfficial({
+              language: item.language || "en",
               id: item._id,
               title: item.title,
               mainImage: item.mainImage,
@@ -95,7 +107,7 @@ function HomePage() {
               whatToBring: item.whatToBring,
               expanded: item._id === linkedStepId,
               order: item.order || 0,
-            });
+            }));
           });
         });
 
@@ -151,26 +163,20 @@ function HomePage() {
             ) : steps.length === 0 ? (
               <p className="py-16 text-center text-gray-600">{t("noChecklist")}</p>
             ) : (
-              <>
+              <div className="mx-auto max-w-3xl">
+                <h1 className="text-2xl font-bold leading-tight tracking-tight text-gray-900 sm:text-3xl">
+                  {t("timeline")}
+                </h1>
+                {language !== "en" && steps.every((step) => step.language === "en") ? (
+                  <p className="mt-2 text-sm leading-relaxed text-gray-700">{t("stepsInEnglish")}</p>
+                ) : null}
+                <NextSteps steps={steps} arrival={arrival} onOpenStep={openStep} />
                 <PersonalDates
                   steps={steps}
                   arrival={arrival}
                   onArrivalChange={changeArrival}
                   onOpenStep={openStep}
                 />
-                <div className="mb-2 flex min-w-0 items-start gap-3 sm:items-center">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white p-1.5 sm:h-11 sm:w-11 sm:p-2">
-                    <CalendarDays className={iconClass.sectionBox} strokeWidth={2} aria-hidden />
-                  </div>
-                  <div className="min-w-0 pt-0.5 sm:pt-0">
-                    <h2 className="text-lg font-bold leading-tight text-gray-900 sm:text-xl md:text-2xl">
-                      {t("timeline")}
-                    </h2>
-                    <p className="mt-1 hidden text-xs leading-relaxed text-gray-500 sm:block">
-                      {t("timelineDescription")}
-                    </p>
-                  </div>
-                </div>
                 <Timeline
                   steps={steps}
                   phases={phases}
@@ -179,7 +185,7 @@ function HomePage() {
                   arrival={arrival}
                   linkedStepId={linkedStepId}
                 />
-              </>
+              </div>
             )}
           </section>
         </div>
@@ -229,13 +235,7 @@ function App() {
           />
           <Route
             path="/guides"
-            element={
-              <LocaleProvider>
-                <ChecklistProgressProvider steps={[]}>
-                  <Guides />
-                </ChecklistProgressProvider>
-              </LocaleProvider>
-            }
+            element={<Navigate to="/start" replace />}
           />
           <Route
             path="/:locale/wizard"
@@ -247,11 +247,7 @@ function App() {
           />
           <Route
             path="/:locale"
-            element={
-              <LocaleProvider>
-                <HomePage />
-              </LocaleProvider>
-            }
+            element={<LocaleHome />}
           />
           <Route
             path="/:locale/blog/:slug"
@@ -279,12 +275,9 @@ function App() {
           />
           <Route
             path="/:locale/guides"
-            element={
-              <LocaleProvider>
-                <Guides />
-              </LocaleProvider>
-            }
+            element={<Navigate to="/start" replace />}
           />
+          <Route path="*" element={<Navigate to="/start" replace />} />
         </Routes>
       </SidebarProvider>
     </ErrorBoundary>

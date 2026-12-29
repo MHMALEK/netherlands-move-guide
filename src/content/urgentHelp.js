@@ -3,6 +3,7 @@ export const URGENT_HELP = [
   {
     id: 'police',
     term: 'Police: 112 and 0900-8844',
+    phones: ['112', '0900-8844'],
     meaning:
       '112 when every second counts. 0900-8844 when it is not an emergency. Both numbers are printed on the police page for people who live here.',
     officialLink: {
@@ -13,6 +14,7 @@ export const URGENT_HELP = [
   {
     id: 'after-hours-doctor',
     term: 'After-hours doctor',
+    phones: ['112'],
     meaning:
       'When the GP practice is closed, the government page says to call the huisartsenpost first. A life-threatening situation is 112.',
     officialLink: {

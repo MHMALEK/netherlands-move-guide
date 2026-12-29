@@ -29,15 +29,15 @@ function GuideMenu() {
   }, [open])
 
   return (
-    <div ref={rootRef} className="relative shrink-0">
+    <div ref={rootRef} className="relative min-w-0">
       <button
         type="button"
         aria-expanded={open}
         aria-haspopup="true"
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-100 hover:text-gray-900 sm:text-sm"
+        className="flex min-h-11 max-w-full items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-gray-700 hover:bg-gray-100 hover:text-gray-900"
       >
-        <span>{current && current.id !== 'start' ? current.title : t('guidesNav')}</span>
+        <span className="truncate">{current && current.id !== 'start' ? current.title : t('guidesNav')}</span>
         <svg className="size-3.5 shrink-0 opacity-70" viewBox="0 0 20 20" fill="currentColor" aria-hidden>
           <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clipRule="evenodd" />
         </svg>
@@ -57,7 +57,7 @@ function GuideMenu() {
                   to={guide.href}
                   aria-current={active ? 'page' : undefined}
                   onClick={() => setOpen(false)}
-                  className={`block px-3 py-2 text-sm ${
+                  className={`block px-3 py-2.5 text-sm ${
                     active ? 'bg-gray-100 font-semibold text-gray-950' : 'text-gray-700 hover:bg-gray-50'
                   } ${isRTL ? 'text-right' : 'text-left'}`}
                 >

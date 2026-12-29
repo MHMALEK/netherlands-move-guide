@@ -31,8 +31,8 @@ function BackToTop() {
     <button
       onClick={scrollToTop}
       className={`
-        fixed z-50 bg-blue-600 hover:bg-blue-700 text-white rounded-full shadow-lg
-        p-3 sm:p-4 transition-all duration-300 touch-manipulation no-print
+        fixed z-50 border border-gray-300 bg-white text-gray-900 hover:border-gray-900 rounded-full shadow-md
+        p-3 transition-all duration-300 touch-manipulation no-print
         ${isRTL ? 'left-4 sm:left-6' : 'right-4 sm:right-6'}
         bottom-4 sm:bottom-6
         hover:scale-110 active:scale-95
