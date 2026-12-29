@@ -4,9 +4,10 @@ import { BRING_FAMILY_STEPS, BRING_FAMILY_STORAGE_KEY } from '../content/bringFa
 function BringFamily() {
   return (
     <StoredTimeline
+      place="bring-family"
       kicker="Coming to live here"
       title="Bring a partner or family"
-      intro="They come to live here. This follows IND’s family and partner pages. It is separate from a short visit, and from the general residence-permit path. Amounts, ages, and document lists stay on the IND page."
+      intro="They come to live here. The steps follow IND’s family and partner pages. Amounts, ages, and document lists stay there."
       steps={BRING_FAMILY_STEPS}
       storageKey={BRING_FAMILY_STORAGE_KEY}
     />

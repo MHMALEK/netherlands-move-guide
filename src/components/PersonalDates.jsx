@@ -12,7 +12,7 @@ import { trackEvent } from '../utils/analytics'
 import { timeLeftStyle, timeLeftText } from '../utils/deadlineLabels'
 import { useTranslations } from '../utils/translations'
 import ArrivalDateField from './ArrivalDateField'
-import { ChevronDown } from './icons'
+import { CalendarDays, ChevronDown } from './icons'
 
 function OfficialLink({ link }) {
   return (
@@ -20,7 +20,7 @@ function OfficialLink({ link }) {
       href={link.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex min-h-11 items-center font-medium text-gray-900 underline underline-offset-2 sm:min-h-0"
+      className="inline-flex min-h-11 items-center font-medium text-sign underline underline-offset-2 sm:min-h-0"
     >
       {link.title}
     </a>
@@ -74,7 +74,7 @@ function DateRow({ deadline, step, done, today, arrived, onOpenStep }) {
               <button
                 type="button"
                 onClick={() => onOpenStep(step.id)}
-                className="min-h-11 font-medium text-gray-900 underline underline-offset-2 sm:min-h-0"
+                className="min-h-11 font-medium text-sign underline underline-offset-2 sm:min-h-0"
               >
                 {t('datesOpenStep')}
               </button>
@@ -86,7 +86,7 @@ function DateRow({ deadline, step, done, today, arrived, onOpenStep }) {
                   downloadCalendarFile(deadline, today)
                   trackEvent('deadline_calendar_downloaded', { deadline_id: deadline.id })
                 }}
-                className="min-h-11 font-medium text-gray-900 underline underline-offset-2 sm:min-h-0"
+                className="min-h-11 font-medium text-sign underline underline-offset-2 sm:min-h-0"
               >
                 {t('datesAddToCalendar')}
               </button>
@@ -109,9 +109,10 @@ function PersonalDates({ steps, arrival, onArrivalChange, onOpenStep }) {
   return (
     <section
       aria-labelledby="your-dates-title"
-      className="ph-no-capture mx-auto mb-10 max-w-3xl rounded-lg border border-gray-200 bg-white p-4 sm:mb-14 sm:p-6"
+      className="ph-no-capture mx-auto mb-10 max-w-3xl rounded-xl border border-gray-300 bg-white p-4 sm:mb-14 sm:p-6"
     >
-      <h2 id="your-dates-title" className="text-lg font-bold text-gray-900 sm:text-xl">
+      <h2 id="your-dates-title" className="flex items-center gap-2 text-lg font-bold text-gray-900 sm:text-xl">
+        <CalendarDays className="size-6 shrink-0 text-sign" aria-hidden />
         {t('datesTitle')}
       </h2>
       {arrival ? null : (

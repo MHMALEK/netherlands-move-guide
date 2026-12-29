@@ -2,13 +2,14 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { urlFor } from '../services/api'
 import { datesForArrival, findStepFor, formatDate, localToday } from '../content/personalDeadlines'
+import { phasePlace } from '../content/places'
 import { readHowTo, readOfficialLink, readWhatToBring } from '../content/stepDetails'
 import { useLocale } from '../contexts/LocaleContext'
 import { useChecklistProgress } from '../contexts/ChecklistProgressContext'
 import StepDoneCheckbox from './StepDoneCheckbox'
 import StepDetails from './StepDetails'
 import { useTranslations } from '../utils/translations'
-import { CheckCircle2, ChevronDown, PhaseOrEmojiIcon } from './icons'
+import { CheckCircle2, ChevronDown, Clock, PhaseOrEmojiIcon } from './icons'
 
 function stepHasMore(step) {
   return Boolean(
@@ -75,7 +76,7 @@ function StepCard({ step, dueDate, onToggle }) {
       dir={rightToLeft ? 'rtl' : 'ltr'}
       lang={step.language}
       className={`scroll-mt-20 rounded-lg border p-4 text-start sm:scroll-mt-24 sm:p-5 ${
-        done ? 'border-emerald-200 bg-emerald-50' : 'border-gray-200 bg-white'
+        done ? 'border-emerald-200 bg-emerald-50' : 'border-gray-300 bg-white'
       }`}
     >
       <div className="flex items-start gap-2">
@@ -103,7 +104,10 @@ function StepCard({ step, dueDate, onToggle }) {
             </p>
           ) : null}
           {step.deadline ? (
-            <p className="mt-1 text-sm font-medium leading-snug text-amber-800">{step.deadline}</p>
+            <p className="mt-1 flex items-start gap-1.5 text-sm font-medium leading-snug text-amber-800">
+              <Clock className="mt-px size-4 shrink-0" aria-hidden />
+              {step.deadline}
+            </p>
           ) : null}
           {step.summary ? (
             <p className="mt-2 text-base leading-relaxed text-gray-700">{step.summary}</p>
@@ -127,7 +131,7 @@ function StepCard({ step, dueDate, onToggle }) {
           aria-expanded={Boolean(step.expanded)}
           aria-describedby={titleId}
           onClick={() => onToggle(step.id)}
-          className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-gray-900 underline underline-offset-4"
+          className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-sign underline underline-offset-4"
         >
           {step.expanded ? t('less') : t('readMore')}
           <ChevronDown
@@ -161,41 +165,34 @@ function Timeline({ steps, phases, onToggle, articlesByPhase = {}, arrival = '',
 
   return (
     <div className="space-y-10 sm:space-y-12">
-      {(phases.order || []).map((phaseId) => {
+      {(phases.order || []).map((phaseId, index) => {
         const phaseSteps = steps.filter((step) => (step.phase || 'unknown') === phaseId)
         if (phaseSteps.length === 0) return null
         const phase = phases.byId[phaseId] || { title: phaseId, emoji: '' }
         const { done, total } = getPhaseProgress(phaseId)
         const complete = isPhaseComplete(phaseId)
+        const place = phasePlace(index)
 
         return (
           <section key={phaseId} aria-labelledby={`phase-${phaseId}`}>
-            <div className="flex items-center gap-3">
-              {phase.emoji ? (
-                <span
-                  className={`flex size-10 shrink-0 items-center justify-center rounded-lg border bg-white ${
-                    complete ? 'border-emerald-300' : 'border-gray-200'
-                  }`}
-                >
-                  {complete ? (
-                    <CheckCircle2 className="size-5 text-emerald-600" aria-hidden />
-                  ) : (
-                    <PhaseOrEmojiIcon value={phase.emoji} className="size-5 text-gray-800" strokeWidth={2} />
-                  )}
-                </span>
+            <div className={`flex items-center gap-3 rounded-xl px-4 py-3 ${place.sign}`}>
+              {complete ? (
+                <CheckCircle2 className="size-7 shrink-0" aria-hidden />
+              ) : phase.emoji ? (
+                <PhaseOrEmojiIcon value={phase.emoji} className="size-7 shrink-0" strokeWidth={2} />
               ) : null}
               <div className="min-w-0">
-                <h2 id={`phase-${phaseId}`} dir="auto" className="text-xl font-bold leading-tight text-gray-900">
+                <h2 id={`phase-${phaseId}`} dir="auto" className="text-xl font-bold leading-tight">
                   {phase.title}
                 </h2>
-                <p className={`text-sm ${complete ? 'text-emerald-800' : 'text-gray-600'}`}>
+                <p className="text-sm">
                   {complete
                     ? t('phaseCompleteHint')
                     : t('phaseSectionProgress').replace('{done}', String(done)).replace('{total}', String(total))}
                 </p>
               </div>
             </div>
-            <ul className="mt-4 space-y-3">
+            <ul className={`ms-3 space-y-3 border-s-4 ps-3 pt-3 sm:ms-6 sm:ps-5 ${place.edge}`}>
               {phaseSteps.map((step) => (
                 <StepCard key={step.id} step={step} dueDate={dueByStepId[step.id]} onToggle={onToggle} />
               ))}

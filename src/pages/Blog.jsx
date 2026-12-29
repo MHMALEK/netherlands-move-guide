@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { PortableText } from '@portabletext/react'
 import Navigation from '../components/Navigation'
+import { PageHeader } from '../components/Sign'
+import UsefulPages from '../components/UsefulPages'
 import { fetchArticleBySlug, fetchArticles, urlFor } from '../services/api'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
@@ -71,7 +73,7 @@ function ArticleIndex() {
     <div className="min-h-screen bg-gray-50 text-stone-950">
       <Navigation showChecklist={false} />
       <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{t('articles')}</h1>
+        <PageHeader place="articles" title={t('articles')} />
         {loading ? (
           <p className="mt-8 text-sm text-stone-500">{t('loading')}</p>
         ) : articles.length === 0 ? (
@@ -85,7 +87,7 @@ function ArticleIndex() {
               <li key={article._id}>
                 <Link
                   to={`/articles/${slug}`}
-                  className="flex gap-4 rounded-3xl border border-stone-200 bg-white p-4 shadow-sm sm:p-5"
+                  className="flex gap-4 rounded-xl border border-stone-300 bg-white p-4 hover:border-sign sm:p-5"
                 >
                   {article.mainImage ? (
                     <img
@@ -106,6 +108,7 @@ function ArticleIndex() {
             })}
           </ul>
         )}
+        <UsefulPages />
       </main>
     </div>
   )

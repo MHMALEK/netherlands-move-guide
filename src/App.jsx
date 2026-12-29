@@ -10,6 +10,7 @@ import UrgentHelp from "./pages/UrgentHelp";
 import Scams from "./pages/Scams";
 import NextSteps from "./components/NextSteps";
 import PersonalDates from "./components/PersonalDates";
+import { PageHeader } from "./components/Sign";
 import UsefulPages from "./components/UsefulPages";
 import Timeline from "./components/Timeline";
 import Navigation from "./components/Navigation";
@@ -165,9 +166,7 @@ function HomePage() {
               <p className="py-16 text-center text-gray-600">{t("noChecklist")}</p>
             ) : (
               <div className="mx-auto max-w-3xl">
-                <h1 className="text-2xl font-bold leading-tight tracking-tight text-gray-900 sm:text-3xl">
-                  {t("timeline")}
-                </h1>
+                <PageHeader place="settle-in" title={t("timeline")} />
                 {language !== "en" && steps.every((step) => step.language === "en") ? (
                   <p className="mt-2 text-sm leading-relaxed text-gray-700">{t("stepsInEnglish")}</p>
                 ) : null}

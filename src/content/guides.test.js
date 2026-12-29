@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { GUIDE_NAV } from './guides.js'
+import { PLACES } from './places.js'
 import { TIMELINES } from './timelines.js'
 import { USEFUL_PAGES } from './usefulPages.js'
 
@@ -9,6 +10,7 @@ test('the menu includes the chooser, every stored timeline and every useful page
   assert.equal(hrefs[0], '/start')
   for (const timeline of TIMELINES) {
     assert.equal(timeline.stored, true)
+    assert.ok(PLACES[timeline.id], `${timeline.id} has a sign`)
     assert.ok(hrefs.includes(timeline.href))
   }
   assert.ok(hrefs.includes('/words'))

@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { GUIDE_NAV } from '../content/guides'
 import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
+import Sign from './Sign'
 import { useTranslations } from '../utils/translations'
 
 function GuideMenu() {
@@ -41,7 +42,7 @@ function GuideMenu() {
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
-        className="flex min-h-11 max-w-full items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-gray-700 hover:bg-gray-100 hover:text-gray-900"
+        className="flex min-h-11 max-w-full items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-white hover:bg-white/15"
       >
         <span className="truncate">{t('menu')}</span>
         <svg className="size-3.5 shrink-0 opacity-70" viewBox="0 0 20 20" fill="currentColor" aria-hidden>
@@ -62,10 +63,11 @@ function GuideMenu() {
                         to={item.href}
                         aria-current={active ? 'page' : undefined}
                         onClick={() => setOpen(false)}
-                        className={`flex min-h-11 items-center px-4 text-sm ${
+                        className={`flex min-h-11 items-center gap-3 px-4 text-sm ${
                           active ? 'bg-gray-100 font-semibold text-gray-950' : 'text-gray-800 hover:bg-gray-50'
                         }`}
                       >
+                        {item.id === 'start' ? <span className="size-7 shrink-0" aria-hidden /> : <Sign place={item.id} size="small" />}
                         <bdi>{item.title}</bdi>
                       </Link>
                     </li>

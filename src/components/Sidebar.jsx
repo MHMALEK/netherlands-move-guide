@@ -2,6 +2,7 @@ import { createContext, useContext, useMemo, useState } from 'react'
 import { useLocale } from '../contexts/LocaleContext'
 import { useChecklistProgress } from '../contexts/ChecklistProgressContext'
 import { useTranslations } from '../utils/translations'
+import { phasePlace, PLACES } from '../content/places'
 import { scrollToSection } from '../utils/scrollToSection'
 import { CheckCircle2 } from './icons'
 import StepDoneCheckbox from './StepDoneCheckbox'
@@ -125,7 +126,7 @@ function Sidebar({ steps = [], phases = { order: [], byId: {} } }) {
           {steps.length === 0 ? (
             <p className="text-sm text-gray-500">{t('loading')}</p>
           ) : (
-            phaseOrder.map((phaseId) => {
+            phaseOrder.map((phaseId, index) => {
               const phaseSteps = stepsByPhase[phaseId] || []
               if (phaseSteps.length === 0) return null
               const phaseTitle = phases.byId?.[phaseId]?.title || phaseId
@@ -143,9 +144,10 @@ function Sidebar({ steps = [], phases = { order: [], byId: {} } }) {
                   <div
                     className={`flex items-center gap-2 mb-2 px-1 ${isRTL ? 'flex-row-reverse' : ''}`}
                   >
+                    <span className={`size-3 shrink-0 rounded-sm ${(PLACES[phases.byId?.[phaseId]?.place] ?? phasePlace(index)).sign}`} aria-hidden />
                     <h3
-                      className={`text-[11px] font-semibold uppercase tracking-wide flex-1 min-w-0 ${
-                        phaseDone ? 'text-emerald-700' : 'text-gray-400'
+                      className={`min-w-0 flex-1 text-sm font-bold ${
+                        phaseDone ? 'text-emerald-700' : 'text-gray-800'
                       }`}
                     >
                       {phaseTitle}

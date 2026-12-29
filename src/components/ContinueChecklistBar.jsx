@@ -4,7 +4,7 @@ import { useTranslations } from '../utils/translations'
 import { scrollToSection } from '../utils/scrollToSection'
 import { trackEvent } from '../utils/analytics'
 
-const OFFSET = 100
+const OFFSET = 132
 
 export default function ContinueChecklistBar() {
   const { language, isRTL } = useLocale()
@@ -27,10 +27,8 @@ export default function ContinueChecklistBar() {
       : nextIncompleteStep.title
 
   return (
-    <>
-      <div className="h-11 sm:h-12 shrink-0" aria-hidden />
       <div
-        className={`fixed z-[55] top-14 sm:top-16 border-b border-gray-200/90 bg-white/95 backdrop-blur-sm shadow-sm ${isRTL ? 'left-0 right-0 lg:right-72 lg:left-0' : 'left-0 right-0 lg:left-72 lg:right-0'}`}
+        className={`sticky top-14 z-[35] -mx-4 -mt-6 mb-6 border-b border-gray-200 bg-white sm:top-16 sm:-mx-6 sm:-mt-8 ${isRTL ? 'lg:mr-0' : 'lg:ml-0'} sm:mb-8`}
       >
         <div
           className={`mx-auto flex max-w-6xl items-center gap-2 px-3 py-2 sm:px-6 sm:py-2.5 ${isRTL ? 'flex-row-reverse' : ''}`}
@@ -42,13 +40,12 @@ export default function ContinueChecklistBar() {
           <button
             type="button"
             onClick={go}
-            className="shrink-0 rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white transition hover:bg-emerald-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 sm:px-4 sm:text-sm"
+            className="shrink-0 rounded-lg bg-sign px-3 py-1.5 text-xs font-bold text-white transition hover:bg-sign-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 sm:px-4 sm:text-sm"
             aria-label={t('continueBarAria')}
           >
             {t('continueBarGo')}
           </button>
         </div>
       </div>
-    </>
   )
 }

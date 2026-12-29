@@ -2,20 +2,22 @@ import { useEffect, useState } from 'react'
 import ContinueChecklistBar from './ContinueChecklistBar'
 import Navigation from './Navigation'
 import Sidebar from './Sidebar'
+import { PageHeader } from './Sign'
 import StepDetails from './StepDetails'
 import StepDoneCheckbox from './StepDoneCheckbox'
 import UsefulPages from './UsefulPages'
 import { ChecklistProgressProvider, useChecklistProgress } from '../contexts/ChecklistProgressContext'
 import { LocaleProvider, useLocale } from '../contexts/LocaleContext'
+import { PLACES } from '../content/places'
 import { useScrollNextUndone } from '../hooks/useScrollNextUndone'
 
-function Guide({ kicker, title, intro, steps, notice = null }) {
+function Guide({ place, kicker, title, intro, steps, notice = null }) {
   const { isRTL } = useLocale()
   const { toggleStep, isDone } = useChecklistProgress()
   const [openIds, setOpenIds] = useState(() => new Set())
   const phasedSteps = steps.map((step) => ({ ...step, phase: 'steps' }))
-  const phases = { order: ['steps'], byId: { steps: { title: kicker } } }
-  useScrollNextUndone(steps, 120)
+  const phases = { order: ['steps'], byId: { steps: { title: kicker, place } } }
+  useScrollNextUndone(steps, 132)
 
   const toggleOpen = (id) => {
     setOpenIds((prev) => {
@@ -37,14 +39,10 @@ function Guide({ kicker, title, intro, steps, notice = null }) {
       <main className={`mx-auto px-4 pt-6 sm:px-6 sm:pt-8 ${isRTL ? 'lg:pr-72' : 'lg:pl-72'}`}>
         <ContinueChecklistBar />
         <div className="mx-auto max-w-3xl pb-12">
-        {kicker ? (
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">{kicker}</p>
-        ) : null}
-        <h1 className={`text-3xl font-semibold tracking-tight sm:text-4xl ${kicker ? 'mt-1' : ''}`}>{title}</h1>
-        <p className="mt-3 max-w-xl text-base leading-relaxed text-stone-600">{intro}</p>
+        <PageHeader place={place} title={title} intro={intro} />
 
         {notice ? <p className="mt-8 text-sm text-stone-500">{notice}</p> : (
-        <ol className="mt-8 space-y-4">
+        <ol className="mt-5 space-y-3">
           {steps.map((step, index) => {
             const done = isDone(step.id)
             const collapsed = done && !openIds.has(step.id)
@@ -52,14 +50,14 @@ function Guide({ kicker, title, intro, steps, notice = null }) {
               <li
                 key={step.id}
                 id={`step-${step.id}`}
-                className={`rounded-3xl border bg-white p-4 shadow-sm sm:p-5 ${
-                  done ? 'border-emerald-200' : 'border-stone-200'
+                className={`rounded-xl border bg-white p-4 sm:p-5 ${
+                  done ? 'border-emerald-300' : 'border-stone-300'
                 }`}
               >
                 <div className="flex items-start gap-3">
                   <span
                     className={`mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold ${
-                      done ? 'bg-emerald-600 text-white' : 'bg-stone-900 text-white'
+                      done ? 'bg-emerald-600 text-white' : PLACES[place].sign
                     }`}
                   >
                     {done ? '✓' : index + 1}
@@ -120,11 +118,11 @@ function Guide({ kicker, title, intro, steps, notice = null }) {
   )
 }
 
-function StoredTimeline({ kicker, title, intro, steps, storageKey }) {
+function StoredTimeline({ place, kicker, title, intro, steps, storageKey }) {
   return (
     <LocaleProvider>
       <ChecklistProgressProvider steps={steps} storageKey={storageKey}>
-        <Guide kicker={kicker} title={title} intro={intro} steps={steps} />
+        <Guide place={place} kicker={kicker} title={title} intro={intro} steps={steps} />
       </ChecklistProgressProvider>
     </LocaleProvider>
   )

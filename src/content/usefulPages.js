@@ -3,6 +3,7 @@ export const USEFUL_PAGES = [
   {
     id: 'urgent-help',
     href: '/urgent-help',
+    short: { en: 'Urgent help', fa: 'کمک فوری', fr: 'Urgences' },
     title: { en: 'Urgent help', fa: 'کمک فوری', fr: 'Aide urgente' },
     summary: {
       en: 'Police, a doctor after hours, a lost passport',
@@ -13,6 +14,7 @@ export const USEFUL_PAGES = [
   {
     id: 'words',
     href: '/words',
+    short: { en: 'Words', fa: 'کلمه‌ها', fr: 'Mots' },
     title: { en: 'Words on Dutch letters', fa: 'کلمه‌های نامه‌های هلندی', fr: 'Mots des courriers néerlandais' },
     summary: {
       en: 'What BSN, gemeente or toeslagen means',
@@ -23,6 +25,7 @@ export const USEFUL_PAGES = [
   {
     id: 'scams',
     href: '/scams',
+    short: { en: 'Scams', fa: 'کلاهبرداری', fr: 'Arnaques' },
     title: { en: 'Common scams', fa: 'کلاهبرداری‌های رایج', fr: 'Arnaques courantes' },
     summary: {
       en: 'Fake rentals, fake government messages, sales at the door',
@@ -33,6 +36,7 @@ export const USEFUL_PAGES = [
   {
     id: 'apps',
     href: '/apps',
+    short: { en: 'Apps', fa: 'اپ‌ها', fr: 'Applis' },
     title: { en: 'Dutch apps', fa: 'اپ‌های هلندی', fr: 'Applications néerlandaises' },
     summary: {
       en: 'The apps people here use, by topic',
@@ -43,6 +47,7 @@ export const USEFUL_PAGES = [
   {
     id: 'websites',
     href: '/websites',
+    short: { en: 'Websites', fa: 'سایت‌ها', fr: 'Sites' },
     title: { en: 'Websites', fa: 'وب‌سایت‌ها', fr: 'Sites web' },
     summary: {
       en: 'Useful sites for daily life',
@@ -53,6 +58,7 @@ export const USEFUL_PAGES = [
   {
     id: 'government',
     href: '/government',
+    short: { en: 'Government', fa: 'دولتی', fr: 'Officiel' },
     title: { en: 'Government pages', fa: 'صفحه‌های دولتی', fr: 'Pages officielles' },
     summary: {
       en: 'The official pages in one list',
@@ -63,6 +69,7 @@ export const USEFUL_PAGES = [
   {
     id: 'articles',
     href: '/articles',
+    short: { en: 'Articles', fa: 'مقاله‌ها', fr: 'Articles' },
     title: { en: 'Articles', fa: 'مقاله‌ها', fr: 'Articles' },
     summary: {
       en: 'Longer reads about living here',

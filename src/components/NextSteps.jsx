@@ -25,12 +25,12 @@ function NextSteps({ steps, arrival, onOpenStep }) {
   return (
     <section
       aria-labelledby="next-steps-title"
-      className="ph-no-capture mt-5 mb-5 rounded-lg border border-gray-900 bg-white p-4 pb-1 sm:p-6 sm:pb-3"
+      className="ph-no-capture mt-5 mb-5 rounded-xl border-2 border-[#FFC917] bg-[#FFF6D6] p-4 pb-1 sm:p-6 sm:pb-3"
     >
       <h2 id="next-steps-title" className="text-lg font-bold text-gray-900 sm:text-xl">
         {t('nextTitle')}
       </h2>
-      <ol className="mt-2 divide-y divide-gray-200">
+      <ol className="mt-2 divide-y divide-[#EBD68E]">
         {next.map(({ step, dueDate }) => (
           <li key={step.id}>
             <button
@@ -47,12 +47,12 @@ function NextSteps({ steps, arrival, onOpenStep }) {
                     {t('datesStepDue').replace('{date}', formatDate(dueDate, language))}
                   </span>
                 ) : step.deadline ? (
-                  <span dir="auto" className="mt-0.5 block text-sm leading-snug text-gray-600">
+                  <span dir="auto" className="mt-0.5 block text-sm leading-snug text-gray-700">
                     {step.deadline}
                   </span>
                 ) : null}
               </span>
-              <ChevronRight className={`size-5 shrink-0 text-gray-500 ${isRTL ? 'rotate-180' : ''}`} aria-hidden />
+              <ChevronRight className={`size-5 shrink-0 text-gray-700 ${isRTL ? 'rotate-180' : ''}`} aria-hidden />
             </button>
           </li>
         ))}

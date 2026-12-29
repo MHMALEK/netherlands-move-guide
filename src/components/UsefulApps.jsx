@@ -48,7 +48,7 @@ function UsefulApps() {
 
   const chip = (active) =>
     `inline-flex min-h-11 items-center rounded-full border px-3.5 text-sm font-medium ${
-      active ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-300 bg-white text-gray-800 hover:border-gray-900'
+      active ? 'border-[#15803D] bg-[#15803D] text-white' : 'border-gray-300 bg-white text-gray-800 hover:border-[#15803D]'
     }`
   const choose = (id) => {
     setCategoryId(id)

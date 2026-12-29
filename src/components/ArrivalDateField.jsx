@@ -81,7 +81,7 @@ function DateForm({ arrival, onSave, onRemove, onCancel }) {
         <button
           type="submit"
           disabled={!day}
-          className="min-h-12 rounded-xl bg-gray-900 px-5 text-sm font-semibold text-white disabled:bg-gray-200 disabled:text-gray-600"
+          className="min-h-12 rounded-xl bg-sign px-5 text-sm font-semibold text-white disabled:bg-gray-200 disabled:text-gray-600"
         >
           {t('datesSave')}
         </button>
@@ -147,7 +147,7 @@ function ArrivalDateField({ arrival, onArrivalChange }) {
         ref={openRef}
         type="button"
         onClick={() => setEditing(true)}
-        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-gray-900 bg-white px-5 text-sm font-semibold text-gray-900 hover:bg-gray-50 sm:w-auto"
+        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-xl border border-sign bg-sign px-5 text-sm font-semibold text-white hover:bg-sign-dark sm:w-auto"
       >
         <CalendarDays className="size-5 shrink-0" aria-hidden />
         {t('datesAdd')}

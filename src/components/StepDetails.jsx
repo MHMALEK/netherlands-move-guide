@@ -2,7 +2,9 @@ import { PortableText } from '@portabletext/react'
 import { Link } from 'react-router-dom'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
-import { ChevronRight } from './icons'
+import { Lightbulb } from 'lucide-react'
+import { AlertTriangle, Briefcase, ChevronRight } from './icons'
+import Sign from './Sign'
 import { readHowTo, readOfficialLink, readWhatToBring } from '../content/stepDetails'
 import { readLines, splitHowTo } from '../content/stepSections'
 import { inLanguage, pageForStep } from '../content/usefulPages'
@@ -73,15 +75,20 @@ function LinkedText({ text }) {
   })
 }
 
-function FieldLabel({ children }) {
-  return <p className="mb-1 text-sm font-semibold text-gray-900">{children}</p>
+function FieldLabel({ children, icon: Icon = null }) {
+  return (
+    <p className="mb-1 flex items-center gap-1.5 text-sm font-semibold text-gray-900">
+      {Icon ? <Icon className="size-4 shrink-0" aria-hidden /> : null}
+      {children}
+    </p>
+  )
 }
 
-function Lines({ label, lines }) {
+function Lines({ label, lines, icon, box }) {
   if (!lines.length) return null
   return (
-    <div>
-      <FieldLabel>{label}</FieldLabel>
+    <div className={`rounded-lg p-3 ${box}`}>
+      <FieldLabel icon={icon}>{label}</FieldLabel>
       <ul className="list-disc space-y-1 ps-5 text-sm leading-relaxed text-gray-700">
         {lines.map((line) => (
           <li key={line}>{line}</li>
@@ -129,8 +136,8 @@ function StepDetails({ step }) {
       ) : null}
 
       {whatToBring ? (
-        <div>
-          <FieldLabel>{t('stepWhatToBring')}</FieldLabel>
+        <div className="rounded-lg bg-[#E8F0FA] p-3">
+          <FieldLabel icon={Briefcase}>{t('stepWhatToBring')}</FieldLabel>
           <p className="whitespace-pre-line text-sm leading-relaxed text-gray-700">{whatToBring}</p>
         </div>
       ) : null}
@@ -140,7 +147,7 @@ function StepDetails({ step }) {
           href={officialLink.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-gray-400 bg-white px-4 py-2 text-sm font-semibold text-gray-900 hover:border-gray-900"
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-sign px-4 py-2 text-sm font-semibold text-white hover:bg-sign-dark"
         >
           <span>{officialLink.title || t('stepOfficialPage')}</span>
           <svg className="size-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -154,14 +161,15 @@ function StepDetails({ step }) {
         </a>
       ) : null}
 
-      <Lines label={t('stepWatchOut')} lines={warnings} />
-      <Lines label={t('stepTips')} lines={tips} />
+      <Lines label={t('stepWatchOut')} lines={warnings} icon={AlertTriangle} box="bg-[#FCE8EB]" />
+      <Lines label={t('stepTips')} lines={tips} icon={Lightbulb} box="bg-[#E6F4EA]" />
 
       {related ? (
         <Link
           to={related.href}
-          className="flex min-h-11 items-center gap-1 text-sm font-semibold text-gray-900 underline underline-offset-4"
+          className="flex min-h-11 items-center gap-1 text-sm font-semibold text-sign underline underline-offset-4"
         >
+          <Sign place={related.href.slice(1).split('#')[0]} size="small" className="me-1" />
           {inLanguage(related.title, language)}
           <ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden />
         </Link>

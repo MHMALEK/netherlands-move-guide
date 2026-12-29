@@ -2,6 +2,7 @@ import { useLayoutEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Navigation from '../components/Navigation'
 import StartTimeline from '../components/StartTimeline'
+import Sign from '../components/Sign'
 import UsefulPages from '../components/UsefulPages'
 import { ChevronDown, ChevronRight } from '../components/icons'
 import { readArrival } from '../content/personalDeadlines'
@@ -78,7 +79,7 @@ function Start() {
       <Navigation showChecklist={false} />
 
       <main className="mx-auto max-w-3xl px-4 pb-16 pt-8 sm:px-6 sm:pt-12">
-        <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl sm:leading-[1.05]">
+        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl sm:leading-[1.05]">
           What do you need?
         </h1>
 
@@ -97,6 +98,7 @@ function Start() {
                     }}
                     className={OPTION_ROW}
                   >
+                    <Sign place={item.id} />
                     <OptionText item={item} />
                     <ChevronDown
                       className={`size-5 shrink-0 text-stone-500 transition-transform ${settleOpen ? 'rotate-180' : ''}`}
@@ -108,15 +110,16 @@ function Start() {
                   {settleOpen ? <StartTimeline /> : null}
                   <Link
                     to={item.href}
-                    className="mt-4 inline-flex rounded-xl bg-stone-900 px-4 py-3 text-sm font-semibold text-white"
+                    className="mt-4 inline-flex rounded-xl bg-sign px-4 py-3 text-sm font-semibold text-white"
                   >
                     Open all steps
                   </Link>
                 </div>
               </li>
             ) : (
-              <li key={item.id} className="rounded-2xl border border-stone-300 bg-white hover:border-stone-900">
+              <li key={item.id} className="rounded-2xl border border-stone-300 bg-white hover:border-sign">
                 <Link to={item.href} onClick={() => saveChoice(item.id)} className={OPTION_ROW}>
+                  <Sign place={item.id} />
                   <OptionText item={item} />
                   <ChevronRight className="size-5 shrink-0 text-stone-500" aria-hidden />
                 </Link>
@@ -145,7 +148,7 @@ function Start() {
               <button
                 type="submit"
                 disabled={busy || !text.trim()}
-                className="rounded-xl bg-stone-900 px-5 py-3 text-sm font-semibold text-white disabled:opacity-60"
+                className="rounded-xl bg-sign px-5 py-3 text-sm font-semibold text-white disabled:opacity-60"
               >
                 {busy ? 'Looking…' : 'Find a guide'}
               </button>

@@ -1,10 +1,11 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import Navigation from './Navigation'
+import { PageHeader } from './Sign'
 import UsefulPages from './UsefulPages'
 import { LocaleProvider } from '../contexts/LocaleContext'
 
-function Collection({ kicker, title, intro, items }) {
+function Collection({ place, title, intro, items }) {
   const { hash } = useLocation()
 
   useEffect(() => {
@@ -21,13 +22,11 @@ function Collection({ kicker, title, intro, items }) {
       <Navigation showChecklist={false} />
 
       <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-10">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-stone-500">{kicker}</p>
-        <h1 className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
-        <p className="mt-3 max-w-xl text-base leading-relaxed text-stone-600">{intro}</p>
+        <PageHeader place={place} title={title} intro={intro} />
 
-        <ul className="mt-8 space-y-4">
+        <ul className="mt-5 space-y-3">
           {items.map((item) => (
-            <li key={item.id} id={item.id} className="scroll-mt-20 rounded-3xl border border-stone-200 bg-white p-4 shadow-sm sm:p-5">
+            <li key={item.id} id={item.id} className="scroll-mt-20 rounded-xl border border-stone-300 bg-white p-4 sm:p-5">
               <h2 className="text-lg font-semibold leading-snug">{item.term}</h2>
               <p className="mt-2 text-sm leading-relaxed text-stone-700">{item.meaning}</p>
               <div className="mt-3 flex flex-wrap gap-2">
@@ -35,7 +34,7 @@ function Collection({ kicker, title, intro, items }) {
                   <a
                     key={phone}
                     href={`tel:${phone.replace(/\D/g, '')}`}
-                    className="inline-flex min-h-11 items-center rounded-xl bg-stone-900 px-4 text-sm font-semibold text-white"
+                    className="inline-flex min-h-11 items-center rounded-xl bg-sign px-4 text-sm font-semibold text-white"
                   >
                     Call {phone}
                   </a>
