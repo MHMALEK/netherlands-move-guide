@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Routes, Route, Navigate, useParams } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation, useParams } from "react-router-dom";
 import PostDetail from "./pages/PostDetail";
 import Guides from "./pages/Guides";
 import Start from "./pages/Start";
@@ -22,6 +22,7 @@ import { AppsPage, GovernmentPage, WebsitesPage } from "./pages/References";
 import { fetchArticles, fetchChecklistItems, fetchPhases } from "./services/api";
 import { readArrival, writeArrival } from "./content/personalDeadlines";
 import { useLocale } from "./contexts/LocaleContext";
+import { scrollToSection } from "./utils/scrollToSection";
 import { useTranslations } from "./utils/translations";
 import { LocaleProvider } from "./contexts/LocaleContext";
 import { ChecklistProgressProvider } from "./contexts/ChecklistProgressContext";
@@ -32,14 +33,21 @@ function LegacyWizardRedirect() {
   return <Navigate to={`/${locale}`} replace />;
 }
 
+function stepIdFromHash(hash) {
+  return hash.startsWith("#step-") ? hash.slice("#step-".length) : "";
+}
+
 function HomePage() {
   const { language, country, isRTL } = useLocale();
+  const { hash } = useLocation();
   const t = useTranslations(language);
   const [steps, setSteps] = useState([]);
   const [phases, setPhases] = useState({ byId: {}, order: [] });
   const [articlesByPhase, setArticlesByPhase] = useState({});
   const [loading, setLoading] = useState(true);
   const [arrival, setArrival] = useState(readArrival);
+  // `/global#step-<id>` opens that step.
+  const [linkedStepId] = useState(() => stepIdFromHash(hash));
 
   const changeArrival = (value) => {
     writeArrival(value);
@@ -85,7 +93,7 @@ function HomePage() {
               description: item.description || item.content,
               moreInfoLink: item.moreInfoLink,
               whatToBring: item.whatToBring,
-              expanded: false,
+              expanded: item._id === linkedStepId,
               order: item.order || 0,
             });
           });
@@ -110,7 +118,7 @@ function HomePage() {
     };
 
     loadData();
-  }, [language, country]);
+  }, [language, country, linkedStepId]);
 
   const toggleStepExpanded = (id) => {
     setSteps((current) =>
@@ -118,6 +126,13 @@ function HomePage() {
         step.id === id ? { ...step, expanded: !step.expanded } : step,
       ),
     );
+  };
+
+  const openStep = (id) => {
+    setSteps((current) =>
+      current.map((step) => (step.id === id ? { ...step, expanded: true } : step)),
+    );
+    scrollToSection(`step-${id}`);
   };
 
   return (
@@ -141,6 +156,7 @@ function HomePage() {
                   steps={steps}
                   arrival={arrival}
                   onArrivalChange={changeArrival}
+                  onOpenStep={openStep}
                 />
                 <div className="mb-2 flex min-w-0 items-start gap-3 sm:items-center">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white p-1.5 sm:h-11 sm:w-11 sm:p-2">
@@ -161,6 +177,7 @@ function HomePage() {
                   onToggle={toggleStepExpanded}
                   articlesByPhase={articlesByPhase}
                   arrival={arrival}
+                  linkedStepId={linkedStepId}
                 />
               </>
             )}

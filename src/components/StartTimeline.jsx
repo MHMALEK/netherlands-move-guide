@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { ChecklistProgressProvider, useChecklistProgress } from '../contexts/ChecklistProgressContext'
 import { useLocale } from '../contexts/LocaleContext'
 import {
@@ -53,19 +54,28 @@ function Rows({ steps, arrival }) {
               {index < rows.length - 1 ? <span className="w-px flex-1 bg-stone-200" aria-hidden /> : null}
             </div>
             <div className="min-w-0 pb-4 pt-2.5">
-              <p className={`text-base font-semibold leading-snug ${done ? 'text-stone-500 line-through' : ''}`}>
-                {title}
+              <p className={`text-base font-semibold leading-snug ${done ? 'text-stone-500' : ''}`}>
+                {step ? (
+                  <Link
+                    to={`/global#step-${step.id}`}
+                    className="underline decoration-stone-300 underline-offset-4 hover:decoration-stone-900"
+                  >
+                    {title}
+                  </Link>
+                ) : (
+                  title
+                )}
                 {title === nextTitle ? (
                   <span className="ms-2 text-sm font-medium text-stone-600">Next</span>
                 ) : null}
               </p>
               {deadline && !done ? (
-                <p className="mt-0.5 text-sm">
+                <p className="mt-0.5 flex flex-wrap text-sm">
                   <span className="font-semibold text-stone-950">
-                    {t('datesStepDue').replace('{date}', formatDate(deadline.dueDate, language))}
-                  </span>{' '}
-                  <span className={`font-medium ${timeLeftStyle(deadline.daysLeft)}`}>
-                    ({timeLeftText(deadline.daysLeft, t, language)})
+                    {t('datesBy').replace('{date}', formatDate(deadline.dueDate, language))}
+                  </span>
+                  <span className={`ms-2 font-medium ${timeLeftStyle(deadline.daysLeft)}`}>
+                    {timeLeftText(deadline.daysLeft, t, language)}
                   </span>
                 </p>
               ) : null}

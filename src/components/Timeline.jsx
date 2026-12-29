@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { urlFor } from '../services/api'
 import { applySettleInOfficial } from '../content/settleInLinks'
@@ -62,14 +62,21 @@ function PhaseArticles({ articles }) {
   )
 }
 
-function Timeline({ steps, phases, onToggle, articlesByPhase = {}, arrival = '' }) {
+function Timeline({ steps, phases, onToggle, articlesByPhase = {}, arrival = '', linkedStepId = '' }) {
   const { language, isRTL } = useLocale()
   const t = useTranslations(language)
   const { toggleStep, isDone, isPhaseComplete, getPhaseProgress } =
     useChecklistProgress()
-  // Someone who saved an arrival date comes back for the dates at the top, so stay there.
-  const [startAtDates] = useState(() => Boolean(arrival))
-  useScrollNextUndone(startAtDates ? [] : steps, 120)
+  // A linked step comes first. Someone with a saved arrival date stays at the dates on top.
+  const [ownStart] = useState(() => Boolean(linkedStepId || arrival))
+  useScrollNextUndone(ownStart ? [] : steps, 120)
+  useEffect(() => {
+    if (!linkedStepId) return undefined
+    const timer = window.setTimeout(() => {
+      document.getElementById(`step-${linkedStepId}`)?.scrollIntoView({ block: 'start' })
+    }, 50)
+    return () => window.clearTimeout(timer)
+  }, [linkedStepId])
 
   const dueByStepId = {}
   datesForArrival(arrival, localToday()).forEach((deadline) => {

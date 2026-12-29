@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useLocale } from '../contexts/LocaleContext'
-import { isArrivalDate } from '../content/personalDeadlines'
+import { formatDate, isArrivalDate, localToday } from '../content/personalDeadlines'
 import { trackEvent } from '../utils/analytics'
 import { useTranslations } from '../utils/translations'
 
@@ -9,12 +9,30 @@ function ArrivalDateField({ arrival, onArrivalChange }) {
   const { language } = useLocale()
   const t = useTranslations(language)
   const [draft, setDraft] = useState(arrival)
+  // Decided when the page opens, not while typing, so nothing moves under the reader's finger.
+  const [editing, setEditing] = useState(!arrival)
 
   const change = (value) => {
     setDraft(value)
     if (value && !isArrivalDate(value)) return
     if (value && !arrival) trackEvent('arrival_date_set')
     onArrivalChange(value)
+  }
+
+  if (!editing && arrival) {
+    const label = arrival > localToday() ? t('datesArriving') : t('datesArrived')
+    return (
+      <div className="flex flex-wrap items-center gap-x-4 text-sm text-gray-900">
+        <p className="font-medium">{label.replace('{date}', formatDate(arrival, language))}</p>
+        <button
+          type="button"
+          onClick={() => setEditing(true)}
+          className="min-h-11 font-medium text-gray-700 underline underline-offset-2"
+        >
+          {t('datesChange')}
+        </button>
+      </div>
+    )
   }
 
   return (

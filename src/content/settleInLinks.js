@@ -38,6 +38,12 @@ export const SETTLE_IN_OFFICIAL = {
       title: 'Citizen service number (BSN)',
     },
   },
+  'Get Dutch health insurance': {
+    officialLink: {
+      url: 'https://www.government.nl/documents/question-and-answer/health-insurance/when-do-i-need-to-take-out-health-insurance-if-i-come-to-live-in-the-netherlands',
+      title: 'When to take out health insurance',
+    },
+  },
   'Transport basics': {
     officialLink: {
       url: 'https://www.ovpay.nl/en',
