@@ -18,7 +18,7 @@ function AccountButton() {
         <SignInButton mode="modal">
           <button
             type="button"
-            className="inline-flex items-center rounded-full border border-gray-300 px-3 py-1.5 text-sm font-medium text-gray-800 hover:border-gray-900 hover:text-gray-950"
+            className="inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-semibold hover:underline focus-visible:outline-white"
           >
             {t('signIn')}
           </button>

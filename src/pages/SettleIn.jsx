@@ -1,0 +1,167 @@
+import { CalendarClock, House, KeyRound, PlaneLanding, PlaneTakeoff } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
+import ArrivalPlan from '../components/ArrivalPlan'
+import { DeadlineNotes } from '../components/DeadlineInfo'
+import { ListProgress, SavedNote } from '../components/ListProgress'
+import OwnTasks from '../components/OwnTasks'
+import PlanTitle from '../components/PlanTitle'
+import TaskRow, { DeadlineCard } from '../components/TaskRow'
+import { Stage, Timeline } from '../components/Timeline'
+import { currentStage, nextCard, planStages } from '../content/datePlan'
+import { LISTS, readStage } from '../content/lists'
+import { formatDate, localToday, readArrival, writeArrival } from '../content/personalDeadlines'
+import { stepFromHash } from '../content/taskNames'
+import { inLanguage } from '../content/usefulPages'
+import { ChecklistProgressProvider, useChecklistProgress } from '../contexts/ChecklistProgressContext'
+import { useLocale } from '../contexts/LocaleContext'
+import { useSettleInSteps } from '../hooks/useSettleInSteps'
+import { useVisitState } from '../hooks/useVisitState'
+import { useTranslations } from '../utils/translations'
+
+const STAGE_LOOK = {
+  before: { icon: <PlaneTakeoff />, title: 'stageBefore' },
+  week: { icon: <PlaneLanding />, title: 'stageWeek' },
+  month: { icon: <House />, title: 'stageMonth' },
+  later: { icon: <CalendarClock />, title: 'stageLater' },
+  anytime: { icon: <KeyRound />, title: 'stageAnytime' },
+}
+
+const toggled = (ids, id) => (ids.includes(id) ? ids.filter((item) => item !== id) : [...ids, id])
+
+function stageNote({ id, until, after }, t, language) {
+  if (id === 'anytime') return t('stageAnytimeNote')
+  if (until) return t('stageUntil').replace('{date}', formatDate(until, language))
+  return after ? t('stageAfter').replace('{date}', formatDate(after, language)) : ''
+}
+
+function Plan({ steps }) {
+  const { language } = useLocale()
+  const t = useTranslations(language)
+  const { hash } = useLocation()
+  const { isDone } = useChecklistProgress()
+  const number = new Intl.NumberFormat(language)
+  const today = localToday()
+  const [arrival, setArrival] = useState(readArrival)
+  const [openIds, setOpenIds] = useVisitState('open-steps', [])
+  const [toggledStages, setToggledStages] = useVisitState('toggled-stages', [])
+
+  const stages = planStages(steps, { arrival, today, language })
+  const current = currentStage({ arrival, stage: readStage(), today })
+  const next = nextCard(stages, isDone, current)
+  const nextDeadline = arrival
+    ? stages.flatMap((stage) => stage.cards).find(({ step, deadline }) => deadline && step && !isDone(step.id))?.deadline
+    : null
+
+  // What is behind someone starts closed, unless the next task is in there.
+  const past = stages.slice(
+    0,
+    Math.max(
+      0,
+      stages.findIndex(({ id }) => id === current),
+    ),
+  )
+  const startsOpen = (stage) => !past.includes(stage) || stage.cards.includes(next)
+  const isOpen = (stage) => startsOpen(stage) !== toggledStages.includes(stage.id)
+
+  // `/global#step-digid` opens that card. PagePlace then scrolls to it.
+  useEffect(() => {
+    const step = stepFromHash(hash, steps)
+    if (!step) return
+    setOpenIds([...new Set([...openIds, step.id])])
+    const stage = stages.find(({ cards }) => cards.some((card) => card.step === step))
+    if (stage && !isOpen(stage)) setToggledStages(toggled(toggledStages, stage.id))
+    // Only when the address changes: after that the reader decides what is open.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [hash])
+
+  const cardProps = (id) => ({ open: openIds.includes(id), onToggle: (changed) => setOpenIds(toggled(openIds, changed)) })
+
+  return (
+    <>
+      <ArrivalPlan
+        arrival={arrival}
+        next={nextDeadline}
+        onArrivalChange={(value) => {
+          writeArrival(value)
+          setArrival(value)
+          setToggledStages([])
+        }}
+      />
+      {next ? null : <p className="mt-6 font-semibold text-done">{t('allDone')}</p>}
+
+      <Timeline>
+        {stages.map((stage) => {
+          const tasks = stage.cards.filter((card) => card.step)
+          return (
+            <Stage
+              key={stage.id}
+              id={stage.id}
+              icon={STAGE_LOOK[stage.id].icon}
+              title={t(STAGE_LOOK[stage.id].title)}
+              note={stageNote(stage, t, language)}
+              badge={stage.id === current ? t('stageCurrent') : ''}
+              current={stage.id === current}
+              count={t('tasksDone')
+                .replace('{done}', number.format(tasks.filter(({ step }) => isDone(step.id)).length))
+                .replace('{total}', number.format(tasks.length))}
+              open={isOpen(stage)}
+              onToggle={() => setToggledStages(toggled(toggledStages, stage.id))}
+            >
+              {stage.cards.map(({ id, step, deadline, suggested }) =>
+                step ? (
+                  <TaskRow
+                    key={id}
+                    step={step}
+                    deadline={deadline}
+                    suggested={suggested}
+                    isNext={next?.id === id}
+                    {...cardProps(id)}
+                  />
+                ) : (
+                  <DeadlineCard key={id} deadline={deadline} {...cardProps(id)} />
+                ),
+              )}
+            </Stage>
+          )
+        })}
+      </Timeline>
+
+      <OwnTasks />
+
+      <DeadlineNotes />
+      <SavedNote />
+    </>
+  )
+}
+
+function SettleIn() {
+  const { language, country } = useLocale()
+  const t = useTranslations(language)
+  const { steps, loading } = useSettleInSteps(language, country)
+  const title = inLanguage(LISTS[0].title, language)
+
+  if (!steps.length) {
+    return (
+      <>
+        <PlanTitle title={title} />
+        <p className="py-12 text-gray-700" role="status">
+          {loading ? t('loading') : t('noChecklist')}
+        </p>
+      </>
+    )
+  }
+  return (
+    <ChecklistProgressProvider steps={steps}>
+      <PlanTitle title={title}>
+        <ListProgress />
+        {language !== 'en' && steps.every((step) => step.language === 'en') ? (
+          <p className="mt-2 text-sm leading-relaxed text-gray-600">{t('stepsInEnglish')}</p>
+        ) : null}
+      </PlanTitle>
+      <Plan steps={steps} />
+    </ChecklistProgressProvider>
+  )
+}
+
+export default SettleIn

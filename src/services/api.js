@@ -1,3 +1,5 @@
+import { correctApp } from '../content/appCorrections'
+import { phaseTitle } from '../content/phaseTitles'
 // API service for fetching data from Sanity
 import {sanityClient, urlFor} from '../lib/sanity'
 
@@ -193,7 +195,7 @@ export const fetchAllGuides = async (language = 'fa', country = null) => {
     
     // Add country filter if provided
     if (country) {
-      query += ` && (count(countries) == 0 || $country in countries[]->code)`
+      query += ` && (!defined(countries) || count(countries) == 0 || $country in countries[]->code)`
       params.country = country
     }
     
@@ -280,7 +282,7 @@ export const fetchGuidesByCategory = async (categorySlug, language = 'fa', count
     
     // Add country filter if provided
     if (country) {
-      query += ` && (count(countries) == 0 || $country in countries[]->code)`
+      query += ` && (!defined(countries) || count(countries) == 0 || $country in countries[]->code)`
       params.country = country
     }
     
@@ -324,7 +326,7 @@ export const fetchGuidesByCategory = async (categorySlug, language = 'fa', count
       const paramsNoLang = { categorySlug }
       
       if (country) {
-        queryNoLang += ` && (count(countries) == 0 || $country in countries[]->code)`
+        queryNoLang += ` && (!defined(countries) || count(countries) == 0 || $country in countries[]->code)`
         paramsNoLang.country = country
       }
       
@@ -377,7 +379,7 @@ export const fetchGuideItems = async (guideId, language = 'fa', country = null) 
     
     // Add country filter if provided
     if (country) {
-      query += ` && (count(countries) == 0 || $country in countries[]->code)`
+      query += ` && (!defined(countries) || count(countries) == 0 || $country in countries[]->code)`
       params.country = country
     }
     
@@ -433,7 +435,7 @@ export const fetchGuideBySlug = async (slug, language = 'fa', country = null) =>
     
     // Add country filter if provided
     if (country) {
-      query += ` && (count(countries) == 0 || $country in countries[]->code)`
+      query += ` && (!defined(countries) || count(countries) == 0 || $country in countries[]->code)`
       params.country = country
     }
     
@@ -481,7 +483,7 @@ export const fetchGuideBySlug = async (slug, language = 'fa', country = null) =>
       const paramsNoLang = { slug }
       
       if (country) {
-        queryNoLang += ` && (count(countries) == 0 || $country in countries[]->code)`
+        queryNoLang += ` && (!defined(countries) || count(countries) == 0 || $country in countries[]->code)`
         paramsNoLang.country = country
       }
       
@@ -641,6 +643,11 @@ function dedupeChecklistItemsByPhaseAndTitle(items, preferredLanguage) {
   return out
 }
 
+/** Some documents have no language. On their own they are a fragment of the guide, not a translation. */
+function hasLanguage(documents, language) {
+  return (documents ?? []).some((document) => document.language?.toLowerCase() === language)
+}
+
 // Fetch all checklist items grouped by phase
 export const fetchChecklistItems = async (language = 'fa', country = null, requirementId = null, guideCategoryId = null) => {
   try {
@@ -653,7 +660,7 @@ export const fetchChecklistItems = async (language = 'fa', country = null, requi
     // Add country filter if provided
     // Include items that match the country OR items with no countries set (general content)
     if (country) {
-      query += ` && (count(countries) == 0 || $country in countries[]->code)`
+      query += ` && (!defined(countries) || count(countries) == 0 || $country in countries[]->code)`
       params.country = country
     }
     
@@ -702,6 +709,9 @@ export const fetchChecklistItems = async (language = 'fa', country = null, requi
     }`
     
     let items = await sanityClient.fetch(query, params)
+    if (language !== 'en' && !hasLanguage(items, language)) {
+      return fetchChecklistItems('en', country, requirementId, guideCategoryId)
+    }
     items = dedupeChecklistItemsByPhaseAndTitle(items, language)
     
     // If no results found and guideCategory is selected, try again with English as fallback
@@ -711,7 +721,7 @@ export const fetchChecklistItems = async (language = 'fa', country = null, requi
       
       // Apply same country filter
       if (country) {
-        fallbackQuery += ` && (count(countries) == 0 || $country in countries[]->code)`
+        fallbackQuery += ` && (!defined(countries) || count(countries) == 0 || $country in countries[]->code)`
         fallbackParams.country = country
       }
       
@@ -817,7 +827,7 @@ export const fetchPhases = async (language = 'fa', country = null, requirementOr
         
         // Add country filter if provided
         if (country) {
-          query += ` && (count(countries) == 0 || $country in countries[]->code)`
+          query += ` && (!defined(countries) || count(countries) == 0 || $country in countries[]->code)`
           params.country = country
         }
         
@@ -830,6 +840,7 @@ export const fetchPhases = async (language = 'fa', country = null, requirementOr
         query += `] | order(order asc) {
           _id,
           id,
+          language,
           title,
           mainText,
           mainImage,
@@ -846,7 +857,7 @@ export const fetchPhases = async (language = 'fa', country = null, requirementOr
         
         // Add country filter if provided
         if (country) {
-          query += ` && (count(countries) == 0 || $country in countries[]->code)`
+          query += ` && (!defined(countries) || count(countries) == 0 || $country in countries[]->code)`
           params.country = country
         }
         
@@ -859,6 +870,7 @@ export const fetchPhases = async (language = 'fa', country = null, requirementOr
         query += `] | order(order asc) {
           _id,
           id,
+          language,
           title,
           mainText,
           mainImage,
@@ -876,7 +888,7 @@ export const fetchPhases = async (language = 'fa', country = null, requirementOr
       
       // Add country filter if provided
       if (country) {
-        query += ` && (count(countries) == 0 || $country in countries[]->code)`
+        query += ` && (!defined(countries) || count(countries) == 0 || $country in countries[]->code)`
         params.country = country
       }
       
@@ -890,6 +902,7 @@ export const fetchPhases = async (language = 'fa', country = null, requirementOr
       query += `] | order(order asc) {
         _id,
         id,
+        language,
         title,
         mainText,
         mainImage,
@@ -903,6 +916,9 @@ export const fetchPhases = async (language = 'fa', country = null, requirementOr
     }
     
     let phases = await sanityClient.fetch(query, params)
+    if (language !== 'en' && !hasLanguage(phases, language)) {
+      return fetchPhases('en', country, requirementOrGuideId, guideCategoryId)
+    }
     
     // If no results found and guideCategory is selected, try again with English as fallback
     if ((!phases || phases.length === 0) && guideCategoryId) {
@@ -918,7 +934,7 @@ export const fetchPhases = async (language = 'fa', country = null, requirementOr
       
       // Apply country filter
       if (country) {
-        fallbackQuery += ` && (count(countries) == 0 || $country in countries[]->code)`
+        fallbackQuery += ` && (!defined(countries) || count(countries) == 0 || $country in countries[]->code)`
         fallbackParams.country = country
       }
       
@@ -929,6 +945,7 @@ export const fetchPhases = async (language = 'fa', country = null, requirementOr
       fallbackQuery += `] | order(order asc) {
         _id,
         id,
+        language,
         title,
         mainText,
         mainImage,
@@ -948,7 +965,7 @@ export const fetchPhases = async (language = 'fa', country = null, requirementOr
     phases.forEach(phase => {
       phasesMap[phase.id] = {
         id: phase.id,
-        title: phase.title,
+        title: phaseTitle(phase.title),
         mainText: phase.mainText,
         mainImage: phase.mainImage,
         emoji: phase.emoji || '',
@@ -983,7 +1000,7 @@ export const fetchRequirements = async (language = 'fa', country = null) => {
     
     // Add country filter if provided
     if (country) {
-      query += ` && (count(countries) == 0 || $country in countries[]->code)`
+      query += ` && (!defined(countries) || count(countries) == 0 || $country in countries[]->code)`
       params.country = country
     }
     
@@ -1023,7 +1040,7 @@ export const fetchRequirementBySlug = async (slug, language = 'fa', country = nu
     
     // Add country filter if provided
     if (country) {
-      query += ` && (count(countries) == 0 || $country in countries[]->code)`
+      query += ` && (!defined(countries) || count(countries) == 0 || $country in countries[]->code)`
       params.country = country
     }
     
@@ -1157,6 +1174,8 @@ export const fetchUsefulApps = async (language = 'fa', country = null) => {
       apps = await sanityClient.fetch(query)
     }
     
+    apps = apps.map(correctApp)
+
     // Group apps by category
     const groupedByCategory = {}
     apps.forEach(app => {
@@ -1307,7 +1326,7 @@ export const fetchArticles = async (language = 'fa', categorySlug = null, guideC
     // Add country filter if provided
     // Include articles that match the country OR articles with no countries set (global content)
     if (country) {
-      query += ` && (count(countries) == 0 || $countryCode in countries[]->code)`
+      query += ` && (!defined(countries) || count(countries) == 0 || $countryCode in countries[]->code)`
       params.countryCode = country
     }
     
@@ -1353,7 +1372,7 @@ export const fetchArticles = async (language = 'fa', categorySlug = null, guideC
       
       // Apply same country filter
       if (country) {
-        fallbackQuery += ` && (count(countries) == 0 || $countryCode in countries[]->code)`
+        fallbackQuery += ` && (!defined(countries) || count(countries) == 0 || $countryCode in countries[]->code)`
         fallbackParams.countryCode = country
       }
       
@@ -1396,7 +1415,7 @@ export const fetchArticles = async (language = 'fa', categorySlug = null, guideC
       
       // Apply country filter if provided
       if (country) {
-        queryNoLang += ` && (count(countries) == 0 || $countryCode in countries[]->code)`
+        queryNoLang += ` && (!defined(countries) || count(countries) == 0 || $countryCode in countries[]->code)`
         paramsNoLang.countryCode = country
       }
       

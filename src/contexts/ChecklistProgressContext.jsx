@@ -44,12 +44,14 @@ async function writeAccountTicks(token, storageKey, ids) {
 }
 
 /**
- * Ticks live on the account once it has been read. Until then, and when sign-in is
- * not available, they stay on the device and are merged into the account later.
+ * Someone who signs in has their ticks on the account. For everyone else they stay on the
+ * device, and are merged into the account if they sign in later.
  */
 export function ChecklistProgressProvider({ steps, children, storageKey: storageKeyProp }) {
   const { locale } = useLocale()
   const { isLoaded, isSignedIn, getToken, clerk } = useAccount()
+  /** Offered, never needed: the site works in full without an account. */
+  const openSignIn = isLoaded && !isSignedIn ? () => clerk.openSignIn() : null
   const storageKey = storageKeyProp || `hometo.checklist.v1.${locale}`
   const [completedIds, setCompletedIds] = useState(() => new Set(readDeviceTicks(storageKey)))
   const [accountKey, setAccountKey] = useState(null)
@@ -117,10 +119,6 @@ export function ChecklistProgressProvider({ steps, children, storageKey: storage
 
   const toggleStep = useCallback(
     (id) => {
-      if (isLoaded && !isSignedIn) {
-        clerk.openSignIn()
-        return
-      }
       setCompletedIds((prev) => {
         const wasDone = prev.has(id)
         const next = new Set(prev)
@@ -137,7 +135,7 @@ export function ChecklistProgressProvider({ steps, children, storageKey: storage
         return next
       })
     },
-    [isLoaded, isSignedIn, clerk, onAccount, scheduleSave, storageKey],
+    [onAccount, scheduleSave, storageKey],
   )
 
   const isDone = useCallback((id) => completedIds.has(id), [completedIds])
@@ -187,8 +185,15 @@ export function ChecklistProgressProvider({ steps, children, storageKey: storage
       nextIncompleteStep,
       completedCount: completedIds.size,
       totalCount: steps?.length ?? 0,
+      onAccount,
+      openSignIn,
     }),
+    // `openSignIn` follows these two.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [
+      isLoaded,
+      isSignedIn,
+      onAccount,
       completedIds,
       toggleStep,
       isDone,

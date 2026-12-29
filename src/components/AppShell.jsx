@@ -1,0 +1,171 @@
+import { Link, Outlet, useLocation } from 'react-router-dom'
+import { House, Phone, Route, Search } from 'lucide-react'
+import { useEffect } from 'react'
+import { isListPath, LISTS, readLastList, SETTLE_IN_PATHS, writeLastList } from '../content/lists'
+import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
+import { useLocale } from '../contexts/LocaleContext'
+import { useTranslations } from '../utils/translations'
+import AccountButton from './AccountButton'
+import SiteFooter from './SiteFooter'
+
+/** Which of the three places a page belongs to. Home has everything, and asks nothing of anyone. */
+function placeOf(pathname) {
+  if (isListPath(pathname)) return 'tasks'
+  if (pathname === '/urgent-help') return 'urgent'
+  return 'home'
+}
+
+function Wordmark() {
+  return (
+    <Link
+      to="/start"
+      className="inline-flex min-h-11 items-center gap-2 rounded-lg text-lg font-bold tracking-tight focus-visible:outline-white"
+    >
+      <span aria-hidden className="flex size-7 items-center justify-center rounded-lg bg-white text-sm text-head">
+        H
+      </span>
+      hometo.nl
+    </Link>
+  )
+}
+
+function SideLink({ to, active, strong = false, icon: Icon = null, children }) {
+  return (
+    <Link
+      to={to}
+      state={{ keepPlace: !active }}
+      aria-current={active ? 'page' : undefined}
+      className={`flex min-h-10 items-center gap-2.5 rounded-lg px-3 text-[0.9375rem] ${
+        active ? 'bg-sign-tint font-semibold text-sign' : 'text-gray-800 hover:bg-gray-100'
+      } ${strong ? 'font-semibold' : ''}`}
+    >
+      {Icon ? <Icon className="size-[1.125rem] shrink-0" aria-hidden /> : null}
+      {children}
+    </Link>
+  )
+}
+
+function SideBar({ pathname, tasksHref }) {
+  const { language } = useLocale()
+  const t = useTranslations(language)
+  const listHref = (list) => (list.id === 'settle-in' && SETTLE_IN_PATHS.includes(tasksHref) ? tasksHref : list.href)
+
+  return (
+    <div className="no-print sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-72 shrink-0 flex-col overflow-y-auto border-e border-gray-200 bg-white px-3 py-4 lg:flex">
+      <nav aria-label="hometo.nl" className="space-y-6">
+        <div>
+          <SideLink to="/start" active={pathname === '/start'} strong icon={House}>
+            {t('navHome')}
+          </SideLink>
+          <ul className="mt-0.5 ps-7">
+            {USEFUL_PAGES.map((page) => (
+              <li key={page.id}>
+                <SideLink to={page.href} active={pathname === page.href || pathname.startsWith(`${page.href}/`)}>
+                  {inLanguage(page.title, language)}
+                </SideLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <SideLink to={tasksHref} active={false} strong icon={Route}>
+            {t('navPlan')}
+          </SideLink>
+          <ul className="mt-0.5 ps-7">
+            {LISTS.map((list) => (
+              <li key={list.id}>
+                <SideLink to={listHref(list)} active={pathname === listHref(list)}>
+                  {inLanguage(list.title, language)}
+                </SideLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
+    </div>
+  )
+}
+
+function TabBar({ pathname, tasksHref }) {
+  const { language } = useLocale()
+  const t = useTranslations(language)
+  const current = placeOf(pathname)
+  const tabs = [
+    { id: 'home', to: '/start', label: t('navHome'), icon: House },
+    { id: 'tasks', to: tasksHref, label: t('navPlan'), icon: Route },
+    { id: 'urgent', to: '/urgent-help', label: t('navUrgent'), icon: Phone },
+  ]
+  return (
+    <nav
+      aria-label="hometo.nl"
+      className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden"
+    >
+      <ul className="mx-auto flex max-w-lg">
+        {tabs.map(({ id, to, label, icon }) => {
+          const Picture = icon
+          return (
+            <li key={id} className="flex-1">
+              <Link
+                to={to}
+                // A second tap on the page you are on goes back to its top.
+                state={{ keepPlace: pathname !== to }}
+                aria-current={current === id ? 'page' : undefined}
+                className={`flex h-16 touch-manipulation flex-col items-center justify-center gap-1 text-xs font-medium ${
+                  current !== id ? 'text-gray-600' : id === 'urgent' ? 'text-red-700' : 'text-sign'
+                }`}
+              >
+                <Picture className="size-6" strokeWidth={current === id ? 2.25 : 1.75} aria-hidden />
+                {label}
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
+    </nav>
+  )
+}
+
+/** Stays in place while the page inside it changes. */
+function AppShell() {
+  const { language } = useLocale()
+  const t = useTranslations(language)
+  const { pathname } = useLocation()
+  const tasksHref = isListPath(pathname) ? pathname : readLastList() || '/global'
+
+  useEffect(() => {
+    writeLastList(pathname)
+  }, [pathname])
+
+  return (
+    <div className="flex min-h-dvh flex-col bg-paper text-gray-950">
+      <header className="no-print sticky top-0 z-40 bg-head text-white">
+        <div className="mx-auto flex h-14 max-w-2xl items-center gap-2 px-4 sm:px-6 lg:max-w-none">
+          <Wordmark />
+          <span className="flex-1" />
+          {pathname === '/start' ? null : (
+            <Link
+              to="/start"
+              className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm font-semibold hover:underline focus-visible:outline-white"
+            >
+              <Search className="size-5" aria-hidden />
+              {t('navSearch')}
+            </Link>
+          )}
+          <AccountButton />
+        </div>
+      </header>
+      <div className="flex flex-1">
+        <SideBar pathname={pathname} tasksHref={tasksHref} />
+        <div className="flex min-w-0 flex-1 flex-col overflow-x-clip">
+          <main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-12 sm:px-6">
+            <Outlet key={pathname} />
+          </main>
+          <SiteFooter planHref={tasksHref} />
+        </div>
+      </div>
+      <TabBar pathname={pathname} tasksHref={tasksHref} />
+    </div>
+  )
+}
+
+export default AppShell

@@ -2,6 +2,7 @@
 export const SCAMS = [
   {
     id: 'rental-fraud',
+    task: 'housing',
     term: 'Rental fraud',
     meaning:
       'A home offered online, with a payment asked before you have it. The Fraudehelpdesk page describes this and is where to report it.',
