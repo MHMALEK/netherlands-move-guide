@@ -1,13 +1,25 @@
 import { ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
-import { useLocale } from '../contexts/LocaleContext'
+
+/** The picture tells the rows apart. Only urgent help has a colour of its own. */
+export function IconTile({ icon, urgent = false }) {
+  const Picture = icon
+  return (
+    <span
+      aria-hidden
+      className={`flex size-11 shrink-0 items-center justify-center rounded-xl ${urgent ? 'bg-red-100 text-red-700' : 'bg-sign-tint text-sign'}`}
+    >
+      <Picture className="size-[1.375rem]" />
+    </span>
+  )
+}
 
 /** A row that leads to another page. */
-export function LinkRow({ to, state, title, text = '', onClick }) {
+export function LinkRow({ to, state, title, text = '', icon = null, onClick }) {
   return (
-    <li className="border-b border-gray-200">
+    <li className="border-b border-gray-200 last:border-b-0">
       <Link to={to} state={state} onClick={onClick} className="group flex min-h-14 touch-manipulation items-center gap-3 py-3">
+        {icon}
         <span className="min-w-0 flex-1">
           <span className="block font-semibold leading-snug group-hover:text-sign">{title}</span>
           {text ? <span className="mt-0.5 block text-sm leading-relaxed text-gray-600">{text}</span> : null}
@@ -17,21 +29,3 @@ export function LinkRow({ to, state, title, text = '', onClick }) {
     </li>
   )
 }
-
-function InfoSections() {
-  const { language } = useLocale()
-  return (
-    <ul>
-      {USEFUL_PAGES.map((page) => (
-        <LinkRow
-          key={page.id}
-          to={page.href}
-          title={inLanguage(page.title, language)}
-          text={inLanguage(page.summary, language)}
-        />
-      ))}
-    </ul>
-  )
-}
-
-export default InfoSections

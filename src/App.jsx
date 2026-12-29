@@ -3,22 +3,16 @@ import AppShell from './components/AppShell'
 import ErrorBoundary from './components/ErrorBoundary'
 import MetaTags from './components/MetaTags'
 import PagePlace from './components/PagePlace'
-import { readLastList } from './content/lists'
 import { getAvailableLocales, LocaleProvider } from './contexts/LocaleContext'
 import Blog from './pages/Blog'
 import Collection from './pages/Collection'
-import Info from './pages/Info'
 import PostDetail from './pages/PostDetail'
 import { AppsPage, GovernmentPage, WebsitesPage } from './pages/References'
 import SettleIn from './pages/SettleIn'
 import Start from './pages/Start'
+import Topic from './pages/Topic'
 import StoredList from './pages/StoredList'
 import './App.css'
-
-/** Someone with a list goes back to it. Someone new gets the choices. */
-function Home() {
-  return <Navigate to={readLastList() || '/start'} replace />
-}
 
 function LegacyWizardRedirect() {
   const { locale } = useParams()
@@ -50,10 +44,10 @@ function App() {
     <ErrorBoundary>
       <PagePlace />
       <Routes>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<Navigate to="/start" replace />} />
         <Route element={<Shell />}>
           <Route path="/start" element={<Start />} />
-          <Route path="/info" element={<Info />} />
+          <Route path="/topic/:slug" element={<Topic />} />
           <Route path="/family-visit" element={<StoredList id="family-visit" />} />
           <Route path="/bring-family" element={<StoredList id="bring-family" />} />
           <Route path="/ind" element={<StoredList id="ind" />} />
@@ -70,6 +64,7 @@ function App() {
           <Route path="/:locale/blog" element={<Blog />} />
           <Route path="/:locale/post/:slug" element={<PostDetail />} />
         </Route>
+        <Route path="/info" element={<Navigate to="/start" replace />} />
         <Route path="/guides" element={<Navigate to="/start" replace />} />
         <Route path="/:locale/wizard" element={<LegacyWizardRedirect />} />
         <Route path="/:locale/guides" element={<Navigate to="/start" replace />} />

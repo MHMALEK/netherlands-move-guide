@@ -2,6 +2,35 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --sign: #0a4da2;
+  --sign-dark: #083c80;
+  --sign-tint: #e3edfa;
+  --head: #0b2f6b;
+  --due: #ff8b3d;
+  --due-dark: #a63f06;
+  --due-tint: #ffeadb;
+  --done: #177a45;
+  --paper: #e9eef6;
+  --line: #b9c6da;
+}
+
+@layer components {
+  /* A white surface on the tinted page. Rows inside it are split by lines. */
+  .panel {
+    @apply rounded-2xl border border-gray-300/80 bg-white px-4 shadow-[0_1px_3px_rgba(16,24,40,0.08)] sm:px-5;
+  }
+
+  /* White from edge to edge, while its text stays in the column. */
+  .page-band {
+    @apply relative isolate;
+  }
+  .page-band::before {
+    content: '';
+    @apply absolute inset-y-0 -inset-x-[100vw] -z-10 border-b border-gray-300 bg-white;
+  }
+}
+
 /* Mobile optimizations */
 @layer utilities {
   .touch-manipulation {
@@ -202,14 +231,14 @@ body {
 
 /* Keyboard Navigation - Focus Styles */
 *:focus-visible {
-  outline: 2px solid #0A4DA2;
+  outline: 2px solid var(--sign);
   outline-offset: 2px;
   border-radius: 4px;
 }
 
 button:focus-visible,
 a:focus-visible {
-  outline: 2px solid #0A4DA2;
+  outline: 2px solid var(--sign);
   outline-offset: 2px;
 }
 
@@ -225,7 +254,7 @@ a:focus-visible {
   transform: translateX(-50%);
   top: 1rem;
   padding: 0.5rem 1rem;
-  background: #0A4DA2;
+  background: var(--sign);
   color: white;
   text-decoration: none;
   border-radius: 0.5rem;

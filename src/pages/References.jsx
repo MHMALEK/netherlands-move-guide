@@ -1,5 +1,5 @@
 import Directory from '../components/Directory'
-import PageTitle, { ParentLink } from '../components/PageTitle'
+import PageTitle from '../components/PageTitle'
 import { OFFICIAL_LINKS } from '../content/officialLinks'
 import { inLanguage } from '../content/usefulPages'
 import { WEB_LINKS } from '../content/webLinks'
@@ -45,8 +45,7 @@ export function AppsPage() {
 
   return (
     <>
-      <ParentLink to="/info">{t('navInfo')}</ParentLink>
-      <PageTitle title="Dutch apps" intro="The apps people here use. Each one opens on its own website." />
+      <PageTitle parent={{ to: '/start', label: t('navHome') }} title="Dutch apps" intro="The apps people here use. Each one opens on its own website." />
       {loading ? (
         <p className="py-12 text-gray-600" role="status">
           {t('loading')}
@@ -63,8 +62,7 @@ export function WebsitesPage() {
   const t = useTranslations(language)
   return (
     <>
-      <ParentLink to="/info">{t('navInfo')}</ParentLink>
-      <PageTitle title="Websites" intro={t('usefulWebIntro')} />
+      <PageTitle parent={{ to: '/start', label: t('navHome') }} title="Websites" intro={t('usefulWebIntro')} />
       <Directory
         groups={linkGroups(WEB_LINKS, WEB_TOPICS, (id) => t(`usefulWebFilter_${id}`), language)}
         searchLabel="Search websites"
@@ -81,8 +79,7 @@ export function GovernmentPage() {
   const t = useTranslations(language)
   return (
     <>
-      <ParentLink to="/info">{t('navInfo')}</ParentLink>
-      <PageTitle title="Government pages" intro={t('officialSourcesIntro')} />
+      <PageTitle parent={{ to: '/start', label: t('navHome') }} title="Government pages" intro={t('officialSourcesIntro')} />
       <Directory
         groups={linkGroups(OFFICIAL_LINKS, OFFICIAL_TOPICS, (id) => t(`officialFilter_${id}`), language)}
         searchLabel="Search government pages"

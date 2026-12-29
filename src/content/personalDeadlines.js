@@ -9,6 +9,7 @@ export const ARRIVAL_DEADLINES = [
     title: 'Register with your municipality',
     period: { days: 5 },
     periodText: 'Within 5 days of arriving',
+    when: { en: 'Within 5 days of arriving', fa: 'تا ۵ روز بعد از ورود', fr: 'Dans les 5 jours après l’arrivée' },
     appliesTo: 'If you will live here for longer than 4 months.',
     exception:
       'If you first need a residence permit and are still waiting for it, the 5 days do not apply yet.',
@@ -31,6 +32,7 @@ export const ARRIVAL_DEADLINES = [
     title: 'Take out Dutch health insurance',
     period: { months: 4 },
     periodText: 'Within 4 months of arriving',
+    when: { en: 'Within 4 months of arriving', fa: 'تا ۴ ماه بعد از ورود', fr: 'Dans les 4 mois après l’arrivée' },
     appliesTo: 'If you come to live or work here, even when you are insured in another country.',
     exception:
       'Different rules can apply to students, asylum seekers, and people whose employer is outside the Netherlands.',
@@ -49,6 +51,7 @@ export const ARRIVAL_DEADLINES = [
     title: 'Switch to a Dutch driving licence',
     period: { days: 185 },
     periodText: 'For the first 185 days after you move',
+    when: { en: 'Within 185 days of moving here', fa: 'تا ۱۸۵ روز بعد از ورود', fr: 'Dans les 185 jours après l’arrivée' },
     appliesTo: 'Only if your driving licence is from outside the EU and EFTA.',
     exception:
       'Some licences can be exchanged. Otherwise you take the Dutch theory and practical tests.',
@@ -66,6 +69,7 @@ export const ARRIVAL_DEADLINES = [
     title: 'Import your household goods without import duty',
     period: { months: 12 },
     periodText: 'Within 12 months of moving here',
+    when: { en: 'Within 12 months of moving here', fa: 'تا ۱۲ ماه بعد از ورود', fr: 'Dans les 12 mois après l’arrivée' },
     appliesTo: 'Only if you move from outside the EU and your things still have to come.',
     exception: 'Customs has more conditions, and your removal company makes the declaration.',
     ifLate: 'Ask Customs or your removal company what still applies before you ship anything.',

@@ -1,6 +1,6 @@
 import { ChevronRight, ExternalLink, Phone } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import PageTitle, { ParentLink } from '../components/PageTitle'
+import PageTitle from '../components/PageTitle'
 import { SCAMS } from '../content/scams'
 import { taskLink } from '../content/taskNames'
 import { URGENT_HELP } from '../content/urgentHelp'
@@ -36,13 +36,12 @@ function Collection({ id }) {
 
   return (
     <>
-      <ParentLink to="/info">{t('navInfo')}</ParentLink>
-      <PageTitle title={title} intro={intro} />
-      <ul className="mt-6 border-t border-gray-200">
+      <PageTitle parent={{ to: '/start', label: t('navHome') }} title={title} intro={intro} />
+      <ul className="space-y-4">
         {items.map((item) => {
           const task = item.task ? taskLink(item.task) : null
           return (
-            <li key={item.id} id={item.id} className="scroll-mt-4 border-b border-gray-200 py-5">
+            <li key={item.id} id={item.id} className="panel scroll-mt-20 py-5">
               <h2 className="text-lg font-bold leading-snug">{item.term}</h2>
               <p className="mt-1 leading-relaxed text-gray-700">{item.meaning}</p>
               {item.phones ? (
@@ -51,7 +50,7 @@ function Collection({ id }) {
                     <a
                       key={phone}
                       href={`tel:${phone.replace(/\D/g, '')}`}
-                      className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-sign px-5 font-semibold text-white hover:bg-sign-dark"
+                      className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-due px-5 font-semibold text-head hover:brightness-110"
                     >
                       <Phone className="size-4" aria-hidden />
                       Call {phone}
@@ -66,7 +65,7 @@ function Collection({ id }) {
                 </a>
                 {task ? (
                   <Link to={task.href} className={LINK}>
-                    Task: {task.title}
+                    {task.title}
                     <ChevronRight className="size-4" aria-hidden />
                   </Link>
                 ) : null}

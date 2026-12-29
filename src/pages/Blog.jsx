@@ -2,7 +2,7 @@ import { ExternalLink } from 'lucide-react'
 import { useParams } from 'react-router-dom'
 import { PortableText } from '@portabletext/react'
 import { LinkRow } from '../components/InfoSections'
-import PageTitle, { ParentLink } from '../components/PageTitle'
+import PageTitle from '../components/PageTitle'
 import { fetchArticleBySlug, fetchArticles, urlFor } from '../services/api'
 import { useLocale } from '../contexts/LocaleContext'
 import { useStored } from '../hooks/useStored'
@@ -54,10 +54,9 @@ function ArticleIndex() {
 
   return (
     <>
-      <ParentLink to="/info">{t('navInfo')}</ParentLink>
-      <PageTitle title={t('articles')} />
+      <PageTitle parent={{ to: '/start', label: t('navHome') }} title={t('articles')} />
       {articles?.length ? (
-        <ul className="mt-4">
+        <ul className="panel">
           {articles.map((article) => (
             <LinkRow
               key={article._id}
@@ -84,16 +83,15 @@ function Article({ slug }) {
 
   return (
     <>
-      <ParentLink to="/articles">{t('articles')}</ParentLink>
+      <PageTitle parent={{ to: '/articles', label: t('articles') }} title={article?.title} intro={articleExcerpt(article)} />
       {!article ? (
         <p className="py-12 text-gray-600" role="status">
           {loading ? t('loading') : t('postNotFound')}
         </p>
       ) : (
-        <article>
-          <PageTitle title={article.title} intro={articleExcerpt(article)} />
+        <article className="panel py-5">
           {article.mainImage ? (
-            <img src={urlFor(article.mainImage).width(1400).url()} alt="" className="mt-6 w-full rounded-2xl" />
+            <img src={urlFor(article.mainImage).width(1400).url()} alt="" className="w-full rounded-xl" />
           ) : null}
           {body ? (
             <div className="mt-6">

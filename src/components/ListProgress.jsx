@@ -15,7 +15,7 @@ export function ListProgress() {
 
   return (
     <p className="mt-3 flex items-center gap-2 text-[0.9375rem] font-medium text-gray-700">
-      <svg viewBox="0 0 24 24" className="size-6 -rotate-90 text-sign" fill="none" strokeWidth="4" aria-hidden>
+      <svg viewBox="0 0 24 24" className="size-6 -rotate-90 text-done" fill="none" strokeWidth="4" aria-hidden>
         <circle cx="12" cy="12" r={RADIUS} className="stroke-gray-300" />
         <circle
           cx="12"

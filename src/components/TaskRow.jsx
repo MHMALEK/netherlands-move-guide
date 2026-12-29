@@ -1,6 +1,6 @@
-import { ChevronDown } from 'lucide-react'
+import { CalendarDays, ChevronDown } from 'lucide-react'
 import { formatDate } from '../content/personalDeadlines'
-import { taskName, taskSlug } from '../content/taskNames'
+import { deadlineName, taskName, taskSlug } from '../content/taskNames'
 import { useChecklistProgress } from '../contexts/ChecklistProgressContext'
 import { useLocale } from '../contexts/LocaleContext'
 import { timeLeftText } from '../utils/deadlineLabels'
@@ -9,62 +9,88 @@ import DeadlineInfo from './DeadlineInfo'
 import StepDetails from './StepDetails'
 import TaskCheckbox from './TaskCheckbox'
 
-/** Red is only for a day that has passed. */
-export function DueLine({ deadline, done }) {
+/** An official deadline stands out. A suggested time stays quiet and is never late. */
+function DueLine({ deadline, suggested }) {
   const { language } = useLocale()
   const t = useTranslations(language)
-  if (!deadline || done) return null
+  if (!deadline) {
+    if (!suggested) return null
+    const time = suggested.date ? t('dueBy').replace('{date}', formatDate(suggested.date, language)) : suggested.text
+    return <p className="ph-no-capture mt-0.5 text-sm text-gray-600">{t('dueSuggested').replace('{time}', time)}</p>
+  }
   const late = deadline.daysLeft < 0
   return (
-    <span className={`ph-no-capture mt-0.5 block text-sm ${late ? 'font-semibold text-red-700' : 'text-gray-600'}`}>
-      {deadline.dueDate ? (
-        <>
-          {formatDate(deadline.dueDate, language)} ({timeLeftText(deadline.daysLeft, t, language)})
-        </>
-      ) : (
-        <bdi>{deadline.periodText}</bdi>
-      )}
-    </span>
+    <p
+      className={`ph-no-capture mt-1.5 flex w-fit items-start gap-1.5 rounded-lg px-2 py-1 text-sm font-semibold ${late ? 'bg-red-50 text-red-700' : 'bg-due-tint text-due-dark'}`}
+    >
+      <CalendarDays className="mt-0.5 size-4 shrink-0" aria-hidden />
+      <span>
+        {t('dueDeadline').replace(
+          '{date}',
+          deadline.dueDate ? formatDate(deadline.dueDate, language) : (deadline.when[language] ?? deadline.when.en),
+        )}
+        {deadline.dueDate ? ` (${timeLeftText(deadline.daysLeft, t, language)})` : ''}
+      </span>
+    </p>
   )
 }
 
-/** A row that opens in place, so the list around it stays where it is. */
-export function OpenRow({ id, open, onToggle, title, note, leading = null, muted = false, children }) {
+/** One task on the plan. The explanation opens inside the card, so the plan around it stays where it is. */
+function Card({ id, title, done = false, isNext = false, due = null, leading, open, onToggle, children }) {
+  const { language } = useLocale()
+  const t = useTranslations(language)
   return (
-    <li
-      id={id}
-      className={`scroll-mt-4 transition-colors ${
-        open ? 'my-2 rounded-2xl border border-gray-200 bg-white shadow-[0_6px_20px_rgba(11,33,71,0.08)]' : 'border-b border-gray-200'
-      }`}
-    >
+    <li id={id} className={`panel scroll-mt-20 !px-0 ${isNext ? '!border-2 !border-sign' : ''} ${done ? '!shadow-none' : ''}`}>
+      {isNext ? (
+        <p className="rounded-t-[0.8rem] bg-sign px-4 py-1.5 text-sm font-semibold text-white">{t('planNextTask')}</p>
+      ) : null}
       <div className="flex items-start">
         {leading}
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls={`${id}-details`}
-          onClick={onToggle}
-          className={`flex min-h-12 min-w-0 flex-1 touch-manipulation items-start gap-3 py-3 pe-3 text-start ${leading ? '' : 'ps-3'}`}
-        >
-          <span className="min-w-0 flex-1">
-            <span
-              className={`block leading-6 ${open ? 'font-semibold' : 'font-medium'} ${muted ? 'text-gray-500 line-through' : 'text-gray-950'}`}
-            >
-              {title}
-            </span>
-            {note}
-          </span>
-          <ChevronDown className={`mt-0.5 size-5 shrink-0 text-gray-500 ${open ? 'rotate-180' : ''}`} aria-hidden />
-        </button>
+        <div className="min-w-0 flex-1 pe-4 pt-3">
+          <h3 className={`font-semibold leading-6 ${done ? 'text-gray-600 line-through' : 'text-gray-950'}`}>{title}</h3>
+          {done ? null : due}
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={`${id}-details`}
+            aria-label={`${open ? t('cardClose') : t('cardOpen')}: ${title}`}
+            onClick={onToggle}
+            className="flex min-h-11 touch-manipulation items-center gap-1 text-sm font-semibold text-sign underline-offset-4 hover:underline"
+          >
+            {open ? t('cardClose') : t('cardOpen')}
+            <ChevronDown className={`size-4 ${open ? 'rotate-180' : ''}`} aria-hidden />
+          </button>
+        </div>
       </div>
-      <div id={`${id}-details`} hidden={!open} className={`pb-4 pe-4 ${leading ? 'ps-4 sm:ps-12' : 'ps-3'}`}>
+      <div id={`${id}-details`} hidden={!open} className="border-t border-gray-200 px-4 pb-5 pt-4">
         {open ? children : null}
       </div>
     </li>
   )
 }
 
-function TaskRow({ step, deadline = null, open, onToggle }) {
+/** A deadline that belongs to no task, so there is nothing to tick. */
+export function DeadlineCard({ deadline, open, onToggle }) {
+  const { language } = useLocale()
+  return (
+    <Card
+      id={`deadline-${deadline.id}`}
+      title={deadlineName(deadline, language)}
+      due={<DueLine deadline={deadline} />}
+      leading={
+        <span className="flex size-12 shrink-0 items-center justify-center text-due-dark" aria-hidden>
+          <CalendarDays className="size-5" />
+        </span>
+      }
+      open={open}
+      onToggle={() => onToggle(deadline.id)}
+    >
+      <DeadlineInfo deadline={deadline} />
+    </Card>
+  )
+}
+
+function TaskRow({ step, deadline = null, suggested = null, isNext = false, open, onToggle }) {
   const { language } = useLocale()
   const t = useTranslations(language)
   const { isDone, toggleStep } = useChecklistProgress()
@@ -72,19 +98,18 @@ function TaskRow({ step, deadline = null, open, onToggle }) {
   const name = taskName(step, language)
 
   return (
-    <OpenRow
+    <Card
       id={`step-${taskSlug(step)}`}
+      title={name}
+      done={done}
+      isNext={isNext}
+      due={<DueLine deadline={deadline} suggested={suggested} />}
+      leading={<TaskCheckbox checked={done} onChange={() => toggleStep(step.id)} label={t('markDone').replace('{task}', name)} />}
       open={open}
       onToggle={() => onToggle(step.id)}
-      title={name}
-      muted={done}
-      note={<DueLine deadline={deadline} done={done} />}
-      leading={
-        <TaskCheckbox checked={done} onChange={() => toggleStep(step.id)} label={t('markDone').replace('{task}', name)} />
-      }
     >
       <StepDetails step={step} deadline={deadline ? <DeadlineInfo deadline={deadline} done={done} /> : null} />
-    </OpenRow>
+    </Card>
   )
 }
 

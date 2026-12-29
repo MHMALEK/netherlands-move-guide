@@ -151,7 +151,7 @@ function StepDetails({ step, deadline = null }) {
           href={officialLink.url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-sign px-4 py-2 text-sm font-semibold text-white hover:bg-sign-dark"
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-due px-4 py-2 text-sm font-semibold text-head hover:brightness-110"
         >
           <span>{officialLink.title || t('stepOfficialPage')}</span>
           <ExternalLink className="size-4 shrink-0" aria-hidden />

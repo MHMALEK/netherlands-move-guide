@@ -7,7 +7,7 @@ function TaskCheckbox({ checked, onChange, label }) {
       <span
         aria-hidden
         className={`flex size-6 items-center justify-center rounded-full border-2 transition-colors duration-150 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-sign ${
-          checked ? 'border-sign bg-sign text-white' : 'border-gray-400 bg-white group-hover:border-sign'
+          checked ? 'border-done bg-done text-white' : 'border-gray-400 bg-white group-hover:border-sign'
         }`}
       >
         {checked ? <Check className="size-4" strokeWidth={3} /> : null}

@@ -33,29 +33,29 @@ export const TIMELINES = [
 /** The first page. Settle-in is asked as two moments, so the list opens on what matters then. */
 export const START_OPTIONS = [
   {
-    option: 'I am moving to the Netherlands',
-    summary: 'What to arrange before you travel',
+    option: 'I am moving here',
+    summary: 'What to arrange before you travel, and until when',
     href: '/global',
     stage: 'before',
   },
   {
     option: 'I just arrived',
-    summary: 'Registration, bank, insurance, and the first weeks',
+    summary: 'Registration, bank, insurance, and your deadlines',
     href: '/global',
     stage: 'arrived',
   },
   {
-    option: 'I need a residence permit',
+    option: 'Residence permit',
     summary: 'The order of the steps at IND',
     href: '/ind',
   },
   {
-    option: 'Family or friends are visiting me',
+    option: 'Family or friends visit me',
     summary: 'A short stay with someone who lives here',
     href: '/family-visit',
   },
   {
-    option: 'I want to bring my partner or family',
+    option: 'I bring my partner or family',
     summary: 'The steps for them to live here',
     href: '/bring-family',
   },

@@ -1,6 +1,6 @@
 import { CalendarPlus, ExternalLink } from 'lucide-react'
 import { downloadCalendarFile } from '../content/calendarFile'
-import { formatDate, localToday } from '../content/personalDeadlines'
+import { ARRIVAL_DEADLINES, formatDate, localToday, TB_TEST_NOTE } from '../content/personalDeadlines'
 import { useLocale } from '../contexts/LocaleContext'
 import { trackEvent } from '../utils/analytics'
 import { useTranslations } from '../utils/translations'
@@ -14,9 +14,9 @@ function DeadlineInfo({ deadline, done = false }) {
   const { dueDate, daysLeft, exceptionLink } = deadline
 
   return (
-    <div className="ph-no-capture rounded-xl bg-sign-tint px-4 py-3 text-sm leading-relaxed text-gray-800">
+    <div className="ph-no-capture rounded-xl bg-due-tint px-4 py-3 text-sm leading-relaxed text-gray-800">
       <p className="font-semibold text-gray-950">
-        {dueDate ? t('taskLastDay').replace('{date}', formatDate(dueDate, language)) : deadline.periodText}
+        {dueDate ? t('dueDeadline').replace('{date}', formatDate(dueDate, language)) : deadline.periodText}
       </p>
       <div lang="en" dir="ltr">
         {dueDate ? <p>{deadline.periodText}</p> : null}
@@ -24,7 +24,12 @@ function DeadlineInfo({ deadline, done = false }) {
         <p>
           {deadline.exception}{' '}
           {exceptionLink ? (
-            <a href={exceptionLink.url} target="_blank" rel="noopener noreferrer" className="font-medium text-sign underline underline-offset-2">
+            <a
+              href={exceptionLink.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-sign underline underline-offset-2"
+            >
               {exceptionLink.title}
             </a>
           ) : null}
@@ -51,6 +56,29 @@ function DeadlineInfo({ deadline, done = false }) {
           </button>
         ) : null}
       </div>
+    </div>
+  )
+}
+
+/** What the dates are based on, and the one deadline that does not count from arrival. */
+export function DeadlineNotes() {
+  const { language } = useLocale()
+  const t = useTranslations(language)
+  return (
+    <div className="mt-10 space-y-2 text-sm leading-relaxed text-gray-700">
+      <p>{t('planExplain')}</p>
+      <p lang="en" dir="ltr">
+        {TB_TEST_NOTE.text}{' '}
+        <a
+          href={TB_TEST_NOTE.officialLink.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-medium text-sign underline underline-offset-2"
+        >
+          {TB_TEST_NOTE.officialLink.title}
+        </a>
+      </p>
+      <p>{t('datesChecked').replace('{date}', formatDate(ARRIVAL_DEADLINES[0].checkedOn, language))}</p>
     </div>
   )
 }

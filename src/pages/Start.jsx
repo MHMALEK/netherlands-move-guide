@@ -1,184 +1,187 @@
-import { ChevronRight } from 'lucide-react'
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
-import InfoSections, { LinkRow } from '../components/InfoSections'
+import { Link, useLocation, useNavigationType } from 'react-router-dom'
+import { ExternalRow } from '../components/Directory'
+import AskInWords from '../components/AskInWords'
+import { LinkRow } from '../components/InfoSections'
+import Options from '../components/Options'
 import PageTitle from '../components/PageTitle'
 import SearchField from '../components/SearchField'
-import { writeStage } from '../content/lists'
-import { matchTimeline } from '../content/matchTimeline'
-import { QUESTIONS, START_OPTIONS, timelineById } from '../content/timelines'
-import { writeVisit } from '../content/visitMemory'
+import { searchInfo } from '../content/infoSearch'
+import { LISTS, STORED_LISTS } from '../content/lists'
+import { OFFICIAL_LINKS } from '../content/officialLinks'
+import { SCAMS } from '../content/scams'
+import { taskName, taskSlug } from '../content/taskNames'
+import { TOPICS, topicPath } from '../content/topics'
+import { URGENT_HELP } from '../content/urgentHelp'
+import { inLanguage } from '../content/usefulPages'
+import { readVisit, writeVisit } from '../content/visitMemory'
+import { WEB_LINKS } from '../content/webLinks'
+import { WORDS } from '../content/words'
+import { useLocale } from '../contexts/LocaleContext'
+import { useSettleInSteps } from '../hooks/useSettleInSteps'
+import { useStored } from '../hooks/useStored'
+import { fetchArticles, fetchUsefulApps } from '../services/api'
 
-async function ask(text) {
-  try {
-    const response = await fetch('/api/choose-timeline', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text }),
-    })
-    if (!response.ok) throw new Error('choose failed')
-    const data = await response.json()
-    if (!data || (data.type !== 'timeline' && data.type !== 'clarify' && data.type !== 'none')) {
-      throw new Error('unexpected choice')
-    }
-    return data
-  } catch {
-    return matchTimeline(text)
+/** The order of the results. Someone who needs help now finds that first. */
+const TYPES = {
+  urgent: 'Urgent help',
+  tasks: 'How to',
+  words: 'Words',
+  scams: 'Scams',
+  apps: 'Apps',
+  government: 'Government pages',
+  articles: 'Articles',
+  websites: 'Websites',
+}
+
+const collection = (type, path, items) =>
+  items.map((item) => ({ type, id: `${type}-${item.id}`, title: item.term, text: item.meaning, href: `${path}#${item.id}` }))
+const links = (type, items) =>
+  items.map((item) => ({
+    type,
+    id: `${type}-${item.id}`,
+    title: item.title.en,
+    text: item.description.en,
+    href: item.href,
+    external: true,
+  }))
+
+const STORED_ENTRIES = [
+  ...collection('urgent', '/urgent-help', URGENT_HELP),
+  ...collection('words', '/words', WORDS),
+  ...collection('scams', '/scams', SCAMS),
+  ...links('government', OFFICIAL_LINKS),
+  ...links('websites', WEB_LINKS),
+  ...LISTS.filter((list) => STORED_LISTS[list.id]).flatMap((list) =>
+    STORED_LISTS[list.id].steps.map((step) => ({
+      type: 'tasks',
+      id: step.id,
+      title: step.title,
+      text: `${inLanguage(list.title, 'en')}. ${step.summary}`,
+      href: `${list.href}#step-${step.id}`,
+    })),
+  ),
+]
+
+function useEntries() {
+  const { language } = useLocale()
+  const { steps } = useSettleInSteps(language)
+  const { data: apps } = useStored(`apps.${language}`, () => fetchUsefulApps(language, null))
+  const { data: articles } = useStored(`articles.${language}`, () => fetchArticles(language))
+
+  return [
+    ...steps.map((step) => ({
+      type: 'tasks',
+      id: step.id,
+      title: taskName(step, language),
+      text: step.summary,
+      also: step.title,
+      href: topicPath(taskSlug(step)),
+    })),
+    ...STORED_ENTRIES,
+    ...Object.values(apps ?? {}).flatMap((group) =>
+      group.apps.map((app) => ({
+        type: 'apps',
+        id: app._id,
+        title: app.title,
+        text: app.description,
+        also: [group.category?.title, ...(app.tags ?? [])].join(' '),
+        href: app.websiteLink,
+        external: true,
+      })),
+    ),
+    ...(articles ?? []).map((article) => ({
+      type: 'articles',
+      id: article._id,
+      title: article.title,
+      text: typeof article.shortDesc === 'string' ? article.shortDesc : '',
+      href: `/articles/${article.slug?.current ?? article.slug}`,
+    })),
+  ]
+}
+
+function Results({ query }) {
+  const groups = searchInfo(useEntries(), query, Object.keys(TYPES))
+  if (!groups.length) {
+    return (
+      <p className="py-8 text-gray-700">
+        Nothing found for “<bdi>{query}</bdi>”. Try one word, in English or Dutch.
+      </p>
+    )
   }
+  return groups.map((group) => (
+    <section key={group.type} aria-labelledby={`found-${group.type}`} className="mt-8">
+      <h2 id={`found-${group.type}`} className="text-lg font-bold">
+        {TYPES[group.type]}
+      </h2>
+      <ul className="panel mt-3">
+        {group.items.map((item) =>
+          item.external ? (
+            <ExternalRow key={item.id} href={item.href} title={item.title} text={item.text} />
+          ) : (
+            <LinkRow key={item.id} to={item.href} title={item.title} text={item.text} />
+          ),
+        )}
+      </ul>
+    </section>
+  ))
 }
 
-function InfoSearch() {
-  const navigate = useNavigate()
-  const [query, setQuery] = useState('')
-  return (
-    <form
-      role="search"
-      className="flex gap-2"
-      onSubmit={(event) => {
-        event.preventDefault()
-        // Handed over in this tab, so the words do not end up in the address or in analytics.
-        writeVisit('/info', 'query', query.trim())
-        navigate('/info')
-      }}
-    >
-      <div className="min-w-0 flex-1">
-        <SearchField
-          id="start-search"
-          value={query}
-          onChange={setQuery}
-          label="Search the information"
-          placeholder="DigiD, bank, doctor…"
-        />
-      </div>
-      <button type="submit" className="h-12 rounded-xl bg-sign px-5 text-sm font-semibold text-white hover:bg-sign-dark">
-        Search
-      </button>
-    </form>
-  )
-}
-
-function AskInWords() {
-  const [text, setText] = useState('')
-  const [answer, setAnswer] = useState(null)
-  const [busy, setBusy] = useState(false)
-  const found = answer?.type === 'timeline' ? timelineById(answer.id) : null
-  const question = answer?.type === 'clarify' ? QUESTIONS[answer.questionId] : null
-  const answerWith = (id) => setAnswer({ type: 'timeline', id, questionId: null })
-
-  const onSubmit = async (event) => {
-    event.preventDefault()
-    const query = text.trim()
-    if (!query || busy) return
-    setBusy(true)
-    try {
-      setAnswer(await ask(query))
-    } finally {
-      setBusy(false)
-    }
+function Home({ firstQuery }) {
+  const { pathname } = useLocation()
+  const [query, setText] = useState(firstQuery)
+  const setQuery = (text) => {
+    setText(text)
+    writeVisit(pathname, 'query', text)
   }
+  const searching = query.trim().length >= 2
 
-  return (
-    <details className="mt-4">
-      <summary className="inline-block cursor-pointer py-2 text-sm font-semibold text-sign">
-        None of these? Ask in your own words
-      </summary>
-      <form onSubmit={onSubmit} className="mt-2 flex gap-2">
-        <label htmlFor="need" className="sr-only">
-          Your question
-        </label>
-        <input
-          id="need"
-          value={text}
-          onChange={(event) => setText(event.target.value)}
-          placeholder="My parents want to visit"
-          className="h-12 min-w-0 flex-1 rounded-xl border border-gray-300 bg-white px-4 text-base outline-none placeholder:text-gray-600 focus:border-sign focus:ring-1 focus:ring-sign"
-          autoComplete="off"
-        />
-        <button
-          type="submit"
-          disabled={busy || !text.trim()}
-          className="h-12 rounded-xl bg-sign px-5 text-sm font-semibold text-white disabled:bg-gray-200 disabled:text-gray-600"
-        >
-          {busy ? 'Looking…' : 'Find'}
-        </button>
-      </form>
-      <div className="mt-3" aria-live="polite">
-        {question ? (
-          <section>
-            <h2 className="font-semibold">{question.prompt}</h2>
-            <div className="mt-2 flex flex-wrap gap-2">
-              {question.options.map((option) => (
-                <button
-                  key={option.id}
-                  type="button"
-                  onClick={() => answerWith(option.id)}
-                  className="min-h-11 rounded-lg border border-gray-300 bg-white px-4 text-sm font-semibold text-sign hover:border-sign"
-                >
-                  {option.label}
-                </button>
-              ))}
-              <button type="button" onClick={() => answerWith(question.skipId)} className="min-h-11 px-2 text-sm text-gray-700 underline underline-offset-2">
-                Skip
-              </button>
-            </div>
-          </section>
-        ) : null}
-        {found ? (
-          <ul>
-            <LinkRow to={found.href} title={found.title} text={found.summary} />
-          </ul>
-        ) : null}
-        {answer?.type === 'none' ? (
-          <p className="text-gray-700">
-            <span className="font-semibold text-gray-950">We have no data yet.</span> Nothing stored matches that.
-          </p>
-        ) : null}
-      </div>
-    </details>
-  )
-}
-
-function Start() {
-  const navigate = useNavigate()
   return (
     <>
-      <PageTitle title="What do you need?" intro="Free steps and official links for life in the Netherlands. No account needed." />
-
-      <ul className="mt-6 overflow-hidden rounded-2xl border border-gray-200 bg-white">
-        {START_OPTIONS.map((option) => (
-          <li key={option.option} className="border-t border-gray-200 first:border-t-0">
-            <button
-              type="button"
-              onClick={() => {
-                if (option.stage) writeStage(option.stage)
-                navigate(option.href)
-              }}
-              className="group flex min-h-16 w-full touch-manipulation items-center gap-3 px-4 py-3.5 text-start hover:bg-sign-tint"
-            >
-              <span className="min-w-0 flex-1">
-                <span className="block text-[1.0625rem] font-semibold leading-snug">{option.option}</span>
-                <span className="mt-0.5 block text-sm leading-relaxed text-gray-600">{option.summary}</span>
-              </span>
-              <ChevronRight className="size-5 shrink-0 text-gray-500" aria-hidden />
-            </button>
-          </li>
-        ))}
-      </ul>
-      <AskInWords />
-
-      <section aria-labelledby="look-up" className="mt-10">
-        <h2 id="look-up" className="text-2xl font-bold tracking-tight">
-          Or look something up
-        </h2>
-        <div className="mt-4">
-          <InfoSearch />
+      <PageTitle title="What do you need?" intro="Search, or choose below. Free, no account needed.">
+        <div className="mt-5">
+          <SearchField
+            id="info-search"
+            value={query}
+            onChange={setQuery}
+            label="Search words, apps, tasks and official pages"
+            placeholder="For example DigiD or bank"
+          />
+          {searching ? null : (
+            <ul className="mt-3 flex flex-wrap gap-x-2 gap-y-2">
+              {TOPICS.map(({ slug, label }) => (
+                <li key={slug}>
+                  <Link
+                    to={topicPath(slug)}
+                    className="inline-flex min-h-10 touch-manipulation items-center rounded-full bg-sign-tint px-3.5 text-sm font-semibold text-sign hover:underline"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
-        <div className="mt-2">
-          <InfoSections />
+      </PageTitle>
+      {searching ? (
+        <div className="ph-no-capture">
+          <Results query={query.trim()} />
         </div>
-      </section>
+      ) : (
+        <>
+          <Options />
+          <AskInWords />
+        </>
+      )}
     </>
   )
+}
+
+/** Back returns to the results. Opening Home, also from Home itself, starts with every choice again. */
+function Start() {
+  const { key, pathname } = useLocation()
+  const isBack = useNavigationType() === 'POP'
+  return <Home key={key} firstQuery={isBack ? readVisit(pathname, 'query', '') : ''} />
 }
 
 export default Start
