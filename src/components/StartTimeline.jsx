@@ -139,7 +139,7 @@ function StartTimeline() {
       <div className="ph-no-capture">
         {arrival ? null : (
           <p className="mb-3 text-sm leading-relaxed text-stone-700">
-            Enter the day you arrive to see your last day for registration and insurance.
+            Add your arrival date to see your last day for registration and insurance.
           </p>
         )}
         <ArrivalDateField arrival={arrival} onArrivalChange={changeArrival} />

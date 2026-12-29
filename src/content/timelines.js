@@ -3,7 +3,7 @@ export const TIMELINES = [
   {
     id: 'settle-in',
     title: 'Settle in',
-    suggestion: 'How do I settle in?',
+    option: 'I am moving, or just arrived',
     summary: 'Before you arrive, and the first weeks after.',
     stored: true,
     href: '/global',
@@ -11,7 +11,7 @@ export const TIMELINES = [
   {
     id: 'family-visit',
     title: 'Family or friends visiting',
-    suggestion: 'Family or friends are visiting',
+    option: 'Family or friends are visiting me',
     summary: 'A short stay with someone who lives here.',
     stored: true,
     href: '/family-visit',
@@ -19,7 +19,7 @@ export const TIMELINES = [
   {
     id: 'bring-family',
     title: 'Bring a partner or family',
-    suggestion: 'I want to bring my partner or family',
+    option: 'I want to bring my partner or family',
     summary: 'The steps for them to live here.',
     stored: true,
     href: '/bring-family',
@@ -27,7 +27,7 @@ export const TIMELINES = [
   {
     id: 'ind',
     title: 'IND residence permit',
-    suggestion: 'What is the residence-permit path?',
+    option: 'I need a residence permit',
     summary: 'The residence-permit order, with each step pointing at IND.',
     stored: true,
     href: '/ind',
