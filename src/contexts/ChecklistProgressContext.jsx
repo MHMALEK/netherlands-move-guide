@@ -8,39 +8,31 @@ import {
   useRef,
   useState,
 } from 'react'
-import { useAuth, useClerk } from '@clerk/react'
+import {
+  clearDeviceTicks,
+  mergeTicks,
+  readDeviceTicks,
+  writeDeviceTicks,
+} from '../content/deviceTicks'
+import { useAccount } from '../hooks/useAccount'
 import { useLocale } from './LocaleContext'
 import { trackEvent } from '../utils/analytics'
 
 const ChecklistProgressContext = createContext(null)
 
-function forgetDeviceTicks() {
-  try {
-    const keys = []
-    for (let index = 0; index < localStorage.length; index += 1) {
-      const key = localStorage.key(index)
-      if (key?.startsWith('hometo.checklist.v1.') || key === 'hometo.progress.user') {
-        keys.push(key)
-      }
-    }
-    for (const key of keys) localStorage.removeItem(key)
-  } catch {
-    /* private mode */
-  }
-}
-
+/** Throws when the account cannot be read, so a failed read is never mistaken for "no ticks". */
 async function readAccountTicks(token, storageKey) {
   const response = await fetch('/api/progress', {
     headers: { Authorization: `Bearer ${token}` },
   })
-  if (!response.ok) return []
+  if (!response.ok) throw new Error('progress read failed')
   const data = await response.json()
   const ids = data?.ticks?.[storageKey]
   return Array.isArray(ids) ? ids : []
 }
 
 async function writeAccountTicks(token, storageKey, ids) {
-  await fetch('/api/progress', {
+  const response = await fetch('/api/progress', {
     method: 'PUT',
     headers: {
       Authorization: `Bearer ${token}`,
@@ -48,32 +40,36 @@ async function writeAccountTicks(token, storageKey, ids) {
     },
     body: JSON.stringify({ storageKey, ids }),
   })
+  if (!response.ok) throw new Error('progress save failed')
 }
 
+/**
+ * Ticks live on the account once it has been read. Until then, and when sign-in is
+ * not available, they stay on the device and are merged into the account later.
+ */
 export function ChecklistProgressProvider({ steps, children, storageKey: storageKeyProp }) {
   const { locale } = useLocale()
-  const { isLoaded, isSignedIn, getToken } = useAuth()
-  const clerk = useClerk()
+  const { isLoaded, isSignedIn, getToken, clerk } = useAccount()
   const storageKey = storageKeyProp || `hometo.checklist.v1.${locale}`
-  const [completedIds, setCompletedIds] = useState(() => new Set())
-  const loadedKey = useRef(null)
-  const revision = useRef(0)
+  const [completedIds, setCompletedIds] = useState(() => new Set(readDeviceTicks(storageKey)))
+  const [accountKey, setAccountKey] = useState(null)
+  const onAccount = Boolean(isSignedIn) && accountKey === storageKey
   const saveTimer = useRef(null)
   const getTokenRef = useRef(getToken)
-  getTokenRef.current = getToken
 
   useEffect(() => {
-    forgetDeviceTicks()
-  }, [])
+    getTokenRef.current = getToken
+  }, [getToken])
 
   const scheduleSave = useCallback(
     (ids) => {
       window.clearTimeout(saveTimer.current)
       saveTimer.current = window.setTimeout(async () => {
-        const token = await getTokenRef.current()
-        if (!token) return
         try {
+          const token = await getTokenRef.current()
+          if (!token) return
           await writeAccountTicks(token, storageKey, [...ids])
+          clearDeviceTicks(storageKey)
         } catch {
           /* the tick stays on screen until the next successful save */
         }
@@ -83,51 +79,55 @@ export function ChecklistProgressProvider({ steps, children, storageKey: storage
   )
 
   useEffect(() => {
-    if (!isLoaded) return undefined
-    if (!isSignedIn) {
-      loadedKey.current = null
-      setCompletedIds(new Set())
-      return undefined
-    }
     let cancel = false
-    const revisionAtStart = revision.current
-    ;(async () => {
-      const token = await getToken()
-      if (!token || cancel) return
-      const ids = await readAccountTicks(token, storageKey)
-      if (cancel || revision.current !== revisionAtStart) return
-      setCompletedIds(new Set(ids))
-      loadedKey.current = storageKey
-    })()
+    const load = async () => {
+      setAccountKey(null)
+      setCompletedIds(new Set(readDeviceTicks(storageKey)))
+      if (!isSignedIn) return
+      try {
+        const token = await getTokenRef.current()
+        if (!token || cancel) return
+        const accountIds = await readAccountTicks(token, storageKey)
+        if (cancel) return
+        const deviceIds = readDeviceTicks(storageKey)
+        const merged = new Set(mergeTicks(accountIds, deviceIds))
+        setCompletedIds(merged)
+        setAccountKey(storageKey)
+        if (deviceIds.length) scheduleSave(merged)
+      } catch {
+        /* keep using the device ticks; the next visit tries again */
+      }
+    }
+    load()
     return () => {
       cancel = true
     }
-  }, [isLoaded, isSignedIn, storageKey, getToken])
+  }, [isSignedIn, storageKey, scheduleSave])
 
   useEffect(() => {
-    if (!isSignedIn || loadedKey.current !== storageKey || !steps?.length) return
+    if (!steps?.length) return
     const valid = new Set(steps.map((step) => step.id))
     setCompletedIds((prev) => {
       const next = new Set([...prev].filter((id) => valid.has(id)))
-      if (next.size === prev.size && [...prev].every((id) => next.has(id))) return prev
-      scheduleSave(next)
+      if (next.size === prev.size) return prev
+      if (onAccount) scheduleSave(next)
       return next
     })
-  }, [steps, storageKey, isSignedIn, scheduleSave])
+  }, [steps, storageKey, onAccount, scheduleSave])
 
   const toggleStep = useCallback(
     (id) => {
-      if (!isSignedIn) {
+      if (isLoaded && !isSignedIn) {
         clerk.openSignIn()
         return
       }
-      revision.current += 1
       setCompletedIds((prev) => {
         const wasDone = prev.has(id)
         const next = new Set(prev)
         if (wasDone) next.delete(id)
         else next.add(id)
-        scheduleSave(next)
+        if (onAccount) scheduleSave(next)
+        else writeDeviceTicks(storageKey, next)
         queueMicrotask(() => {
           trackEvent(
             wasDone ? 'checklist_step_uncompleted' : 'checklist_step_completed',
@@ -137,7 +137,7 @@ export function ChecklistProgressProvider({ steps, children, storageKey: storage
         return next
       })
     },
-    [isSignedIn, clerk, scheduleSave],
+    [isLoaded, isSignedIn, clerk, onAccount, scheduleSave, storageKey],
   )
 
   const isDone = useCallback((id) => completedIds.has(id), [completedIds])
