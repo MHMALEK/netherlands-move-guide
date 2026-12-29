@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { urlFor } from '../services/api'
 import { applySettleInOfficial } from '../content/settleInLinks'
+import { datesForArrival, findStepFor, formatDate, localToday } from '../content/personalDeadlines'
 import { readHowTo, readOfficialLink, readWhatToBring } from '../content/stepDetails'
 import { useScrollNextUndone } from '../hooks/useScrollNextUndone'
 import { useLocale } from '../contexts/LocaleContext'
@@ -60,12 +62,20 @@ function PhaseArticles({ articles }) {
   )
 }
 
-function Timeline({ steps, phases, onToggle, articlesByPhase = {} }) {
+function Timeline({ steps, phases, onToggle, articlesByPhase = {}, arrival = '' }) {
   const { language, isRTL } = useLocale()
   const t = useTranslations(language)
   const { toggleStep, isDone, isPhaseComplete, getPhaseProgress } =
     useChecklistProgress()
-  useScrollNextUndone(steps, 120)
+  // Someone who saved an arrival date comes back for the dates at the top, so stay there.
+  const [startAtDates] = useState(() => Boolean(arrival))
+  useScrollNextUndone(startAtDates ? [] : steps, 120)
+
+  const dueByStepId = {}
+  datesForArrival(arrival, localToday()).forEach((deadline) => {
+    const step = findStepFor(deadline, steps)
+    if (step) dueByStepId[step.id] = deadline.dueDate
+  })
   
   // Group steps by phase
   const stepsByPhase = {}
@@ -229,6 +239,12 @@ function Timeline({ steps, phases, onToggle, articlesByPhase = {} }) {
                                 </div>
                               )}
                               
+                              {!stepDone && dueByStepId[step.id] ? (
+                                <p className={`ph-no-capture mb-2.5 text-sm font-semibold text-gray-900 sm:mb-3 ${isRTL ? 'text-right' : 'text-left'}`}>
+                                  {t('datesStepDue').replace('{date}', formatDate(dueByStepId[step.id], language))}
+                                </p>
+                              ) : null}
+
                               {/* Summary - Enhanced typography */}
                               {!collapsed && step.summary && (
                                 <p className={`text-xs sm:text-sm md:text-base text-gray-700 mb-2.5 sm:mb-3 md:mb-4 leading-relaxed ${isRTL ? 'text-right' : 'text-left'}`}>

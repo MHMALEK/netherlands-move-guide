@@ -9,6 +9,7 @@ import Ind from "./pages/Ind";
 import Words from "./pages/Words";
 import UrgentHelp from "./pages/UrgentHelp";
 import Scams from "./pages/Scams";
+import PersonalDates from "./components/PersonalDates";
 import Timeline from "./components/Timeline";
 import Navigation from "./components/Navigation";
 import Sidebar, { SidebarProvider } from "./components/Sidebar";
@@ -19,6 +20,7 @@ import { CalendarDays, iconClass } from "./components/icons";
 import Blog from "./pages/Blog";
 import { AppsPage, GovernmentPage, WebsitesPage } from "./pages/References";
 import { fetchArticles, fetchChecklistItems, fetchPhases } from "./services/api";
+import { readArrival, writeArrival } from "./content/personalDeadlines";
 import { useLocale } from "./contexts/LocaleContext";
 import { useTranslations } from "./utils/translations";
 import { LocaleProvider } from "./contexts/LocaleContext";
@@ -37,6 +39,12 @@ function HomePage() {
   const [phases, setPhases] = useState({ byId: {}, order: [] });
   const [articlesByPhase, setArticlesByPhase] = useState({});
   const [loading, setLoading] = useState(true);
+  const [arrival, setArrival] = useState(readArrival);
+
+  const changeArrival = (value) => {
+    writeArrival(value);
+    setArrival(value);
+  };
 
   useEffect(() => {
     const loadData = async () => {
@@ -129,6 +137,11 @@ function HomePage() {
               <p className="py-16 text-center text-gray-600">{t("noChecklist")}</p>
             ) : (
               <>
+                <PersonalDates
+                  steps={steps}
+                  arrival={arrival}
+                  onArrivalChange={changeArrival}
+                />
                 <div className="mb-2 flex min-w-0 items-start gap-3 sm:items-center">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white p-1.5 sm:h-11 sm:w-11 sm:p-2">
                     <CalendarDays className={iconClass.sectionBox} strokeWidth={2} aria-hidden />
@@ -147,6 +160,7 @@ function HomePage() {
                   phases={phases}
                   onToggle={toggleStepExpanded}
                   articlesByPhase={articlesByPhase}
+                  arrival={arrival}
                 />
               </>
             )}
