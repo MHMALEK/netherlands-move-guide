@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { useChecklistProgress } from '../contexts/ChecklistProgressContext'
 import { useLocale } from '../contexts/LocaleContext'
 import { downloadCalendarFile } from '../content/calendarFile'
@@ -6,15 +5,14 @@ import {
   datesForArrival,
   findStepFor,
   formatDate,
-  isArrivalDate,
   localToday,
   TB_TEST_NOTE,
 } from '../content/personalDeadlines'
 import { trackEvent } from '../utils/analytics'
+import { timeLeftStyle, timeLeftText } from '../utils/deadlineLabels'
 import { scrollToSection } from '../utils/scrollToSection'
 import { useTranslations } from '../utils/translations'
-
-const SOON_DAYS = 14
+import ArrivalDateField from './ArrivalDateField'
 
 function OfficialLink({ link }) {
   return (
@@ -27,22 +25,6 @@ function OfficialLink({ link }) {
       {link.title}
     </a>
   )
-}
-
-function timeLeftText(daysLeft, t, language) {
-  const days = new Intl.NumberFormat(language).format(Math.abs(daysLeft))
-  if (daysLeft === 0) return t('datesToday')
-  if (daysLeft === 1) return t('datesTomorrow')
-  if (daysLeft === -1) return t('datesYesterday')
-  if (daysLeft < 0) return t('datesPassed').replace('{days}', days)
-  return t('datesLeft').replace('{days}', days)
-}
-
-function timeLeftStyle(daysLeft, done) {
-  if (done) return 'text-emerald-800'
-  if (daysLeft < 0) return 'text-red-700'
-  if (daysLeft <= SOON_DAYS) return 'text-amber-800'
-  return 'text-gray-600'
 }
 
 function DateRow({ deadline, step, done, today, arrived }) {
@@ -105,16 +87,8 @@ function PersonalDates({ steps, arrival, onArrivalChange }) {
   const { language } = useLocale()
   const t = useTranslations(language)
   const { isDone } = useChecklistProgress()
-  const [draft, setDraft] = useState(arrival)
   const today = localToday()
   const dates = datesForArrival(arrival, today)
-
-  const change = (value) => {
-    setDraft(value)
-    if (value && !isArrivalDate(value)) return
-    if (value && !arrival) trackEvent('arrival_date_set')
-    onArrivalChange(value)
-  }
 
   return (
     <section
@@ -125,35 +99,9 @@ function PersonalDates({ steps, arrival, onArrivalChange }) {
         {t('datesTitle')}
       </h2>
       <p className="mt-1 text-sm leading-relaxed text-gray-700">{t('datesIntro')}</p>
-      <div className="mt-4 flex flex-wrap items-end gap-x-4 gap-y-2">
-        <div>
-          <label htmlFor="arrival-date" className="block text-sm font-medium text-gray-900">
-            {t('datesArrivalLabel')}
-          </label>
-          <input
-            id="arrival-date"
-            type="date"
-            min="2000-01-01"
-            max="2099-12-31"
-            value={draft}
-            onChange={(event) => change(event.target.value)}
-            aria-describedby="arrival-date-privacy"
-            className="mt-1 h-11 min-w-44 rounded-lg border border-gray-400 bg-white px-3 text-base text-gray-900"
-          />
-        </div>
-        {arrival ? (
-          <button
-            type="button"
-            onClick={() => change('')}
-            className="min-h-11 text-sm font-medium text-gray-700 underline underline-offset-2"
-          >
-            {t('datesRemove')}
-          </button>
-        ) : null}
+      <div className="mt-4">
+        <ArrivalDateField arrival={arrival} onArrivalChange={onArrivalChange} />
       </div>
-      <p id="arrival-date-privacy" className="mt-2 text-xs text-gray-600">
-        {t('datesPrivacy')}
-      </p>
 
       {dates.length ? (
         <>

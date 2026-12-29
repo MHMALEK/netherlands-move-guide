@@ -1,16 +1,10 @@
 import { useLayoutEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Navigation from '../components/Navigation'
+import StartTimeline from '../components/StartTimeline'
 import { CHOICE_KEY, readSavedChoice } from '../content/returnVisit'
 import { QUESTIONS, TIMELINES, timelineById } from '../content/timelines'
 import { matchTimeline } from '../content/matchTimeline'
-
-const EXAMPLE_STEPS = [
-  { title: 'Before arrival', detail: 'Right to stay, a bed, money that works here' },
-  { title: 'Register', detail: 'Municipality, in the first days' },
-  { title: 'BSN', detail: 'The number the rest of the steps need' },
-  { title: 'DigiD and insurance', detail: 'Then a bank, a GP, daily life' },
-]
 
 const LOOK_UP = [
   { href: '/apps', title: 'Dutch apps' },
@@ -175,43 +169,7 @@ function Start() {
 
                   {openPreview ? (
                     <div className="border-t border-stone-100 px-4 py-4 sm:px-5">
-                      <ol className="space-y-0">
-                        {EXAMPLE_STEPS.map((step, stepIndex) => {
-                          const current = stepIndex === 1
-                          const done = stepIndex === 0
-                          return (
-                            <li key={step.title} className="flex gap-3">
-                              <div className="flex flex-col items-center">
-                                <span
-                                  className={`mt-0.5 flex size-6 items-center justify-center rounded-full text-[11px] font-semibold ${
-                                    done
-                                      ? 'bg-emerald-600 text-white'
-                                      : current
-                                        ? 'bg-stone-900 text-white'
-                                        : 'border border-stone-300 text-stone-500'
-                                  }`}
-                                >
-                                  {done ? '✓' : stepIndex + 1}
-                                </span>
-                                {stepIndex < EXAMPLE_STEPS.length - 1 ? (
-                                  <span className="min-h-4 w-px flex-1 bg-stone-200" aria-hidden />
-                                ) : null}
-                              </div>
-                              <div className="pb-3">
-                                <p className={`text-sm font-semibold ${done ? 'text-stone-400 line-through' : ''}`}>
-                                  {step.title}
-                                  {current ? (
-                                    <span className="ms-2 text-[11px] font-medium uppercase tracking-wide text-stone-500">
-                                      Next
-                                    </span>
-                                  ) : null}
-                                </p>
-                                <p className="text-xs leading-snug text-stone-500">{step.detail}</p>
-                              </div>
-                            </li>
-                          )
-                        })}
-                      </ol>
+                      <StartTimeline />
                     </div>
                   ) : null}
 
