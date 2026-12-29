@@ -41,7 +41,7 @@ export const ARRIVAL_DEADLINES = [
       url: 'https://www.government.nl/documents/question-and-answer/health-insurance/when-do-i-need-to-take-out-health-insurance-if-i-come-to-live-in-the-netherlands',
       title: 'When to take out health insurance',
     },
-    stepTitles: ['Health insurance'],
+    stepTitles: ['Get Dutch health insurance'],
     checkedOn: '2026-12-29',
   },
   {
