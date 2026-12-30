@@ -157,7 +157,7 @@ export function stepFromHash(hash, steps) {
 }
 
 /** The page that explains one task. */
-export function taskLink(slug) {
+export function taskLink(slug, language = 'en') {
   const entry = Object.values(TASK_NAMES).find((item) => item.slug === slug)
-  return entry ? { href: `/topic/${slug}`, title: entry.en } : null
+  return entry ? { href: `/topic/${slug}`, title: entry[language] ?? entry.en } : null
 }

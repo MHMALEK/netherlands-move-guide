@@ -3,6 +3,8 @@ import { useParams } from 'react-router-dom'
 import { PortableText } from '@portabletext/react'
 import { LinkRow } from '../components/InfoSections'
 import PageTitle from '../components/PageTitle'
+import { articleIn } from '../content/persian'
+import { englishProps } from '../content/usefulPages'
 import { fetchArticleBySlug, fetchArticles, urlFor } from '../services/api'
 import { useLocale } from '../contexts/LocaleContext'
 import { useStored } from '../hooks/useStored'
@@ -61,7 +63,7 @@ function ArticleIndex() {
       <PageTitle parent={{ to: '/start', label: t('navHome') }} title={t('articles')} />
       {articles?.length ? (
         <ul className="panel">
-          {articles.map((article) => (
+          {articles.map((stored) => articleIn(stored, language)).map((article) => (
             <LinkRow
               key={article._id}
               to={`/articles/${articleSlug(article)}`}
@@ -82,7 +84,8 @@ function ArticleIndex() {
 function Article({ slug }) {
   const { language } = useLocale()
   const t = useTranslations(language)
-  const { data: article, loading } = useStored(`article.${slug}.${language}`, () => fetchArticleBySlug(slug, language))
+  const { data, loading } = useStored(`article.${slug}.${language}`, () => fetchArticleBySlug(slug, language))
+  const article = data ? articleIn(data, language) : null
   const body = [article?.content, article?.longDesc].find(Array.isArray)
 
   return (
@@ -93,11 +96,17 @@ function Article({ slug }) {
           {loading ? t('loading') : t('postNotFound')}
         </p>
       ) : (
-        <article className="panel py-5">
+        <article {...englishProps(!article.paragraphs, language)} className="panel py-5">
           {article.mainImage ? (
             <img src={urlFor(article.mainImage).width(1400).url()} alt="" className="w-full rounded-xl" />
           ) : null}
-          {body ? (
+          {article.paragraphs ? (
+            <div className="space-y-4 leading-relaxed text-gray-700 [&:not(:first-child)]:mt-6">
+              {article.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          ) : body ? (
             <div className="mt-6">
               <PortableText value={withSpans(body)} components={portableTextComponents} />
             </div>

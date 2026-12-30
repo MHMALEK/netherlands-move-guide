@@ -48,7 +48,7 @@ export const USEFUL_PAGES = [
     id: 'scams',
     href: '/scams',
     short: { en: 'Scams', fa: 'کلاهبرداری', fr: 'Arnaques' },
-    title: { en: 'Common scams', fa: 'کلاهبرداری‌های رایج', fr: 'Arnaques courantes' },
+    title: { en: 'Common scams', fa: 'کلاهبرداری رایج', fr: 'Arnaques courantes' },
     summary: {
       en: 'How they go, how you notice, what to do',
       fa: 'چطور پیش می‌روند، از کجا بفهمید، چه کار کنید',
@@ -158,6 +158,13 @@ export function pageForStep(stepTitle) {
   return PAGE_FOR_STEP[stepTitle?.trim()] ?? null
 }
 
+/** `{ en, fa }` in the reader's language. A text that is only stored in English may be a plain string. */
 export function inLanguage(text, language) {
+  if (text == null || typeof text === 'string') return text ?? ''
   return text[language] ?? text.en
+}
+
+/** For an element with English text on a Persian page: read from left to right, by an English voice. */
+export function englishProps(isEnglish, language) {
+  return isEnglish && language === 'fa' ? { lang: 'en', dir: 'ltr' } : {}
 }

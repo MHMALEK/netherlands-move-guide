@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { searchInfo } from './infoSearch.js'
+import { plain, searchInfo } from './infoSearch.js'
 
 const entries = [
   { type: 'apps', id: 'a', title: 'Banking apps', text: 'ING, Rabobank' },
@@ -27,4 +27,12 @@ test('every word must be there, also in the hidden terms', () => {
 test('one letter or nothing gives no results', () => {
   assert.deepEqual(searchInfo(entries, ' ', types), [])
   assert.deepEqual(searchInfo(entries, 'b', types), [])
+})
+
+test('finds a Persian word however it is typed', () => {
+  assert.equal(plain('كارت‌ملي'), plain('کارتملی'))
+  assert.equal(plain('بیمهٔ درمانی'), plain('بیمه درمانی'))
+  assert.equal(plain('ادارۀ'), plain('اداره'))
+  assert.equal(plain('۱۱۲'), '112')
+  assert.equal(plain('آب'), plain('اب'))
 })

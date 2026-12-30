@@ -4,6 +4,7 @@ import { ExternalRow } from '../components/Directory'
 import { IconTile, LinkRow } from '../components/InfoSections'
 import PageTitle from '../components/PageTitle'
 import { ANY_LETTER, findSender, LETTER_HELP, letterPath, LETTERS_CHECKED, SENDER_GROUPS, SENDERS, URGENCY } from '../content/letters'
+import { englishProps } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
 
@@ -20,6 +21,12 @@ const checkedOn = new Date(`${LETTERS_CHECKED}T12:00:00`).toLocaleDateString('en
   month: 'long',
   year: 'numeric',
 })
+
+/** The letters are only in English so far, so a Persian page shows them left to right. */
+function EnglishText({ children }) {
+  const { language } = useLocale()
+  return <div {...englishProps(true, language)}>{children}</div>
+}
 
 function OfficialLink({ link }) {
   return (
@@ -113,7 +120,7 @@ export function LettersPage() {
   const { language } = useLocale()
   const t = useTranslations(language)
   return (
-    <>
+    <EnglishText>
       <PageTitle
         parent={{ to: '/start', label: t('navHome') }}
         title="I got a Dutch letter"
@@ -144,13 +151,13 @@ export function LettersPage() {
           text="How to find the date, the amount and the deadline in any letter"
         />
       </ul>
-    </>
+    </EnglishText>
   )
 }
 
 function AnyLetter({ parent }) {
   return (
-    <>
+    <EnglishText>
       <PageTitle parent={parent} title="Read any Dutch letter" intro="Look for these words. They tell you what the letter wants from you, and when." />
       <dl className="panel">
         {ANY_LETTER.look.map(({ dutch, meaning }) => (
@@ -171,7 +178,7 @@ function AnyLetter({ parent }) {
         </div>
       </Section>
       <Help />
-    </>
+    </EnglishText>
   )
 }
 
@@ -183,7 +190,7 @@ export function LetterPage() {
   if (!sender) return <Navigate to="/letters" replace />
 
   return (
-    <>
+    <EnglishText>
       <PageTitle parent={parent} title={sender.dutch} intro={sender.name === sender.dutch ? sender.hint : `${sender.name}. ${sender.hint}`}>
         {sender.letters.length > 1 ? (
           <nav aria-labelledby="which" className="mt-5">
@@ -225,6 +232,6 @@ export function LetterPage() {
         </div>
       </Section>
       <Help word={sender.word} />
-    </>
+    </EnglishText>
   )
 }

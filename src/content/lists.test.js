@@ -16,11 +16,16 @@ test('every list in the menu is a list the chooser knows', () => {
 
 test('"My tasks" goes back to the last list, and someone new gets none', () => {
   assert.equal(readLastList(), '')
-  writeLastList('/ir')
-  assert.equal(readLastList(), '/ir')
+  writeLastList('/ind')
+  assert.equal(readLastList(), '/ind')
   writeLastList('/words')
-  assert.equal(readLastList(), '/ir')
+  assert.equal(readLastList(), '/ind')
   assert.equal(isListPath('https://example.com'), false)
+})
+
+test('someone whose last list was the old Persian address gets the same plan', () => {
+  stored.set('hometo.last-list.v1', '/ir')
+  assert.equal(readLastList(), '/global')
 })
 
 test('a choice saved by the earlier version still counts', () => {

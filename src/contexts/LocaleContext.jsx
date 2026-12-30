@@ -1,11 +1,11 @@
 import { createContext, useContext, useMemo, useEffect } from 'react'
-import { useParams } from 'react-router-dom'
+import { useHref, useParams } from 'react-router-dom'
+import { isPersianPath } from '../content/siteLanguage'
 
 // Locale configuration mapping URL paths to language and country codes
 // Note: country is for filtering content, not the user's origin country
-// For language-based routes like /ir, country should be null to show all content in that language
+// Persian is not a locale here: the whole site is Persian under /fa. See content/siteLanguage.js
 const LOCALE_CONFIG = {
-  ir: { language: 'fa', country: null, name: 'Iranian', direction: 'rtl' },
   global: { language: 'en', country: null, name: 'Global', direction: 'ltr' },
   fr: { language: 'fr', country: 'FR', name: 'France', direction: 'ltr' },
   // Add more locales as needed
@@ -14,15 +14,19 @@ const LOCALE_CONFIG = {
   nl: { language: 'nl', country: 'NL', name: 'Netherlands', direction: 'ltr' },
 }
 
-// Default locale fallback - use global instead of ir
+// Default locale fallback
 const DEFAULT_LOCALE = 'global'
 
 const LocaleContext = createContext(null)
 
 export function LocaleProvider({ children }) {
   const { locale } = useParams()
+  const isPersian = isPersianPath(useHref('/'))
   
   const localeData = useMemo(() => {
+    if (isPersian) {
+      return { locale: DEFAULT_LOCALE, language: 'fa', country: null, name: 'Persian', direction: 'rtl', isRTL: true }
+    }
     const localeKey = locale || DEFAULT_LOCALE
     const config = LOCALE_CONFIG[localeKey] || LOCALE_CONFIG[DEFAULT_LOCALE]
     
@@ -34,7 +38,7 @@ export function LocaleProvider({ children }) {
       direction: config.direction,
       isRTL: config.direction === 'rtl',
     }
-  }, [locale])
+  }, [locale, isPersian])
 
   // Update document direction when locale changes
   useEffect(() => {

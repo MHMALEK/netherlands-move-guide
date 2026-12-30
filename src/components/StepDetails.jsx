@@ -5,7 +5,7 @@ import { useTranslations } from '../utils/translations'
 import { ChevronRight, ExternalLink } from 'lucide-react'
 import { readHowTo, readOfficialLink, readWhatToBring } from '../content/stepDetails'
 import { readLines, splitHowTo } from '../content/stepSections'
-import { inLanguage, pageForStep } from '../content/usefulPages'
+import { englishProps, inLanguage, pageForStep } from '../content/usefulPages'
 
 function StepHeading({ children }) {
   return <p className="mb-1 mt-4 text-sm font-semibold text-gray-900 first:mt-0">{children}</p>
@@ -64,7 +64,7 @@ function LinkedText({ text }) {
     const trailing = part.slice(url.length)
     return (
       <span key={index}>
-        <a href={url} target="_blank" rel="noopener noreferrer" className="underline">
+        <a href={url} dir="ltr" target="_blank" rel="noopener noreferrer" className="break-all underline">
           {url}
         </a>
         {trailing}
@@ -95,6 +95,36 @@ function Lines({ label, lines }) {
   )
 }
 
+/** A guide written as plain lines: `{ title, toDo, background: [{ heading, lines }] }`. Persian steps are stored like this. */
+function GuideLines({ lines }) {
+  return (
+    <ul className="mb-2 list-disc space-y-1 ps-5 text-sm leading-relaxed text-gray-700">
+      {lines.map((line) => (
+        <li key={line}>
+          <LinkedText text={line} />
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function GuideBackground({ sections }) {
+  return sections.map(({ heading, lines }, index) => (
+    <div key={heading ?? index}>
+      {heading ? <StepHeading>{heading}</StepHeading> : null}
+      {heading && lines.length > 1 ? (
+        <GuideLines lines={lines} />
+      ) : (
+        lines.map((line) => (
+          <p key={line} className="mb-2 text-sm leading-relaxed text-gray-700">
+            <LinkedText text={line} />
+          </p>
+        ))
+      )}
+    </div>
+  ))
+}
+
 /** What to do comes first. The background is there for whoever wants it. `deadline` is shown above it. */
 function StepDetails({ step, deadline = null }) {
   const { language } = useLocale()
@@ -111,8 +141,7 @@ function StepDetails({ step, deadline = null }) {
       : { toDo: [], background: [] }
 
   return (
-    // The steps are in English for now, also on the Persian list. Their labels are translated.
-    <div lang={step.language} dir={step.language === 'en' ? 'ltr' : undefined} className="space-y-4 text-start">
+    <div lang={step.language} {...englishProps(step.language === 'en', language)} className="space-y-4 text-start">
       {step.summary ? <p className="leading-relaxed text-gray-800">{step.summary}</p> : null}
       {deadline}
       {!deadline && step.deadline ? (
@@ -136,6 +165,13 @@ function StepDetails({ step, deadline = null }) {
       {toDo.length ? (
         <div>
           <PortableText value={toDo} components={portableTextComponents} />
+        </div>
+      ) : null}
+
+      {step.guide?.toDo.length ? (
+        <div>
+          <StepHeading>{step.guide.title}</StepHeading>
+          <GuideLines lines={step.guide.toDo} />
         </div>
       ) : null}
 
@@ -171,13 +207,17 @@ function StepDetails({ step, deadline = null }) {
         </Link>
       ) : null}
 
-      {background.length ? (
+      {background.length || step.guide?.background.length ? (
         <details>
           <summary className="inline-block cursor-pointer py-2 text-sm font-medium text-gray-700 underline underline-offset-4">
             {t('stepBackground')}
           </summary>
           <div className="mt-1">
-            <PortableText value={background} components={portableTextComponents} />
+            {step.guide ? (
+              <GuideBackground sections={step.guide.background} />
+            ) : (
+              <PortableText value={background} components={portableTextComponents} />
+            )}
           </div>
         </details>
       ) : null}

@@ -1,18 +1,23 @@
 import { ChevronDown, ChevronRight, ExternalLink, Phone } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import { taskLink } from '../content/taskNames'
+import { englishProps } from '../content/usefulPages'
+import { useLocale } from '../contexts/LocaleContext'
 import { useVisitState } from '../hooks/useVisitState'
+import { useTranslations } from '../utils/translations'
 
 const LINK = 'inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-sign underline-offset-4 hover:underline'
 
 export function PhoneButton({ phone }) {
+  const { language } = useLocale()
+  const t = useTranslations(language)
   return (
     <a
       href={`tel:${phone.replace(/\D/g, '')}`}
       className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-due px-5 font-semibold text-head hover:brightness-110"
     >
       <Phone className="size-4" aria-hidden />
-      Call {phone}
+      {t('callPhone').replace('{phone}', phone)}
     </a>
   )
 }
@@ -57,16 +62,18 @@ function Part({ label, body, strong = false }) {
  * A row with the short answer, that opens in place for the rest. `#id` in the address opens it too.
  * `parts` are `{ label, body, strong }`, `links` are `{ href, title }`, and a `task` leads to its own page.
  */
-function Entry({ id, title, say = '', text, more = '', parts = [], links = [], see = null, task = '' }) {
+function Entry({ id, title, language: textLanguage = 'en', say = '', text, more = '', parts = [], links = [], see = null, task = '' }) {
+  const { language } = useLocale()
+  const t = useTranslations(language)
   const { hash, key } = useLocation()
   // `true` is open. A key is the visit in which it was closed, so a later link to it opens it again.
   const [state, setState] = useVisitState(`entry.${id}`, null)
   const open = state === true || (hash === `#${id}` && state !== key)
-  const topic = task ? taskLink(task) : null
+  const topic = task ? taskLink(task, language) : null
   const shown = parts.filter((part) => part.body?.length)
 
   return (
-    <li id={id} className="scroll-mt-20 border-b border-gray-200 last:border-b-0">
+    <li id={id} {...englishProps(textLanguage === 'en', language)} className="scroll-mt-20 border-b border-gray-200 last:border-b-0">
       <h3>
         <button
           type="button"
@@ -85,7 +92,7 @@ function Entry({ id, title, say = '', text, more = '', parts = [], links = [], s
         <div className="space-y-3 pb-3">
           {say ? (
             <p className="text-sm text-gray-600">
-              Sounds like <span className="font-semibold text-gray-900">{say}</span>
+              {t('soundsLike')} <span className="font-semibold text-gray-900">{say}</span>
             </p>
           ) : null}
           {more ? <p className="leading-relaxed text-gray-800">{more}</p> : null}
