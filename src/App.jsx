@@ -6,6 +6,7 @@ import PagePlace from './components/PagePlace'
 import { getAvailableLocales, LocaleProvider } from './contexts/LocaleContext'
 import Blog from './pages/Blog'
 import Collection from './pages/Collection'
+import { LetterPage, LettersPage } from './pages/Letters'
 import PostDetail from './pages/PostDetail'
 import { AppsPage, GovernmentPage, WebsitesPage } from './pages/References'
 import SettleIn from './pages/SettleIn'
@@ -51,6 +52,8 @@ function App() {
           <Route path="/family-visit" element={<StoredList id="family-visit" />} />
           <Route path="/bring-family" element={<StoredList id="bring-family" />} />
           <Route path="/ind" element={<StoredList id="ind" />} />
+          <Route path="/letters" element={<LettersPage />} />
+          <Route path="/letters/:id" element={<LetterPage />} />
           <Route path="/words" element={<Collection id="words" />} />
           <Route path="/urgent-help" element={<Collection id="urgent-help" />} />
           <Route path="/scams" element={<Collection id="scams" />} />

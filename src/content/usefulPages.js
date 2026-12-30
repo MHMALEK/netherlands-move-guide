@@ -12,6 +12,17 @@ export const USEFUL_PAGES = [
     },
   },
   {
+    id: 'letters',
+    href: '/letters',
+    short: { en: 'Letters', fa: 'نامه‌ها', fr: 'Courriers' },
+    title: { en: 'I got a Dutch letter', fa: 'یک نامه برایم آمده', fr: 'J’ai reçu un courrier' },
+    summary: {
+      en: 'What it is, how urgent it is and what to do',
+      fa: 'این نامه چیست، چقدر فوری است و چه باید کرد',
+      fr: 'Ce que c’est, l’urgence et quoi faire',
+    },
+  },
+  {
     id: 'words',
     href: '/words',
     short: { en: 'Words', fa: 'کلمه‌ها', fr: 'Mots' },

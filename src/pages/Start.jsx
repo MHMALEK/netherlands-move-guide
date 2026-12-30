@@ -7,6 +7,7 @@ import Options from '../components/Options'
 import PageTitle from '../components/PageTitle'
 import SearchField from '../components/SearchField'
 import { searchInfo } from '../content/infoSearch'
+import { letterPath, SENDERS } from '../content/letters'
 import { LISTS, STORED_LISTS } from '../content/lists'
 import { OFFICIAL_LINKS } from '../content/officialLinks'
 import { SCAMS } from '../content/scams'
@@ -26,6 +27,7 @@ import { fetchArticles, fetchUsefulApps } from '../services/api'
 const TYPES = {
   urgent: 'Urgent help',
   tasks: 'How to',
+  letters: 'Letters',
   words: 'Words',
   scams: 'Scams',
   apps: 'Apps',
@@ -48,6 +50,16 @@ const links = (type, items) =>
 
 const STORED_ENTRIES = [
   ...collection('urgent', '/urgent-help', URGENT_HELP),
+  ...SENDERS.flatMap((sender) =>
+    sender.letters.map((letter) => ({
+      type: 'letters',
+      id: `letters-${letter.id}`,
+      title: letter.name,
+      text: `${sender.dutch}: ${letter.dutch}`,
+      also: `${sender.name} ${sender.hint} letter brief`,
+      href: `${letterPath(sender.id)}#${letter.id}`,
+    })),
+  ),
   ...collection('words', '/words', WORDS),
   ...collection('scams', '/scams', SCAMS),
   ...links('government', OFFICIAL_LINKS),
