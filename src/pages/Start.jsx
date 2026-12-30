@@ -12,6 +12,7 @@ import { appEntry, entriesIn, scamEntry, tipEntry, wordEntry } from '../content/
 import { searchInfo } from '../content/infoSearch'
 import { letterPath, SENDERS } from '../content/letters'
 import { LISTS, STORED_LISTS } from '../content/lists'
+import { HELP_CITIES, NATIONAL_HELP } from '../content/freeHelp'
 import { OFFICIAL_LINKS } from '../content/officialLinks'
 import { SCAMS } from '../content/scams'
 import { appGroupsIn, articleIn, scamsIn, storedStepsIn, tipsIn, urgentHelpIn, wordsIn } from '../content/persian'
@@ -27,10 +28,10 @@ import { useLocale } from '../contexts/LocaleContext'
 import { useSettleInSteps } from '../hooks/useSettleInSteps'
 import { useStored } from '../hooks/useStored'
 import { fetchArticles, fetchUsefulApps } from '../services/api'
-import { useTranslations } from '../utils/translations'
+import { getTranslation, useTranslations } from '../utils/translations'
 
 /** The order of the results. Someone who needs help now finds that first. */
-const TYPES = ['urgent', 'tasks', 'letters', 'words', 'tips', 'scams', 'apps', 'government', 'articles', 'websites']
+const TYPES = ['urgent', 'tasks', 'letters', 'words', 'tips', 'scams', 'help', 'apps', 'government', 'articles', 'websites']
 
 const collection = (type, path, entries) =>
   entries.map(({ id, title, text, also }) => ({ type, id: `${type}-${id}`, title, text, also, href: `${path}#${id}` }))
@@ -60,6 +61,22 @@ const storedEntries = (language) => [
   ...collection('words', '/words', entriesIn(wordsIn(WORDS, language), wordEntry, language)),
   ...collection('tips', '/tips', entriesIn(tipsIn(TIPS, language), tipEntry, language)),
   ...collection('scams', '/scams', entriesIn(scamsIn(SCAMS, language), scamEntry, language)),
+  ...NATIONAL_HELP.map((item) => ({
+    type: 'help',
+    id: `help-${item.id}`,
+    title: inLanguage(item.name, language),
+    text: inLanguage(item.what, language),
+    also: `${item.name.en} ${item.dutchName}`,
+    href: `/help#${item.id}`,
+  })),
+  ...HELP_CITIES.map((city) => ({
+    type: 'help',
+    id: `help-${city.id}`,
+    title: getTranslation(language, 'helpInCity').replace('{city}', inLanguage(city.name, language)),
+    text: city.places.map((place) => place.dutchName).join(', '),
+    also: city.name.en,
+    href: `/help#city-${city.id}`,
+  })),
   ...links('government', OFFICIAL_LINKS, language),
   ...links('websites', WEB_LINKS, language),
   ...LISTS.filter((list) => STORED_LISTS[list.id]).flatMap((list) =>

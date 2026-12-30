@@ -1,6 +1,7 @@
 import {
   CalendarDays,
   Globe,
+  HeartHandshake,
   House,
   IdCard,
   Landmark,
@@ -32,6 +33,7 @@ const PAGE_ICONS = {
   words: Languages,
   tips: Lightbulb,
   scams: ShieldAlert,
+  help: HeartHandshake,
   apps: Smartphone,
   websites: Globe,
   government: Landmark,
