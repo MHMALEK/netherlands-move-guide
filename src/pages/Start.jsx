@@ -10,6 +10,7 @@ import SearchField from '../components/SearchField'
 import { appPath } from '../content/appGuide'
 import { appEntry, entriesIn, scamEntry, tipEntry, wordEntry } from '../content/entries'
 import { searchInfo } from '../content/infoSearch'
+import { letterPath, SENDERS } from '../content/letters'
 import { LISTS, STORED_LISTS } from '../content/lists'
 import { HELP_CITIES, NATIONAL_HELP } from '../content/freeHelp'
 import { OFFICIAL_LINKS } from '../content/officialLinks'
@@ -30,7 +31,7 @@ import { fetchArticles, fetchUsefulApps } from '../services/api'
 import { getTranslation, useTranslations } from '../utils/translations'
 
 /** The order of the results. Someone who needs help now finds that first. */
-const TYPES = ['urgent', 'tasks', 'words', 'tips', 'scams', 'help', 'apps', 'government', 'articles', 'websites']
+const TYPES = ['urgent', 'tasks', 'letters', 'words', 'tips', 'scams', 'help', 'apps', 'government', 'articles', 'websites']
 
 const collection = (type, path, entries) =>
   entries.map(({ id, title, text, also }) => ({ type, id: `${type}-${id}`, title, text, also, href: `${path}#${id}` }))
@@ -47,6 +48,16 @@ const links = (type, items, language) =>
 
 const storedEntries = (language) => [
   ...collection('urgent', '/urgent-help', entriesIn(urgentHelpIn(URGENT_HELP, language), tipEntry, language)),
+  ...SENDERS.flatMap((sender) =>
+    sender.letters.map((letter) => ({
+      type: 'letters',
+      id: `letters-${letter.id}`,
+      title: letter.name,
+      text: `${sender.dutch}: ${letter.dutch}`,
+      also: `${sender.name} ${sender.hint} letter brief`,
+      href: `${letterPath(sender.id)}#${letter.id}`,
+    })),
+  ),
   ...collection('words', '/words', entriesIn(wordsIn(WORDS, language), wordEntry, language)),
   ...collection('tips', '/tips', entriesIn(tipsIn(TIPS, language), tipEntry, language)),
   ...collection('scams', '/scams', entriesIn(scamsIn(SCAMS, language), scamEntry, language)),
