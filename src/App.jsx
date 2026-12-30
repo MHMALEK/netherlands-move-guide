@@ -12,6 +12,7 @@ import { LetterPage, LettersPage } from './pages/Letters'
 import PostDetail from './pages/PostDetail'
 import { ScamsPage, TipsPage, WordsPage } from './pages/Guides'
 import { GovernmentPage, WebsitesPage } from './pages/References'
+import Help from './pages/Help'
 import SettleIn from './pages/SettleIn'
 import Start from './pages/Start'
 import Topic from './pages/Topic'
@@ -60,6 +61,7 @@ function App() {
           <Route path="/tips" element={<TipsPage />} />
           <Route path="/urgent-help" element={<Collection id="urgent-help" />} />
           <Route path="/scams" element={<ScamsPage />} />
+          <Route path="/help" element={<Help />} />
           <Route path="/install" element={<Install />} />
           <Route path="/apps" element={<AppsPage />} />
           <Route path="/apps/:groupId" element={<AppGroupPage />} />
