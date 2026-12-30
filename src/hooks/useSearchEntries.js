@@ -10,6 +10,7 @@ import { TIPS } from '../content/tips'
 import { topicPath } from '../content/topics'
 import { URGENT_HELP } from '../content/urgentHelp'
 import { inLanguage } from '../content/usefulPages'
+import { letterPath, SENDERS } from '../content/letters'
 import { WEB_LINKS } from '../content/webLinks'
 import { WORDS } from '../content/words'
 import { useLocale } from '../contexts/LocaleContext'
@@ -35,6 +36,16 @@ const links = (type, items, language) =>
 
 const storedEntries = (language) => [
   ...collection('urgent', '/urgent-help', entriesIn(urgentHelpIn(URGENT_HELP, language), tipEntry, language)),
+  ...SENDERS.flatMap((sender) =>
+    sender.letters.map((letter) => ({
+      type: 'letters',
+      id: `letters-${letter.id}`,
+      title: letter.name,
+      text: `${sender.dutch}: ${letter.dutch}`,
+      also: `${sender.name} ${sender.hint} letter brief`,
+      href: `${letterPath(sender.id)}#${letter.id}`,
+    })),
+  ),
   ...collection('words', '/words', entriesIn(wordsIn(WORDS, language), wordEntry, language)),
   ...collection('tips', '/tips', entriesIn(tipsIn(TIPS, language), tipEntry, language)),
   ...collection('scams', '/scams', entriesIn(scamsIn(SCAMS, language), scamEntry, language)),
