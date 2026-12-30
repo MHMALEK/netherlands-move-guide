@@ -2,10 +2,14 @@ import { ListProgress, SavedNote } from '../components/ListProgress'
 import PlanTitle from '../components/PlanTitle'
 import TaskRow from '../components/TaskRow'
 import { STORED_LISTS } from '../content/lists'
+import { storedStepsIn } from '../content/persian'
+import { inLanguage } from '../content/usefulPages'
 import { ChecklistProgressProvider } from '../contexts/ChecklistProgressContext'
+import { useLocale } from '../contexts/LocaleContext'
 import { useVisitState } from '../hooks/useVisitState'
 
 function StoredList({ id }) {
+  const { language } = useLocale()
   const { title, intro, steps, storageKey } = STORED_LISTS[id]
   const [openIds, setOpenIds] = useVisitState('open-steps', [])
   const toggle = (stepId) =>
@@ -13,11 +17,11 @@ function StoredList({ id }) {
 
   return (
     <ChecklistProgressProvider steps={steps} storageKey={storageKey}>
-      <PlanTitle title={title} intro={intro}>
+      <PlanTitle title={inLanguage(title, language)} intro={inLanguage(intro, language)}>
         <ListProgress />
       </PlanTitle>
       <ul className="space-y-3">
-        {steps.map((step) => (
+        {storedStepsIn(steps, language).map((step) => (
           <TaskRow key={step.id} step={step} open={openIds.includes(step.id)} onToggle={toggle} />
         ))}
       </ul>

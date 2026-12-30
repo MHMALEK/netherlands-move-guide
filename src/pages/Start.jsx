@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useLocation, useNavigationType } from 'react-router-dom'
 import { ExternalRow } from '../components/Directory'
 import AskInWords from '../components/AskInWords'
@@ -10,6 +10,7 @@ import { searchInfo } from '../content/infoSearch'
 import { LISTS, STORED_LISTS } from '../content/lists'
 import { OFFICIAL_LINKS } from '../content/officialLinks'
 import { SCAMS } from '../content/scams'
+import { articleIn, storedStepsIn, urgentHelpIn } from '../content/persian'
 import { taskName, taskSlug } from '../content/taskNames'
 import { TOPICS, topicPath } from '../content/topics'
 import { URGENT_HELP } from '../content/urgentHelp'
@@ -21,43 +22,37 @@ import { useLocale } from '../contexts/LocaleContext'
 import { useSettleInSteps } from '../hooks/useSettleInSteps'
 import { useStored } from '../hooks/useStored'
 import { fetchArticles, fetchUsefulApps } from '../services/api'
+import { useTranslations } from '../utils/translations'
 
 /** The order of the results. Someone who needs help now finds that first. */
-const TYPES = {
-  urgent: 'Urgent help',
-  tasks: 'How to',
-  words: 'Words',
-  scams: 'Scams',
-  apps: 'Apps',
-  government: 'Government pages',
-  articles: 'Articles',
-  websites: 'Websites',
-}
+const TYPES = ['urgent', 'tasks', 'words', 'scams', 'apps', 'government', 'articles', 'websites']
 
 const collection = (type, path, items) =>
   items.map((item) => ({ type, id: `${type}-${item.id}`, title: item.term, text: item.meaning, href: `${path}#${item.id}` }))
-const links = (type, items) =>
+const links = (type, items, language) =>
   items.map((item) => ({
     type,
     id: `${type}-${item.id}`,
-    title: item.title.en,
-    text: item.description.en,
+    title: inLanguage(item.title, language),
+    text: inLanguage(item.description, language),
+    also: item.title.en,
     href: item.href,
     external: true,
   }))
 
-const STORED_ENTRIES = [
-  ...collection('urgent', '/urgent-help', URGENT_HELP),
+const storedEntries = (language) => [
+  ...collection('urgent', '/urgent-help', urgentHelpIn(URGENT_HELP, language)),
   ...collection('words', '/words', WORDS),
   ...collection('scams', '/scams', SCAMS),
-  ...links('government', OFFICIAL_LINKS),
-  ...links('websites', WEB_LINKS),
+  ...links('government', OFFICIAL_LINKS, language),
+  ...links('websites', WEB_LINKS, language),
   ...LISTS.filter((list) => STORED_LISTS[list.id]).flatMap((list) =>
-    STORED_LISTS[list.id].steps.map((step) => ({
+    storedStepsIn(STORED_LISTS[list.id].steps, language).map((step) => ({
       type: 'tasks',
       id: step.id,
       title: step.title,
-      text: `${inLanguage(list.title, 'en')}. ${step.summary}`,
+      text: `${inLanguage(list.title, language)}. ${step.summary}`,
+      also: step.englishTitle,
       href: `${list.href}#step-${step.id}`,
     })),
   ),
@@ -69,16 +64,19 @@ function useEntries() {
   const { data: apps } = useStored(`apps.${language}`, () => fetchUsefulApps(language, null))
   const { data: articles } = useStored(`articles.${language}`, () => fetchArticles(language))
 
+  const stored = useMemo(() => storedEntries(language), [language])
+
   return [
     ...steps.map((step) => ({
       type: 'tasks',
       id: step.id,
       title: taskName(step, language),
       text: step.summary,
-      also: step.title,
+      // Someone may know a task by its English name, or by a Dutch word in its explanation.
+      also: [taskName(step, 'en'), step.title, ...(step.guide?.toDo ?? [])].join(' '),
       href: topicPath(taskSlug(step)),
     })),
-    ...STORED_ENTRIES,
+    ...stored,
     ...Object.values(apps ?? {}).flatMap((group) =>
       group.apps.map((app) => ({
         type: 'apps',
@@ -90,7 +88,7 @@ function useEntries() {
         external: true,
       })),
     ),
-    ...(articles ?? []).map((article) => ({
+    ...(articles ?? []).map((article) => articleIn(article, language)).map((article) => ({
       type: 'articles',
       id: article._id,
       title: article.title,
@@ -101,18 +99,22 @@ function useEntries() {
 }
 
 function Results({ query }) {
-  const groups = searchInfo(useEntries(), query, Object.keys(TYPES))
+  const { language } = useLocale()
+  const t = useTranslations(language)
+  const groups = searchInfo(useEntries(), query, TYPES)
   if (!groups.length) {
     return (
       <p className="py-8 text-gray-700">
-        Nothing found for “<bdi>{query}</bdi>”. Try one word, in English or Dutch.
+        {t('homeNothingFound').split('{query}')[0]}
+        <bdi>{query}</bdi>
+        {t('homeNothingFound').split('{query}')[1]}
       </p>
     )
   }
   return groups.map((group) => (
     <section key={group.type} aria-labelledby={`found-${group.type}`} className="mt-8">
       <h2 id={`found-${group.type}`} className="text-lg font-bold">
-        {TYPES[group.type]}
+        {t(`found_${group.type}`)}
       </h2>
       <ul className="panel mt-3">
         {group.items.map((item) =>
@@ -129,6 +131,8 @@ function Results({ query }) {
 
 function Home({ firstQuery }) {
   const { pathname } = useLocation()
+  const { language } = useLocale()
+  const t = useTranslations(language)
   const [query, setText] = useState(firstQuery)
   const setQuery = (text) => {
     setText(text)
@@ -138,14 +142,14 @@ function Home({ firstQuery }) {
 
   return (
     <>
-      <PageTitle title="What do you need?" intro="Search, or choose below. Free, no account needed.">
+      <PageTitle title={t('homeTitle')} intro={t('homeIntro')}>
         <div className="mt-5">
           <SearchField
             id="info-search"
             value={query}
             onChange={setQuery}
-            label="Search words, apps, tasks and official pages"
-            placeholder="For example DigiD or bank"
+            label={t('homeSearchLabel')}
+            placeholder={t('homeSearchExample')}
           />
           {searching ? null : (
             <ul className="mt-3 flex flex-wrap gap-x-2 gap-y-2">
@@ -155,7 +159,7 @@ function Home({ firstQuery }) {
                     to={topicPath(slug)}
                     className="inline-flex min-h-10 touch-manipulation items-center rounded-full bg-sign-tint px-3.5 text-sm font-semibold text-sign hover:underline"
                   >
-                    {label}
+                    {inLanguage(label, language)}
                   </Link>
                 </li>
               ))}

@@ -3,7 +3,7 @@ import AppShell from './components/AppShell'
 import ErrorBoundary from './components/ErrorBoundary'
 import MetaTags from './components/MetaTags'
 import PagePlace from './components/PagePlace'
-import { getAvailableLocales, LocaleProvider } from './contexts/LocaleContext'
+import { getAvailableLocales, LocaleProvider, useLocale } from './contexts/LocaleContext'
 import Blog from './pages/Blog'
 import Collection from './pages/Collection'
 import PostDetail from './pages/PostDetail'
@@ -22,18 +22,17 @@ function LegacyWizardRedirect() {
 /** `/anything-else` used to show the settle-in guide, as if the address were right. */
 function LocaleHome() {
   const { locale } = useParams()
+  const { language } = useLocale()
   if (!getAvailableLocales().some(({ key }) => key === locale)) return <Navigate to="/start" replace />
-  return (
-    <>
-      <MetaTags />
-      <SettleIn />
-    </>
-  )
+  // In Persian there is one plan. /fa/fr would be two languages at once.
+  if (language === 'fa' && locale !== 'global') return <Navigate to="/global" replace />
+  return <SettleIn />
 }
 
 function Shell() {
   return (
     <LocaleProvider>
+      <MetaTags />
       <AppShell />
     </LocaleProvider>
   )

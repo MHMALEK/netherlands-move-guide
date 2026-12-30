@@ -40,14 +40,16 @@ function allDayEvent({ uid, date, title, description, url, stamp }) {
   ]
 }
 
+const ENGLISH = { start: 'Start now: {task}', due: 'Last day: {task}', check: 'Check the official page: {url}' }
+
 /**
  * One deadline as a calendar file: the last day, plus an earlier day to start on.
  * The early reminder is its own event because some calendars drop the alarms of imported files.
  */
-export function calendarFile(deadline, today, now = new Date()) {
+export function calendarFile(deadline, today, words = ENGLISH, now = new Date()) {
   const { id, title, dueDate, appliesTo, officialLink, startBeforeDays } = deadline
   const stamp = now.toISOString().replace(/[-:]|\.\d{3}/g, '')
-  const description = `${appliesTo}\nCheck the official page: ${officialLink.url}`
+  const description = `${appliesTo}\n${words.check.replace('{url}', officialLink.url)}`
   const startDate = addDays(dueDate, -startBeforeDays)
   const shared = { description, url: officialLink.url, stamp }
   const events = []
@@ -57,12 +59,12 @@ export function calendarFile(deadline, today, now = new Date()) {
         ...shared,
         uid: `${id}-start@hometo.nl`,
         date: startDate,
-        title: `Start now: ${title}`,
+        title: words.start.replace('{task}', title),
       }),
     )
   }
   events.push(
-    ...allDayEvent({ ...shared, uid: `${id}-due@hometo.nl`, date: dueDate, title: `Last day: ${title}` }),
+    ...allDayEvent({ ...shared, uid: `${id}-due@hometo.nl`, date: dueDate, title: words.due.replace('{task}', title) }),
   )
   return [
     'BEGIN:VCALENDAR',
@@ -77,8 +79,8 @@ export function calendarFile(deadline, today, now = new Date()) {
     .join('\r\n')
 }
 
-export function downloadCalendarFile(deadline, today) {
-  const blob = new Blob([calendarFile(deadline, today)], { type: 'text/calendar;charset=utf-8' })
+export function downloadCalendarFile(deadline, today, words) {
+  const blob = new Blob([calendarFile(deadline, today, words)], { type: 'text/calendar;charset=utf-8' })
   const url = URL.createObjectURL(blob)
   const link = document.createElement('a')
   link.href = url

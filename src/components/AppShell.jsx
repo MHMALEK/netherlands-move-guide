@@ -2,6 +2,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom'
 import { House, Phone, Route, Search } from 'lucide-react'
 import { useEffect } from 'react'
 import { isListPath, LISTS, readLastList, SETTLE_IN_PATHS, writeLastList } from '../content/lists'
+import { otherLanguage, writeLanguage } from '../content/siteLanguage'
 import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
@@ -26,6 +27,24 @@ function Wordmark() {
       </span>
       hometo.nl
     </Link>
+  )
+}
+
+/** The same page in the other language. A plain link: the language is part of the address, so the page loads again. */
+function LanguageLink() {
+  const { language } = useLocale()
+  const { pathname, hash } = useLocation()
+  const other = otherLanguage(language, pathname, hash)
+  return (
+    <a
+      href={other.href}
+      lang={other.language}
+      hrefLang={other.language}
+      onClick={() => writeLanguage(other.language)}
+      className="inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-semibold hover:underline focus-visible:outline-white"
+    >
+      {other.label}
+    </a>
   )
 }
 
@@ -151,6 +170,7 @@ function AppShell() {
               {t('navSearch')}
             </Link>
           )}
+          <LanguageLink />
           <AccountButton />
         </div>
       </header>

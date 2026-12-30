@@ -1,11 +1,12 @@
 import { ExternalLink } from 'lucide-react'
+import { plain } from '../content/infoSearch'
 import { useVisitState } from '../hooks/useVisitState'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
 import SearchField from './SearchField'
 
 function matches(item, group, query) {
-  return [item.title, item.text, item.also, group.title].some((text) => text?.toLowerCase().includes(query))
+  return [item.title, item.text, item.also, group.title].some((text) => plain(text).includes(query))
 }
 
 export function ExternalRow({ href, title, text = '', onClick }) {
@@ -35,7 +36,7 @@ function Directory({ groups, searchLabel, noResults, onOpen }) {
   const [search, setSearch] = useVisitState('search', '')
   const [groupId, setGroupId] = useVisitState('group', '')
 
-  const query = search.trim().toLowerCase()
+  const query = plain(search).trim()
   // A search looks through every topic, whichever one is open.
   const shown = groups
     .filter((group) => query || !groupId || group.id === groupId)

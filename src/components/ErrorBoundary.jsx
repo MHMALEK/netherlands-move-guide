@@ -1,4 +1,5 @@
 import React from 'react'
+import { isPersianPath } from '../content/siteLanguage'
 import { getTranslation } from '../utils/translations'
 
 class ErrorBoundaryClass extends React.Component {
@@ -17,11 +18,10 @@ class ErrorBoundaryClass extends React.Component {
 
   render() {
     if (this.state.hasError) {
-      // Get language from URL or default to 'en'
-      const path = window.location.pathname
-      const localeMatch = path.match(/\/(fa|fr|en|ir)/)
-      const language = localeMatch ? (localeMatch[1] === 'ir' ? 'fa' : localeMatch[1]) : 'en'
-      
+      // The router may be what failed, so read the address itself.
+      const { pathname } = window.location
+      const language = isPersianPath(pathname) ? 'fa' : pathname === '/fr' ? 'fr' : 'en'
+
       return (
         <ErrorFallback 
           onReset={() => this.setState({ hasError: false, error: null })}

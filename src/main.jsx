@@ -5,6 +5,8 @@ import { ClerkProvider } from '@clerk/react'
 import { PostHogProvider } from '@posthog/react'
 import './index.css'
 import App from './App.jsx'
+import { isPersianPath, PERSIAN_BASE, readLanguage, startAddress, writeLanguage } from './content/siteLanguage.js'
+import { moveOldPersianTicks } from './content/deviceTicks.js'
 import { clerkPublishableKey } from './components/AccountButton.jsx'
 import {
   posthogProjectToken,
@@ -25,8 +27,14 @@ if ('serviceWorker' in navigator) {
   })
 }
 
+moveOldPersianTicks()
+const address = startAddress(window.location, { saved: readLanguage(), browser: navigator.language })
+if (address) window.history.replaceState(window.history.state, '', address)
+const isPersian = isPersianPath(window.location.pathname)
+if (isPersian && !readLanguage()) writeLanguage('fa')
+
 const app = (
-  <BrowserRouter>
+  <BrowserRouter basename={isPersian ? PERSIAN_BASE : undefined}>
     <App />
   </BrowserRouter>
 )
