@@ -10,23 +10,30 @@ import { STORED_LISTS } from './lists.js'
 import { APP_GUIDE, APP_STAGES } from './appGuide.js'
 import { APPS_FA, STORED_APPS_FA } from './fa/apps.js'
 import { INSTALL_FA } from './fa/install.js'
+import { ANY_LETTER_FA, LETTER_HELP_FA, SENDERS_FA } from './fa/letters.js'
 import { AFTER_A_SCAM_FA, SCAMS_FA } from './fa/scams.js'
 import { TIPS_FA } from './fa/tips.js'
 import { WORDS_FA } from './fa/words.js'
 import { INSTALL_STEPS } from './installSteps.js'
+import { ANY_LETTER, LETTER_HELP, SENDER_GROUPS, SENDERS, URGENCY } from './letters.js'
 import {
   afterAScamIn,
+  anyLetterIn,
   appGroupsIn,
   appStageIn,
   articleIn,
   deadlineIn,
   installStepsIn,
+  letterHelpIn,
   loadPersian,
   scamsIn,
+  senderGroupsIn,
+  senderIn,
   settleInStepIn,
   storedStepsIn,
   tipGroupsIn,
   tipsIn,
+  urgencyIn,
   urgentHelpIn,
   wordGroupsIn,
   wordsIn,
@@ -116,7 +123,7 @@ test('a step without a Persian text stays, in English', () => {
 
 test('a phone number in Persian text keeps its order', () => {
   // Between Persian words a browser shows 0900-8844 as 8844-0900, unless \u2066 and \u2069 stand around it.
-  const texts = JSON.stringify([SETTLE_IN_FA, STORED_STEPS_FA, URGENT_HELP_FA, DEADLINES_FA, ARTICLES_FA, WORDS_FA, TIPS_FA, SCAMS_FA, AFTER_A_SCAM_FA, APPS_FA, STORED_APPS_FA, INSTALL_FA])
+  const texts = JSON.stringify([SETTLE_IN_FA, STORED_STEPS_FA, URGENT_HELP_FA, DEADLINES_FA, ARTICLES_FA, WORDS_FA, TIPS_FA, SCAMS_FA, AFTER_A_SCAM_FA, APPS_FA, STORED_APPS_FA, INSTALL_FA, SENDERS_FA, ANY_LETTER_FA, LETTER_HELP_FA])
   const bare = texts.replace(/https?:[^\s"]+/g, '').match(/(?<![\u2066\d-])\+?\d+[- ]\d+/g)
   assert.equal(bare, null)
 })
@@ -181,4 +188,40 @@ test('a stored app shows its Persian line, and one without it stays English', ()
   assertPersian(wise.text, 'Wise')
   assert.ok(wise.also.includes('Transfers'))
   assert.deepEqual([fresh.language, fresh.text], ['en', 'Something'])
+})
+
+test('every letter says as much in Persian as in English', () => {
+  const sameLinks = (persian, english, id) => {
+    for (const field of ['link', 'more']) {
+      assert.equal(persian[field]?.url, english[field]?.url, `${id} ${field}`)
+      if (english[field]) assertPersian(persian[field].title, `${id} ${field}`)
+    }
+  }
+  const sameLines = (persian, english, id) => {
+    assert.equal(persian.length, english.length, id)
+    persian.forEach((line) => assertPersian(line, id))
+  }
+  for (const english of SENDERS) {
+    const persian = senderIn(english, 'fa')
+    assertPersian(persian.hint, english.id)
+    sameLines(persian.real.checks, english.real.checks, english.id)
+    sameLinks(persian.real, english.real, english.id)
+    assert.equal(Object.keys(SENDERS_FA[english.id].letters).length, english.letters.length, english.id)
+    english.letters.forEach((letter, index) => {
+      const text = persian.letters[index]
+      for (const field of ['name', 'meaning']) assertPersian(text[field], `${letter.id} ${field}`)
+      if (letter.deadline) assertPersian(text.deadline, letter.id)
+      else assert.ok(!text.deadline, letter.id)
+      assert.ok(!/ or |letter/.test(text.dutch), `${letter.id} has an English word in its Dutch name`)
+      sameLines(text.steps, letter.steps, letter.id)
+      sameLinks(text, letter, letter.id)
+    })
+  }
+  const any = anyLetterIn(ANY_LETTER, 'fa')
+  sameLines(ANY_LETTER_FA.look, ANY_LETTER.look, 'any letter')
+  sameLines(any.steps, ANY_LETTER.steps, 'any letter')
+  sameLinks(any, ANY_LETTER, 'any letter')
+  for (const { id, title } of senderGroupsIn(SENDER_GROUPS, 'fa')) assertPersian(title, id)
+  for (const { id, text } of letterHelpIn(LETTER_HELP, 'fa')) assertPersian(text, id)
+  for (const urgency of Object.keys(URGENCY)) assertPersian(urgencyIn(urgency, 'fa'), urgency)
 })
