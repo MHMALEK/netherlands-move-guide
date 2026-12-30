@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigationType } from 'react-router-dom'
 import { ExternalRow } from '../components/Directory'
 import AskInWords from '../components/AskInWords'
 import { LinkRow } from '../components/InfoSections'
+import InstallRow from '../components/InstallRow'
 import Options from '../components/Options'
 import PageTitle from '../components/PageTitle'
 import SearchField from '../components/SearchField'
@@ -171,6 +172,7 @@ function Home({ firstQuery }) {
         <>
           <Options />
           <AskInWords />
+          <InstallRow />
         </>
       )}
     </>
