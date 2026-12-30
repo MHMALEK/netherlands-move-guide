@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
+import LogoMark from './LogoMark'
 import { useTranslations } from '../utils/translations'
 
 /** The end of every page. The padding keeps it clear of the bottom menu on a phone. */
@@ -11,12 +12,16 @@ function SiteFooter({ planHref }) {
     { to: '/start', label: t('navHome') },
     { to: planHref, label: t('navPlan') },
     ...USEFUL_PAGES.slice(0, 4).map((page) => ({ to: page.href, label: inLanguage(page.title, language) })),
+    { to: '/install', label: t('installLink') },
   ]
   return (
     <footer className="no-print bg-head text-white">
       <div className="mx-auto max-w-2xl px-4 pb-[calc(6rem+env(safe-area-inset-bottom))] pt-8 sm:px-6 lg:pb-10">
-        <p className="text-lg font-bold">hometo.nl</p>
-        <p className="mt-1 max-w-prose text-sm leading-relaxed text-white/85">{t('footerText')}</p>
+        <p className="flex items-center gap-2 text-lg font-bold">
+          <LogoMark className="h-7" />
+          hometo.nl
+        </p>
+        <p className="mt-3 max-w-prose text-sm leading-relaxed text-white/85">{t('footerText')}</p>
         <ul className="mt-4 grid grid-cols-2 gap-x-6 sm:grid-cols-3">
           {links.map(({ to, label }) => (
             <li key={to}>

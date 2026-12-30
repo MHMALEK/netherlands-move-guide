@@ -11,19 +11,9 @@ import {
   posthogProviderOptions,
   shouldEnablePostHog,
 } from './utils/analytics.js'
+import { startWebApp } from './utils/webApp.js'
 
-// Register Service Worker for PWA
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js')
-      .then((registration) => {
-        console.log('SW registered: ', registration)
-      })
-      .catch((registrationError) => {
-        console.log('SW registration failed: ', registrationError)
-      })
-  })
-}
+startWebApp()
 
 const app = (
   <BrowserRouter>

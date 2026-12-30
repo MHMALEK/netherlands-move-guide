@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useOnline } from '../utils/webApp'
 
 const loaded = new Map()
 const keep = (key, data) => {
@@ -11,6 +12,8 @@ const keep = (key, data) => {
 /** Sanity data for the page, kept while the site is open so a page someone returns to is there at once. */
 export function useStored(key, load) {
   const [result, setResult] = useState({ key: '', data: null })
+  // Internet that comes back is a reason to try again what did not load.
+  const online = useOnline()
 
   useEffect(() => {
     if (loaded.has(key)) return undefined
@@ -29,7 +32,7 @@ export function useStored(key, load) {
     }
     // `key` stands for everything `load` depends on.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [key])
+  }, [key, online])
 
   const data = loaded.get(key) ?? (result.key === key ? result.data : null)
   return { data, loading: !data && result.key !== key }
