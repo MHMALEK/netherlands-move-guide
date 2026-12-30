@@ -19,7 +19,7 @@ import { useSettleInSteps } from './useSettleInSteps'
 import { useStored } from './useStored'
 
 /** The order of the results. Someone who needs help now finds that first. */
-export const TYPES = ['urgent', 'tasks', 'words', 'tips', 'scams', 'apps', 'government', 'articles', 'websites']
+export const TYPES = ['urgent', 'tasks', 'letters', 'words', 'tips', 'scams', 'apps', 'government', 'articles', 'websites']
 
 const collection = (type, path, entries) =>
   entries.map(({ id, title, text, also }) => ({ type, id: `${type}-${id}`, title, text, also, href: `${path}#${id}` }))
