@@ -8,6 +8,34 @@ export const TIMELINES = [
     href: '/global',
   },
   {
+    id: 'work',
+    title: 'Moving for work',
+    summary: 'The plan for a highly skilled migrant, or anyone who comes for a job.',
+    stored: true,
+    href: '/work',
+  },
+  {
+    id: 'study',
+    title: 'Moving to study',
+    summary: 'The plan for a student: permit, room, insurance, and working next to your study.',
+    stored: true,
+    href: '/study',
+  },
+  {
+    id: 'partner',
+    title: 'With or to my partner or family',
+    summary: 'The plan for the person who comes along with, or joins, a partner or family.',
+    stored: true,
+    href: '/partner',
+  },
+  {
+    id: 'asylum',
+    title: 'Asylum',
+    summary: 'The order of the procedure, the time limits, and who helps you for free.',
+    stored: true,
+    href: '/asylum',
+  },
+  {
     id: 'family-visit',
     title: 'Family or friends visiting',
     summary: 'A short stay with someone who lives here.',
@@ -30,14 +58,17 @@ export const TIMELINES = [
   },
 ]
 
-/** The first page. Settle-in is asked as two moments, so the list opens on what matters then. */
+/** The first question on the first page. Choosing is never needed: the last one is the plan for everyone. */
+export const REASONS = [
+  { id: 'work', href: '/work', option: { en: 'Work', fa: 'کار' } },
+  { id: 'study', href: '/study', option: { en: 'Study', fa: 'تحصیل' } },
+  { id: 'partner', href: '/partner', option: { en: 'With or to my partner or family', fa: 'با همسر یا خانواده' } },
+  { id: 'asylum', href: '/asylum', option: { en: 'Asylum', fa: 'پناهندگی' } },
+  { id: 'settle-in', href: '/global', option: { en: 'Another reason, or not sure', fa: 'دلیل دیگر، یا مطمئن نیستم' } },
+]
+
+/** The other plans on the first page. `stage` opens the plan on what matters then. */
 export const START_OPTIONS = [
-  {
-    option: 'I am moving here',
-    summary: 'What to arrange before you travel, and until when',
-    href: '/global',
-    stage: 'before',
-  },
   {
     option: 'I just arrived',
     summary: 'Registration, bank, insurance, and your deadlines',

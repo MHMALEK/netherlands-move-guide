@@ -1,6 +1,9 @@
 import {
+  Briefcase,
   CalendarDays,
   Globe,
+  GraduationCap,
+  HeartHandshake,
   House,
   IdCard,
   Landmark,
@@ -10,17 +13,20 @@ import {
   PlaneLanding,
   PlaneTakeoff,
   Route,
+  Shield,
   ShieldAlert,
   Smartphone,
   Users,
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { LISTS, readLastList, SETTLE_IN_PATHS, writeStage } from '../content/lists'
-import { START_OPTIONS } from '../content/timelines'
-import { USEFUL_PAGES } from '../content/usefulPages'
+import { DATED_PATHS, LISTS, readLastList, SETTLE_IN_PATHS, writeStage } from '../content/lists'
+import { REASONS, START_OPTIONS } from '../content/timelines'
+import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
+import { useLocale } from '../contexts/LocaleContext'
 import { IconTile } from './InfoSections'
 
-const PLAN_ICONS = { before: PlaneTakeoff, arrived: PlaneLanding, '/ind': IdCard, '/family-visit': Users, '/bring-family': House }
+const REASON_ICONS = { work: Briefcase, study: GraduationCap, partner: HeartHandshake, asylum: Shield, 'settle-in': PlaneTakeoff }
+const PLAN_ICONS = { arrived: PlaneLanding, '/ind': IdCard, '/family-visit': Users, '/bring-family': House }
 
 const PAGE_ICONS = {
   'urgent-help': Phone,
@@ -31,6 +37,9 @@ const PAGE_ICONS = {
   government: Landmark,
   articles: Newspaper,
 }
+
+const WHY = { en: 'Why are you coming to the Netherlands?', fa: 'برای چه به هلند می‌آیید؟' }
+const MORE_PLANS = { en: 'More plans', fa: 'برنامه‌های دیگر' }
 
 function Option({ to, icon, title, urgent = false, strong = false, state, onClick }) {
   return (
@@ -63,11 +72,12 @@ function Group({ id, title, children }) {
 
 /** Everything the site has, as one set of choices. Each one opens its own page. */
 function Options() {
+  const { language } = useLocale()
   const lastList = readLastList()
   const current = LISTS.find((list) => list.href === lastList || (list.id === 'settle-in' && SETTLE_IN_PATHS.includes(lastList)))
   return (
     <>
-      <Group id="plans" title="Plan your move">
+      <Group id="plans" title={inLanguage(WHY, language)}>
         {current ? (
           <Option
             to={lastList}
@@ -77,8 +87,13 @@ function Options() {
             strong
           />
         ) : null}
+        {REASONS.map((reason) => (
+          <Option key={reason.id} to={reason.href} icon={REASON_ICONS[reason.id]} title={inLanguage(reason.option, language)} />
+        ))}
+      </Group>
+      <Group id="more-plans" title={inLanguage(MORE_PLANS, language)}>
         <Option
-          to={SETTLE_IN_PATHS.includes(lastList) ? lastList : '/global'}
+          to={DATED_PATHS.includes(lastList) ? lastList : '/global'}
           icon={CalendarDays}
           title="My dates and deadlines"
         />

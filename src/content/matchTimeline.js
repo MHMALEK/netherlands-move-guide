@@ -5,6 +5,11 @@ const BRING = ['bring my', 'bring a', 'live here', 'live with', 'to live', 'comi
 const IND = ['ind', 'residence permit', 'mvv']
 const SETTLE = ['settle', 'moving to', 'move to', 'bsn', 'digid', 'first weeks', 'municipality', 'after i arrive']
 
+const ASYLUM = ['asylum', 'refugee', 'ter apel', 'پناهند', 'پناهجو']
+const PARTNER = ['join my', 'with my partner', 'with my husband', 'with my wife', 'my partner lives', 'my husband lives', 'my wife lives', 'با همسر', 'همراه همسر', 'پیش همسر', 'پیش خانواده']
+const STUDY = ['study', 'student', 'university', 'دانشجو', 'تحصیل', 'دانشگاه']
+const WORK = ['highly skilled', 'job offer', 'work permit', 'work visa', 'for work', 'for a job', 'kennismigrant', 'نیروی متخصص', 'برای کار', 'ویزای کار', 'ویزای کاری']
+
 function hits(text, phrases) {
   return phrases.some((phrase) => text.includes(phrase))
 }
@@ -23,6 +28,12 @@ export function matchTimeline(raw) {
   const settle = hits(text, SETTLE)
   const familyWord = /\b(family|parents|mother|father|partner|wife|husband|kids|children|friend|friends)\b/.test(text)
 
+  if (hits(text, ASYLUM)) return chosen('asylum')
+  if (!visit && !/\bbring\b/.test(text)) {
+    if (hits(text, PARTNER)) return chosen('partner')
+    if (hits(text, STUDY)) return chosen('study')
+    if (hits(text, WORK)) return chosen('work')
+  }
   if (visit && bring) return clarify('family-visit-or-live')
   if (visit) return chosen('family-visit')
   if (bring) return chosen('bring-family')

@@ -6,9 +6,11 @@ import { LinkRow } from '../components/InfoSections'
 import Options from '../components/Options'
 import PageTitle from '../components/PageTitle'
 import SearchField from '../components/SearchField'
+import { ASYLUM_STEPS } from '../content/asylum'
 import { searchInfo } from '../content/infoSearch'
 import { LISTS, STORED_LISTS } from '../content/lists'
 import { OFFICIAL_LINKS } from '../content/officialLinks'
+import { PATH_IDS, PATHS } from '../content/paths'
 import { SCAMS } from '../content/scams'
 import { taskName, taskSlug } from '../content/taskNames'
 import { TOPICS, topicPath } from '../content/topics'
@@ -33,6 +35,8 @@ const TYPES = {
   articles: 'Articles',
   websites: 'Websites',
 }
+
+const ASYLUM_LIST = { ...LISTS.find((list) => list.id === 'asylum'), steps: ASYLUM_STEPS }
 
 const collection = (type, path, items) =>
   items.map((item) => ({ type, id: `${type}-${item.id}`, title: item.term, text: item.meaning, href: `${path}#${item.id}` }))
@@ -63,6 +67,19 @@ const STORED_ENTRIES = [
   ),
 ]
 
+/** The steps of each plan per reason for coming. Found by their English words too. */
+const pathEntries = (language) =>
+  [...PATH_IDS.map((id) => ({ href: `/${id}`, title: PATHS[id].title, steps: PATHS[id].steps })), ASYLUM_LIST].flatMap(({ href, title, steps }) =>
+    steps.map((step) => ({
+      type: 'tasks',
+      id: `${href}-${step.id}`,
+      title: inLanguage(step.title, language),
+      text: `${inLanguage(title, language)}. ${inLanguage(step.summary, language)}`,
+      also: `${step.title.en} ${title.en}`,
+      href: `${href}#step-${step.id}`,
+    })),
+  )
+
 function useEntries() {
   const { language } = useLocale()
   const { steps } = useSettleInSteps(language)
@@ -78,6 +95,7 @@ function useEntries() {
       also: step.title,
       href: topicPath(taskSlug(step)),
     })),
+    ...pathEntries(language),
     ...STORED_ENTRIES,
     ...Object.values(apps ?? {}).flatMap((group) =>
       group.apps.map((app) => ({
