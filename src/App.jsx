@@ -7,6 +7,7 @@ import { getAvailableLocales, LocaleProvider } from './contexts/LocaleContext'
 import { AppGroupPage, AppsPage } from './pages/Apps'
 import Blog from './pages/Blog'
 import Collection from './pages/Collection'
+import Install from './pages/Install'
 import PostDetail from './pages/PostDetail'
 import { ScamsPage, TipsPage, WordsPage } from './pages/Guides'
 import { GovernmentPage, WebsitesPage } from './pages/References'
@@ -57,6 +58,7 @@ function App() {
           <Route path="/tips" element={<TipsPage />} />
           <Route path="/urgent-help" element={<Collection id="urgent-help" />} />
           <Route path="/scams" element={<ScamsPage />} />
+          <Route path="/install" element={<Install />} />
           <Route path="/apps" element={<AppsPage />} />
           <Route path="/apps/:groupId" element={<AppGroupPage />} />
           <Route path="/websites" element={<WebsitesPage />} />
