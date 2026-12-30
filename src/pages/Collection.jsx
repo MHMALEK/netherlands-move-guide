@@ -1,28 +1,17 @@
-import { ChevronRight, ExternalLink, Phone } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { OutsideLink, PhoneButton } from '../components/Entry'
 import PageTitle from '../components/PageTitle'
-import { SCAMS } from '../content/scams'
 import { taskLink } from '../content/taskNames'
 import { URGENT_HELP } from '../content/urgentHelp'
-import { WORDS } from '../content/words'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
 
 const COLLECTIONS = {
-  words: {
-    title: 'Words on Dutch letters',
-    intro: 'Each word points at its official page. Amounts and who qualifies stay there.',
-    items: WORDS,
-  },
   'urgent-help': {
     title: 'Urgent help',
     intro: 'Who to call, and the official page for each situation.',
     items: URGENT_HELP,
-  },
-  scams: {
-    title: 'Common scams',
-    intro: 'Only scams with an official page. Cancellation periods and amounts stay on that page.',
-    items: SCAMS,
   },
 }
 
@@ -47,22 +36,12 @@ function Collection({ id }) {
               {item.phones ? (
                 <div className="mt-3 flex flex-wrap gap-2">
                   {item.phones.map((phone) => (
-                    <a
-                      key={phone}
-                      href={`tel:${phone.replace(/\D/g, '')}`}
-                      className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-due px-5 font-semibold text-head hover:brightness-110"
-                    >
-                      <Phone className="size-4" aria-hidden />
-                      Call {phone}
-                    </a>
+                    <PhoneButton key={phone} phone={phone} />
                   ))}
                 </div>
               ) : null}
               <div className="mt-1 flex flex-wrap gap-x-6">
-                <a href={item.officialLink.url} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  {item.officialLink.title}
-                  <ExternalLink className="size-4" aria-hidden />
-                </a>
+                <OutsideLink href={item.officialLink.url}>{item.officialLink.title}</OutsideLink>
                 {task ? (
                   <Link to={task.href} className={LINK}>
                     {task.title}

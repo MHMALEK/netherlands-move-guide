@@ -7,11 +7,14 @@ import InstallRow from '../components/InstallRow'
 import Options from '../components/Options'
 import PageTitle from '../components/PageTitle'
 import SearchField from '../components/SearchField'
+import { appPath, buildAppGroups } from '../content/appGuide'
+import { appEntry, scamEntry, tipEntry, wordEntry } from '../content/entries'
 import { searchInfo } from '../content/infoSearch'
 import { LISTS, STORED_LISTS } from '../content/lists'
 import { OFFICIAL_LINKS } from '../content/officialLinks'
 import { SCAMS } from '../content/scams'
 import { taskName, taskSlug } from '../content/taskNames'
+import { TIPS } from '../content/tips'
 import { TOPICS, topicPath } from '../content/topics'
 import { URGENT_HELP } from '../content/urgentHelp'
 import { inLanguage } from '../content/usefulPages'
@@ -28,6 +31,7 @@ const TYPES = {
   urgent: 'Urgent help',
   tasks: 'How to',
   words: 'Words',
+  tips: 'Good to know',
   scams: 'Scams',
   apps: 'Apps',
   government: 'Government pages',
@@ -35,8 +39,8 @@ const TYPES = {
   websites: 'Websites',
 }
 
-const collection = (type, path, items) =>
-  items.map((item) => ({ type, id: `${type}-${item.id}`, title: item.term, text: item.meaning, href: `${path}#${item.id}` }))
+const collection = (type, path, items, toEntry) =>
+  items.map(toEntry).map(({ id, title, text, also }) => ({ type, id: `${type}-${id}`, title, text, also, href: `${path}#${id}` }))
 const links = (type, items) =>
   items.map((item) => ({
     type,
@@ -48,9 +52,10 @@ const links = (type, items) =>
   }))
 
 const STORED_ENTRIES = [
-  ...collection('urgent', '/urgent-help', URGENT_HELP),
-  ...collection('words', '/words', WORDS),
-  ...collection('scams', '/scams', SCAMS),
+  ...collection('urgent', '/urgent-help', URGENT_HELP, tipEntry),
+  ...collection('words', '/words', WORDS, wordEntry),
+  ...collection('tips', '/tips', TIPS, tipEntry),
+  ...collection('scams', '/scams', SCAMS, scamEntry),
   ...links('government', OFFICIAL_LINKS),
   ...links('websites', WEB_LINKS),
   ...LISTS.filter((list) => STORED_LISTS[list.id]).flatMap((list) =>
@@ -80,15 +85,14 @@ function useEntries() {
       href: topicPath(taskSlug(step)),
     })),
     ...STORED_ENTRIES,
-    ...Object.values(apps ?? {}).flatMap((group) =>
-      group.apps.map((app) => ({
+    ...buildAppGroups(apps).flatMap((group) =>
+      group.items.map(appEntry).map((app) => ({
         type: 'apps',
-        id: app._id,
+        id: `apps-${app.id}`,
         title: app.title,
-        text: app.description,
-        also: [group.category?.title, ...(app.tags ?? [])].join(' '),
-        href: app.websiteLink,
-        external: true,
+        text: app.text,
+        also: `${group.title} ${group.text} ${app.also}`,
+        href: appPath(group.id, app.id),
       })),
     ),
     ...(articles ?? []).map((article) => ({

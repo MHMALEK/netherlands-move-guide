@@ -4,6 +4,7 @@ import {
   House,
   IdCard,
   Landmark,
+  Lightbulb,
   Mail,
   Newspaper,
   Phone,
@@ -25,6 +26,7 @@ const PLAN_ICONS = { before: PlaneTakeoff, arrived: PlaneLanding, '/ind': IdCard
 const PAGE_ICONS = {
   'urgent-help': Phone,
   words: Mail,
+  tips: Lightbulb,
   scams: ShieldAlert,
   apps: Smartphone,
   websites: Globe,
