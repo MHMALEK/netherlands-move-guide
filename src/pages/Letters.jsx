@@ -55,7 +55,7 @@ function OfficialLink({ link }) {
 function Steps({ steps, ordered = true }) {
   const List = ordered ? 'ol' : 'ul'
   return (
-    <List className={`space-y-1.5 ps-5 leading-relaxed text-gray-800 ${ordered ? 'list-decimal' : 'list-disc'}`}>
+    <List className={`space-y-1.5 ps-5 leading-relaxed text-gray-800 ${ordered ? 'list-decimal rtl:list-[persian]' : 'list-disc'}`}>
       {steps.map((step) => (
         <li key={step}>{step}</li>
       ))}
