@@ -8,6 +8,34 @@ export const TIMELINES = [
     href: '/global',
   },
   {
+    id: 'work',
+    title: { en: 'Moving for work', fa: 'مهاجرت برای کار' },
+    summary: { en: 'The plan for a highly skilled migrant, or anyone who comes for a job.', fa: 'برنامهٔ نیروی متخصص و هر کسی که برای کار می‌آید.' },
+    stored: true,
+    href: '/work',
+  },
+  {
+    id: 'study',
+    title: { en: 'Moving to study', fa: 'مهاجرت برای تحصیل' },
+    summary: { en: 'The plan for a student: permit, room, insurance, and working next to your study.', fa: 'برنامهٔ دانشجو: اقامت، اتاق، بیمه و کار در کنار درس.' },
+    stored: true,
+    href: '/study',
+  },
+  {
+    id: 'partner',
+    title: { en: 'With or to my partner or family', fa: 'با همسر یا خانواده' },
+    summary: { en: 'The plan for the person who comes along with, or joins, a partner or family.', fa: 'برنامهٔ کسی که همراه همسر یا خانواده یا پیش آن‌ها می‌آید.' },
+    stored: true,
+    href: '/partner',
+  },
+  {
+    id: 'asylum',
+    title: { en: 'Asylum', fa: 'پناهندگی' },
+    summary: { en: 'The order of the procedure, the time limits, and who helps you for free.', fa: 'ترتیب مراحل، مهلت‌ها و کسانی که رایگان کمک می‌کنند.' },
+    stored: true,
+    href: '/asylum',
+  },
+  {
     id: 'family-visit',
     title: { en: 'Family or friends visiting', fa: 'دیدار خانواده یا دوستان' },
     summary: { en: 'A short stay with someone who lives here.', fa: 'سفر کوتاه پیش کسی که اینجا زندگی می‌کند.' },
@@ -30,14 +58,17 @@ export const TIMELINES = [
   },
 ]
 
-/** The first page. Settle-in is asked as two moments, so the list opens on what matters then. */
+/** The first question on the first page. Choosing is never needed: the last one is the plan for everyone. */
+export const REASONS = [
+  { id: 'work', href: '/work', option: { en: 'Work', fa: 'کار' } },
+  { id: 'study', href: '/study', option: { en: 'Study', fa: 'تحصیل' } },
+  { id: 'partner', href: '/partner', option: { en: 'With or to my partner or family', fa: 'با همسر یا خانواده' } },
+  { id: 'asylum', href: '/asylum', option: { en: 'Asylum', fa: 'پناهندگی' } },
+  { id: 'settle-in', href: '/global', option: { en: 'Another reason, or not sure', fa: 'دلیل دیگر، یا مطمئن نیستم' } },
+]
+
+/** The other plans on the first page. `stage` opens the plan on what matters then. */
 export const START_OPTIONS = [
-  {
-    option: { en: 'I am moving here', fa: 'می‌خواهم به هلند بیایم' },
-    summary: { en: 'What to arrange before you travel, and until when', fa: 'کارهای قبل از سفر و مهلت هر کدام' },
-    href: '/global',
-    stage: 'before',
-  },
   {
     option: { en: 'I just arrived', fa: 'تازه رسیده‌ام' },
     summary: { en: 'Registration, bank, insurance, and your deadlines', fa: 'ثبت‌نام، بانک، بیمه و مهلت‌های شما' },

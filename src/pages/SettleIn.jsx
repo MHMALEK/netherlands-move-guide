@@ -1,15 +1,17 @@
 import { CalendarClock, House, KeyRound, PlaneLanding, PlaneTakeoff } from 'lucide-react'
-import { useEffect, useState } from 'react'
-import { useLocation } from 'react-router-dom'
+import { useEffect, useMemo, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import ArrivalPlan from '../components/ArrivalPlan'
 import { DeadlineNotes } from '../components/DeadlineInfo'
 import { ListProgress, SavedNote } from '../components/ListProgress'
 import OwnTasks from '../components/OwnTasks'
+import PathChips from '../components/PathChips'
 import PlanTitle from '../components/PlanTitle'
 import TaskRow, { DeadlineCard } from '../components/TaskRow'
 import { Stage, Timeline } from '../components/Timeline'
 import { currentStage, nextCard, planStages } from '../content/datePlan'
 import { LISTS, readStage } from '../content/lists'
+import { PATHS, pathSteps } from '../content/paths'
 import { formatDate, localToday, readArrival, writeArrival } from '../content/personalDeadlines'
 import { stepFromHash } from '../content/taskNames'
 import { inLanguage } from '../content/usefulPages'
@@ -29,13 +31,13 @@ const STAGE_LOOK = {
 
 const toggled = (ids, id) => (ids.includes(id) ? ids.filter((item) => item !== id) : [...ids, id])
 
-function stageNote({ id, until, after }, t, language) {
-  if (id === 'anytime') return t('stageAnytimeNote')
+function stageNote({ id, until, after }, t, language, path) {
+  if (id === 'anytime') return t(path ? 'stageAnytimeNotePath' : 'stageAnytimeNote')
   if (until) return t('stageUntil').replace('{date}', formatDate(until, language))
   return after ? t('stageAfter').replace('{date}', formatDate(after, language)) : ''
 }
 
-function Plan({ steps }) {
+function Plan({ steps, path }) {
   const { language } = useLocale()
   const t = useTranslations(language)
   const { hash } = useLocation()
@@ -46,7 +48,7 @@ function Plan({ steps }) {
   const [openIds, setOpenIds] = useVisitState('open-steps', [])
   const [toggledStages, setToggledStages] = useVisitState('toggled-stages', [])
 
-  const stages = planStages(steps, { arrival, today, language })
+  const stages = planStages(steps, { arrival, today, language, hideDeadlines: PATHS[path]?.hideDeadlines })
   const current = currentStage({ arrival, stage: readStage(), today })
   const next = nextCard(stages, isDone, current)
   const nextDeadline = arrival
@@ -99,7 +101,7 @@ function Plan({ steps }) {
               id={stage.id}
               icon={STAGE_LOOK[stage.id].icon}
               title={t(STAGE_LOOK[stage.id].title)}
-              note={stageNote(stage, t, language)}
+              note={stageNote(stage, t, language, path)}
               badge={stage.id === current ? t('stageCurrent') : ''}
               current={stage.id === current}
               count={t('tasksDone')
@@ -135,11 +137,15 @@ function Plan({ steps }) {
   )
 }
 
-function SettleIn() {
+/** `path` is a reason for coming from paths.js. Without one, this is the plan for everyone. */
+function SettleIn({ path = null }) {
   const { language, country } = useLocale()
   const t = useTranslations(language)
-  const { steps, loading } = useSettleInSteps(language, country)
-  const title = inLanguage(LISTS[0].title, language)
+  const { steps: settleIn, loading } = useSettleInSteps(language, country)
+  // The steps of a path are stored here, so they also show when Sanity cannot be reached.
+  const steps = useMemo(() => (loading ? settleIn : pathSteps(path, settleIn, language)), [path, settleIn, language, loading])
+  const { title: titles, intro } = PATHS[path] ?? LISTS[0]
+  const title = inLanguage(titles, language)
 
   if (!steps.length) {
     return (
@@ -153,13 +159,22 @@ function SettleIn() {
   }
   return (
     <ChecklistProgressProvider steps={steps}>
-      <PlanTitle title={title}>
+      <PlanTitle title={title} intro={intro ? inLanguage(intro, language) : ''}>
         <ListProgress />
-        {language !== 'en' && steps.every((step) => step.language === 'en') ? (
+        <PathChips current={path ?? 'settle-in'} />
+        {path ? (
+          <p className="mt-3 text-sm leading-relaxed text-gray-600">
+            {t('pathShorter')}{' '}
+            <Link to="/global" className="font-semibold text-sign underline-offset-4 hover:underline">
+              {t('pathFull')}
+            </Link>
+          </p>
+        ) : null}
+        {!path && language !== 'en' && settleIn.every((step) => step.language === 'en') ? (
           <p className="mt-2 text-sm leading-relaxed text-gray-600">{t('stepsInEnglish')}</p>
         ) : null}
       </PlanTitle>
-      <Plan steps={steps} />
+      <Plan steps={steps} path={path} />
     </ChecklistProgressProvider>
   )
 }
