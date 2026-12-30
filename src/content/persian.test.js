@@ -39,6 +39,7 @@ import {
   wordsIn,
 } from './persian.js'
 import { ARRIVAL_DEADLINES, TB_TEST_NOTE } from './personalDeadlines.js'
+import * as FREE_HELP from './freeHelp.js'
 import { AFTER_A_SCAM, SCAMS } from './scams.js'
 import { TASK_NAMES } from './taskNames.js'
 import { QUESTIONS, START_OPTIONS, TIMELINES } from './timelines.js'
@@ -224,4 +225,17 @@ test('every letter says as much in Persian as in English', () => {
   for (const { id, title } of senderGroupsIn(SENDER_GROUPS, 'fa')) assertPersian(title, id)
   for (const { id, text } of letterHelpIn(LETTER_HELP, 'fa')) assertPersian(text, id)
   for (const urgency of Object.keys(URGENCY)) assertPersian(urgencyIn(urgency, 'fa'), urgency)
+})
+
+test('free help has Persian for every English text, with phone numbers in order', () => {
+  const walk = (value) => {
+    if (!value || typeof value !== 'object') return
+    if (typeof value.en === 'string') {
+      // A name such as VluchtelingenWerk stays the same in both.
+      if (value.fa !== value.en) assertPersian(value.fa, value.en)
+      assert.equal(value.fa.match(/(?<![\u2066\d-])\+?\d+[- ]\d+/g), null, value.fa)
+    }
+    Object.values(value).forEach(walk)
+  }
+  walk({ ...FREE_HELP })
 })
