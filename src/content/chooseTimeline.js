@@ -7,6 +7,9 @@ Allowed clarify values: ${Object.keys(QUESTIONS).join(', ')}, or null.
 Do not write a plan, a step, or an article.
 Use family-visit-or-live when it is unclear whether family or friends are visiting or coming to live here.
 Use settle-or-ind when it is unclear whether they want to set up life here or follow the residence-permit path.
+Use work, study or partner when they say they come here for a job, for a study, or with or to a partner or family.
+Use bring-family when they already live here and someone comes to them.
+Use asylum for anything about asylum, refugees or an asylum permit.
 Use none when nothing stored fits.
 Prefer choice when one timeline is clear, and set clarify to null.`
 

@@ -7,6 +7,7 @@ import InstallRow from '../components/InstallRow'
 import Options from '../components/Options'
 import PageTitle from '../components/PageTitle'
 import SearchField from '../components/SearchField'
+import { ASYLUM_STEPS } from '../content/asylum'
 import { appPath } from '../content/appGuide'
 import { appEntry, entriesIn, scamEntry, tipEntry, wordEntry } from '../content/entries'
 import { searchInfo } from '../content/infoSearch'
@@ -14,6 +15,7 @@ import { letterPath, SENDERS } from '../content/letters'
 import { LISTS, STORED_LISTS } from '../content/lists'
 import { HELP_CITIES, NATIONAL_HELP } from '../content/freeHelp'
 import { OFFICIAL_LINKS } from '../content/officialLinks'
+import { PATH_IDS, PATHS } from '../content/paths'
 import { SCAMS } from '../content/scams'
 import { appGroupsIn, articleIn, scamsIn, storedStepsIn, tipsIn, urgentHelpIn, wordsIn } from '../content/persian'
 import { taskName, taskSlug } from '../content/taskNames'
@@ -32,6 +34,8 @@ import { getTranslation, useTranslations } from '../utils/translations'
 
 /** The order of the results. Someone who needs help now finds that first. */
 const TYPES = ['urgent', 'tasks', 'letters', 'words', 'tips', 'scams', 'help', 'apps', 'government', 'articles', 'websites']
+
+const ASYLUM_LIST = { ...LISTS.find((list) => list.id === 'asylum'), steps: ASYLUM_STEPS }
 
 const collection = (type, path, entries) =>
   entries.map(({ id, title, text, also }) => ({ type, id: `${type}-${id}`, title, text, also, href: `${path}#${id}` }))
@@ -91,6 +95,19 @@ const storedEntries = (language) => [
   ),
 ]
 
+/** The steps of each plan per reason for coming. Found by their English words too. */
+const pathEntries = (language) =>
+  [...PATH_IDS.map((id) => ({ href: `/${id}`, title: PATHS[id].title, steps: PATHS[id].steps })), ASYLUM_LIST].flatMap(({ href, title, steps }) =>
+    steps.map((step) => ({
+      type: 'tasks',
+      id: `${href}-${step.id}`,
+      title: inLanguage(step.title, language),
+      text: `${inLanguage(title, language)}. ${inLanguage(step.summary, language)}`,
+      also: `${step.title.en} ${title.en}`,
+      href: `${href}#step-${step.id}`,
+    })),
+  )
+
 function useEntries() {
   const { language } = useLocale()
   const { steps } = useSettleInSteps(language)
@@ -109,6 +126,7 @@ function useEntries() {
       also: [taskName(step, 'en'), step.title, ...(step.guide?.toDo ?? [])].join(' '),
       href: topicPath(taskSlug(step)),
     })),
+    ...pathEntries(language),
     ...stored,
     ...appGroupsIn(apps, language).flatMap((group) =>
       entriesIn(group.items, appEntry, language).map((app) => ({

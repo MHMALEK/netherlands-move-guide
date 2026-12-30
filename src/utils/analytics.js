@@ -28,10 +28,14 @@ export const posthogApiHost = (
 )
   .trim()
 
+/** Someone's asylum procedure is nobody else's business, so nothing about that page is sent. */
+const withoutAsylum = (event) => (event && JSON.stringify(event.properties ?? {}).includes('/asylum') ? null : event)
+
 /** @type {import('posthog-js').PostHogConfig} */
 export const posthogProviderOptions = {
   api_host: posthogApiHost,
   defaults: '2026-01-30',
+  before_send: withoutAsylum,
 }
 
 const analyticsAllowed =

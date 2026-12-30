@@ -34,6 +34,22 @@ test('a partner who is visiting is a short visit', () => {
   assert.equal(matchTimeline('my partner is visiting').id, 'family-visit')
 })
 
+test('a reason for coming opens the plan for it, in English and Persian', () => {
+  const plans = {
+    'I have a job offer from a Dutch company': 'work',
+    'نیروی متخصص هستم': 'work',
+    'I am a student moving to the Netherlands': 'study',
+    'دانشجو هستم': 'study',
+    'I want to join my husband': 'partner',
+    'با همسرم می‌آیم': 'partner',
+    'residence permit for asylum': 'asylum',
+    'پناهنده هستم': 'asylum',
+    'I want to bring my wife, I am a student': 'bring-family',
+    'my friend is a student and is visiting': 'family-visit',
+  }
+  for (const [text, id] of Object.entries(plans)) assert.equal(matchTimeline(text).id, id, text)
+})
+
 test('an unrelated question has no stored timeline', () => {
   assert.equal(matchTimeline('where can I buy a bicycle').type, 'none')
 })
