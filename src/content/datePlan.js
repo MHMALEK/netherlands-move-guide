@@ -34,10 +34,11 @@ export function currentStage({ arrival = '', stage = '', today }) {
 /**
  * The settle-in steps along the move, in stages. Each card is one task: `{ id, step, deadline, suggested }`.
  * An official deadline without a step of its own is a card too, with `step: null`.
+ * `hideDeadlines` leaves out the ones that count differently for this reader.
  * `anytime` holds what depends on something else, such as finding a home.
  */
-export function planStages(steps, { arrival = '', today, language = 'en' }) {
-  const deadlines = arrival ? datesForArrival(arrival, today) : ARRIVAL_DEADLINES
+export function planStages(steps, { arrival = '', today, language = 'en', hideDeadlines = [] }) {
+  const deadlines = (arrival ? datesForArrival(arrival, today) : ARRIVAL_DEADLINES).filter(({ id }) => !hideDeadlines.includes(id))
   const cards = steps.map((step) => {
     const deadline = deadlines.find((item) => findStepFor(item, [step])) ?? null
     const suggested = deadline ? null : suggestedTime(step, arrival, language)

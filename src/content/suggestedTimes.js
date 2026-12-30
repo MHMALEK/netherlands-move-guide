@@ -4,8 +4,11 @@ import { addDays, addMonths } from './personalDeadlines.js'
  * When a step fits best, counted from the arrival day. These are suggestions, not legal deadlines:
  * each follows the timing text stored with that step in Sanity. A step whose timing depends on
  * something else, such as finding a home, is not here. Keyed by Sanity title.
+ * A step stored in this repository (paths.js) names its own `window`.
  */
 const WINDOWS = {
+  // Without a date: it takes months, and how many differs per person.
+  early: { days: -90, undated: true, en: 'as early as you can', fa: 'هر چه زودتر', fr: 'dès que possible' },
   beforeTravel: { days: 0, en: 'before you travel', fa: 'قبل از سفر', fr: 'avant le voyage' },
   weekBefore: { days: -7, en: 'a week before you travel', fa: 'یک هفته قبل از سفر', fr: 'une semaine avant le voyage' },
   daysBefore: { days: -2, en: 'a few days before you travel', fa: 'چند روز قبل از سفر', fr: 'quelques jours avant le voyage' },
@@ -43,11 +46,11 @@ export const SUGGESTED = {
 
 /** A `text` for everyone, and a `date` once the arrival day is known. */
 export function suggestedTime(step, arrival, language = 'en') {
-  const id = SUGGESTED[String(step?.title ?? '').trim()]
+  const id = step?.window ?? SUGGESTED[String(step?.title ?? '').trim()]
   const window = WINDOWS[id]
   if (!window) return null
   const { days, months } = window
   const time = { id, days, months, text: window[language] ?? window.en, date: '' }
-  if (arrival) time.date = months ? addMonths(arrival, months) : addDays(arrival, days)
+  if (arrival && !window.undated) time.date = months ? addMonths(arrival, months) : addDays(arrival, days)
   return time
 }

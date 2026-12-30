@@ -3,6 +3,7 @@ import AppShell from './components/AppShell'
 import ErrorBoundary from './components/ErrorBoundary'
 import MetaTags from './components/MetaTags'
 import PagePlace from './components/PagePlace'
+import { PATH_IDS } from './content/paths'
 import { getAvailableLocales, LocaleProvider, useLocale } from './contexts/LocaleContext'
 import { AppGroupPage, AppsPage } from './pages/Apps'
 import Blog from './pages/Blog'
@@ -12,7 +13,9 @@ import { LetterPage, LettersPage } from './pages/Letters'
 import PostDetail from './pages/PostDetail'
 import { ScamsPage, TipsPage, WordsPage } from './pages/Guides'
 import { GovernmentPage, WebsitesPage } from './pages/References'
+import Help from './pages/Help'
 import SettleIn from './pages/SettleIn'
+import Asylum from './pages/Asylum'
 import Start from './pages/Start'
 import Topic from './pages/Topic'
 import StoredList from './pages/StoredList'
@@ -51,6 +54,10 @@ function App() {
         <Route element={<Shell />}>
           <Route path="/start" element={<Start />} />
           <Route path="/topic/:slug" element={<Topic />} />
+          {PATH_IDS.map((id) => (
+            <Route key={id} path={`/${id}`} element={<SettleIn path={id} />} />
+          ))}
+          <Route path="/asylum" element={<Asylum />} />
           <Route path="/family-visit" element={<StoredList id="family-visit" />} />
           <Route path="/bring-family" element={<StoredList id="bring-family" />} />
           <Route path="/ind" element={<StoredList id="ind" />} />
@@ -60,6 +67,7 @@ function App() {
           <Route path="/tips" element={<TipsPage />} />
           <Route path="/urgent-help" element={<Collection id="urgent-help" />} />
           <Route path="/scams" element={<ScamsPage />} />
+          <Route path="/help" element={<Help />} />
           <Route path="/install" element={<Install />} />
           <Route path="/apps" element={<AppsPage />} />
           <Route path="/apps/:groupId" element={<AppGroupPage />} />

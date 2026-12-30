@@ -1,8 +1,12 @@
 import { useMemo } from 'react'
 import { appPath } from '../content/appGuide'
+import { ASYLUM_STEPS } from '../content/asylum'
 import { appEntry, entriesIn, scamEntry, tipEntry, wordEntry } from '../content/entries'
+import { HELP_CITIES, NATIONAL_HELP } from '../content/freeHelp'
+import { letterPath, SENDERS } from '../content/letters'
 import { LISTS, STORED_LISTS } from '../content/lists'
 import { OFFICIAL_LINKS } from '../content/officialLinks'
+import { PATH_IDS, PATHS } from '../content/paths'
 import { SCAMS } from '../content/scams'
 import { appGroupsIn, articleIn, scamsIn, storedStepsIn, tipsIn, urgentHelpIn, wordsIn } from '../content/persian'
 import { taskName, taskSlug } from '../content/taskNames'
@@ -10,16 +14,18 @@ import { TIPS } from '../content/tips'
 import { topicPath } from '../content/topics'
 import { URGENT_HELP } from '../content/urgentHelp'
 import { inLanguage } from '../content/usefulPages'
-import { letterPath, SENDERS } from '../content/letters'
 import { WEB_LINKS } from '../content/webLinks'
 import { WORDS } from '../content/words'
 import { useLocale } from '../contexts/LocaleContext'
 import { fetchArticles, fetchUsefulApps } from '../services/api'
+import { getTranslation } from '../utils/translations'
 import { useSettleInSteps } from './useSettleInSteps'
 import { useStored } from './useStored'
 
 /** The order of the results. Someone who needs help now finds that first. */
-export const TYPES = ['urgent', 'tasks', 'letters', 'words', 'tips', 'scams', 'apps', 'government', 'articles', 'websites']
+export const TYPES = ['urgent', 'tasks', 'letters', 'words', 'tips', 'scams', 'help', 'apps', 'government', 'articles', 'websites']
+
+const ASYLUM_LIST = { ...LISTS.find((list) => list.id === 'asylum'), steps: ASYLUM_STEPS }
 
 const collection = (type, path, entries) =>
   entries.map(({ id, title, text, also }) => ({ type, id: `${type}-${id}`, title, text, also, href: `${path}#${id}` }))
@@ -49,6 +55,22 @@ const storedEntries = (language) => [
   ...collection('words', '/words', entriesIn(wordsIn(WORDS, language), wordEntry, language)),
   ...collection('tips', '/tips', entriesIn(tipsIn(TIPS, language), tipEntry, language)),
   ...collection('scams', '/scams', entriesIn(scamsIn(SCAMS, language), scamEntry, language)),
+  ...NATIONAL_HELP.map((item) => ({
+    type: 'help',
+    id: `help-${item.id}`,
+    title: inLanguage(item.name, language),
+    text: inLanguage(item.what, language),
+    also: `${item.name.en} ${item.dutchName}`,
+    href: `/help#${item.id}`,
+  })),
+  ...HELP_CITIES.map((city) => ({
+    type: 'help',
+    id: `help-${city.id}`,
+    title: getTranslation(language, 'helpInCity').replace('{city}', inLanguage(city.name, language)),
+    text: city.places.map((place) => place.dutchName).join(', '),
+    also: city.name.en,
+    href: `/help#city-${city.id}`,
+  })),
   ...links('government', OFFICIAL_LINKS, language),
   ...links('websites', WEB_LINKS, language),
   ...LISTS.filter((list) => STORED_LISTS[list.id]).flatMap((list) =>
@@ -62,6 +84,19 @@ const storedEntries = (language) => [
     })),
   ),
 ]
+
+/** The steps of each plan per reason for coming. Found by their English words too. */
+const pathEntries = (language) =>
+  [...PATH_IDS.map((id) => ({ href: `/${id}`, title: PATHS[id].title, steps: PATHS[id].steps })), ASYLUM_LIST].flatMap(({ href, title, steps }) =>
+    steps.map((step) => ({
+      type: 'tasks',
+      id: `${href}-${step.id}`,
+      title: inLanguage(step.title, language),
+      text: `${inLanguage(title, language)}. ${inLanguage(step.summary, language)}`,
+      also: `${step.title.en} ${title.en}`,
+      href: `${href}#step-${step.id}`,
+    })),
+  )
 
 /** Everything on the site that a search can find. */
 export function useSearchEntries() {
@@ -82,6 +117,7 @@ export function useSearchEntries() {
       also: [taskName(step, 'en'), step.title, ...(step.guide?.toDo ?? [])].join(' '),
       href: topicPath(taskSlug(step)),
     })),
+    ...pathEntries(language),
     ...stored,
     ...appGroupsIn(apps, language).flatMap((group) =>
       entriesIn(group.items, appEntry, language).map((app) => ({
