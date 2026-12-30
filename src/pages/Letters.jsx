@@ -98,7 +98,7 @@ function Help({ word = null }) {
         </ul>
       </Section>
       <ul className="panel mt-8">
-        <LinkRow to={word ? `/words#${word}` : '/words'} title="Words on Dutch letters" text="What a word means, with its official page" />
+        <LinkRow to={word ? `/words#${word}` : '/words'} title="Dutch words you will meet" text="What a word on a letter means, and what to do" />
         <LinkRow to="/scams#fake-government" title="Fake government messages" text="How they work, and where to report one" />
       </ul>
       <p className="mt-6 text-sm leading-relaxed text-gray-600">

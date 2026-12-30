@@ -236,6 +236,7 @@ export const SENDERS = [
     name: 'Fines office',
     dutch: 'CJIB',
     hint: 'Traffic fines and other fines',
+    word: 'boete',
     letters: [
       {
         id: 'traffic-fine',
@@ -582,6 +583,7 @@ export const SENDERS = [
     name: 'Debt collector or bailiff',
     dutch: 'Incassobureau, gerechtsdeurwaarder',
     hint: 'A bill that was not paid',
+    word: 'incassobureau',
     letters: [
       {
         id: 'collection',

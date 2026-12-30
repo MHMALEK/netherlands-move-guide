@@ -2,6 +2,8 @@
 const translations = {
   fa: {
     navHome: 'خانه',
+    installLink: 'اپ روی صفحهٔ گوشی',
+    offlineNote: 'اینترنت وصل نیست. صفحه‌های ذخیره‌شده باز می‌شوند؛ لینک سایت‌های دیگر نه.',
     navPlan: 'برنامهٔ من',
     planChange: 'تغییر برنامه',
     planNextTask: 'کار بعدی شما',
@@ -198,6 +200,8 @@ const translations = {
   },
   en: {
     navHome: 'Home',
+    installLink: 'Put it on your phone',
+    offlineNote: 'You are offline. Saved pages still open. Links to other websites do not.',
     navPlan: 'My plan',
     planChange: 'Change plan',
     planNextTask: 'Do this next',
@@ -394,6 +398,8 @@ const translations = {
   },
   fr: {
     navHome: 'Accueil',
+    installLink: 'Installer sur le téléphone',
+    offlineNote: 'Vous êtes hors ligne. Les pages enregistrées s’ouvrent, pas les liens vers d’autres sites.',
     navPlan: 'Mon plan',
     planChange: 'Changer de plan',
     planNextTask: 'À faire maintenant',

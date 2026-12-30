@@ -26,11 +26,22 @@ export const USEFUL_PAGES = [
     id: 'words',
     href: '/words',
     short: { en: 'Words', fa: 'کلمه‌ها', fr: 'Mots' },
-    title: { en: 'Words on Dutch letters', fa: 'کلمه‌های نامه‌های هلندی', fr: 'Mots des courriers néerlandais' },
+    title: { en: 'Dutch words you will meet', fa: 'کلمه‌های هلندی که می‌بینید', fr: 'Les mots néerlandais à connaître' },
     summary: {
-      en: 'What BSN, gemeente or toeslagen means',
-      fa: 'معنی BSN، gemeente یا toeslagen',
-      fr: 'Ce que veulent dire BSN, gemeente ou toeslagen',
+      en: 'What a word on a letter, bill or contract means, and what to do',
+      fa: 'معنی کلمهٔ روی نامه، قبض یا قرارداد، و کاری که باید بکنید',
+      fr: 'Le sens d’un mot sur une lettre, une facture ou un contrat, et que faire',
+    },
+  },
+  {
+    id: 'tips',
+    href: '/tips',
+    short: { en: 'Good to know', fa: 'خوب است بدانید', fr: 'Bon à savoir' },
+    title: { en: 'Good to know', fa: 'خوب است بدانید', fr: 'Bon à savoir' },
+    summary: {
+      en: 'Things people only find out after a while',
+      fa: 'چیزهایی که معمولاً دیر می‌فهمیم',
+      fr: 'Ce que l’on découvre souvent trop tard',
     },
   },
   {
@@ -39,9 +50,9 @@ export const USEFUL_PAGES = [
     short: { en: 'Scams', fa: 'کلاهبرداری', fr: 'Arnaques' },
     title: { en: 'Common scams', fa: 'کلاهبرداری‌های رایج', fr: 'Arnaques courantes' },
     summary: {
-      en: 'Fake rentals, fake government messages, sales at the door',
-      fa: 'خانهٔ اجاره‌ای جعلی، پیام دولتی جعلی، فروش دم در',
-      fr: 'Fausses locations, faux messages officiels, vente à domicile',
+      en: 'How they go, how you notice, what to do',
+      fa: 'چطور پیش می‌روند، از کجا بفهمید، چه کار کنید',
+      fr: 'Comment elles se passent, les signes, que faire',
     },
   },
   {
@@ -50,9 +61,9 @@ export const USEFUL_PAGES = [
     short: { en: 'Apps', fa: 'اپ‌ها', fr: 'Applis' },
     title: { en: 'Dutch apps', fa: 'اپ‌های هلندی', fr: 'Applications néerlandaises' },
     summary: {
-      en: 'The apps people here use, by topic',
-      fa: 'اپ‌هایی که اینجا استفاده می‌شوند، بر اساس موضوع',
-      fr: 'Les applications utilisées ici, par sujet',
+      en: 'Which ones to get first, and what each one is for',
+      fa: 'اول کدام را نصب کنید و هر کدام به چه درد می‌خورد',
+      fr: 'Lesquelles installer d’abord, et à quoi elles servent',
     },
   },
   {
@@ -106,6 +117,7 @@ const DOCTOR = {
     fr: 'Quand le cabinet est fermé',
   },
 }
+const appsFor = (id, title) => ({ href: `/apps/${id}`, title })
 const page = (id) => USEFUL_PAGES.find((item) => item.id === id)
 
 /** The page that helps with a settle-in step, by its Sanity title. */
@@ -115,11 +127,31 @@ const PAGE_FOR_STEP = {
   'GP registration': DOCTOR,
   'Municipality registration': page('words'),
   'Get Dutch health insurance': page('words'),
-  'Salary and tax basics': page('words'),
+  'Salary and tax basics': {
+    href: '/words#loonstrook',
+    title: { en: 'Words on your payslip', fa: 'کلمه‌های فیش حقوقی', fr: 'Les mots de votre fiche de paie' },
+  },
+  'Bank account': appsFor('money', {
+    en: 'Banks and payment apps',
+    fa: 'بانک‌ها و اپ‌های پرداخت',
+    fr: 'Banques et applis de paiement',
+  }),
   'Dutch apps': page('apps'),
-  'Transport basics': page('apps'),
-  'Furniture / shopping': page('apps'),
-  'Buying essentials': page('apps'),
+  'Transport basics': appsFor('getting-around', {
+    en: 'Apps for getting around',
+    fa: 'اپ‌های رفت‌وآمد',
+    fr: 'Applis pour se déplacer',
+  }),
+  'Furniture / shopping': appsFor('shopping', {
+    en: 'Shops and second-hand',
+    fa: 'فروشگاه‌ها و دست دوم',
+    fr: 'Magasins et occasion',
+  }),
+  'Buying essentials': appsFor('food', {
+    en: 'Supermarkets and delivery',
+    fa: 'سوپرمارکت‌ها و سفارش آنلاین',
+    fr: 'Supermarchés et livraison',
+  }),
 }
 
 export function pageForStep(stepTitle) {
