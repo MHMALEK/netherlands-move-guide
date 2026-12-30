@@ -1,6 +1,7 @@
 import {
   CalendarDays,
   Globe,
+  HeartHandshake,
   House,
   IdCard,
   Landmark,
@@ -26,6 +27,7 @@ const PAGE_ICONS = {
   'urgent-help': Phone,
   words: Mail,
   scams: ShieldAlert,
+  help: HeartHandshake,
   apps: Smartphone,
   websites: Globe,
   government: Landmark,

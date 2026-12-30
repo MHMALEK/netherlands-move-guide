@@ -8,6 +8,7 @@ import PageTitle from '../components/PageTitle'
 import SearchField from '../components/SearchField'
 import { searchInfo } from '../content/infoSearch'
 import { LISTS, STORED_LISTS } from '../content/lists'
+import { HELP_CITIES, NATIONAL_HELP } from '../content/freeHelp'
 import { OFFICIAL_LINKS } from '../content/officialLinks'
 import { SCAMS } from '../content/scams'
 import { taskName, taskSlug } from '../content/taskNames'
@@ -28,6 +29,7 @@ const TYPES = {
   tasks: 'How to',
   words: 'Words',
   scams: 'Scams',
+  help: 'Free help from people',
   apps: 'Apps',
   government: 'Government pages',
   articles: 'Articles',
@@ -50,6 +52,21 @@ const STORED_ENTRIES = [
   ...collection('urgent', '/urgent-help', URGENT_HELP),
   ...collection('words', '/words', WORDS),
   ...collection('scams', '/scams', SCAMS),
+  ...NATIONAL_HELP.map((item) => ({
+    type: 'help',
+    id: `help-${item.id}`,
+    title: item.name.en,
+    text: item.what.en,
+    also: item.dutchName,
+    href: `/help#${item.id}`,
+  })),
+  ...HELP_CITIES.map((city) => ({
+    type: 'help',
+    id: `help-${city.id}`,
+    title: `Free help in ${city.name.en}`,
+    text: city.places.map((place) => place.dutchName).join(', '),
+    href: `/help#city-${city.id}`,
+  })),
   ...links('government', OFFICIAL_LINKS),
   ...links('websites', WEB_LINKS),
   ...LISTS.filter((list) => STORED_LISTS[list.id]).flatMap((list) =>

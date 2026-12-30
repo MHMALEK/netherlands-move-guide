@@ -6,6 +6,7 @@ import PagePlace from './components/PagePlace'
 import { getAvailableLocales, LocaleProvider } from './contexts/LocaleContext'
 import Blog from './pages/Blog'
 import Collection from './pages/Collection'
+import Help from './pages/Help'
 import PostDetail from './pages/PostDetail'
 import { AppsPage, GovernmentPage, WebsitesPage } from './pages/References'
 import SettleIn from './pages/SettleIn'
@@ -54,6 +55,7 @@ function App() {
           <Route path="/words" element={<Collection id="words" />} />
           <Route path="/urgent-help" element={<Collection id="urgent-help" />} />
           <Route path="/scams" element={<Collection id="scams" />} />
+          <Route path="/help" element={<Help />} />
           <Route path="/apps" element={<AppsPage />} />
           <Route path="/websites" element={<WebsitesPage />} />
           <Route path="/government" element={<GovernmentPage />} />
