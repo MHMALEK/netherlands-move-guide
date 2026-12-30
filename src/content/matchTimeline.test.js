@@ -47,3 +47,16 @@ test('a model answer outside the stored choices is dropped', () => {
   assert.equal(normalizeChoice({ choice: 'settle-in' }).id, 'settle-in')
   assert.equal(normalizeChoice({ clarify: 'family-visit-or-live' }).questionId, 'family-visit-or-live')
 })
+test('the same questions in Persian open the same timelines', () => {
+  const opens = {
+    'می‌خواهم به هلند مهاجرت کنم': 'settle-in',
+    'تازه به هلند رسیده‌ام': 'settle-in',
+    'پدر و مادرم می‌خواهند به دیدن من بیایند': 'family-visit',
+    'می‌خواهم همسرم را بیاورم': 'bring-family',
+    'اجازهٔ اقامت چطور بگیرم؟': 'ind',
+    'IND': 'ind',
+  }
+  for (const [question, id] of Object.entries(opens)) assert.equal(matchTimeline(question).id, id, question)
+  assert.equal(matchTimeline('خانواده').questionId, 'family-visit-or-live')
+  assert.equal(matchTimeline('از کجا دوچرخه بخرم').type, 'none')
+})

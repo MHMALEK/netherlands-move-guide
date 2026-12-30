@@ -7,20 +7,29 @@ import { timelineById } from './timelines.js'
 /** The lists whose steps are stored in this repository. Settle-in comes from Sanity. */
 export const STORED_LISTS = {
   ind: {
-    title: 'Residence permit (IND)',
-    intro: 'The order of the steps, each with its IND page. Amounts, nationalities, and document lists stay there.',
+    title: { en: 'Residence permit (IND)', fa: 'اجازهٔ اقامت (IND)' },
+    intro: {
+      en: 'The order of the steps, each with its IND page. Amounts, nationalities, and document lists stay there.',
+      fa: 'قدم‌ها به ترتیب، هر کدام با صفحهٔ خودش در سایت ادارهٔ مهاجرت (IND). مبلغ‌ها، ملیت‌ها و فهرست مدارک در همان صفحه‌هاست.',
+    },
     steps: IND_STEPS,
     storageKey: IND_STORAGE_KEY,
   },
   'family-visit': {
-    title: 'Family or friends visiting',
-    intro: 'A short stay with someone who lives here. Amounts and document lists stay on the official pages.',
+    title: { en: 'Family or friends visiting', fa: 'دیدار خانواده یا دوستان' },
+    intro: {
+      en: 'A short stay with someone who lives here. Amounts and document lists stay on the official pages.',
+      fa: 'سفر کوتاه پیش کسی که در هلند زندگی می‌کند. مبلغ‌ها و فهرست مدارک در صفحه‌های رسمی است.',
+    },
     steps: FAMILY_VISIT_STEPS,
     storageKey: FAMILY_VISIT_STORAGE_KEY,
   },
   'bring-family': {
-    title: 'Bring a partner or family',
-    intro: 'They come to live here. Amounts, ages, and document lists stay on IND’s pages.',
+    title: { en: 'Bring a partner or family', fa: 'آوردن همسر یا خانواده' },
+    intro: {
+      en: 'They come to live here. Amounts, ages, and document lists stay on IND’s pages.',
+      fa: 'برای وقتی که می‌آیند تا در هلند زندگی کنند. مبلغ‌ها، سن‌ها و فهرست مدارک در صفحه‌های IND است.',
+    },
     steps: BRING_FAMILY_STEPS,
     storageKey: BRING_FAMILY_STORAGE_KEY,
   },
@@ -34,7 +43,7 @@ export const LISTS = [
   { id: 'bring-family', href: '/bring-family', title: { en: 'Bring partner or family', fa: 'آوردن همسر یا خانواده', fr: 'Faire venir sa famille' } },
 ]
 
-export const SETTLE_IN_PATHS = ['/global', '/ir', '/fr', '/en', '/de', '/nl']
+export const SETTLE_IN_PATHS = ['/global', '/fr', '/en', '/de', '/nl']
 
 export function isListPath(path) {
   return SETTLE_IN_PATHS.includes(path) || LISTS.some((list) => list.href === path)
@@ -54,6 +63,8 @@ export function writeLastList(path) {
 export function readLastList() {
   try {
     const path = localStorage.getItem(LAST_LIST_KEY)
+    // The Persian plan had this address before /fa.
+    if (path === '/ir') return '/global'
     if (isListPath(path)) return path
   } catch {
     return ''

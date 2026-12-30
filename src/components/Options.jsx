@@ -5,6 +5,7 @@ import {
   House,
   IdCard,
   Landmark,
+  Lightbulb,
   Mail,
   Newspaper,
   Phone,
@@ -18,7 +19,9 @@ import {
 import { Link } from 'react-router-dom'
 import { LISTS, readLastList, SETTLE_IN_PATHS, writeStage } from '../content/lists'
 import { START_OPTIONS } from '../content/timelines'
-import { USEFUL_PAGES } from '../content/usefulPages'
+import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
+import { useLocale } from '../contexts/LocaleContext'
+import { useTranslations } from '../utils/translations'
 import { IconTile } from './InfoSections'
 
 const PLAN_ICONS = { before: PlaneTakeoff, arrived: PlaneLanding, '/ind': IdCard, '/family-visit': Users, '/bring-family': House }
@@ -26,6 +29,7 @@ const PLAN_ICONS = { before: PlaneTakeoff, arrived: PlaneLanding, '/ind': IdCard
 const PAGE_ICONS = {
   'urgent-help': Phone,
   words: Mail,
+  tips: Lightbulb,
   scams: ShieldAlert,
   help: HeartHandshake,
   apps: Smartphone,
@@ -65,42 +69,44 @@ function Group({ id, title, children }) {
 
 /** Everything the site has, as one set of choices. Each one opens its own page. */
 function Options() {
+  const { language } = useLocale()
+  const t = useTranslations(language)
   const lastList = readLastList()
   const current = LISTS.find((list) => list.href === lastList || (list.id === 'settle-in' && SETTLE_IN_PATHS.includes(lastList)))
   return (
     <>
-      <Group id="plans" title="Plan your move">
+      <Group id="plans" title={t('optionsPlan')}>
         {current ? (
           <Option
             to={lastList}
             state={{ keepPlace: true }}
             icon={Route}
-            title={`Go on with your plan: ${current.title.en}`}
+            title={t('optionsContinue').replace('{plan}', inLanguage(current.title, language))}
             strong
           />
         ) : null}
         <Option
           to={SETTLE_IN_PATHS.includes(lastList) ? lastList : '/global'}
           icon={CalendarDays}
-          title="My dates and deadlines"
+          title={t('optionsDates')}
         />
         {START_OPTIONS.map((option) => (
           <Option
-            key={option.option}
+            key={option.option.en}
             to={option.href}
             icon={PLAN_ICONS[option.stage ?? option.href]}
-            title={option.option}
+            title={inLanguage(option.option, language)}
             onClick={option.stage ? () => writeStage(option.stage) : undefined}
           />
         ))}
       </Group>
-      <Group id="information" title="Look something up">
+      <Group id="information" title={t('optionsLookUp')}>
         {USEFUL_PAGES.map((page) => (
           <Option
             key={page.id}
             to={page.href}
             icon={PAGE_ICONS[page.id]}
-            title={page.title.en}
+            title={inLanguage(page.title, language)}
             urgent={page.id === 'urgent-help'}
           />
         ))}

@@ -2,6 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Persian letters only. Latin letters stay in the system font, and English pages never load this. */
+@font-face {
+  font-family: 'Vazirmatn';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2') format('woff2');
+  unicode-range: U+60C-60D, U+610-612, U+615, U+61B, U+61F, U+621-63A, U+63D, U+640-658, U+65A-65B, U+660-671, U+674, U+679, U+67C, U+67E, U+681, U+685-686, U+688-689, U+691, U+693, U+695-696, U+698, U+69A, U+6A0-6A1, U+6A4, U+6A9-6AD, U+6AF, U+6B5, U+6BA, U+6BC-6BE, U+6C0-6C3, U+6C6-6D0, U+6D2-6D5, U+6DC-6DE, U+6E9, U+6F0-6F9, U+762-763, U+200C-200E, U+2010-2011, U+FB50-FB51, U+FB56-FB59, U+FB66-FB6D, U+FB7A-FB7D, U+FB88-FB95, U+FB9E-FB9F, U+FBA5, U+FBA7-FBB1, U+FBBF-FBC0, U+FBD3-FBDC, U+FBDE-FBDF, U+FBE2-FBE3, U+FBE8-FBE9, U+FBFC-FBFF, U+FD3E-FD3F, U+FDF2, U+FDFC, U+FE70-FE74, U+FE76-FEFC;
+}
+
 :root {
   --sign: #0a4da2;
   --sign-dark: #083c80;
@@ -33,6 +43,11 @@
 
 /* Mobile optimizations */
 @layer utilities {
+  /* Beside the notch when a phone is on its side. */
+  .safe-x {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
   .touch-manipulation {
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
@@ -41,6 +56,7 @@
 
 /* Improve scrolling on mobile — no global scroll-behavior (avoids jank / “stuck” feel with hash links & iOS) */
 html {
+  scroll-padding-top: env(safe-area-inset-top);
   -webkit-overflow-scrolling: touch;
 }
 
@@ -58,6 +74,18 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+html[lang='fa'] body {
+  font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+}
+
+/* Persian letters join, so space between them breaks a word. They also need more height than Latin. */
+html[lang='fa'] .tracking-tight {
+  letter-spacing: 0;
+}
+html[lang='fa'] :is(.leading-tight, .leading-snug) {
+  line-height: 1.5;
 }
 
 /* RTL support for prose content */

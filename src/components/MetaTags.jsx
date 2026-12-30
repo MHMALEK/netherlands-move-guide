@@ -1,22 +1,23 @@
 import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
+import { PERSIAN_BASE } from '../content/siteLanguage'
 import { useLocale } from '../contexts/LocaleContext'
-import { useTranslations } from '../utils/translations'
 
 const metaDescriptions = {
-  fa: 'پلتفرم رایگان اطلاعات برای نقل‌مکان به هلند: راهنمای عملی، خط زمانی گام‌به‌گام و منابع محلی—قبل از ورود و بعد از اسباب‌کشی.',
+  fa: 'راهنمای رایگان مهاجرت به هلند به فارسی: کارها به ترتیب، مهلت‌ها و صفحه‌های رسمی، قبل از سفر و بعد از رسیدن.',
   en: 'Free information for moving to the Netherlands: practical guidance, step-by-step timelines, and local resources—before you arrive and after you move.',
   fr: 'Information gratuite pour s\'installer aux Pays-Bas : conseils pratiques, chronologies et ressources locales—avant l\'arrivée et après le déménagement.',
 }
 
 const metaTitles = {
-  fa: 'hometo.nl - Welcome to the Netherlands',
+  fa: 'hometo.nl - راهنمای رایگان مهاجرت به هلند',
   en: 'hometo.nl - Welcome to the Netherlands',
   fr: 'hometo.nl - Guide pour vivre aux Pays-Bas',
 }
 
 function MetaTags() {
   const { language } = useLocale()
-  const t = useTranslations(language)
+  const { pathname } = useLocation()
 
   useEffect(() => {
     // Update document title
@@ -51,19 +52,20 @@ function MetaTags() {
     updateMetaTag('twitter:title', title, true)
     updateMetaTag('twitter:description', description, true)
 
-    // Update HTML lang attribute
-    const html = document.documentElement
-    if (language === 'fa') {
-      html.setAttribute('lang', 'fa')
-      html.setAttribute('dir', 'rtl')
-    } else if (language === 'fr') {
-      html.setAttribute('lang', 'fr')
-      html.setAttribute('dir', 'ltr')
-    } else {
-      html.setAttribute('lang', 'en')
-      html.setAttribute('dir', 'ltr')
+    // Search engines find the same page in the other language.
+    const english = `${window.location.origin}${pathname}`
+    const persian = `${window.location.origin}${PERSIAN_BASE}${pathname}`
+    for (const [hreflang, href] of Object.entries({ en: english, fa: persian, 'x-default': english })) {
+      let link = document.querySelector(`link[rel="alternate"][hreflang="${hreflang}"]`)
+      if (!link) {
+        link = document.createElement('link')
+        link.rel = 'alternate'
+        link.hreflang = hreflang
+        document.head.appendChild(link)
+      }
+      link.href = href
     }
-  }, [language])
+  }, [language, pathname])
 
   return null
 }

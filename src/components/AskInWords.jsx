@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { matchTimeline } from '../content/matchTimeline'
 import { QUESTIONS, timelineById } from '../content/timelines'
+import { inLanguage } from '../content/usefulPages'
+import { useLocale } from '../contexts/LocaleContext'
+import { useTranslations } from '../utils/translations'
 import { LinkRow } from './InfoSections'
 
 async function ask(text) {
@@ -22,6 +25,8 @@ async function ask(text) {
 }
 
 function AskInWords() {
+  const { language } = useLocale()
+  const t = useTranslations(language)
   const [text, setText] = useState('')
   const [answer, setAnswer] = useState(null)
   const [busy, setBusy] = useState(false)
@@ -44,17 +49,17 @@ function AskInWords() {
   return (
     <details className="mt-4">
       <summary className="inline-block cursor-pointer py-2 text-sm font-semibold text-sign">
-        None of these? Ask in your own words
+        {t('askOpen')}
       </summary>
       <form onSubmit={onSubmit} className="mt-2 flex gap-2">
         <label htmlFor="need" className="sr-only">
-          Your question
+          {t('askLabel')}
         </label>
         <input
           id="need"
           value={text}
           onChange={(event) => setText(event.target.value)}
-          placeholder="My parents want to visit"
+          placeholder={t('askExample')}
           className="h-12 min-w-0 flex-1 rounded-xl border border-gray-300 bg-white px-4 text-base outline-none placeholder:text-gray-600 focus:border-sign focus:ring-1 focus:ring-sign"
           autoComplete="off"
         />
@@ -63,13 +68,13 @@ function AskInWords() {
           disabled={busy || !text.trim()}
           className="h-12 rounded-xl bg-sign px-5 text-sm font-semibold text-white disabled:bg-gray-200 disabled:text-gray-600"
         >
-          {busy ? 'Looking…' : 'Find'}
+          {busy ? t('askBusy') : t('askFind')}
         </button>
       </form>
       <div className="mt-3" aria-live="polite">
         {question ? (
           <section>
-            <h2 className="font-semibold">{question.prompt}</h2>
+            <h2 className="font-semibold">{inLanguage(question.prompt, language)}</h2>
             <div className="mt-2 flex flex-wrap gap-2">
               {question.options.map((option) => (
                 <button
@@ -78,23 +83,23 @@ function AskInWords() {
                   onClick={() => answerWith(option.id)}
                   className="min-h-11 rounded-lg border border-gray-300 bg-white px-4 text-sm font-semibold text-sign hover:border-sign"
                 >
-                  {option.label}
+                  {inLanguage(option.label, language)}
                 </button>
               ))}
               <button type="button" onClick={() => answerWith(question.skipId)} className="min-h-11 px-2 text-sm text-gray-700 underline underline-offset-2">
-                Skip
+                {t('askSkip')}
               </button>
             </div>
           </section>
         ) : null}
         {found ? (
           <ul className="panel">
-            <LinkRow to={found.href} title={found.title} text={found.summary} />
+            <LinkRow to={found.href} title={inLanguage(found.title, language)} text={inLanguage(found.summary, language)} />
           </ul>
         ) : null}
         {answer?.type === 'none' ? (
           <p className="text-gray-700">
-            <span className="font-semibold text-gray-950">We have no data yet.</span> Nothing stored matches that.
+            <span className="font-semibold text-gray-950">{t('askNothing')}</span> {t('askNothingMore')}
           </p>
         ) : null}
       </div>

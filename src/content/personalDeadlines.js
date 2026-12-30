@@ -85,10 +85,13 @@ export const ARRIVAL_DEADLINES = [
 
 /** Has a real period, but it is not counted from arrival, so it never gets a date here. */
 export const TB_TEST_NOTE = {
-  text: 'If your residence permit requires a TB test, it is due within 3 months of collecting the permit, not of arriving.',
+  text: {
+    en: 'If your residence permit requires a TB test, it is due within 3 months of collecting the permit, not of arriving.',
+    fa: 'اگر برای اجازهٔ اقامت شما آزمایش سل (tbc-test) لازم باشد، تا ۳ ماه بعد از تحویل گرفتن کارت وقت دارید، نه بعد از ورود.',
+  },
   officialLink: {
     url: 'https://ind.nl/en/living-in-the-netherlands-with-a-residence-permit/living-in-the-netherlands',
-    title: 'IND: TB test',
+    title: { en: 'IND: TB test', fa: 'IND: آزمایش سل' },
   },
 }
 

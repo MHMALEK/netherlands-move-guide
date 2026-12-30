@@ -1,6 +1,9 @@
 import { CalendarPlus, ExternalLink } from 'lucide-react'
 import { downloadCalendarFile } from '../content/calendarFile'
 import { ARRIVAL_DEADLINES, formatDate, localToday, TB_TEST_NOTE } from '../content/personalDeadlines'
+import { deadlineIn } from '../content/persian'
+import { deadlineName } from '../content/taskNames'
+import { englishProps, inLanguage } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
 import { trackEvent } from '../utils/analytics'
 import { useTranslations } from '../utils/translations'
@@ -8,8 +11,9 @@ import { useTranslations } from '../utils/translations'
 const LINK = 'inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-sign underline-offset-4 hover:underline'
 
 /** The rule behind a last day: who it is for, the exception, and the official page. */
-function DeadlineInfo({ deadline, done = false }) {
+function DeadlineInfo({ deadline: stored, done = false }) {
   const { language } = useLocale()
+  const deadline = deadlineIn(stored, language)
   const t = useTranslations(language)
   const { dueDate, daysLeft, exceptionLink } = deadline
 
@@ -18,7 +22,7 @@ function DeadlineInfo({ deadline, done = false }) {
       <p className="font-semibold text-gray-950">
         {dueDate ? t('dueDeadline').replace('{date}', formatDate(dueDate, language)) : deadline.periodText}
       </p>
-      <div lang="en" dir="ltr">
+      <div lang={deadline.language} {...englishProps(deadline.language === 'en', language)}>
         {dueDate ? <p>{deadline.periodText}</p> : null}
         <p>{deadline.appliesTo}</p>
         <p>
@@ -48,7 +52,11 @@ function DeadlineInfo({ deadline, done = false }) {
             className={LINK}
             onClick={() => {
               trackEvent('deadline_calendar_downloaded', { deadline_id: deadline.id })
-              downloadCalendarFile(deadline, localToday())
+              downloadCalendarFile({ ...deadline, title: deadlineName(stored, language) }, localToday(), {
+                start: t('calendarStart'),
+                due: t('calendarDue'),
+                check: t('calendarCheck'),
+              })
             }}
           >
             <CalendarPlus className="size-4" aria-hidden />
@@ -67,15 +75,15 @@ export function DeadlineNotes() {
   return (
     <div className="mt-10 space-y-2 text-sm leading-relaxed text-gray-700">
       <p>{t('planExplain')}</p>
-      <p lang="en" dir="ltr">
-        {TB_TEST_NOTE.text}{' '}
+      <p>
+        {inLanguage(TB_TEST_NOTE.text, language)}{' '}
         <a
           href={TB_TEST_NOTE.officialLink.url}
           target="_blank"
           rel="noopener noreferrer"
           className="font-medium text-sign underline underline-offset-2"
         >
-          {TB_TEST_NOTE.officialLink.title}
+          {inLanguage(TB_TEST_NOTE.officialLink.title, language)}
         </a>
       </p>
       <p>{t('datesChecked').replace('{date}', formatDate(ARRIVAL_DEADLINES[0].checkedOn, language))}</p>

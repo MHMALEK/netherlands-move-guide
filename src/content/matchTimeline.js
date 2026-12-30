@@ -1,9 +1,19 @@
+import { plain } from './infoSearch.js'
 import { QUESTIONS, TIMELINE_IDS } from './timelines.js'
 
 const VISIT = ['visit', 'visiting', 'short stay', 'holiday', 'vacation', 'tourist', 'for a week', 'for two weeks', 'few days']
 const BRING = ['bring my', 'bring a', 'live here', 'live with', 'to live', 'coming to live', 'reunif', 'move my']
 const IND = ['ind', 'residence permit', 'mvv']
 const SETTLE = ['settle', 'moving to', 'move to', 'bsn', 'digid', 'first weeks', 'municipality', 'after i arrive']
+
+/** Persian, spelled as `plain` leaves it: no half spaces, no vowel marks. */
+const FA = {
+  visit: ['دیدن', 'دیدار', 'سر بزن', 'مهمان', 'توریست', 'سفر کوتاه', 'تعطیلات', 'ویزای کوتاه', 'چند روز', 'یک هفته', 'دو هفته', 'دعوت'],
+  bring: ['بیاورم', 'بیارم', 'میاورم', 'میارم', 'بیاوریم', 'اوردن', 'زندگی کند', 'زندگی کنند', 'زندگی کنه', 'زندگی کنن', 'پیش من بیا', 'الحاق', 'پیوستن'],
+  ind: ['اقامت', 'اداره مهاجرت', 'کارت اقامت'],
+  settle: ['مهاجرت', 'به هلند بیا', 'به هلند می', 'به هلند نقل', 'به هلند برو', 'هلند بیام', 'رسیده ام', 'رسیدهام', 'رسیدم', 'شهرداری', 'ثبت نام', 'ثبتنام', 'جا افتادن', 'شروع زندگی'],
+  family: ['خانواده', 'پدر', 'مادر', 'مامان', 'بابا', 'همسر', 'شوهر', 'زنم', 'خانمم', 'پارتنر', 'نامزد', 'بچه', 'فرزند', 'پسرم', 'دخترم', 'خواهر', 'برادر', 'دوست'],
+}
 
 function hits(text, phrases) {
   return phrases.some((phrase) => text.includes(phrase))
@@ -14,14 +24,14 @@ function hits(text, phrases) {
  * Same answers the model is allowed to give: a timeline, a stored question, or none.
  */
 export function matchTimeline(raw) {
-  const text = String(raw || '').trim().toLowerCase().replace(/\s+/g, ' ')
+  const text = plain(raw).trim().replace(/\s+/g, ' ')
   if (!text) return { type: 'empty', id: null, questionId: null }
 
-  const visit = hits(text, VISIT)
-  const bring = hits(text, BRING)
-  const ind = hits(text, IND)
-  const settle = hits(text, SETTLE)
-  const familyWord = /\b(family|parents|mother|father|partner|wife|husband|kids|children|friend|friends)\b/.test(text)
+  const visit = hits(text, [...VISIT, ...FA.visit])
+  const bring = hits(text, [...BRING, ...FA.bring])
+  const ind = hits(text, [...IND, ...FA.ind.map(plain)])
+  const settle = hits(text, [...SETTLE, ...FA.settle])
+  const familyWord = /\b(family|parents|mother|father|partner|wife|husband|kids|children|friend|friends)\b/.test(text) || hits(text, FA.family)
 
   if (visit && bring) return clarify('family-visit-or-live')
   if (visit) return chosen('family-visit')
