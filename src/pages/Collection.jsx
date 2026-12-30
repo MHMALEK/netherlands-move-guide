@@ -1,28 +1,18 @@
-import { ChevronRight, ExternalLink, Phone } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
+import { OutsideLink, PhoneButton } from '../components/Entry'
 import PageTitle from '../components/PageTitle'
-import { SCAMS } from '../content/scams'
+import { urgentHelpIn } from '../content/persian'
 import { taskLink } from '../content/taskNames'
 import { URGENT_HELP } from '../content/urgentHelp'
-import { WORDS } from '../content/words'
+import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
 
 const COLLECTIONS = {
-  words: {
-    title: 'Words on Dutch letters',
-    intro: 'Each word points at its official page. Amounts and who qualifies stay there.',
-    items: WORDS,
-  },
   'urgent-help': {
-    title: 'Urgent help',
-    intro: 'Who to call, and the official page for each situation.',
+    intro: 'urgentIntro',
     items: URGENT_HELP,
-  },
-  scams: {
-    title: 'Common scams',
-    intro: 'Only scams with an official page. Cancellation periods and amounts stay on that page.',
-    items: SCAMS,
   },
 }
 
@@ -32,14 +22,15 @@ const LINK = 'inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold te
 function Collection({ id }) {
   const { language } = useLocale()
   const t = useTranslations(language)
-  const { title, intro, items } = COLLECTIONS[id]
+  const { intro, items } = COLLECTIONS[id]
+  const title = inLanguage(USEFUL_PAGES.find((page) => page.id === id).title, language)
 
   return (
     <>
-      <PageTitle parent={{ to: '/start', label: t('navHome') }} title={title} intro={intro} />
+      <PageTitle parent={{ to: '/start', label: t('navHome') }} title={title} intro={t(intro)} />
       <ul className="space-y-4">
-        {items.map((item) => {
-          const task = item.task ? taskLink(item.task) : null
+        {urgentHelpIn(items, language).map((item) => {
+          const task = item.task ? taskLink(item.task, language) : null
           return (
             <li key={item.id} id={item.id} className="panel scroll-mt-20 py-5">
               <h2 className="text-lg font-bold leading-snug">{item.term}</h2>
@@ -47,26 +38,16 @@ function Collection({ id }) {
               {item.phones ? (
                 <div className="mt-3 flex flex-wrap gap-2">
                   {item.phones.map((phone) => (
-                    <a
-                      key={phone}
-                      href={`tel:${phone.replace(/\D/g, '')}`}
-                      className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-due px-5 font-semibold text-head hover:brightness-110"
-                    >
-                      <Phone className="size-4" aria-hidden />
-                      Call {phone}
-                    </a>
+                    <PhoneButton key={phone} phone={phone} />
                   ))}
                 </div>
               ) : null}
               <div className="mt-1 flex flex-wrap gap-x-6">
-                <a href={item.officialLink.url} target="_blank" rel="noopener noreferrer" className={LINK}>
-                  {item.officialLink.title}
-                  <ExternalLink className="size-4" aria-hidden />
-                </a>
+                <OutsideLink href={item.officialLink.url}>{item.officialLink.title}</OutsideLink>
                 {task ? (
                   <Link to={task.href} className={LINK}>
                     {task.title}
-                    <ChevronRight className="size-4" aria-hidden />
+                    <ChevronRight className="size-4 rtl:rotate-180" aria-hidden />
                   </Link>
                 ) : null}
               </div>

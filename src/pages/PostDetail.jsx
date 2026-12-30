@@ -53,7 +53,7 @@ function PostDetail() {
         <div className="text-center">
           <h1 className="text-2xl font-bold text-gray-900 mb-4">{t('postNotFound')}</h1>
           <Link
-            to={`/${locale || 'ir'}`}
+            to={`/${locale || 'global'}`}
             className="text-blue-600 hover:text-blue-800 font-medium"
           >
             {t('backToHome')}

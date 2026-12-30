@@ -1,29 +1,24 @@
 {
-  "name": "hometo.nl - Netherlands Immigration Guide",
+  "id": "/",
+  "name": "hometo.nl: moving to the Netherlands",
   "short_name": "hometo.nl",
-  "description": "Complete guide for moving to the Netherlands",
-  "start_url": "/",
+  "description": "Free step-by-step guide for moving to the Netherlands: a plan with dates, official pages, words, scams and urgent help.",
+  "lang": "en",
+  "start_url": "/start",
+  "scope": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#0B2F6B",
-  "orientation": "portrait-primary",
+  "background_color": "#0b2f6b",
+  "theme_color": "#0b2f6b",
+  "categories": ["travel", "lifestyle", "education"],
   "icons": [
-    {
-      "src": "/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png"
-    },
-    {
-      "src": "/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png"
-    }
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "My plan", "url": "/global", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Urgent help", "url": "/urgent-help", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Words on Dutch letters", "url": "/words", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
   ]
 }
-

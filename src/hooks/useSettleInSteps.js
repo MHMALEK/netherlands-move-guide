@@ -1,14 +1,17 @@
+import { settleInStepIn } from '../content/persian'
 import { toSettleInStep } from '../content/settleInLinks'
 import { fetchChecklistItems, fetchPhases } from '../services/api'
 import { useStored } from './useStored'
 
-async function loadSteps(language, country) {
+export async function loadSteps(language, country) {
   const [phases, items] = await Promise.all([
     fetchPhases(language, country, null, null),
     fetchChecklistItems(language, country, null, null),
   ])
   const steps = (phases.order ?? []).flatMap((phaseId) =>
-    (items[phaseId] ?? []).map(toSettleInStep).sort((a, b) => a.order - b.order),
+    (items[phaseId] ?? [])
+      .map((item) => settleInStepIn(toSettleInStep(item), language))
+      .sort((a, b) => a.order - b.order),
   )
   return steps.length ? { steps, phases } : {}
 }

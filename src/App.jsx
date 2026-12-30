@@ -4,11 +4,14 @@ import ErrorBoundary from './components/ErrorBoundary'
 import MetaTags from './components/MetaTags'
 import PagePlace from './components/PagePlace'
 import { PATH_IDS } from './content/paths'
-import { getAvailableLocales, LocaleProvider } from './contexts/LocaleContext'
+import { getAvailableLocales, LocaleProvider, useLocale } from './contexts/LocaleContext'
+import { AppGroupPage, AppsPage } from './pages/Apps'
 import Blog from './pages/Blog'
 import Collection from './pages/Collection'
+import Install from './pages/Install'
 import PostDetail from './pages/PostDetail'
-import { AppsPage, GovernmentPage, WebsitesPage } from './pages/References'
+import { ScamsPage, TipsPage, WordsPage } from './pages/Guides'
+import { GovernmentPage, WebsitesPage } from './pages/References'
 import SettleIn from './pages/SettleIn'
 import Asylum from './pages/Asylum'
 import Start from './pages/Start'
@@ -24,18 +27,17 @@ function LegacyWizardRedirect() {
 /** `/anything-else` used to show the settle-in guide, as if the address were right. */
 function LocaleHome() {
   const { locale } = useParams()
+  const { language } = useLocale()
   if (!getAvailableLocales().some(({ key }) => key === locale)) return <Navigate to="/start" replace />
-  return (
-    <>
-      <MetaTags />
-      <SettleIn />
-    </>
-  )
+  // In Persian there is one plan. /fa/fr would be two languages at once.
+  if (language === 'fa' && locale !== 'global') return <Navigate to="/global" replace />
+  return <SettleIn />
 }
 
 function Shell() {
   return (
     <LocaleProvider>
+      <MetaTags />
       <AppShell />
     </LocaleProvider>
   )
@@ -57,10 +59,13 @@ function App() {
           <Route path="/family-visit" element={<StoredList id="family-visit" />} />
           <Route path="/bring-family" element={<StoredList id="bring-family" />} />
           <Route path="/ind" element={<StoredList id="ind" />} />
-          <Route path="/words" element={<Collection id="words" />} />
+          <Route path="/words" element={<WordsPage />} />
+          <Route path="/tips" element={<TipsPage />} />
           <Route path="/urgent-help" element={<Collection id="urgent-help" />} />
-          <Route path="/scams" element={<Collection id="scams" />} />
+          <Route path="/scams" element={<ScamsPage />} />
+          <Route path="/install" element={<Install />} />
           <Route path="/apps" element={<AppsPage />} />
+          <Route path="/apps/:groupId" element={<AppGroupPage />} />
           <Route path="/websites" element={<WebsitesPage />} />
           <Route path="/government" element={<GovernmentPage />} />
           <Route path="/articles/:slug" element={<Blog />} />

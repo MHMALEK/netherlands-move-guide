@@ -1,11 +1,20 @@
 /** Search over everything the site has stored. An entry: { type, id, title, text, href }. */
 const MAX_PER_TYPE = 6
 
-function plain(text) {
+/**
+ * The same word, however it was typed: without accents and capitals, and for Persian without vowel marks and
+ * half spaces, with one kind of ye, kaf and he, and with Latin digits.
+ */
+export function plain(text) {
   return String(text ?? '')
     .toLowerCase()
     .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[\u0300-\u036f\u064b-\u065f\u0670\u200c\u0640\u2066\u2069]/g, '')
+    .replace(/[يى]/g, 'ی')
+    .replace(/ك/g, 'ک')
+    .replace(/[ةەۀ]/g, 'ه')
+    .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x06f0))
+    .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660))
 }
 
 function score(entry, words) {

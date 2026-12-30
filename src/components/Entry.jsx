@@ -1,0 +1,117 @@
+import { ChevronDown, ChevronRight, ExternalLink, Phone } from 'lucide-react'
+import { Link, useLocation } from 'react-router-dom'
+import { taskLink } from '../content/taskNames'
+import { englishProps } from '../content/usefulPages'
+import { useLocale } from '../contexts/LocaleContext'
+import { useVisitState } from '../hooks/useVisitState'
+import { useTranslations } from '../utils/translations'
+
+const LINK = 'inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-sign underline-offset-4 hover:underline'
+
+export function PhoneButton({ phone }) {
+  const { language } = useLocale()
+  const t = useTranslations(language)
+  return (
+    <a
+      href={`tel:${phone.replace(/\D/g, '')}`}
+      className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-due px-5 font-semibold text-head hover:brightness-110"
+    >
+      <Phone className="size-4" aria-hidden />
+      {t('callPhone').replace('{phone}', phone)}
+    </a>
+  )
+}
+
+export function OutsideLink({ href, children }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={LINK}>
+      {children}
+      <ExternalLink className="size-4" aria-hidden />
+    </a>
+  )
+}
+
+function InsideLink({ to, children }) {
+  return (
+    <Link to={to} className={LINK}>
+      {children}
+      <ChevronRight className="size-4 rtl:rotate-180" aria-hidden />
+    </Link>
+  )
+}
+
+/** One labelled part of an entry. `body` is a sentence or a list of them. */
+function Part({ label, body, strong = false }) {
+  return (
+    <div className={strong ? 'rounded-xl bg-sign-tint px-4 py-3' : ''}>
+      <h4 className="text-sm font-bold text-gray-950">{label}</h4>
+      {Array.isArray(body) ? (
+        <ul className="mt-1 list-disc space-y-1 ps-5 leading-relaxed text-gray-700 marker:text-gray-400">
+          {body.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      ) : (
+        <p className="mt-0.5 leading-relaxed text-gray-800">{body}</p>
+      )}
+    </div>
+  )
+}
+
+/**
+ * A row with the short answer, that opens in place for the rest. `#id` in the address opens it too.
+ * `parts` are `{ label, body, strong }`, `links` are `{ href, title }`, and a `task` leads to its own page.
+ */
+function Entry({ id, title, language: textLanguage = 'en', say = '', text, more = '', parts = [], links = [], see = null, task = '' }) {
+  const { language } = useLocale()
+  const t = useTranslations(language)
+  const { hash, key } = useLocation()
+  // `true` is open. A key is the visit in which it was closed, so a later link to it opens it again.
+  const [state, setState] = useVisitState(`entry.${id}`, null)
+  const open = state === true || (hash === `#${id}` && state !== key)
+  const topic = task ? taskLink(task, language) : null
+  const shown = parts.filter((part) => part.body?.length)
+
+  return (
+    <li id={id} {...englishProps(textLanguage === 'en', language)} className="scroll-mt-20 border-b border-gray-200 last:border-b-0">
+      <h3>
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={() => setState(open ? key : true)}
+          className="group flex min-h-14 w-full touch-manipulation items-start gap-3 py-3.5 text-start"
+        >
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold leading-snug group-hover:text-sign">{title}</span>
+            <span className="mt-0.5 block text-[0.9375rem] font-normal leading-relaxed text-gray-700">{text}</span>
+          </span>
+          <ChevronDown className={`mt-0.5 size-5 shrink-0 text-gray-500 ${open ? 'rotate-180' : ''}`} aria-hidden />
+        </button>
+      </h3>
+      {open ? (
+        <div className="space-y-3 pb-3">
+          {say ? (
+            <p className="text-sm text-gray-600">
+              {t('soundsLike')} <span className="font-semibold text-gray-900">{say}</span>
+            </p>
+          ) : null}
+          {more ? <p className="leading-relaxed text-gray-800">{more}</p> : null}
+          {shown.map((part) => (
+            <Part key={part.label} {...part} />
+          ))}
+          <div className="flex flex-wrap gap-x-6">
+            {links.map((link) => (
+              <OutsideLink key={link.href + link.title} href={link.href}>
+                {link.title}
+              </OutsideLink>
+            ))}
+            {see ? <InsideLink to={see.href}>{see.title}</InsideLink> : null}
+            {topic ? <InsideLink to={topic.href}>{topic.title}</InsideLink> : null}
+          </div>
+        </div>
+      ) : null}
+    </li>
+  )
+}
+
+export default Entry

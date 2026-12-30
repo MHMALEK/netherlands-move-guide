@@ -1,0 +1,89 @@
+import { useMemo } from 'react'
+import Directory from '../components/Directory'
+import Entry, { PhoneButton } from '../components/Entry'
+import PageTitle from '../components/PageTitle'
+import { entriesIn, inGroups, scamEntry, tipEntry, wordEntry } from '../content/entries'
+import { afterAScamIn, scamsIn, tipGroupsIn, tipsIn, wordGroupsIn, wordsIn } from '../content/persian'
+import { AFTER_A_SCAM, SCAMS } from '../content/scams'
+import { TIP_GROUPS, TIPS } from '../content/tips'
+import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
+import { WORD_GROUPS, WORDS } from '../content/words'
+import { useLocale } from '../contexts/LocaleContext'
+import { useTranslations } from '../utils/translations'
+
+const showEntry = (item) => <Entry key={item.id} {...item} />
+
+function useHome(id) {
+  const { language } = useLocale()
+  const t = useTranslations(language)
+  const title = inLanguage(USEFUL_PAGES.find((page) => page.id === id).title, language)
+  return { t, language, title, parent: { to: '/start', label: t('navHome') } }
+}
+
+export function WordsPage() {
+  const { t, language, title, parent } = useHome('words')
+  const groups = useMemo(() => inGroups(wordGroupsIn(WORD_GROUPS, language), wordsIn(WORDS, language), wordEntry, language), [language])
+  return (
+    <>
+      <PageTitle
+        parent={parent}
+        title={title}
+        intro={t('wordsIntro')}
+      />
+      <Directory groups={groups} searchLabel={t('searchWords')} noResults={t('noResults')} renderItem={showEntry} />
+    </>
+  )
+}
+
+export function TipsPage() {
+  const { t, language, title, parent } = useHome('tips')
+  const groups = useMemo(() => inGroups(tipGroupsIn(TIP_GROUPS, language), tipsIn(TIPS, language), tipEntry, language), [language])
+  return (
+    <>
+      <PageTitle
+        parent={parent}
+        title={title}
+        intro={t('tipsIntro')}
+      />
+      <Directory groups={groups} searchLabel={t('searchTips')} noResults={t('noResults')} renderItem={showEntry} />
+    </>
+  )
+}
+
+export function ScamsPage() {
+  const { t, language, title, parent } = useHome('scams')
+  return (
+    <>
+      <PageTitle
+        parent={parent}
+        title={title}
+        intro={t('scamsIntro')}
+      />
+      <section aria-labelledby="after" className="panel py-5">
+        <h2 id="after" className="text-lg font-bold">
+          {t('scamPaid')}
+        </h2>
+        <p className="mt-1 leading-relaxed text-gray-700">{t('scamPaidText')}</p>
+        <ol className="mt-3 space-y-4">
+          {afterAScamIn(AFTER_A_SCAM, language).map((step, index) => (
+            <li key={step.id} className="flex gap-3">
+              <span aria-hidden className="flex size-7 shrink-0 items-center justify-center rounded-full bg-sign-tint text-sm font-bold text-sign">
+                {(index + 1).toLocaleString(language)}
+              </span>
+              <div className="min-w-0 space-y-2">
+                <p className="leading-relaxed text-gray-800">{step.text}</p>
+                {step.phone ? <PhoneButton phone={step.phone} /> : null}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section aria-labelledby="kinds" className="mt-8">
+        <h2 id="kinds" className="text-lg font-bold">
+          {t('scamKinds')}
+        </h2>
+        <ul className="panel mt-3">{entriesIn(scamsIn(SCAMS, language), scamEntry, language).map(showEntry)}</ul>
+      </section>
+    </>
+  )
+}
