@@ -9,9 +9,11 @@ import { AppGroupPage, AppsPage } from './pages/Apps'
 import Blog from './pages/Blog'
 import Collection from './pages/Collection'
 import Install from './pages/Install'
+import { LetterPage, LettersPage } from './pages/Letters'
 import PostDetail from './pages/PostDetail'
 import { ScamsPage, TipsPage, WordsPage } from './pages/Guides'
 import { GovernmentPage, WebsitesPage } from './pages/References'
+import Help from './pages/Help'
 import SettleIn from './pages/SettleIn'
 import Asylum from './pages/Asylum'
 import Start from './pages/Start'
@@ -59,10 +61,13 @@ function App() {
           <Route path="/family-visit" element={<StoredList id="family-visit" />} />
           <Route path="/bring-family" element={<StoredList id="bring-family" />} />
           <Route path="/ind" element={<StoredList id="ind" />} />
+          <Route path="/letters" element={<LettersPage />} />
+          <Route path="/letters/:id" element={<LetterPage />} />
           <Route path="/words" element={<WordsPage />} />
           <Route path="/tips" element={<TipsPage />} />
           <Route path="/urgent-help" element={<Collection id="urgent-help" />} />
           <Route path="/scams" element={<ScamsPage />} />
+          <Route path="/help" element={<Help />} />
           <Route path="/install" element={<Install />} />
           <Route path="/apps" element={<AppsPage />} />
           <Route path="/apps/:groupId" element={<AppGroupPage />} />

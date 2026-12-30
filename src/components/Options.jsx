@@ -3,12 +3,14 @@ import {
   CalendarDays,
   Globe,
   GraduationCap,
+  Heart,
   HeartHandshake,
   House,
   IdCard,
   Landmark,
+  Languages,
   Lightbulb,
-  Mail,
+  MailOpen,
   Newspaper,
   Phone,
   PlaneLanding,
@@ -27,14 +29,16 @@ import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
 import { IconTile } from './InfoSections'
 
-const REASON_ICONS = { work: Briefcase, study: GraduationCap, partner: HeartHandshake, asylum: Shield, 'settle-in': PlaneTakeoff }
+const REASON_ICONS = { work: Briefcase, study: GraduationCap, partner: Heart, asylum: Shield, 'settle-in': PlaneTakeoff }
 const PLAN_ICONS = { arrived: PlaneLanding, '/ind': IdCard, '/family-visit': Users, '/bring-family': House }
 
 const PAGE_ICONS = {
   'urgent-help': Phone,
-  words: Mail,
+  letters: MailOpen,
+  words: Languages,
   tips: Lightbulb,
   scams: ShieldAlert,
+  help: HeartHandshake,
   apps: Smartphone,
   websites: Globe,
   government: Landmark,
