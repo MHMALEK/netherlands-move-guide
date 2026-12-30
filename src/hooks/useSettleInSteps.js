@@ -3,7 +3,7 @@ import { toSettleInStep } from '../content/settleInLinks'
 import { fetchChecklistItems, fetchPhases } from '../services/api'
 import { useStored } from './useStored'
 
-async function loadSteps(language, country) {
+export async function loadSteps(language, country) {
   const [phases, items] = await Promise.all([
     fetchPhases(language, country, null, null),
     fetchChecklistItems(language, country, null, null),

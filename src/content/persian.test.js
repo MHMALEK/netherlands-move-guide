@@ -7,13 +7,41 @@ import { SETTLE_IN_FA } from './fa/settleInSteps.js'
 import { STORED_STEPS_FA } from './fa/storedSteps.js'
 import { URGENT_HELP_FA } from './fa/urgentHelp.js'
 import { STORED_LISTS } from './lists.js'
-import { articleIn, deadlineIn, settleInStepIn, storedStepsIn, urgentHelpIn } from './persian.js'
+import { APP_GUIDE, APP_STAGES } from './appGuide.js'
+import { APPS_FA, STORED_APPS_FA } from './fa/apps.js'
+import { INSTALL_FA } from './fa/install.js'
+import { AFTER_A_SCAM_FA, SCAMS_FA } from './fa/scams.js'
+import { TIPS_FA } from './fa/tips.js'
+import { WORDS_FA } from './fa/words.js'
+import { INSTALL_STEPS } from './installSteps.js'
+import {
+  afterAScamIn,
+  appGroupsIn,
+  appStageIn,
+  articleIn,
+  deadlineIn,
+  installStepsIn,
+  loadPersian,
+  scamsIn,
+  settleInStepIn,
+  storedStepsIn,
+  tipGroupsIn,
+  tipsIn,
+  urgentHelpIn,
+  wordGroupsIn,
+  wordsIn,
+} from './persian.js'
 import { ARRIVAL_DEADLINES, TB_TEST_NOTE } from './personalDeadlines.js'
+import { AFTER_A_SCAM, SCAMS } from './scams.js'
 import { TASK_NAMES } from './taskNames.js'
 import { QUESTIONS, START_OPTIONS, TIMELINES } from './timelines.js'
+import { TIP_GROUPS, TIPS } from './tips.js'
 import { TOPICS } from './topics.js'
 import { URGENT_HELP } from './urgentHelp.js'
 import { USEFUL_PAGES } from './usefulPages.js'
+import { WORD_GROUPS, WORDS } from './words.js'
+
+await loadPersian()
 
 const isPersian = (text) => /[\u0600-\u06ff]/.test(text ?? '')
 const assertPersian = (text, where) => assert.ok(isPersian(text), `${where} has no Persian text: ${text}`)
@@ -88,7 +116,69 @@ test('a step without a Persian text stays, in English', () => {
 
 test('a phone number in Persian text keeps its order', () => {
   // Between Persian words a browser shows 0900-8844 as 8844-0900, unless \u2066 and \u2069 stand around it.
-  const texts = JSON.stringify([SETTLE_IN_FA, STORED_STEPS_FA, URGENT_HELP_FA, DEADLINES_FA, ARTICLES_FA])
+  const texts = JSON.stringify([SETTLE_IN_FA, STORED_STEPS_FA, URGENT_HELP_FA, DEADLINES_FA, ARTICLES_FA, WORDS_FA, TIPS_FA, SCAMS_FA, AFTER_A_SCAM_FA, APPS_FA, STORED_APPS_FA, INSTALL_FA])
   const bare = texts.replace(/https?:[^\s"]+/g, '').match(/(?<![\u2066\d-])\+?\d+[- ]\d+/g)
   assert.equal(bare, null)
+})
+
+test('words, tips, scams and apps have the same parts in Persian as in English', () => {
+  const lists = [
+    [WORDS, wordsIn(WORDS, 'fa')],
+    [TIPS, tipsIn(TIPS, 'fa')],
+    [SCAMS, scamsIn(SCAMS, 'fa')],
+    [APP_GUIDE, APP_GUIDE.map((app) => appGroupsIn(null, 'fa').flatMap((group) => group.items).find(({ id }) => id === app.id))],
+  ]
+  for (const [english, persian] of lists) {
+    persian.forEach((item, index) => {
+      const source = english[index]
+      assert.equal(item.language, 'fa', item.id)
+      for (const field of ['say', 'meaning', 'text', 'more', 'todo', 'needs']) {
+        if (source[field]) assertPersian(item[field], `${item.id} ${field}`)
+        else assert.ok(!item[field], `${item.id} says more than the English: ${field}`)
+      }
+      for (const field of ['tips', 'signs']) {
+        assert.equal(item[field]?.length, source[field]?.length, `${item.id} ${field}`)
+        item[field]?.forEach((line) => assertPersian(line, item.id))
+      }
+      for (const field of ['officialLink', 'source', 'see']) {
+        // An app whose source is its own site has no second link.
+        if (field === 'source' && source.source?.url === source.href) continue
+        if (source[field] && !['IND', 'DigiD', 'NL-Alert'].includes(source[field].title)) {
+          assert.notEqual(item[field].title, source[field].title, `${item.id} ${field}`)
+        }
+      }
+    })
+  }
+})
+
+test('groups, first apps, the steps after a scam and the install steps have a Persian text', () => {
+  for (const { id, title } of [...wordGroupsIn(WORD_GROUPS, 'fa'), ...tipGroupsIn(TIP_GROUPS, 'fa')]) assertPersian(title, id)
+  for (const { id, title, text, intro } of appGroupsIn(null, 'fa')) {
+    for (const line of [title, text, intro]) assertPersian(line, id)
+  }
+  for (const stage of APP_STAGES.map((item) => appStageIn(item, 'fa'))) {
+    assertPersian(stage.title, stage.id)
+    if (stage.group) assertPersian(stage.group.text, stage.id)
+  }
+  for (const { id, text } of afterAScamIn(AFTER_A_SCAM, 'fa')) assertPersian(text, id)
+  for (const [kind, guide] of Object.entries(INSTALL_STEPS)) {
+    assert.equal(INSTALL_FA[kind].steps.length, guide.steps.length)
+    for (const { text } of installStepsIn(kind, guide, 'fa').steps) assertPersian(text, kind)
+  }
+})
+
+test('a stored app shows its Persian line, and one without it stays English', () => {
+  const stored = {
+    a: {
+      category: { slug: { current: 'banking-payments' } },
+      apps: [
+        { _id: '1', title: 'Wise', description: 'Transfers', websiteLink: 'https://wise.com' },
+        { _id: '2', title: 'Brand new', description: 'Something', websiteLink: 'https://new.example' },
+      ],
+    },
+  }
+  const [wise, fresh] = appGroupsIn(stored, 'fa').find(({ id }) => id === 'money').items.slice(-2)
+  assertPersian(wise.text, 'Wise')
+  assert.ok(wise.also.includes('Transfers'))
+  assert.deepEqual([fresh.language, fresh.text], ['en', 'Something'])
 })

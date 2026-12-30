@@ -43,6 +43,11 @@
 
 /* Mobile optimizations */
 @layer utilities {
+  /* Beside the notch when a phone is on its side. */
+  .safe-x {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
   .touch-manipulation {
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
@@ -51,6 +56,7 @@
 
 /* Improve scrolling on mobile — no global scroll-behavior (avoids jank / “stuck” feel with hash links & iOS) */
 html {
+  scroll-padding-top: env(safe-area-inset-top);
   -webkit-overflow-scrolling: touch;
 }
 

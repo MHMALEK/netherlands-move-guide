@@ -1,3 +1,6 @@
+import { createHash } from 'node:crypto'
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import { chooseTimeline } from './src/content/chooseTimeline.js'
@@ -62,8 +65,42 @@ function localApi() {
   }
 }
 
+/** Not needed to open the site without internet. */
+const NOT_OFFLINE = /^\/(sw\.js|og-image\.png|favicon\.ico)$|\.map$/
+
+/** Tells the service worker which files this build has, and gives the build a version of its own. */
+function offlineFiles() {
+  let outDir
+  return {
+    name: 'offline-files',
+    apply: 'build',
+    configResolved(config) {
+      outDir = resolve(config.root, config.build.outDir)
+    },
+    closeBundle() {
+      const files = readdirSync(outDir, { recursive: true, withFileTypes: true })
+        .filter((entry) => entry.isFile())
+        .map((entry) => join(entry.parentPath, entry.name).slice(outDir.length).replaceAll('\\', '/'))
+        .filter((path) => !NOT_OFFLINE.test(path))
+        .sort()
+      const hash = createHash('sha256')
+      for (const path of files) hash.update(path).update(readFileSync(join(outDir, path)))
+
+      const worker = join(outDir, 'sw.js')
+      const source = readFileSync(worker, 'utf8')
+      const filled = source
+        .replace("const VERSION = 'dev'", `const VERSION = '${hash.digest('hex').slice(0, 12)}'`)
+        .replace('const FILES = []', `const FILES = ${JSON.stringify(files)}`)
+      if (filled.includes("VERSION = 'dev'") || filled.includes('FILES = []')) {
+        throw new Error('public/sw.js no longer has the lines the build fills in')
+      }
+      writeFileSync(worker, filled)
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), localApi()],
+  plugins: [react(), localApi(), offlineFiles()],
   envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
 })

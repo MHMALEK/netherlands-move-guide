@@ -3,15 +3,19 @@ import { Link, useLocation, useNavigationType } from 'react-router-dom'
 import { ExternalRow } from '../components/Directory'
 import AskInWords from '../components/AskInWords'
 import { LinkRow } from '../components/InfoSections'
+import InstallRow from '../components/InstallRow'
 import Options from '../components/Options'
 import PageTitle from '../components/PageTitle'
 import SearchField from '../components/SearchField'
+import { appPath } from '../content/appGuide'
+import { appEntry, entriesIn, scamEntry, tipEntry, wordEntry } from '../content/entries'
 import { searchInfo } from '../content/infoSearch'
 import { LISTS, STORED_LISTS } from '../content/lists'
 import { OFFICIAL_LINKS } from '../content/officialLinks'
 import { SCAMS } from '../content/scams'
-import { articleIn, storedStepsIn, urgentHelpIn } from '../content/persian'
+import { appGroupsIn, articleIn, scamsIn, storedStepsIn, tipsIn, urgentHelpIn, wordsIn } from '../content/persian'
 import { taskName, taskSlug } from '../content/taskNames'
+import { TIPS } from '../content/tips'
 import { TOPICS, topicPath } from '../content/topics'
 import { URGENT_HELP } from '../content/urgentHelp'
 import { inLanguage } from '../content/usefulPages'
@@ -25,10 +29,10 @@ import { fetchArticles, fetchUsefulApps } from '../services/api'
 import { useTranslations } from '../utils/translations'
 
 /** The order of the results. Someone who needs help now finds that first. */
-const TYPES = ['urgent', 'tasks', 'words', 'scams', 'apps', 'government', 'articles', 'websites']
+const TYPES = ['urgent', 'tasks', 'words', 'tips', 'scams', 'apps', 'government', 'articles', 'websites']
 
-const collection = (type, path, items) =>
-  items.map((item) => ({ type, id: `${type}-${item.id}`, title: item.term, text: item.meaning, href: `${path}#${item.id}` }))
+const collection = (type, path, entries) =>
+  entries.map(({ id, title, text, also }) => ({ type, id: `${type}-${id}`, title, text, also, href: `${path}#${id}` }))
 const links = (type, items, language) =>
   items.map((item) => ({
     type,
@@ -41,9 +45,10 @@ const links = (type, items, language) =>
   }))
 
 const storedEntries = (language) => [
-  ...collection('urgent', '/urgent-help', urgentHelpIn(URGENT_HELP, language)),
-  ...collection('words', '/words', WORDS),
-  ...collection('scams', '/scams', SCAMS),
+  ...collection('urgent', '/urgent-help', entriesIn(urgentHelpIn(URGENT_HELP, language), tipEntry, language)),
+  ...collection('words', '/words', entriesIn(wordsIn(WORDS, language), wordEntry, language)),
+  ...collection('tips', '/tips', entriesIn(tipsIn(TIPS, language), tipEntry, language)),
+  ...collection('scams', '/scams', entriesIn(scamsIn(SCAMS, language), scamEntry, language)),
   ...links('government', OFFICIAL_LINKS, language),
   ...links('websites', WEB_LINKS, language),
   ...LISTS.filter((list) => STORED_LISTS[list.id]).flatMap((list) =>
@@ -77,15 +82,14 @@ function useEntries() {
       href: topicPath(taskSlug(step)),
     })),
     ...stored,
-    ...Object.values(apps ?? {}).flatMap((group) =>
-      group.apps.map((app) => ({
+    ...appGroupsIn(apps, language).flatMap((group) =>
+      entriesIn(group.items, appEntry, language).map((app) => ({
         type: 'apps',
-        id: app._id,
+        id: `apps-${app.id}`,
         title: app.title,
-        text: app.description,
-        also: [group.category?.title, ...(app.tags ?? [])].join(' '),
-        href: app.websiteLink,
-        external: true,
+        text: app.text,
+        also: `${group.title} ${group.text} ${app.also}`,
+        href: appPath(group.id, app.id),
       })),
     ),
     ...(articles ?? []).map((article) => articleIn(article, language)).map((article) => ({
@@ -175,6 +179,7 @@ function Home({ firstQuery }) {
         <>
           <Options />
           <AskInWords />
+          <InstallRow />
         </>
       )}
     </>

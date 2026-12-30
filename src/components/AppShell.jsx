@@ -5,8 +5,11 @@ import { isListPath, LISTS, readLastList, SETTLE_IN_PATHS, writeLastList } from 
 import { otherLanguage, writeLanguage } from '../content/siteLanguage'
 import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
+import { useOfflineText } from '../hooks/useOfflineText'
 import { useTranslations } from '../utils/translations'
 import AccountButton from './AccountButton'
+import LogoMark from './LogoMark'
+import OfflineNote from './OfflineNote'
 import SiteFooter from './SiteFooter'
 
 /** Which of the three places a page belongs to. Home has everything, and asks nothing of anyone. */
@@ -22,9 +25,7 @@ function Wordmark() {
       to="/start"
       className="inline-flex min-h-11 items-center gap-2 rounded-lg text-lg font-bold tracking-tight focus-visible:outline-white"
     >
-      <span aria-hidden className="flex size-7 items-center justify-center rounded-lg bg-white text-sm text-head">
-        H
-      </span>
+      <LogoMark className="h-7" />
       hometo.nl
     </Link>
   )
@@ -70,7 +71,7 @@ function SideBar({ pathname, tasksHref }) {
   const listHref = (list) => (list.id === 'settle-in' && SETTLE_IN_PATHS.includes(tasksHref) ? tasksHref : list.href)
 
   return (
-    <div className="no-print sticky top-14 hidden h-[calc(100dvh-3.5rem)] w-72 shrink-0 flex-col overflow-y-auto border-e border-gray-200 bg-white px-3 py-4 lg:flex">
+    <div className="no-print sticky top-[calc(3.5rem+env(safe-area-inset-top))] hidden h-[calc(100dvh-3.5rem-env(safe-area-inset-top))] w-72 shrink-0 flex-col overflow-y-auto border-e border-gray-200 bg-white px-3 py-4 lg:flex">
       <nav aria-label="hometo.nl" className="space-y-6">
         <div>
           <SideLink to="/start" active={pathname === '/start'} strong icon={House}>
@@ -117,7 +118,7 @@ function TabBar({ pathname, tasksHref }) {
   return (
     <nav
       aria-label="hometo.nl"
-      className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden"
+      className="no-print safe-x fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
       <ul className="mx-auto flex max-w-lg">
         {tabs.map(({ id, to, label, icon }) => {
@@ -151,13 +152,15 @@ function AppShell() {
   const { pathname } = useLocation()
   const tasksHref = isListPath(pathname) ? pathname : readLastList() || '/global'
 
+  useOfflineText(language)
+
   useEffect(() => {
     writeLastList(pathname)
   }, [pathname])
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-gray-950">
-      <header className="no-print sticky top-0 z-40 bg-head text-white">
+      <header className="no-print safe-x sticky top-0 z-40 bg-head pt-[env(safe-area-inset-top)] text-white">
         <div className="mx-auto flex h-14 max-w-2xl items-center gap-2 px-4 sm:px-6 lg:max-w-none">
           <Wordmark />
           <span className="flex-1" />
@@ -174,7 +177,8 @@ function AppShell() {
           <AccountButton />
         </div>
       </header>
-      <div className="flex flex-1">
+      <OfflineNote />
+      <div className="safe-x flex flex-1">
         <SideBar pathname={pathname} tasksHref={tasksHref} />
         <div className="flex min-w-0 flex-1 flex-col overflow-x-clip">
           <main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-12 sm:px-6">

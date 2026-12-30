@@ -16,7 +16,7 @@ Persian, when they open `/`. The switch in the header opens the same page in the
 
 - Labels: `src/utils/translations.js`.
 - Short texts next to the English: `{ en, fa }`, read with `inLanguage(text, language)`.
-- Longer texts: `src/content/fa/`, by id, Sanity title or article slug. `src/content/persian.js` puts them over the
+- Longer texts: `src/content/fa/` (loaded only on `/fa`), by id, Sanity title or article slug. `src/content/persian.js` puts them over the
   English. Sanity holds only the English text.
 - Without a Persian text the English one shows, left to right (`englishProps`).
 

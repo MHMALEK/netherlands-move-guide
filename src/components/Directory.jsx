@@ -1,4 +1,5 @@
 import { ExternalLink } from 'lucide-react'
+import { useLocation } from 'react-router-dom'
 import { plain } from '../content/infoSearch'
 import { useVisitState } from '../hooks/useVisitState'
 import { useLocale } from '../contexts/LocaleContext'
@@ -29,12 +30,16 @@ export function ExternalRow({ href, title, text = '', onClick }) {
   )
 }
 
-/** A searchable list of outside links, by topic. */
-function Directory({ groups, searchLabel, noResults, onOpen }) {
+/** A searchable list by topic. The items are outside links, unless `renderItem` shows them another way. */
+function Directory({ groups, searchLabel, noResults, onOpen, renderItem }) {
   const { language } = useLocale()
   const t = useTranslations(language)
-  const [search, setSearch] = useVisitState('search', '')
-  const [groupId, setGroupId] = useVisitState('group', '')
+  const { hash, key } = useLocation()
+  const visit = key + hash
+  const [filter, setFilter] = useVisitState('filter', { search: '', groupId: '' })
+  // A link to one entry must find it on the page, whatever was chosen here on an earlier visit.
+  const { search, groupId } = hash && filter.visit !== visit ? { search: '', groupId: '' } : filter
+  const setSearch = (text) => setFilter({ search: text, groupId, visit })
 
   const query = plain(search).trim()
   // A search looks through every topic, whichever one is open.
@@ -47,10 +52,7 @@ function Directory({ groups, searchLabel, noResults, onOpen }) {
     `inline-flex min-h-10 shrink-0 touch-manipulation items-center rounded-full border px-3.5 text-sm font-medium ${
       active ? 'border-sign bg-sign text-white' : 'border-gray-300 bg-white text-gray-800 hover:border-sign'
     }`
-  const choose = (id) => {
-    setGroupId(id)
-    setSearch('')
-  }
+  const choose = (id) => setFilter({ search: '', groupId: id, visit })
 
   return (
     <div>
@@ -75,9 +77,19 @@ function Directory({ groups, searchLabel, noResults, onOpen }) {
             {group.title}
           </h2>
           <ul className="panel mt-3">
-            {group.items.map((item) => (
-              <ExternalRow key={item.id} href={item.href} title={item.title} text={item.text} onClick={onOpen ? () => onOpen(item, group) : undefined} />
-            ))}
+            {group.items.map((item) =>
+              renderItem ? (
+                renderItem(item)
+              ) : (
+                <ExternalRow
+                  key={item.id}
+                  href={item.href}
+                  title={item.title}
+                  text={item.text}
+                  onClick={onOpen ? () => onOpen(item, group) : undefined}
+                />
+              ),
+            )}
           </ul>
         </section>
       ))}

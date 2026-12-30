@@ -4,8 +4,6 @@ import { OFFICIAL_LINKS } from '../content/officialLinks'
 import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
 import { WEB_LINKS } from '../content/webLinks'
 import { useLocale } from '../contexts/LocaleContext'
-import { useStored } from '../hooks/useStored'
-import { fetchUsefulApps } from '../services/api'
 import { trackEvent } from '../utils/analytics'
 import { useTranslations } from '../utils/translations'
 
@@ -27,36 +25,6 @@ function linkGroups(links, topics, topicTitle, language) {
         text: inLanguage(link.description, language),
       })),
   }))
-}
-
-export function AppsPage() {
-  const { language } = useLocale()
-  const t = useTranslations(language)
-  const { data, loading } = useStored(`apps.${language}`, () => fetchUsefulApps(language, null))
-  const groups = Object.entries(data ?? {}).map(([id, group]) => ({
-    id,
-    title: group.category?.title ?? '',
-    items: group.apps.map((app) => ({
-      id: app._id,
-      href: app.websiteLink,
-      title: app.title,
-      text: app.description,
-      also: (app.tags ?? []).join(' '),
-    })),
-  }))
-
-  return (
-    <>
-      <PageTitle parent={{ to: '/start', label: t('navHome') }} title={titleOf('apps', language)} intro={t('appsIntro')} />
-      {loading ? (
-        <p className="py-12 text-gray-600" role="status">
-          {t('loading')}
-        </p>
-      ) : (
-        <Directory groups={groups} searchLabel={t('searchApps')} noResults={t('noAppsFound')} />
-      )}
-    </>
-  )
 }
 
 export function WebsitesPage() {

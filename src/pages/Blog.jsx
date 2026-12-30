@@ -39,6 +39,10 @@ const portableTextComponents = {
   },
 }
 
+/** The stored articles have text without a type, and PortableText leaves those out: the page was empty. */
+const withSpans = (blocks) =>
+  blocks.map((block) => ({ ...block, children: block.children?.map((child) => ({ _type: 'span', ...child })) }))
+
 function articleSlug(article) {
   if (!article?.slug) return ''
   return typeof article.slug === 'string' ? article.slug : article.slug.current || ''
@@ -104,7 +108,7 @@ function Article({ slug }) {
             </div>
           ) : body ? (
             <div className="mt-6">
-              <PortableText value={body} components={portableTextComponents} />
+              <PortableText value={withSpans(body)} components={portableTextComponents} />
             </div>
           ) : typeof article.longDesc === 'string' ? (
             <p className="mt-6 leading-relaxed text-gray-700">{article.longDesc}</p>
