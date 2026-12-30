@@ -1,0 +1,11 @@
+/** All the longer Persian texts, as one file that only the Persian pages load. */
+export * from './apps.js'
+export * from './articles.js'
+export * from './deadlines.js'
+export * from './install.js'
+export * from './scams.js'
+export * from './settleInSteps.js'
+export * from './storedSteps.js'
+export * from './tips.js'
+export * from './urgentHelp.js'
+export * from './words.js'

@@ -29,6 +29,16 @@ export function clearDeviceTicks(storageKey) {
   }
 }
 
+/** The Persian plan was at /ir with ticks of its own. It is the same list, so they move along once. */
+export function moveOldPersianTicks() {
+  const oldKey = 'hometo.checklist.v1.ir'
+  const old = readDeviceTicks(oldKey)
+  if (!old.length) return
+  const key = 'hometo.checklist.v1.global'
+  writeDeviceTicks(key, mergeTicks(readDeviceTicks(key), old))
+  clearDeviceTicks(oldKey)
+}
+
 /** A step ticked in either place stays ticked. */
 export function mergeTicks(accountIds, deviceIds) {
   return [...new Set([...accountIds, ...deviceIds])]

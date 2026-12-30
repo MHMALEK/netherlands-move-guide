@@ -33,8 +33,8 @@ function Topic() {
             <LinkRow
               to={`/global#step-${slug}`}
               icon={<IconTile icon={Route} />}
-              title="See this in the plan"
-              text="Everything to arrange for the move, in order"
+              title={t('topicInPlan')}
+              text={t('topicInPlanText')}
             />
           </ul>
         </>

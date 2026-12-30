@@ -18,9 +18,11 @@ import Entry from '../components/Entry'
 import { IconTile, LinkRow } from '../components/InfoSections'
 import PageTitle from '../components/PageTitle'
 import SearchField from '../components/SearchField'
-import { APP_GUIDE, APP_STAGES, appPath, buildAppGroups } from '../content/appGuide'
-import { appEntry } from '../content/entries'
+import { APP_GUIDE, APP_STAGES, appPath } from '../content/appGuide'
+import { appEntry, entriesIn } from '../content/entries'
 import { searchInfo } from '../content/infoSearch'
+import { appGroupsIn, appIn, appStageIn } from '../content/persian'
+import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
 import { useStored } from '../hooks/useStored'
 import { useVisitState } from '../hooks/useVisitState'
@@ -45,12 +47,15 @@ const ICONS = {
 function useAppGroups() {
   const { language } = useLocale()
   const { data, loading } = useStored(`apps.${language}`, () => fetchUsefulApps(language, null))
-  return { groups: buildAppGroups(data), loading }
+  return { groups: appGroupsIn(data, language), loading }
 }
 
 const guide = (id) => APP_GUIDE.find((app) => app.id === id)
+const APPS_TITLE = USEFUL_PAGES.find((page) => page.id === 'apps').title
 
-function Stage({ stage }) {
+function Stage({ stage: stored }) {
+  const { language } = useLocale()
+  const stage = appStageIn(stored, language)
   return (
     <section aria-labelledby={`stage-${stage.id}`} className="mt-5">
       <h3 id={`stage-${stage.id}`} className="font-bold">
@@ -60,7 +65,7 @@ function Stage({ stage }) {
       <ul className="panel mt-2">
         {stage.group ? <LinkRow to={appPath(stage.group.id)} title={stage.group.title} text={stage.group.text} /> : null}
         {stage.apps.map((id) => (
-          <Entry key={id} {...appEntry(guide(id))} />
+          <Entry key={id} {...appEntry(appIn(guide(id), language), language)} />
         ))}
       </ul>
     </section>
@@ -68,11 +73,13 @@ function Stage({ stage }) {
 }
 
 function Found({ groups, query, noResults }) {
+  const { language } = useLocale()
   const entries = groups.flatMap((group) =>
-    group.items.map((app) => {
-      const entry = appEntry(app)
-      return { ...entry, type: group.id, also: `${group.title} ${group.text} ${entry.also}` }
-    }),
+    entriesIn(group.items, appEntry, language).map((entry) => ({
+      ...entry,
+      type: group.id,
+      also: `${group.title} ${group.text} ${entry.also}`,
+    })),
   )
   const found = searchInfo(entries, query, groups.map((group) => group.id))
   if (!found.length) {
@@ -107,11 +114,11 @@ export function AppsPage() {
     <>
       <PageTitle
         parent={{ to: '/start', label: t('navHome') }}
-        title="Dutch apps"
-        intro="You need about ten, and not all on the first day. Tap one to see what it is for and what you need first."
+        title={inLanguage(APPS_TITLE, language)}
+        intro={t('appsIntro')}
       >
         <div className="mt-5">
-          <SearchField id="app-search" value={search} onChange={setSearch} label="Search all apps" />
+          <SearchField id="app-search" value={search} onChange={setSearch} label={t('searchApps')} />
         </div>
       </PageTitle>
       {query.length >= 2 ? (
@@ -122,7 +129,7 @@ export function AppsPage() {
         <>
           <section aria-labelledby="start-with">
             <h2 id="start-with" className="text-lg font-bold">
-              Start with these
+              {t('appsStart')}
             </h2>
             {APP_STAGES.map((stage) => (
               <Stage key={stage.id} stage={stage} />
@@ -130,7 +137,7 @@ export function AppsPage() {
           </section>
           <section aria-labelledby="by-need" className="mt-10">
             <h2 id="by-need" className="text-lg font-bold">
-              Find an app for…
+              {t('appsByNeed')}
             </h2>
             <ul className="panel mt-3">
               {groups.map((group) => (
@@ -160,11 +167,11 @@ export function AppGroupPage() {
   if (!group && !loading) return <Navigate to="/apps" replace />
   return (
     <>
-      <PageTitle parent={{ to: '/apps', label: 'Dutch apps' }} title={group?.title ?? ''} intro={group?.intro} />
+      <PageTitle parent={{ to: '/apps', label: inLanguage(APPS_TITLE, language) }} title={group?.title ?? ''} intro={group?.intro} />
       {group ? (
         <ul className="panel">
           {group.items.map((app) => (
-            <Entry key={app.id} {...appEntry(app)} />
+            <Entry key={app.id} {...appEntry(app, language)} />
           ))}
         </ul>
       ) : null}
