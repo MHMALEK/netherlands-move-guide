@@ -337,10 +337,13 @@ function Situation({ situation }) {
           {say('details')}
         </h2>
         <p className="mt-0.5 text-sm leading-relaxed text-gray-600">{say('privacy')}</p>
-        <form className="mt-4 grid gap-4 sm:grid-cols-2" autoComplete="off" onSubmit={(event) => event.preventDefault()}>
-          {situation.fields.map((field) => (
-            <Field key={field} field={field} value={values[field]} onChange={(value) => change(field, value)} />
-          ))}
+        <form autoComplete="off" onSubmit={(event) => event.preventDefault()}>
+          {/* In the HTML from the build the fields are closed: what is typed before the page has started would be lost. */}
+          <fieldset disabled={import.meta.env.SSR} className="mt-4 grid min-w-0 gap-4 sm:grid-cols-2">
+            {situation.fields.map((field) => (
+              <Field key={field} field={field} value={values[field]} onChange={(value) => change(field, value)} />
+            ))}
+          </fieldset>
         </form>
         {Object.values(values).some(Boolean) ? (
           <button type="button" onClick={clear} className={`${LINK} mt-3`}>
