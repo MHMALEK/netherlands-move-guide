@@ -157,7 +157,7 @@ function ShareForm() {
     trackEvent('text_shared', { kind })
   }
 
-  const title = <PageTitle parent={{ to: '/shared', label: inLanguage(SHARING.title, language) }} title={inLanguage(SHARING.formTitle[kind], language)} intro={inLanguage(SHARING.formIntro[kind], language)} />
+  const title = <PageTitle parent={{ to: '/shared', label: inLanguage(SHARING.title, language) }} title={inLanguage(SHARING.formTitle[kind], language)} intro={inLanguage(SHARING.formIntro[kind], language)} picture="shared" />
 
   if (!SHARING_OPEN) {
     return (

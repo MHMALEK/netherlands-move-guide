@@ -128,8 +128,8 @@ export const SHARING = {
     },
   },
   kindLabel: { en: 'What do you want to share?', fa: 'چه چیزی را می‌خواهید در میان بگذارید؟' },
-  kindExperience: { en: 'An experience', fa: 'یک تجربه' },
-  kindService: { en: 'A service', fa: 'خدمات' },
+  kindExperience: { en: 'Experience', fa: 'یک تجربه' },
+  kindService: { en: 'Service', fa: 'خدمات' },
   optional: { en: 'not required', fa: 'اختیاری' },
   labels: {
     experience: {

@@ -101,6 +101,7 @@ function Shared() {
         parent={{ to: '/start', label: t('navHome') }}
         title={inLanguage(SHARING.title, language)}
         intro={inLanguage(SHARING.intro, language)}
+        picture="shared"
       >
         {SHARING_OPEN ? (
           <div className="mt-5">
