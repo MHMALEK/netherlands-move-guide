@@ -5,6 +5,7 @@ import Entry, { EntryBody, PhoneButton } from '../components/Entry'
 import { LinkRow } from '../components/InfoSections'
 import PageTitle from '../components/PageTitle'
 import { entriesIn, inGroups, scamEntry, tipEntry, wordEntry } from '../content/entries'
+import { exploreGroupsIn } from '../content/explore'
 import { findQuestion, HOWTO_CHECKED, howToEntry, howToGroupsIn, howToPath } from '../content/howTo'
 import { questionHead } from '../content/pageHead'
 import { PAGE_PICTURES, SUBJECT_PICTURES } from '../content/pictograms'
@@ -108,6 +109,17 @@ export function TipsPage() {
         picture={PAGE_PICTURES.tips}
       />
       <Directory groups={groups} searchLabel={t('searchTips')} noResults={t('noResults')} renderItem={showEntry} />
+    </>
+  )
+}
+
+export function ExplorePage() {
+  const { t, language, title, parent } = useHome('explore')
+  const groups = useMemo(() => withPictures(exploreGroupsIn(language)), [language])
+  return (
+    <>
+      <PageTitle parent={parent} title={title} intro={t('exploreIntro')} picture={PAGE_PICTURES.explore} />
+      <Directory groups={groups} searchLabel={t('searchExplore')} noResults={t('noResults')} />
     </>
   )
 }
