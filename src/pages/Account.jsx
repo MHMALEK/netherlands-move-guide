@@ -14,6 +14,7 @@ import { readOwnTasks } from '../content/ownTasks'
 import { formatDate, readArrival } from '../content/personalDeadlines'
 import { PLAN_PICTURES } from '../content/pictograms'
 import { STAY_STORAGE_KEY } from '../content/stay'
+import { PRIVACY } from '../content/privacy'
 import { inLanguage } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
 import { useAccount, useKeptIn } from '../hooks/useAccount'
@@ -48,6 +49,15 @@ function Section({ id, title, children }) {
   )
 }
 
+function PrivacyLink() {
+  const { language } = useLocale()
+  return (
+    <Link to="/privacy" className="mt-2 inline-flex min-h-11 items-center font-semibold text-sign underline-offset-4 hover:underline">
+      {inLanguage(PRIVACY.link, language)}
+    </Link>
+  )
+}
+
 function WhatWeKeep() {
   const text = useText()
   return (
@@ -57,6 +67,7 @@ function WhatWeKeep() {
           <li key={line}>{line}</li>
         ))}
       </ul>
+      <PrivacyLink />
     </Section>
   )
 }

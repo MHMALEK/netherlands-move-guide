@@ -1,7 +1,8 @@
 import { ClerkDegraded, ClerkFailed, ClerkLoaded, ClerkLoading, SignIn, SignUp } from '@clerk/react'
-import { Navigate, useHref, useSearchParams } from 'react-router-dom'
+import { Link, Navigate, useHref, useSearchParams } from 'react-router-dom'
 import PageTitle from '../components/PageTitle'
 import { ACCOUNT_TEXT, ACCOUNTS_OPEN, afterSignIn } from '../content/accounts'
+import { PRIVACY } from '../content/privacy'
 import { inLanguage } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
 import { useAccount } from '../hooks/useAccount'
@@ -62,6 +63,11 @@ function SignInPage({ isNew = false }) {
       <div className="ph-no-capture">
         {ACCOUNTS_OPEN ? <Forms isNew={isNew} /> : <p className="panel py-5 leading-relaxed">{text('unreachable')}</p>}
       </div>
+      <p className="mt-4 text-center">
+        <Link to="/privacy" className="inline-flex min-h-11 items-center text-sm font-semibold text-sign underline-offset-4 hover:underline">
+          {inLanguage(PRIVACY.link, language)}
+        </Link>
+      </p>
     </>
   )
 }

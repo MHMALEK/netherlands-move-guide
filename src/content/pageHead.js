@@ -193,6 +193,13 @@ export const PAGE_HEADS = {
       fa: 'hometo.nl را روی صفحهٔ اصلی آیفون یا اندروید بگذارید. رایگان است و بدون اینترنت هم باز می‌شود.',
     },
   },
+  '/privacy': {
+    title: { en: 'Privacy: what we save and how to delete it', fa: 'حریم خصوصی: چه ذخیره می‌شود و چطور پاکش کنید' },
+    description: {
+      en: 'What hometo.nl saves with and without an account, where it is kept, which services and cookies the site uses, and how to delete your data.',
+      fa: 'hometo.nl با حساب و بدون حساب چه چیزی ذخیره می‌کند، کجا نگه داشته می‌شود، از چه سرویس‌ها و کوکی‌هایی استفاده می‌کند و چطور اطلاعاتتان را پاک کنید.',
+    },
+  },
 }
 
 const LONGEST = 200

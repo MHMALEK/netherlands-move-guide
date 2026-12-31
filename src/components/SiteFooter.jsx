@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { PRIVACY } from '../content/privacy'
 import { SHARING, SHARING_OPEN } from '../content/sharing'
 import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
@@ -15,6 +16,7 @@ function SiteFooter({ planHref }) {
     ...USEFUL_PAGES.slice(0, 6).map((page) => ({ to: page.href, label: inLanguage(page.title, language) })),
     ...(SHARING_OPEN ? [{ to: '/shared', label: inLanguage(SHARING.title, language) }] : []),
     { to: '/install', label: t('installLink') },
+    { to: '/privacy', label: inLanguage(PRIVACY.title, language) },
   ]
   return (
     <footer className="no-print bg-head text-white">

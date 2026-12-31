@@ -23,6 +23,7 @@ import SettleIn from './pages/SettleIn'
 import Asylum from './pages/Asylum'
 import Stay from './pages/Stay'
 import AfterMoving from './pages/AfterMoving'
+import Privacy from './pages/Privacy'
 import Shared from './pages/Shared'
 import ShareForm from './pages/ShareForm'
 import Start from './pages/Start'
@@ -90,6 +91,7 @@ function App() {
           <Route path="/account" element={<Account />} />
           <Route path="/sign-in" element={<SignInPage key="sign-in" />} />
           <Route path="/sign-up" element={<SignInPage key="sign-up" isNew />} />
+          <Route path="/privacy" element={<Privacy />} />
           <Route path="/install" element={<Install />} />
           <Route path="/apps" element={<AppsPage />} />
           <Route path="/apps/:groupId" element={<AppGroupPage />} />
