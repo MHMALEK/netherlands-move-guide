@@ -23,6 +23,8 @@ import culture from './culture-and-daily-life.js'
 import home from './finding-first-home-netherlands.js'
 import permits from './understanding-dutch-immigration-process.js'
 import school from './dutch-education-system-explained.js'
+import taxes from './taxes.js'
+import whoIsWho from './who-is-who.js'
 import work from './working-netherlands-complete-guide.js'
 
-export const ARTICLES = [permits, home, work, startBusiness, driving, family, rules, culture, school]
+export const ARTICLES = [permits, home, work, taxes, startBusiness, driving, family, rules, whoIsWho, culture, school]
