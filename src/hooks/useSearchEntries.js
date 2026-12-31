@@ -3,6 +3,7 @@ import { appPath } from '../content/appGuide'
 import { ASYLUM_STEPS } from '../content/asylum'
 import { appEntry, entriesIn, scamEntry, tipEntry, wordEntry } from '../content/entries'
 import { HELP_CITIES, NATIONAL_HELP } from '../content/freeHelp'
+import { HOWTO, howToEntry } from '../content/howTo'
 import { letterPath, SENDERS } from '../content/letters'
 import { LISTS, STORED_LISTS } from '../content/lists'
 import { OFFICIAL_LINKS } from '../content/officialLinks'
@@ -10,6 +11,7 @@ import { PATH_IDS, PATHS } from '../content/paths'
 import { SCAMS } from '../content/scams'
 import { appGroupsIn, articleIn, scamsIn, senderIn, storedStepsIn, tipsIn, urgentHelpIn, wordsIn } from '../content/persian'
 import { taskName, taskSlug } from '../content/taskNames'
+import { TIMELINES } from '../content/timelines'
 import { TIPS } from '../content/tips'
 import { topicPath } from '../content/topics'
 import { URGENT_HELP } from '../content/urgentHelp'
@@ -23,7 +25,7 @@ import { useSettleInSteps } from './useSettleInSteps'
 import { useStored } from './useStored'
 
 /** The order of the results. Someone who needs help now finds that first. */
-export const TYPES = ['urgent', 'tasks', 'letters', 'words', 'tips', 'scams', 'help', 'apps', 'government', 'articles', 'websites']
+export const TYPES = ['urgent', 'howto', 'plans', 'tasks', 'letters', 'words', 'tips', 'scams', 'help', 'apps', 'government', 'articles', 'websites']
 
 const ASYLUM_LIST = { ...LISTS.find((list) => list.id === 'asylum'), steps: ASYLUM_STEPS }
 
@@ -42,6 +44,15 @@ const links = (type, items, language) =>
 
 const storedEntries = (language) => [
   ...collection('urgent', '/urgent-help', entriesIn(urgentHelpIn(URGENT_HELP, language), tipEntry, language)),
+  ...collection('howto', '/how', entriesIn(HOWTO, howToEntry, language)),
+  ...TIMELINES.map((plan) => ({
+    type: 'plans',
+    id: `plans-${plan.id}`,
+    title: inLanguage(plan.title, language),
+    text: inLanguage(plan.summary, language),
+    also: `${plan.title.en} ${plan.summary.en}`,
+    href: plan.href,
+  })),
   ...SENDERS.map((sender) => senderIn(sender, language)).flatMap((sender) =>
     sender.letters.map((letter) => ({
       type: 'letters',

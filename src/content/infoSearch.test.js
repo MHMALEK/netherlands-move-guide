@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { plain, searchInfo } from './infoSearch.js'
+import { plain, searchInfo, searchWords } from './infoSearch.js'
 
 const entries = [
   { type: 'apps', id: 'a', title: 'Banking apps', text: 'ING, Rabobank' },
@@ -35,4 +35,23 @@ test('finds a Persian word however it is typed', () => {
   assert.equal(plain('ادارۀ'), plain('اداره'))
   assert.equal(plain('۱۱۲'), '112')
   assert.equal(plain('آب'), plain('اب'))
+})
+
+test('a whole question is about its telling words', () => {
+  assert.deepEqual(searchWords('How do I find a doctor?'), ['doctor'])
+  assert.deepEqual(searchWords('چطور دکتر پیدا کنم؟'), ['دکتر'])
+  assert.deepEqual(searchWords('چطور کار پیدا کنم؟'), ['کار'])
+  assert.deepEqual(searchWords('where is it'), ['where', 'is', 'it'])
+  assert.equal(searchInfo(entries, 'How do I open a bank account?', types)[0].items[0].id, 'b')
+})
+
+test('without an entry that has every word, the closest ones come, and say so', () => {
+  const groups = searchInfo(entries, 'digid purple', types)
+  assert.deepEqual(groups.map((group) => group.items[0].id), ['c'])
+  assert.equal(groups[0].partial, true)
+  assert.equal(searchInfo(entries, 'digid', types)[0].partial, false)
+})
+
+test('a short word counts only at the start of a word', () => {
+  assert.deepEqual(searchInfo([{ type: 'words', id: 'x', title: 'Find a home' }], 'ind', types), [])
 })
