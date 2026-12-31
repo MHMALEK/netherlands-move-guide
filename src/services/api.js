@@ -1506,3 +1506,15 @@ export const fetchArticleBySlug = async (slug, language = 'fa') => {
   }
 }
 
+/** What people shared, once it is published in the Studio. `null` when it could not be loaded. */
+export const fetchSharedPosts = async () => {
+  try {
+    return await sanityClient.fetch(
+      `*[_type == "sharedPost" && kind in ["experience", "service"] && defined(title) && defined(body) && defined(sentAt)]
+        | order(sentAt desc) [0...200] { _id, kind, title, body, city, name, contact, cost, sentAt }`,
+    )
+  } catch (error) {
+    console.error('Error fetching shared texts:', error)
+    return null
+  }
+}

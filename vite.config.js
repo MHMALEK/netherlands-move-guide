@@ -5,6 +5,7 @@ import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import { chooseTimeline } from './src/content/chooseTimeline.js'
 import { handleProgress } from './src/server/progress.js'
+import { handleShare } from './src/server/share.js'
 
 function readBody(req) {
   return new Promise((resolve, reject) => {
@@ -27,6 +28,7 @@ function localApi() {
     configureServer(server) {
       const env = loadEnv(server.config.mode, process.cwd(), '')
       process.env.CLERK_SECRET_KEY ||= env.CLERK_SECRET_KEY
+      if (env.SANITY_WRITE_TOKEN) process.env.SANITY_WRITE_TOKEN ||= env.SANITY_WRITE_TOKEN
       server.middlewares.use(async (req, res, next) => {
         const url = req.url?.split('?')[0]
         if (url === '/api/choose-timeline') {
@@ -41,6 +43,16 @@ function localApi() {
             sendJson(res, 200, result)
           } catch {
             sendJson(res, 400, { type: 'none', id: null, questionId: null })
+          }
+          return
+        }
+        if (url === '/api/share') {
+          try {
+            const raw = await readBody(req)
+            const result = await handleShare({ method: req.method, body: raw ? JSON.parse(raw) : {} })
+            sendJson(res, result.status, result.body)
+          } catch {
+            sendJson(res, 400, { error: 'failed' })
           }
           return
         }
@@ -100,7 +112,9 @@ function offlineFiles() {
 }
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  // Only whether there is a token, never the token: this ends up in the browser.
+  define: { __SHARING_OPEN__: JSON.stringify(Boolean(loadEnv(mode, process.cwd(), '').SANITY_WRITE_TOKEN)) },
   plugins: [react(), localApi(), offlineFiles()],
   envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
-})
+}))

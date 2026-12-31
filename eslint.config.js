@@ -27,7 +27,7 @@ export default defineConfig([
     },
   },
   {
-    files: ['vite.config.js', 'api/**/*.js', 'src/content/chooseTimeline.js'],
+    files: ['vite.config.js', 'api/**/*.js', 'src/server/**/*.js', 'src/content/chooseTimeline.js'],
     languageOptions: {
       globals: globals.node,
     },
