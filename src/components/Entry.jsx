@@ -68,9 +68,9 @@ function Part({ label, body, strong = false, ordered = false, as = 'h4' }) {
 
 /**
  * What an entry says after its short answer. `parts` are `{ label, body, strong, ordered }`, `links` are
- * `{ href, title }`, a `task` leads to its own page, and `own` is the address of the page of the entry itself.
+ * `{ href, title }`, `dutch` is the ready Dutch text that goes with it, a `task` leads to its own page, and `own` is the address of the page of the entry itself.
  */
-export function EntryBody({ say = '', more = '', parts = [], links = [], see = null, task = '', own = '', headings = 'h4' }) {
+export function EntryBody({ say = '', more = '', parts = [], links = [], see = null, dutch = null, task = '', own = '', headings = 'h4' }) {
   const { language } = useLocale()
   const t = useTranslations(language)
   const topic = task ? taskLink(task, language) : null
@@ -93,6 +93,7 @@ export function EntryBody({ say = '', more = '', parts = [], links = [], see = n
             {link.title}
           </OutsideLink>
         ))}
+        {dutch ? <InsideLink to={dutch.href}>{dutch.title}</InsideLink> : null}
         {see ? <InsideLink to={see.href}>{see.title}</InsideLink> : null}
         {topic ? <InsideLink to={topic.href}>{topic.title}</InsideLink> : null}
         {own ? <InsideLink to={own}>{t('questionPage')}</InsideLink> : null}
