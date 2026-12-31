@@ -44,6 +44,11 @@ test('a reason for coming opens the plan for it, in English and Persian', () => 
     'با همسرم می‌آیم': 'partner',
     'residence permit for asylum': 'asylum',
     'پناهنده هستم': 'asylum',
+    'how do I get permanent residence': 'stay',
+    'when can I get a Dutch passport with my partner': 'stay',
+    'اقامت دائم چطور بگیرم؟': 'stay',
+    'کی می‌توانم تابعیت هلند بگیرم': 'stay',
+    'I got Dutch citizenship and want to bring my wife': 'bring-family',
     'I want to bring my wife, I am a student': 'bring-family',
     'my friend is a student and is visiting': 'family-visit',
   }

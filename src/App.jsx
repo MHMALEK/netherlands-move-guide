@@ -16,6 +16,7 @@ import { GovernmentPage, WebsitesPage } from './pages/References'
 import Help from './pages/Help'
 import SettleIn from './pages/SettleIn'
 import Asylum from './pages/Asylum'
+import Stay from './pages/Stay'
 import AfterMoving from './pages/AfterMoving'
 import Shared from './pages/Shared'
 import ShareForm from './pages/ShareForm'
@@ -61,6 +62,7 @@ function App() {
             <Route key={id} path={`/${id}`} element={<SettleIn path={id} />} />
           ))}
           <Route path="/asylum" element={<Asylum />} />
+          <Route path="/stay" element={<Stay />} />
           <Route path="/family-visit" element={<StoredList id="family-visit" />} />
           <Route path="/bring-family" element={<StoredList id="bring-family" />} />
           <Route path="/ind" element={<StoredList id="ind" />} />

@@ -12,7 +12,7 @@ globalThis.localStorage = {
 
 test('every list in the menu is a list the chooser knows', () => {
   assert.deepEqual(LISTS.map((list) => list.href).sort(), TIMELINES.map((item) => item.href).sort())
-  for (const list of LISTS.filter((item) => !['settle-in', 'asylum', ...PATH_IDS].includes(item.id))) assert.ok(STORED_LISTS[list.id].steps.length)
+  for (const list of LISTS.filter((item) => !['settle-in', 'asylum', 'stay', ...PATH_IDS].includes(item.id))) assert.ok(STORED_LISTS[list.id].steps.length)
 })
 
 test('"My tasks" goes back to the last list, and someone new gets none', () => {
