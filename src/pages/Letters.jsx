@@ -4,6 +4,7 @@ import { ExternalRow } from '../components/Directory'
 import { GroupHeading, LinkRow } from '../components/InfoSections'
 import PageTitle from '../components/PageTitle'
 import { ANY_LETTER, findSender, LETTER_HELP, letterPath, LETTERS_CHECKED, SENDER_GROUPS, SENDERS } from '../content/letters'
+import { letterHead } from '../content/pageHead'
 import { SUBJECT_PICTURES } from '../content/pictograms'
 import { anyLetterIn, letterHelpIn, senderGroupsIn, senderIn, urgencyIn } from '../content/persian'
 import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
@@ -205,7 +206,7 @@ export function LetterPage() {
 
   return (
     <>
-      <PageTitle parent={parent} title={sender.dutch} picture="letter" intro={about(sender, language)}>
+      <PageTitle parent={parent} title={sender.dutch} picture="letter" intro={about(sender, language)} head={letterHead(sender, language)}>
         {sender.letters.length > 1 ? (
           <nav aria-labelledby="which" className="mt-5">
             <p id="which" className="font-semibold">

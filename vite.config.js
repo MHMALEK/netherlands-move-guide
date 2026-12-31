@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -80,16 +80,20 @@ function localApi() {
 /** Not needed to open the site without internet. */
 const NOT_OFFLINE = /^\/(sw\.js|og-image\.png|favicon\.ico)$|\.map$/
 
-/** Tells the service worker which files this build has, and gives the build a version of its own. */
+/**
+ * Tells the service worker which files this build has, and gives the build a version of its own.
+ * The page Vite made becomes app.html: index.html is the first page with its text, from scripts/prerender.mjs.
+ */
 function offlineFiles() {
   let outDir
   return {
     name: 'offline-files',
-    apply: 'build',
+    apply: (_config, { command, isSsrBuild }) => command === 'build' && !isSsrBuild,
     configResolved(config) {
       outDir = resolve(config.root, config.build.outDir)
     },
     closeBundle() {
+      renameSync(join(outDir, 'index.html'), join(outDir, 'app.html'))
       const files = readdirSync(outDir, { recursive: true, withFileTypes: true })
         .filter((entry) => entry.isFile())
         .map((entry) => join(entry.parentPath, entry.name).slice(outDir.length).replaceAll('\\', '/'))
@@ -112,9 +116,10 @@ function offlineFiles() {
 }
 
 // https://vite.dev/config/
-export default defineConfig(({ mode }) => ({
+export default defineConfig(({ mode, isSsrBuild }) => ({
   // Only whether there is a token, never the token: this ends up in the browser.
   define: { __SHARING_OPEN__: JSON.stringify(Boolean(loadEnv(mode, process.cwd(), '').SANITY_WRITE_TOKEN)) },
   plugins: [react(), localApi(), offlineFiles()],
+  build: { copyPublicDir: !isSsrBuild },
   envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
 }))

@@ -33,8 +33,9 @@ function PagePlace() {
       let there
       if (place.id) {
         const element = document.getElementById(place.id)
-        element?.scrollIntoView({ block: 'start' })
-        there = Boolean(element)
+        // Inside a part that is still closed: that part opens first.
+        there = Boolean(element) && getComputedStyle(element).visibility !== 'hidden'
+        if (there) element.scrollIntoView({ block: 'start' })
       } else {
         window.scrollTo(0, place.top)
         there = Math.abs(window.scrollY - place.top) < 2

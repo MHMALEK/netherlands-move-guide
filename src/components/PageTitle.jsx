@@ -1,6 +1,10 @@
 import { useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { ChevronLeft } from 'lucide-react'
+import { headFor } from '../content/pageHead'
+import { useLocale } from '../contexts/LocaleContext'
+import { noteHead } from '../server/renderNotes'
+import { showTitle } from '../utils/documentHead'
 import Pictogram from './Pictogram'
 
 /** The page above this one. A fixed link, so it also works for someone who arrived from a search engine. */
@@ -17,11 +21,17 @@ function ParentLink({ to, children }) {
   )
 }
 
-/** The white band under the header that says where you are. `parent` is `{ to, label }`, `picture` a name from pictograms.js. */
-function PageTitle({ title, intro = '', parent = null, top = null, picture = '', urgent = false, children = null }) {
+/** The white band under the header that says where you are. `parent` is `{ to, label }`, `picture` a name from pictograms.js.
+ * `head` is `{ title, description }` for search engines, where the words on the page say too little on their own. */
+function PageTitle({ title, intro = '', parent = null, top = null, picture = '', urgent = false, head = null, children = null }) {
+  const { pathname } = useLocation()
+  const { language } = useLocale()
+  const { title: headTitle, description } = headFor({ pathname, language, title: head?.title ?? title, description: head?.description ?? intro })
+  if (import.meta.env.SSR && title) noteHead({ title: headTitle, description })
+
   useEffect(() => {
-    if (title) document.title = `${title} — hometo.nl`
-  }, [title])
+    if (title) showTitle({ title: headTitle, description })
+  }, [title, headTitle, description])
 
   return (
     <div className={`page-band mb-6 pb-6 ${parent || top ? 'pt-3' : 'pt-7'}`}>
