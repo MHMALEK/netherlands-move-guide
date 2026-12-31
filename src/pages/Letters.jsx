@@ -4,6 +4,7 @@ import { ExternalRow } from '../components/Directory'
 import { GroupHeading, LinkRow } from '../components/InfoSections'
 import PageTitle from '../components/PageTitle'
 import { ANY_LETTER, findSender, LETTER_HELP, letterPath, LETTERS_CHECKED, SENDER_GROUPS, SENDERS } from '../content/letters'
+import { DUTCH_LABELS, dutchPath, findDutchText } from '../content/dutchTexts'
 import { letterHead } from '../content/pageHead'
 import { SUBJECT_PICTURES } from '../content/pictograms'
 import { anyLetterIn, letterHelpIn, senderGroupsIn, senderIn, urgencyIn } from '../content/persian'
@@ -116,6 +117,14 @@ function Help({ word = null }) {
         </ul>
       </Section>
       <ul className="panel mt-8">
+        {['letter-question', 'payment-plan'].map((id) => (
+          <LinkRow
+            key={id}
+            to={dutchPath(id)}
+            title={inLanguage(findDutchText(id).title, language)}
+            text={inLanguage(DUTCH_LABELS.letterRows, language)}
+          />
+        ))}
         <LinkRow to={word ? `/words#${word}` : '/words'} title={inLanguage(PAGE_TITLES.words, language)} text={t('letterWordsText')} />
         <LinkRow to="/scams#fake-government" title={t('fakeMessages')} text={t('fakeMessagesText')} />
       </ul>

@@ -45,6 +45,17 @@ export const USEFUL_PAGES = [
     },
   },
   {
+    id: 'say',
+    href: '/say',
+    short: { en: 'Say it in Dutch', fa: 'به هلندی', fr: 'En néerlandais' },
+    title: { en: 'What do I say in Dutch?', fa: 'به هلندی چه بگویم؟', fr: 'Comment le dire en néerlandais ?' },
+    summary: {
+      en: 'Ready emails and phone sentences: doctor, landlord, school, bills',
+      fa: 'ایمیل آماده و جمله‌های تلفنی: پزشک، صاحب‌خانه، مدرسه، قبض',
+      fr: 'E-mails prêts et phrases pour le téléphone : médecin, propriétaire, école, factures',
+    },
+  },
+  {
     id: 'words',
     href: '/words',
     short: { en: 'Words', fa: 'کلمه‌ها', fr: 'Mots' },

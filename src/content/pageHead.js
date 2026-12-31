@@ -102,6 +102,13 @@ export const PAGE_HEADS = {
       fa: 'کلمه‌هایی که باید روی هر نامهٔ هلندی پیدا کنید: تاریخ، مبلغ، آخرین روز، و کارهایی که همیشه باید بکنید.',
     },
   },
+  '/say': {
+    title: { en: 'Dutch email and phone examples for everyday things', fa: 'نمونهٔ ایمیل هلندی و جمله‌های تلفنی آماده' },
+    description: {
+      en: 'Ready Dutch emails and phone sentences with a translation: a doctor’s appointment, a repair at home, paying in parts, leave from school, cancelling a contract.',
+      fa: 'ایمیل هلندی آماده با ترجمهٔ فارسی و جمله‌های تلفنی با تلفظ: وقت پزشک، خرابی خانه، قسطی کردن قبض، مرخصی مدرسه، لغو قرارداد.',
+    },
+  },
   '/words': {
     title: { en: 'Dutch words on letters, bills and contracts explained', fa: 'معنی کلمه‌های هلندی روی نامه، قبض و قرارداد' },
     description: {
@@ -222,6 +229,11 @@ export function letterHead(sender, language) {
     : { title: `Letter from ${known}: what it means and what to do`, description: `What the letter means, how urgent it is and what to do: ${names}.` }
 }
 
+export const dutchTextHead = (item, language) => ({
+  title: language === 'fa' ? `${item.title.fa}: متن آماده به هلندی` : `${item.title.en}: Dutch email and phone example`,
+  description: `${item.summary[language]}. ${item.note[language]}`,
+})
+
 export const appGroupHead = (group, language) => ({
   title: language === 'fa' ? `${group.title}: اپ‌های هلندی` : `${group.title}: Dutch apps`,
   description: group.intro,
@@ -234,7 +246,7 @@ export function pageAddresses(pathname, language) {
   return { en, fa, canonical: language === 'fa' ? fa : en }
 }
 
-const INDEXED_UNDER = /^\/(topic|how|letters|apps|articles)\/[^/]+$/
+const INDEXED_UNDER = /^\/(topic|how|letters|say|apps|articles)\/[^/]+$/
 
 /** Old addresses, the form and pages that do not exist stay out of search engines. */
 export const isIndexed = (pathname) => pathname === '/shared' || Boolean(PAGE_HEADS[pathname]) || INDEXED_UNDER.test(pathname)

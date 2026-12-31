@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { appPath } from '../content/appGuide'
 import { ASYLUM_STEPS } from '../content/asylum'
+import { DUTCH_TEXTS, dutchPath } from '../content/dutchTexts'
 import { appEntry, entriesIn, scamEntry, tipEntry, wordEntry } from '../content/entries'
 import { EXPLORE, exploreIn } from '../content/explore'
 import { HELP_CITIES, NATIONAL_HELP } from '../content/freeHelp'
@@ -28,7 +29,7 @@ import { useSettleInSteps } from './useSettleInSteps'
 import { useStored } from './useStored'
 
 /** The order of the results. Someone who needs help now finds that first. */
-export const TYPES = ['urgent', 'howto', 'plans', 'tasks', 'letters', 'words', 'tips', 'scams', 'help', 'apps', 'government', 'articles', 'shared', 'explore', 'websites']
+export const TYPES = ['urgent', 'howto', 'plans', 'tasks', 'letters', 'say', 'words', 'tips', 'scams', 'help', 'apps', 'government', 'articles', 'shared', 'explore', 'websites']
 
 const ASYLUM_LIST = { ...LISTS.find((list) => list.id === 'asylum'), steps: ASYLUM_STEPS }
 
@@ -76,6 +77,14 @@ const storedEntries = (language) => [
       href: `${letterPath(sender.id)}#${letter.id}`,
     })),
   ),
+  ...DUTCH_TEXTS.map((item) => ({
+    type: 'say',
+    id: `say-${item.id}`,
+    title: inLanguage(item.title, language),
+    text: inLanguage(item.summary, language),
+    also: `${item.title.en} ${item.subject.nl} ${item.also} dutch email call phone ایمیل تلفن هلندی`,
+    href: dutchPath(item.id),
+  })),
   ...collection('words', '/words', entriesIn(wordsIn(WORDS, language), wordEntry, language)),
   ...collection('tips', '/tips', entriesIn(tipsIn(TIPS, language), tipEntry, language)),
   ...collection('scams', '/scams', entriesIn(scamsIn(SCAMS, language), scamEntry, language)),
