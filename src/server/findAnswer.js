@@ -21,6 +21,7 @@ export const CATALOGUE = [
   ...on('/how', HOWTO, (item) => item.question.en),
   ...on('/urgent-help', URGENT_HELP, (item) => item.term),
   ...TIMELINES.map((plan) => ({ id: `plan${plan.href}`, href: plan.href, about: `${plan.title.en}. ${plan.summary.en}` })),
+  { id: 'timeline', href: '/timeline', about: 'Timeline for everyone after moving: deadlines in the first weeks, every year, and after 3 and 5 years' },
   ...Object.values(TASK_NAMES).map((task) => ({ id: `topic/${task.slug}`, href: `/topic/${task.slug}`, about: task.en })),
   ...SENDERS.flatMap((sender) =>
     sender.letters.map((letter) => ({
