@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { ClerkProvider } from '@clerk/react'
 import { PostHogProvider } from '@posthog/react'
+import { Analytics } from '@vercel/analytics/react'
 import './index.css'
 import App from './App.jsx'
 import { isPersianPath, PERSIAN_BASE, readLanguage, startAddress, writeLanguage } from './content/siteLanguage.js'
@@ -14,6 +15,7 @@ import {
   posthogProviderOptions,
   shouldEnablePostHog,
 } from './utils/analytics.js'
+import { visitToCount } from './utils/visitToCount.js'
 import { startWebApp } from './utils/webApp.js'
 
 startWebApp()
@@ -48,6 +50,7 @@ function show() {
       ) : (
         withAnalytics
       )}
+      <Analytics beforeSend={visitToCount} />
     </StrictMode>,
   )
 }
