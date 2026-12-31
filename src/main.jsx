@@ -7,6 +7,7 @@ import { Analytics } from '@vercel/analytics/react'
 import './index.css'
 import App from './App.jsx'
 import { isPersianPath, PERSIAN_BASE, readLanguage, startAddress, writeLanguage } from './content/siteLanguage.js'
+import { fillStored } from './hooks/useStored.js'
 import { loadPersian } from './content/persian.js'
 import { moveOldPersianTicks } from './content/deviceTicks.js'
 import { clerkPublishableKey } from './components/AccountButton.jsx'
@@ -39,6 +40,10 @@ const withAnalytics = shouldEnablePostHog ? (
 ) : (
   app
 )
+
+// The Sanity texts the build already put in this page, so it does not go back to "loading".
+const stored = document.getElementById('stored-text')
+if (stored) fillStored(JSON.parse(stored.textContent))
 
 function show() {
   createRoot(document.getElementById('root')).render(
