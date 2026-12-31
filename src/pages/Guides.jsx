@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
 import Directory from '../components/Directory'
-import Entry, { EntryDetails, PhoneButton } from '../components/Entry'
+import Entry, { EntryBody, PhoneButton } from '../components/Entry'
 import { LinkRow } from '../components/InfoSections'
 import PageTitle from '../components/PageTitle'
 import { entriesIn, inGroups, scamEntry, tipEntry, wordEntry } from '../content/entries'
@@ -61,7 +61,7 @@ export function QuestionPage() {
         head={questionHead(title, text, language)}
       />
       <div className="panel pb-2 pt-5">
-        <EntryDetails {...details} own="" headings="h2" />
+        <EntryBody {...details} own="" headings="h2" />
       </div>
       {related.length ? (
         <section aria-labelledby="related" className="mt-8">

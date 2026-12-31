@@ -362,6 +362,15 @@ input:checked + span .tick-now path {
   display: none;
 }
 
+/* The explanation of a word, over the page: from below on a phone, in the middle on a larger screen. */
+@keyframes word-card-rise {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+.word-card[open] {
+  animation: word-card-rise 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
 /* Print Styles */
 @media print {
   body {
@@ -387,6 +396,10 @@ input:checked + span .tick-now path {
     color: #666;
   }
   
+  a.word-link[href]:after {
+    content: none;
+  }
+
   h1, h2, h3 {
     page-break-after: avoid;
   }

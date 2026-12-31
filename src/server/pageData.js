@@ -2,6 +2,7 @@
  * What a page is, in the words of schema.org, for search engines and AI services. Only what the page itself shows,
  * with the official page each text comes from and the day it was last checked.
  */
+import { AFTER_MOVING, AFTER_MOVING_CHECKED } from '../content/afterMoving.js'
 import { ASYLUM_STEPS, asylumStages } from '../content/asylum.js'
 import { HELP_CHECKED } from '../content/freeHelp.js'
 import { findQuestion, HOWTO, HOWTO_CHECKED } from '../content/howTo.js'
@@ -24,6 +25,7 @@ const source = (link) => (link?.url ? { '@type': 'WebPage', name: inLanguage(lin
 const checkedOn = (pathname) => {
   if (/^\/how(\/|$)/.test(pathname)) return HOWTO_CHECKED
   if (pathname.startsWith('/letters')) return LETTERS_CHECKED
+  if (pathname === '/timeline') return AFTER_MOVING_CHECKED
   return pathname === '/help' ? HELP_CHECKED : undefined
 }
 
@@ -54,6 +56,10 @@ function mainEntity({ pathname, language, url, settleIn, article }) {
     return listOf(steps.map((step) => ({ name: taskName(step, language), description: step.summary, url: `${url}#step-${taskSlug(step)}` })))
   }
   if (pathname.startsWith('/how/')) return question(findQuestion(pathname.slice('/how/'.length)), language)
+  if (pathname === '/timeline') {
+    const moments = AFTER_MOVING.flatMap((stage) => stage.items)
+    return listOf(moments.map((item) => ({ name: inLanguage(item.title, language), description: inLanguage(item.text, language), url: `${url}#${item.id}` })))
+  }
   if (pathname === '/words') {
     return {
       '@type': 'DefinedTermSet',

@@ -74,6 +74,13 @@ export const PAGE_HEADS = {
       fa: 'قدم‌ها برای اینکه همسر یا خانواده‌تان بیایند و در هلند با شما زندگی کنند، هر کدام با صفحهٔ رسمی IND.',
     },
   },
+  '/timeline': {
+    title: { en: 'After moving to the Netherlands: what to do, and when', fa: 'بعد از مهاجرت به هلند: چه کاری را کی انجام دهید' },
+    description: {
+      en: 'One timeline from your first week to five years in the Netherlands: registering, insurance, driving licence, tax, integration and permanent residence, with the official deadlines.',
+      fa: 'یک خط زمانی از هفتهٔ اول تا پنج سال زندگی در هلند: ثبت‌نام، بیمه، گواهینامه، مالیات، دورهٔ ادغام (inburgering) و اقامت دائم، با مهلت‌های رسمی.',
+    },
+  },
   '/how': {
     title: { en: 'How do I…? Everyday questions in the Netherlands', fa: 'چطور…؟ سؤال‌های روزمره در هلند' },
     description: {

@@ -33,7 +33,7 @@ export function OutsideLink({ href, children }) {
   )
 }
 
-function InsideLink({ to, children }) {
+export function InsideLink({ to, children }) {
   return (
     <Link to={to} className={LINK}>
       {children}
@@ -43,7 +43,8 @@ function InsideLink({ to, children }) {
 }
 
 /** One labelled part of an entry. `body` is a sentence or a list of them, numbered when the order matters. */
-function Part({ label, body, strong = false, ordered = false, as: Heading = 'h4' }) {
+function Part({ label, body, strong = false, ordered = false, as = 'h4' }) {
+  const Heading = as
   const List = ordered ? 'ol' : 'ul'
   return (
     <div className={strong ? 'rounded-xl bg-sign-tint px-4 py-3' : ''}>
@@ -65,8 +66,11 @@ function Part({ label, body, strong = false, ordered = false, as: Heading = 'h4'
   )
 }
 
-/** What there is to know besides the title and the short answer. `own` is the address of its own page, if it has one. */
-export function EntryDetails({ say = '', more = '', parts = [], links = [], see = null, task = '', own = '', headings = 'h4' }) {
+/**
+ * What an entry says after its short answer. `parts` are `{ label, body, strong, ordered }`, `links` are
+ * `{ href, title }`, a `task` leads to its own page, and `own` is the address of the page of the entry itself.
+ */
+export function EntryBody({ say = '', more = '', parts = [], links = [], see = null, task = '', own = '', headings = 'h4' }) {
   const { language } = useLocale()
   const t = useTranslations(language)
   const topic = task ? taskLink(task, language) : null
@@ -97,11 +101,8 @@ export function EntryDetails({ say = '', more = '', parts = [], links = [], see 
   )
 }
 
-/**
- * A row with the short answer, that opens in place for the rest. `#id` in the address opens it too.
- * `parts` are `{ label, body, strong, ordered }`, `links` are `{ href, title }`, and a `task` leads to its own page.
- */
-function Entry({ id, title, language: textLanguage = 'en', text, picture = '', letter = '', ...details }) {
+/** A row with the short answer, that opens in place for the rest. `#id` in the address opens it too. */
+function Entry({ id, title, language: textLanguage = 'en', text, picture = '', letter = '', ...rest }) {
   const { language } = useLocale()
   const { hash, key } = useLocation()
   // `true` is open. A key is the visit in which it was closed, so a later link to it opens it again.
@@ -127,7 +128,7 @@ function Entry({ id, title, language: textLanguage = 'en', text, picture = '', l
         </button>
       </h3>
       <Reveal open={open}>
-        <EntryDetails {...details} />
+        <EntryBody {...rest} />
       </Reveal>
     </li>
   )
