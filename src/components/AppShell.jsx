@@ -1,5 +1,5 @@
 import { Link, Outlet, useLocation } from 'react-router-dom'
-import { House, Phone, Route, Search } from 'lucide-react'
+import { House, Phone, Route } from 'lucide-react'
 import { useEffect } from 'react'
 import { isListPath, LISTS, readLastList, SETTLE_IN_PATHS, writeLastList } from '../content/lists'
 import { otherLanguage, writeLanguage } from '../content/siteLanguage'
@@ -11,6 +11,7 @@ import AccountButton from './AccountButton'
 import LogoMark from './LogoMark'
 import OfflineNote from './OfflineNote'
 import SiteFooter from './SiteFooter'
+import SiteSearch from './SiteSearch'
 
 /** Which of the three places a page belongs to. Home has everything, and asks nothing of anyone. */
 function placeOf(pathname) {
@@ -148,7 +149,6 @@ function TabBar({ pathname, tasksHref }) {
 /** Stays in place while the page inside it changes. */
 function AppShell() {
   const { language } = useLocale()
-  const t = useTranslations(language)
   const { pathname } = useLocation()
   const tasksHref = isListPath(pathname) ? pathname : readLastList() || '/global'
 
@@ -164,15 +164,7 @@ function AppShell() {
         <div className="mx-auto flex h-14 max-w-2xl items-center gap-2 px-4 sm:px-6 lg:max-w-none">
           <Wordmark />
           <span className="flex-1" />
-          {pathname === '/start' ? null : (
-            <Link
-              to="/start"
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm font-semibold hover:underline focus-visible:outline-white"
-            >
-              <Search className="size-5" aria-hidden />
-              {t('navSearch')}
-            </Link>
-          )}
+          <SiteSearch />
           <LanguageLink />
           <AccountButton />
         </div>
