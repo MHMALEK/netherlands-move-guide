@@ -33,6 +33,16 @@
       "source": "/:page(info|guides)",
       "destination": "/start",
       "permanent": true
+    },
+    {
+      "source": "/fa",
+      "destination": "/fa/start",
+      "permanent": true
+    },
+    {
+      "source": "/fa/:page(info|guides)",
+      "destination": "/fa/start",
+      "permanent": true
     }
   ],
   "rewrites": [

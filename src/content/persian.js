@@ -50,12 +50,6 @@ export const deadlineIn = (deadline, language) => {
 
 export const urgentHelpIn = (items, language) => items.map((item) => translated(item, textFor('URGENT_HELP_FA', item.id), language))
 
-export function articleIn(article, language) {
-  const slug = article?.slug?.current ?? article?.slug
-  const text = language === 'fa' ? textFor('ARTICLES_FA', slug) : null
-  return text ? { ...article, title: text.title, excerpt: '', shortDesc: '', paragraphs: text.text } : article
-}
-
 /** An entry of the words, tips, scams or apps. Its English stays findable, for someone who searches in English. */
 function entryIn(item, text, language) {
   if (language !== 'fa' || !text) return { ...item, language: 'en' }

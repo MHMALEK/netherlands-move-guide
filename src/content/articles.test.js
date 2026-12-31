@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict'
+import { readdir } from 'node:fs/promises'
+import test from 'node:test'
+import { ARTICLES } from './articles/index.js'
+import { NATIONAL_HELP } from './freeHelp.js'
+import { HOWTO } from './howTo.js'
+import { PATH_IDS } from './paths.js'
+import { SCAMS } from './scams.js'
+import { TIPS } from './tips.js'
+import { USEFUL_PAGES } from './usefulPages.js'
+import { WORDS } from './words.js'
+
+const isPersian = (text) => /[\u0600-\u06ff]/.test(text)
+const ANCHORS = { '/how': HOWTO, '/scams': SCAMS, '/words': WORDS, '/help': NATIONAL_HELP, '/tips': TIPS }
+const PAGES = new Set([
+  ...USEFUL_PAGES.map(({ href }) => href),
+  ...PATH_IDS.map((id) => `/${id}`),
+  ...ARTICLES.map(({ slug }) => `/articles/${slug}`),
+  ...['/global', '/ind', '/bring-family', '/family-visit', '/asylum'],
+])
+
+test('every article file is in the list, and has its own address', async () => {
+  const files = (await readdir(new URL('./articles/', import.meta.url))).filter((file) => file !== 'index.js')
+  assert.deepEqual(ARTICLES.map(({ slug }) => `${slug}.js`).sort(), files.sort())
+})
+
+for (const article of ARTICLES) {
+  const { slug, checked, title, summary, short, read = [], also, sections } = article
+
+  test(`${slug}: English and Persian say the same amount`, () => {
+    assert.match(checked, /^\d{4}-\d\d-\d\d$/)
+    assert.ok(also)
+    const lines = [short, ...sections.flatMap(({ text, steps, points }) => [text, steps, points])].filter(Boolean)
+    for (const { en, fa } of lines) {
+      assert.equal(en.length, fa.length, en[0])
+      assert.equal(new Set(en).size, en.length)
+      assert.equal(new Set(fa).size, fa.length)
+      for (const line of fa) assert.ok(isPersian(line), line)
+    }
+    const titles = [title, summary, ...read.map((link) => link.title), ...sections.flatMap(({ title, links = [], see = [] }) => [title, ...[...links, ...see].map((link) => link.title)])]
+    for (const { en, fa } of titles) assert.ok(en && fa, en)
+    assert.ok(short.en.length >= 3 && short.en.length <= 6)
+  })
+
+  test(`${slug}: every section has a source, and every link leads somewhere`, () => {
+    assert.equal(new Set(sections.map(({ id }) => id)).size, sections.length)
+    for (const { id, text, steps, points, links = [], see = [] } of sections) {
+      assert.ok(text || steps || points, id)
+      assert.ok(links.length || see.length, `${id} has no source`)
+      for (const { href } of see) {
+        const [page, anchor] = href.split('#')
+        if (anchor) assert.ok(ANCHORS[page]?.some((item) => item.id === anchor), href)
+        else assert.ok(PAGES.has(page), href)
+      }
+    }
+    for (const { url } of [...read, ...sections.flatMap(({ links = [] }) => links)]) {
+      for (const address of typeof url === 'string' ? [url] : [url.en, url.fa]) assert.match(address, /^https:\/\//)
+    }
+  })
+
+  test(`${slug}: no amounts of money`, () => assert.equal(JSON.stringify(article).includes('€'), false))
+}
