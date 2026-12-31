@@ -2,7 +2,7 @@ import { Sparkles } from 'lucide-react'
 import { useState } from 'react'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
-import { LinkRow } from './InfoSections'
+import { GroupHeading, LinkRow } from './InfoSections'
 
 /** On only where an AI service is connected, so that nobody gets a button that does nothing. */
 const IS_ON = import.meta.env.VITE_AI_SEARCH === 'true'
@@ -40,7 +40,7 @@ function AskAi({ query, entries }) {
     <section className="mt-8" aria-live="polite">
       {state.step === 'done' && state.items.length ? (
         <>
-          <h2 className="text-lg font-bold">{t('askAiFound')}</h2>
+          <GroupHeading picture="star">{t('askAiFound')}</GroupHeading>
           <ul className="panel mt-3">
             {state.items.map((item) => (
               <LinkRow key={item.id} to={item.href} title={item.title} text={item.text} />

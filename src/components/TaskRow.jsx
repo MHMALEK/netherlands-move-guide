@@ -6,6 +6,7 @@ import { useLocale } from '../contexts/LocaleContext'
 import { timeLeftText } from '../utils/deadlineLabels'
 import { useTranslations } from '../utils/translations'
 import DeadlineInfo from './DeadlineInfo'
+import Reveal from './Reveal'
 import StepDetails from './StepDetails'
 import TaskCheckbox from './TaskCheckbox'
 
@@ -47,7 +48,11 @@ function Card({ id, title, done = false, isNext = false, due = null, leading, op
       <div className="flex items-start">
         {leading}
         <div className="min-w-0 flex-1 pe-4 pt-3">
-          <h3 className={`font-semibold leading-6 ${done ? 'text-gray-600 line-through' : 'text-gray-950'}`}>{title}</h3>
+          <h3 className={`font-semibold leading-6 ${done ? 'text-gray-600' : 'text-gray-950'}`}>
+            <span className="strike" data-done={done}>
+              {title}
+            </span>
+          </h3>
           {done ? null : due}
           <button
             type="button"
@@ -58,13 +63,13 @@ function Card({ id, title, done = false, isNext = false, due = null, leading, op
             className="flex min-h-11 touch-manipulation items-center gap-1 text-sm font-semibold text-sign underline-offset-4 hover:underline"
           >
             {open ? t('cardClose') : t('cardOpen')}
-            <ChevronDown className={`size-4 ${open ? 'rotate-180' : ''}`} aria-hidden />
+            <ChevronDown className={`turn size-4 ${open ? 'rotate-180' : ''}`} aria-hidden />
           </button>
         </div>
       </div>
-      <div id={`${id}-details`} hidden={!open} className="border-t border-gray-200 px-4 pb-5 pt-4">
-        {open ? children : null}
-      </div>
+      <Reveal id={`${id}-details`} open={open}>
+        <div className="border-t border-gray-200 px-4 pb-5 pt-4">{children}</div>
+      </Reveal>
     </li>
   )
 }

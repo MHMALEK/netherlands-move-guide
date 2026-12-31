@@ -45,6 +45,7 @@ function Install() {
       <PageTitle
         parent={{ to: '/start', label: t('navHome') }}
         title={t('installTitle')}
+        picture="install"
         intro={t('installIntro')}
       >
         {install && !installed ? (

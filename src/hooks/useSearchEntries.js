@@ -9,7 +9,7 @@ import { LISTS, STORED_LISTS } from '../content/lists'
 import { OFFICIAL_LINKS } from '../content/officialLinks'
 import { PATH_IDS, PATHS } from '../content/paths'
 import { SCAMS } from '../content/scams'
-import { appGroupsIn, articleIn, scamsIn, storedStepsIn, tipsIn, urgentHelpIn, wordsIn } from '../content/persian'
+import { appGroupsIn, articleIn, scamsIn, senderIn, storedStepsIn, tipsIn, urgentHelpIn, wordsIn } from '../content/persian'
 import { taskName, taskSlug } from '../content/taskNames'
 import { TIMELINES } from '../content/timelines'
 import { TIPS } from '../content/tips'
@@ -53,13 +53,13 @@ const storedEntries = (language) => [
     also: `${plan.title.en} ${plan.summary.en}`,
     href: plan.href,
   })),
-  ...SENDERS.flatMap((sender) =>
+  ...SENDERS.map((sender) => senderIn(sender, language)).flatMap((sender) =>
     sender.letters.map((letter) => ({
       type: 'letters',
       id: `letters-${letter.id}`,
       title: letter.name,
       text: `${sender.dutch}: ${letter.dutch}`,
-      also: `${sender.name} ${sender.hint} letter brief`,
+      also: `${sender.name} ${sender.hint} letter brief نامه`,
       href: `${letterPath(sender.id)}#${letter.id}`,
     })),
   ),

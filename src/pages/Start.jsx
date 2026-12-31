@@ -5,6 +5,7 @@ import Options from '../components/Options'
 import PageTitle from '../components/PageTitle'
 import SearchField from '../components/SearchField'
 import SearchResults from '../components/SearchResults'
+import { HomeStreet } from '../components/Street'
 import TopicChips from '../components/TopicChips'
 import { readVisit, writeVisit } from '../content/visitMemory'
 import { useLocale } from '../contexts/LocaleContext'
@@ -34,6 +35,7 @@ function Home({ firstQuery }) {
           />
           {searching ? null : <TopicChips />}
         </div>
+        {searching ? null : <HomeStreet className="-mx-[50vw] -mb-6 mt-3 h-[4.5rem] w-[calc(100%+100vw)] max-w-none sm:h-24" />}
       </PageTitle>
       {searching ? (
         <div className="ph-no-capture">

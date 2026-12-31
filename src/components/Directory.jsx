@@ -4,6 +4,7 @@ import { hasWords } from '../content/infoSearch'
 import { useVisitState } from '../hooks/useVisitState'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
+import { GroupHeading } from './InfoSections'
 import SearchField from './SearchField'
 
 function matches(item, group, query) {
@@ -49,7 +50,7 @@ function Directory({ groups, searchLabel, noResults, onOpen, renderItem }) {
     .filter((group) => group.items.length > 0)
 
   const chip = (active) =>
-    `inline-flex min-h-10 shrink-0 touch-manipulation items-center rounded-full border px-3.5 text-sm font-medium ${
+    `press inline-flex min-h-10 shrink-0 touch-manipulation items-center rounded-full border px-3.5 text-sm font-medium ${
       active ? 'border-sign bg-sign text-white' : 'border-gray-300 bg-white text-gray-800 hover:border-sign'
     }`
   const choose = (id) => setFilter({ search: '', groupId: id, visit })
@@ -73,9 +74,9 @@ function Directory({ groups, searchLabel, noResults, onOpen, renderItem }) {
       <div role="status">{shown.length === 0 ? <p className="py-10 text-gray-600">{noResults}</p> : null}</div>
       {shown.map((group) => (
         <section key={group.id} className="mt-8" aria-labelledby={`group-${group.id}`}>
-          <h2 id={`group-${group.id}`} className="text-lg font-bold">
+          <GroupHeading id={`group-${group.id}`} picture={group.picture}>
             {group.title}
-          </h2>
+          </GroupHeading>
           <ul className="panel mt-3">
             {group.items.map((item) =>
               renderItem ? (

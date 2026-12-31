@@ -2,6 +2,7 @@ import { ListProgress, SavedNote } from '../components/ListProgress'
 import PlanTitle from '../components/PlanTitle'
 import TaskRow from '../components/TaskRow'
 import { STORED_LISTS } from '../content/lists'
+import { PLAN_PICTURES } from '../content/pictograms'
 import { storedStepsIn } from '../content/persian'
 import { inLanguage } from '../content/usefulPages'
 import { ChecklistProgressProvider } from '../contexts/ChecklistProgressContext'
@@ -17,7 +18,7 @@ function StoredList({ id }) {
 
   return (
     <ChecklistProgressProvider steps={steps} storageKey={storageKey}>
-      <PlanTitle title={inLanguage(title, language)} intro={inLanguage(intro, language)}>
+      <PlanTitle title={inLanguage(title, language)} intro={inLanguage(intro, language)} picture={PLAN_PICTURES[id]}>
         <ListProgress />
       </PlanTitle>
       <ul className="space-y-3">

@@ -1,12 +1,13 @@
 import { useId } from 'react'
 import { searchInfo } from '../content/infoSearch'
 import { plansFor } from '../content/matchTimeline'
+import { RESULT_PICTURES } from '../content/pictograms'
 import { useLocale } from '../contexts/LocaleContext'
 import { TYPES, useSearchEntries } from '../hooks/useSearchEntries'
 import { useTranslations } from '../utils/translations'
 import AskAi from './AskAi'
 import { ExternalRow } from './Directory'
-import { LinkRow } from './InfoSections'
+import { GroupHeading, LinkRow } from './InfoSections'
 
 /** The plan that fits a sentence such as "my parents want to visit", besides the plans that have its words. */
 function withPlans(groups, entries, query) {
@@ -38,9 +39,9 @@ function SearchResults({ query }) {
       {found[0]?.partial ? <p className="pt-6 text-gray-700">{t('foundClosest')}</p> : null}
       {groups.map((group) => (
         <section key={group.type} aria-labelledby={`${id}-${group.type}`} className="mt-8">
-          <h2 id={`${id}-${group.type}`} className="text-lg font-bold">
+          <GroupHeading id={`${id}-${group.type}`} picture={RESULT_PICTURES[group.type]}>
             {t(`found_${group.type}`)}
-          </h2>
+          </GroupHeading>
           <ul className="panel mt-3">
             {group.items.map((item) =>
               item.external ? (
