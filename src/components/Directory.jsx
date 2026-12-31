@@ -1,13 +1,13 @@
 import { ExternalLink } from 'lucide-react'
 import { useLocation } from 'react-router-dom'
-import { plain } from '../content/infoSearch'
+import { hasWords } from '../content/infoSearch'
 import { useVisitState } from '../hooks/useVisitState'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
 import SearchField from './SearchField'
 
 function matches(item, group, query) {
-  return [item.title, item.text, item.also, group.title].some((text) => plain(text).includes(query))
+  return hasWords([item.title, item.text, item.also, group.title].filter(Boolean).join(' '), query)
 }
 
 export function ExternalRow({ href, title, text = '', onClick }) {
@@ -41,7 +41,7 @@ function Directory({ groups, searchLabel, noResults, onOpen, renderItem }) {
   const { search, groupId } = hash && filter.visit !== visit ? { search: '', groupId: '' } : filter
   const setSearch = (text) => setFilter({ search: text, groupId, visit })
 
-  const query = plain(search).trim()
+  const query = search.trim()
   // A search looks through every topic, whichever one is open.
   const shown = groups
     .filter((group) => query || !groupId || group.id === groupId)

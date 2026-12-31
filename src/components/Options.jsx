@@ -1,6 +1,7 @@
 import {
   Briefcase,
   CalendarDays,
+  CircleHelp,
   Globe,
   GraduationCap,
   Heart,
@@ -34,6 +35,7 @@ const PLAN_ICONS = { arrived: PlaneLanding, '/ind': IdCard, '/family-visit': Use
 
 const PAGE_ICONS = {
   'urgent-help': Phone,
+  how: CircleHelp,
   letters: MailOpen,
   words: Languages,
   tips: Lightbulb,

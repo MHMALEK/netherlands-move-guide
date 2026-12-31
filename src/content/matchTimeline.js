@@ -1,9 +1,9 @@
 import { plain } from './infoSearch.js'
-import { QUESTIONS, TIMELINE_IDS } from './timelines.js'
+import { QUESTIONS } from './timelines.js'
 
 const VISIT = ['visit', 'visiting', 'short stay', 'holiday', 'vacation', 'tourist', 'for a week', 'for two weeks', 'few days']
 const BRING = ['bring my', 'bring a', 'live here', 'live with', 'to live', 'coming to live', 'reunif', 'move my']
-const IND = ['ind', 'residence permit', 'mvv']
+const IND = ['residence permit', 'mvv']
 const SETTLE = ['settle', 'moving to', 'move to', 'bsn', 'digid', 'first weeks', 'municipality', 'after i arrive']
 
 const ASYLUM = ['asylum', 'refugee', 'ter apel', 'پناهند', 'پناهجو']
@@ -23,17 +23,15 @@ function hits(text, phrases) {
   return phrases.some((phrase) => text.includes(phrase))
 }
 
-/**
- * Phrase list used when the model cannot be reached.
- * Same answers the model is allowed to give: a timeline, a stored question, or none.
- */
+/** Which plan a sentence is about: a plan, two plans to choose from, or none. */
 export function matchTimeline(raw) {
   const text = plain(raw).trim().replace(/\s+/g, ' ')
   if (!text) return { type: 'empty', id: null, questionId: null }
 
   const visit = hits(text, [...VISIT, ...FA.visit])
   const bring = hits(text, [...BRING, ...FA.bring])
-  const ind = hits(text, [...IND, ...FA.ind.map(plain)])
+  // As a word of its own: "find a doctor" is not a question for the IND.
+  const ind = /\bind\b/.test(text) || hits(text, [...IND, ...FA.ind.map(plain)])
   const settle = hits(text, [...SETTLE, ...FA.settle])
   const familyWord = /\b(family|parents|mother|father|partner|wife|husband|kids|children|friend|friends)\b/.test(text) || hits(text, FA.family)
 
@@ -66,19 +64,10 @@ function clarify(questionId) {
   return { type: 'clarify', id: null, questionId }
 }
 
-/** Keep a model answer inside the stored choices. Invalid answers become none. */
-export function normalizeChoice(parsed) {
-  if (!parsed || typeof parsed !== 'object') return null
-  const questionId = typeof parsed.clarify === 'string' ? parsed.clarify : null
-  if (questionId && QUESTIONS[questionId]) {
-    return { type: 'clarify', id: null, questionId }
-  }
-  const choice = typeof parsed.choice === 'string' ? parsed.choice : ''
-  if (TIMELINE_IDS.includes(choice)) {
-    return { type: 'timeline', id: choice, questionId: null }
-  }
-  if (choice === 'none') {
-    return { type: 'none', id: null, questionId: null }
-  }
-  return null
+/** The plans to show for a sentence. One word, such as "BSN", is a search and not a situation. */
+export function plansFor(raw) {
+  if (plain(raw).trim().split(/\s+/).length < 3) return []
+  const { type, id, questionId } = matchTimeline(raw)
+  if (type === 'timeline') return [id]
+  return type === 'clarify' ? QUESTIONS[questionId].options.map((option) => option.id) : []
 }

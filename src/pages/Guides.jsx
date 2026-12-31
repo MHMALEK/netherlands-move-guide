@@ -3,6 +3,8 @@ import Directory from '../components/Directory'
 import Entry, { PhoneButton } from '../components/Entry'
 import PageTitle from '../components/PageTitle'
 import { entriesIn, inGroups, scamEntry, tipEntry, wordEntry } from '../content/entries'
+import { HOWTO_CHECKED, howToGroupsIn } from '../content/howTo'
+import { formatDate } from '../content/personalDeadlines'
 import { afterAScamIn, scamsIn, tipGroupsIn, tipsIn, wordGroupsIn, wordsIn } from '../content/persian'
 import { AFTER_A_SCAM, SCAMS } from '../content/scams'
 import { TIP_GROUPS, TIPS } from '../content/tips'
@@ -18,6 +20,18 @@ function useHome(id) {
   const t = useTranslations(language)
   const title = inLanguage(USEFUL_PAGES.find((page) => page.id === id).title, language)
   return { t, language, title, parent: { to: '/start', label: t('navHome') } }
+}
+
+export function HowToPage() {
+  const { t, language, title, parent } = useHome('how')
+  const groups = useMemo(() => howToGroupsIn(language), [language])
+  return (
+    <>
+      <PageTitle parent={parent} title={title} intro={t('howIntro')} />
+      <Directory groups={groups} searchLabel={t('searchHow')} noResults={t('noResults')} renderItem={showEntry} />
+      <p className="mt-8 text-sm leading-relaxed text-gray-600">{t('howChecked').replace('{date}', formatDate(HOWTO_CHECKED, language))}</p>
+    </>
+  )
 }
 
 export function WordsPage() {
