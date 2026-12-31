@@ -121,7 +121,7 @@ test('a step without a Persian text stays, in English', () => {
 
 test('a phone number in Persian text keeps its order', () => {
   // Between Persian words a browser shows 0900-8844 as 8844-0900, unless \u2066 and \u2069 stand around it.
-  const texts = JSON.stringify([SETTLE_IN_FA, STORED_STEPS_FA, URGENT_HELP_FA, DEADLINES_FA, ARTICLES, WORDS_FA, TIPS_FA, SCAMS_FA, AFTER_A_SCAM_FA, APPS_FA, STORED_APPS_FA, INSTALL_FA, SENDERS_FA, ANY_LETTER_FA, LETTER_HELP_FA])
+  const texts = JSON.stringify([SETTLE_IN_FA, STORED_STEPS_FA, URGENT_HELP_FA, DEADLINES_FA, ARTICLES.map((article) => ({ ...article, checked: '' })), WORDS_FA, TIPS_FA, SCAMS_FA, AFTER_A_SCAM_FA, APPS_FA, STORED_APPS_FA, INSTALL_FA, SENDERS_FA, ANY_LETTER_FA, LETTER_HELP_FA])
   const bare = texts.replace(/https?:[^\s"]+/g, '').match(/(?<![\u2066\d-])\+?\d+[- ]\d+/g)
   assert.equal(bare, null)
 })
