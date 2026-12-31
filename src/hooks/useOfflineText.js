@@ -1,5 +1,5 @@
 import { useEffect } from 'react'
-import { fetchArticleBySlug, fetchArticles, fetchUsefulApps } from '../services/api'
+import { fetchUsefulApps } from '../services/api'
 import { loadSteps } from './useSettleInSteps'
 
 const DAY_MS = 24 * 60 * 60 * 1000
@@ -23,16 +23,11 @@ async function workerInCharge() {
 
 /** The same requests the pages make, so the worker has their answers before someone opens the page offline. */
 async function storeText(language) {
-  const [plan, apps, articles] = await Promise.all([
-    loadSteps(language, null),
-    fetchUsefulApps(language, null),
-    fetchArticles(language),
-  ])
-  await Promise.all(articles.map((article) => fetchArticleBySlug(article.slug?.current ?? article.slug, language)))
+  const [plan, apps] = await Promise.all([loadSteps(language, null), fetchUsefulApps(language, null)])
   return Boolean(plan.steps && Object.keys(apps ?? {}).length)
 }
 
-/** Once a day, keeps the plan, the apps and the articles on the phone for when there is no internet. */
+/** Once a day, keeps the plan and the apps on the phone for when there is no internet. */
 export function useOfflineText(language) {
   useEffect(() => {
     if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return

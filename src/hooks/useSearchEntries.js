@@ -10,7 +10,7 @@ import { LISTS, STORED_LISTS } from '../content/lists'
 import { OFFICIAL_LINKS } from '../content/officialLinks'
 import { PATH_IDS, PATHS } from '../content/paths'
 import { SCAMS } from '../content/scams'
-import { appGroupsIn, articleIn, scamsIn, senderIn, storedStepsIn, tipsIn, urgentHelpIn, wordsIn } from '../content/persian'
+import { appGroupsIn, scamsIn, senderIn, storedStepsIn, tipsIn, urgentHelpIn, wordsIn } from '../content/persian'
 import { taskName, taskSlug } from '../content/taskNames'
 import { SHARING_OPEN } from '../content/sharing'
 import { TIMELINES } from '../content/timelines'
@@ -21,8 +21,9 @@ import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
 import { WEB_LINKS } from '../content/webLinks'
 import { WORDS } from '../content/words'
 import { useLocale } from '../contexts/LocaleContext'
-import { fetchArticles, fetchSharedPosts, fetchUsefulApps } from '../services/api'
+import { fetchSharedPosts, fetchUsefulApps } from '../services/api'
 import { getTranslation } from '../utils/translations'
+import { useArticles } from './useArticles'
 import { useSettleInSteps } from './useSettleInSteps'
 import { useStored } from './useStored'
 
@@ -128,7 +129,7 @@ export function useSearchEntries() {
   const { language } = useLocale()
   const { steps } = useSettleInSteps(language)
   const { data: apps } = useStored(`apps.${language}`, () => fetchUsefulApps(language, null))
-  const { data: articles } = useStored(`articles.${language}`, () => fetchArticles(language))
+  const { data: articles } = useArticles()
 
   const { data: shared } = useStored('shared', SHARING_OPEN ? fetchSharedPosts : async () => null)
 
@@ -156,12 +157,13 @@ export function useSearchEntries() {
         href: appPath(group.id, app.id),
       })),
     ),
-    ...(articles ?? []).map((article) => articleIn(article, language)).map((article) => ({
+    ...(articles ?? []).map((article) => ({
       type: 'articles',
-      id: article._id,
-      title: article.title,
-      text: typeof article.shortDesc === 'string' ? article.shortDesc : '',
-      href: `/articles/${article.slug?.current ?? article.slug}`,
+      id: `articles-${article.slug}`,
+      title: inLanguage(article.title, language),
+      text: inLanguage(article.summary, language),
+      also: [article.also, article.title.en, ...article.sections.flatMap(({ title }) => [title.en, title.fa])].join(' '),
+      href: `/articles/${article.slug}`,
     })),
     ...(shared ?? []).map((post) => ({
       type: 'shared',

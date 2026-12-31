@@ -138,9 +138,9 @@ export const USEFUL_PAGES = [
     short: { en: 'Articles', fa: 'مقاله‌ها', fr: 'Articles' },
     title: { en: 'Articles', fa: 'مقاله‌ها', fr: 'Articles' },
     summary: {
-      en: 'Longer reads about living here',
-      fa: 'نوشته‌های بلندتر دربارهٔ زندگی در هلند',
-      fr: 'Textes plus longs sur la vie ici',
+      en: 'Renting, working, school and permits: what to do, with the best pages',
+      fa: 'اجاره، کار، مدرسه و اقامت: چه کنید، با بهترین صفحه‌ها',
+      fr: 'Logement, travail, école et permis : que faire, avec les meilleures pages',
     },
   },
 ]
