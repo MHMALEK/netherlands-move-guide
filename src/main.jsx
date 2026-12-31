@@ -11,6 +11,7 @@ import { fillStored } from './hooks/useStored.js'
 import { loadPersian } from './content/persian.js'
 import { moveOldPersianTicks } from './content/deviceTicks.js'
 import AccountProvider from './components/AccountProvider.jsx'
+import { ENGLISH_FORMS, persianForms } from './content/accountFormTexts.js'
 import { ACCOUNTS_OPEN } from './content/accounts.js'
 import { deviceChanged } from './content/deviceStore.js'
 import {
@@ -68,6 +69,6 @@ function show(localization) {
 
 // Without the Persian texts the pages still work, with the English ones.
 if (isPersian) {
-  const forms = ACCOUNTS_OPEN ? import('@clerk/localizations/fa-IR').then(({ faIR }) => faIR).catch(console.error) : undefined
+  const forms = ACCOUNTS_OPEN ? import('@clerk/localizations/fa-IR').then(({ faIR }) => persianForms(faIR)).catch(console.error) : undefined
   Promise.all([forms, loadPersian().catch(console.error)]).then(([localization]) => show(localization))
-} else show()
+} else show(ENGLISH_FORMS)
