@@ -13,6 +13,7 @@ import { PATHS, pathSteps } from '../content/paths.js'
 import { senderIn, storedStepsIn, wordsIn } from '../content/persian.js'
 import { PERSIAN_BASE } from '../content/siteLanguage.js'
 import { readOfficialLink } from '../content/stepDetails.js'
+import { STAY_CHECKED, stayStages } from '../content/stay.js'
 import { taskName, taskSlug } from '../content/taskNames.js'
 import { inLanguage } from '../content/usefulPages.js'
 import { WORDS } from '../content/words.js'
@@ -26,6 +27,7 @@ const checkedOn = (pathname) => {
   if (/^\/how(\/|$)/.test(pathname)) return HOWTO_CHECKED
   if (pathname.startsWith('/letters')) return LETTERS_CHECKED
   if (pathname === '/timeline') return AFTER_MOVING_CHECKED
+  if (pathname === '/stay') return STAY_CHECKED
   return pathname === '/help' ? HELP_CHECKED : undefined
 }
 
@@ -44,6 +46,7 @@ function planSteps(pathname, language, settleIn) {
   if (id === 'global') return settleIn
   if (PATHS[id]) return pathSteps(id, settleIn, language)
   if (id === 'asylum') return asylumStages(language).flatMap((stage) => stage.steps ?? ASYLUM_STEPS)
+  if (id === 'stay') return stayStages(language).flatMap((stage) => stage.steps)
   return STORED_LISTS[id] ? storedStepsIn(STORED_LISTS[id].steps, language) : null
 }
 

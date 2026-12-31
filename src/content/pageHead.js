@@ -46,6 +46,13 @@ export const PAGE_HEADS = {
       fa: 'قدم‌ها برای کسی که همراه همسر یا خانواده یا پیش آن‌ها به هلند می‌آید: اقامت، کار، ثبت‌نام و جا افتادن.',
     },
   },
+  '/stay': {
+    title: { en: 'Permanent residence and Dutch citizenship, step by step', fa: 'اقامت دائم و تابعیت هلند، قدم به قدم' },
+    description: {
+      en: 'When you can ask for permanent residence or a Dutch passport, how to keep your years counting, the exam, the costs, and what happens to your own nationality.',
+      fa: 'کی می‌توانید اقامت دائم یا پاسپورت هلندی بگیرید، چطور سال‌هایتان حفظ می‌شود، امتحان، هزینه‌ها و اینکه تابعیت فعلی شما چه می‌شود.',
+    },
+  },
   '/asylum': {
     title: { en: 'Asylum in the Netherlands: the procedure step by step', fa: 'پناهندگی در هلند: مراحل به ترتیب' },
     description: {

@@ -6,7 +6,7 @@ import PlanTitle from '../components/PlanTitle'
 import TaskRow from '../components/TaskRow'
 import { Stage, Timeline } from '../components/Timeline'
 import { LISTS } from '../content/lists'
-import { STAY_CHOICES, STAY_PROPOSALS, STAY_PROPOSALS_CHECKED, STAY_SITUATIONS, STAY_STORAGE_KEY, stayStages } from '../content/stay'
+import { STAY_CHECKED, STAY_CHOICES, STAY_PROPOSALS, STAY_SITUATIONS, STAY_STORAGE_KEY, stayStages } from '../content/stay'
 import { stepFromHash } from '../content/taskNames'
 import { inLanguage } from '../content/usefulPages'
 import { ChecklistProgressProvider, useChecklistProgress } from '../contexts/ChecklistProgressContext'
@@ -145,7 +145,7 @@ function Stay() {
   const stages = useMemo(() => stayStages(language), [language])
   const steps = useMemo(() => stages.flatMap((stage) => stage.steps), [stages])
   const checked = new Intl.DateTimeFormat(language === 'fa' ? 'fa-u-ca-gregory' : language, { dateStyle: 'long', timeZone: 'UTC' }).format(
-    new Date(STAY_PROPOSALS_CHECKED),
+    new Date(STAY_CHECKED),
   )
 
   return (

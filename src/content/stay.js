@@ -8,7 +8,8 @@ import { stepIn } from './paths.js'
 
 export const STAY_STORAGE_KEY = 'hometo.checklist.v1.stay'
 
-const CHECKED = '2026-12-31'
+export const STAY_CHECKED = '2026-12-31'
+const CHECKED = STAY_CHECKED
 
 const PERMANENT = 'https://ind.nl/en/extend-renew-and-change/permanent-residency/permanent-residence-permit'
 const EU_LONG_TERM = 'https://ind.nl/en/residence-permits/long-term-eu-residency/apply-for-a-residence-permit-for-long-term-eu-residents'
@@ -97,8 +98,7 @@ export const STAY_SITUATIONS = [
   },
 ]
 
-/** Not law on STAY_PROPOSALS_CHECKED. Nobody has to act on these. */
-export const STAY_PROPOSALS_CHECKED = CHECKED
+/** Not law on STAY_CHECKED. Nobody has to act on these. */
 export const STAY_PROPOSALS = [
   {
     id: 'language',
