@@ -1,3 +1,6 @@
+import { noteChanges } from './accountChanges.js'
+import { readDevice, writeDevice } from './deviceStore.js'
+
 /**
  * Deadlines that official pages count from the day someone arrives to live in the Netherlands.
  * Only deadlines with a stated period and start belong here. The wording follows the linked page.
@@ -170,23 +173,16 @@ export function formatDate(isoDate, language = 'en') {
   }).format(toUtc(isoDate))
 }
 
-const ARRIVAL_KEY = 'hometo.arrival.v1'
+export const ARRIVAL_KEY = 'hometo.arrival.v1'
 
-/** The arrival date stays in this browser. It is not sent to the account or to analytics. */
+/** The arrival date is in this browser, and in the account of someone who has one. Never in analytics. */
 export function readArrival() {
-  try {
-    const value = localStorage.getItem(ARRIVAL_KEY)
-    return isArrivalDate(value) ? value : ''
-  } catch {
-    return ''
-  }
+  const value = readDevice(ARRIVAL_KEY)
+  return isArrivalDate(value) ? value : ''
 }
 
-export function writeArrival(value) {
-  try {
-    if (isArrivalDate(value)) localStorage.setItem(ARRIVAL_KEY, value)
-    else localStorage.removeItem(ARRIVAL_KEY)
-  } catch {
-    /* quota / private mode */
-  }
+export function writeArrival(date) {
+  const value = isArrivalDate(date) ? date : ''
+  writeDevice(ARRIVAL_KEY, value || null)
+  noteChanges([{ kind: 'setting', name: 'arrival', value }])
 }

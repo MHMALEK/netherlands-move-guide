@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { CalendarDays, ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { OutsideLink } from '../components/Entry'
@@ -9,6 +8,7 @@ import { ARRIVAL_DEADLINES, datesForArrival, formatDate, localToday, readArrival
 import { PAGE_PICTURES } from '../content/pictograms'
 import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
+import { useDevice } from '../hooks/useDevice'
 import { useTranslations } from '../utils/translations'
 
 /** When it is due. An official time limit stands out, as it does in the plan. */
@@ -57,7 +57,7 @@ function Moment({ item, deadline }) {
 function AfterMoving() {
   const { language } = useLocale()
   const t = useTranslations(language)
-  const [arrival] = useState(readArrival)
+  const arrival = useDevice(readArrival)
   const deadlines = arrival ? datesForArrival(arrival, localToday()) : ARRIVAL_DEADLINES
   const { title } = USEFUL_PAGES.find((page) => page.id === 'timeline')
   return (

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { isStorageKey } from './progressSync.js'
+import { isStorageKey } from './tickLists.js'
 import { STAY_CHOICES, STAY_PROPOSALS, STAY_SITUATIONS, STAY_STAGES, STAY_STEPS, STAY_STORAGE_KEY } from './stay.js'
 
 const OFFICIAL =

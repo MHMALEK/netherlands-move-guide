@@ -30,7 +30,7 @@ export function startWebApp() {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/sw.js').catch((error) => console.warn('Offline copy is not available:', error))
   })
-  // Ticks and dates are only on the phone. Ask the browser not to clear them when space runs out.
+  // Without an account, ticks and dates are only on the phone. Ask the browser not to clear them when space runs out.
   if (isInstalled()) navigator.storage?.persist?.().catch(() => {})
 }
 

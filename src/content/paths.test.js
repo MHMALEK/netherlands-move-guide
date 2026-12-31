@@ -4,7 +4,7 @@ import { ASYLUM_HELP, ASYLUM_STAGES, ASYLUM_STEPS, ASYLUM_STORAGE_KEY } from './
 import { planStages } from './datePlan.js'
 import { PATH_IDS, PATHS, pathSteps, stepIn } from './paths.js'
 import { ARRIVAL_DEADLINES } from './personalDeadlines.js'
-import { isStorageKey } from './progressSync.js'
+import { isStorageKey } from './tickLists.js'
 import { suggestedTime } from './suggestedTimes.js'
 import { TASK_NAMES } from './taskNames.js'
 

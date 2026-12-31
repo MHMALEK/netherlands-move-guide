@@ -1,5 +1,9 @@
+import { Link, useLocation } from 'react-router-dom'
+import { ACCOUNT_TEXT, ACCOUNTS_OPEN, signInPath } from '../content/accounts'
+import { inLanguage } from '../content/usefulPages'
 import { useChecklistProgress } from '../contexts/ChecklistProgressContext'
 import { useLocale } from '../contexts/LocaleContext'
+import { useKeptIn } from '../hooks/useAccount'
 import { useTranslations } from '../utils/translations'
 import { ProgressStreet } from './Street'
 
@@ -48,14 +52,15 @@ export function ListProgress({ houses = null }) {
 export function SavedNote() {
   const { language } = useLocale()
   const t = useTranslations(language)
-  const { onAccount, openSignIn } = useChecklistProgress()
+  const { pathname } = useLocation()
+  const keptIn = useKeptIn()
   return (
     <p className="mt-10 text-sm leading-relaxed text-gray-600">
-      {onAccount ? t('savedAccount') : t('savedHere')}{' '}
-      {openSignIn ? (
-        <button type="button" onClick={openSignIn} className="inline-block min-h-11 font-semibold text-sign underline-offset-4 hover:underline">
+      {keptIn === 'account' ? t('savedAccount') : keptIn === 'paused' ? inLanguage(ACCOUNT_TEXT.pausedShort, language) : t('savedHere')}{' '}
+      {ACCOUNTS_OPEN && keptIn !== 'account' ? (
+        <Link to={signInPath(pathname)} className="inline-flex min-h-11 items-center font-semibold text-sign underline-offset-4 hover:underline">
           {t('savedSignIn')}
-        </button>
+        </Link>
       ) : null}
     </p>
   )

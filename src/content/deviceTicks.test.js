@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { clearDeviceTicks, mergeTicks, readDeviceTicks, writeDeviceTicks } from './deviceTicks.js'
+import { moveOldPersianTicks, readDeviceTicks, writeDeviceTicks } from './deviceTicks.js'
 
 const KEY = 'hometo.checklist.v1.global'
 
@@ -32,15 +32,21 @@ test('missing or broken device ticks read as none', () => {
   assert.deepEqual(readDeviceTicks(KEY), [])
 })
 
-test('clearing one guide keeps the others', () => {
-  withStorage([], (store) => {
-    writeDeviceTicks(KEY, new Set(['visa']))
-    writeDeviceTicks('hometo.checklist.v1.ind', ['ind-permit'])
-    clearDeviceTicks(KEY)
-    assert.deepEqual([...store], [['hometo.checklist.v1.ind', '["ind-permit"]']])
+test('ticks of the old Persian plan move to the plan for everyone, once', () => {
+  withStorage([['hometo.checklist.v1.ir', '["visa","bsn"]'], [KEY, '["bsn"]']], (store) => {
+    moveOldPersianTicks()
+    assert.deepEqual([...store], [[KEY, '["bsn","visa"]']])
   })
 })
 
-test('a step ticked in either place stays ticked', () => {
-  assert.deepEqual(mergeTicks(['visa', 'bsn'], ['bsn', 'digid']), ['visa', 'bsn', 'digid'])
+test('a browser that refuses to store still keeps the ticks while the page is open', () => {
+  globalThis.localStorage = {
+    getItem: () => null,
+    setItem: () => {
+      throw new Error('no space')
+    },
+  }
+  writeDeviceTicks('hometo.checklist.v1.ind', ['ind-permit'])
+  assert.deepEqual(readDeviceTicks('hometo.checklist.v1.ind'), ['ind-permit'])
+  delete globalThis.localStorage
 })

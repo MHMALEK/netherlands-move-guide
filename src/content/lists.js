@@ -1,4 +1,6 @@
+import { noteChanges } from './accountChanges.js'
 import { BRING_FAMILY_STEPS, BRING_FAMILY_STORAGE_KEY } from './bringFamily.js'
+import { readDevice, writeDevice } from './deviceStore.js'
 import { FAMILY_VISIT_STEPS, FAMILY_VISIT_STORAGE_KEY } from './familyVisit.js'
 import { IND_STEPS, IND_STORAGE_KEY } from './ind.js'
 import { PATH_IDS, PATHS } from './paths.js'
@@ -58,45 +60,30 @@ export function isListPath(path) {
   return SETTLE_IN_PATHS.includes(path) || LISTS.some((list) => list.href === path)
 }
 
-const LAST_LIST_KEY = 'hometo.last-list.v1'
+export const LAST_LIST_KEY = 'hometo.last-list.v1'
 
 export function writeLastList(path) {
-  try {
-    if (isListPath(path)) localStorage.setItem(LAST_LIST_KEY, path)
-  } catch {
-    /* private mode */
-  }
+  if (!isListPath(path) || readDevice(LAST_LIST_KEY) === path) return
+  writeDevice(LAST_LIST_KEY, path)
+  noteChanges([{ kind: 'setting', name: 'last-list', value: path }])
 }
 
 /** Where "My tasks" goes for someone who already has a list, or '' for someone new. */
 export function readLastList() {
-  try {
-    const path = localStorage.getItem(LAST_LIST_KEY)
-    // The Persian plan had this address before /fa.
-    if (path === '/ir') return '/global'
-    if (isListPath(path)) return path
-  } catch {
-    return ''
-  }
+  const path = readDevice(LAST_LIST_KEY)
+  // The Persian plan had this address before /fa.
+  if (path === '/ir') return '/global'
+  if (isListPath(path)) return path
   const saved = readSavedChoice()
   return saved?.type === 'timeline' ? timelineById(saved.id).href : ''
 }
 
-const STAGE_KEY = 'hometo.stage.v1'
+export const STAGE_KEY = 'hometo.stage.v1'
 
 /** 'before' or 'arrived', from the first page. A real arrival date replaces it. */
 export function writeStage(stage) {
-  try {
-    localStorage.setItem(STAGE_KEY, stage)
-  } catch {
-    /* private mode */
-  }
+  writeDevice(STAGE_KEY, stage)
+  noteChanges([{ kind: 'setting', name: 'stage', value: stage }])
 }
 
-export function readStage() {
-  try {
-    return localStorage.getItem(STAGE_KEY) ?? ''
-  } catch {
-    return ''
-  }
-}
+export const readStage = () => readDevice(STAGE_KEY) ?? ''

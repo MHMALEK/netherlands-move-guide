@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
+import { ACCOUNT_TEXT } from '../content/accounts'
+import { inLanguage } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
+import { useKeptIn } from '../hooks/useAccount'
 import { arrivalMonths, daysInMonth } from '../content/arrivalMonths'
 import { formatDate, localToday } from '../content/personalDeadlines'
 import { deadlineName } from '../content/taskNames'
@@ -104,6 +107,7 @@ function DateForm({ arrival, onSave, onRemove, onCancel }) {
 function ArrivalPlan({ arrival, next, onArrivalChange }) {
   const { language } = useLocale()
   const t = useTranslations(language)
+  const keptIn = useKeptIn()
   const [editing, setEditing] = useState(false)
   const openRef = useRef(null)
   const wasEditing = useRef(false)
@@ -172,7 +176,9 @@ function ArrivalPlan({ arrival, next, onArrivalChange }) {
         <CalendarDays className="size-5 shrink-0" aria-hidden />
         {t('datesAdd')}
       </button>
-      <p className="mt-3 text-sm text-white/80">{t('datesPrivacy')}</p>
+      {keptIn === 'paused' ? null : (
+        <p className="mt-3 text-sm text-white/80">{keptIn === 'account' ? inLanguage(ACCOUNT_TEXT.arrivalSaved, language) : t('datesPrivacy')}</p>
+      )}
     </div>
   )
 }

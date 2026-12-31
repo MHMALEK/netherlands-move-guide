@@ -31,7 +31,7 @@ Nothing is generated when someone asks. Timelines, steps, articles, apps, and co
 - Several stored timelines. The person is sent to the right one.
 - English in the first version.
 - Origin country can change which steps are shown, but only when a variant is stored. Otherwise the shared steps are shown. No origin variants are stored yet, so the app does not ask for a country.
-- Progress stays on the device. No account in the first version.
+- Everything works without an account, and then stays in the browser. With an account (Clerk) the same data is also in Postgres (`db/migrations`), through `/api/account`. The browser keeps a copy, so it works without internet; the newest change wins.
 - No passports, BSN, IND case numbers, or uploaded documents.
 
 ## The four timelines

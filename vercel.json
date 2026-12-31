@@ -69,6 +69,14 @@
     {
       "source": "/fa/shared/:path*",
       "destination": "/app.html"
+    },
+    {
+      "source": "/:page(sign-in|sign-up|account)",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/fa/:page(sign-in|sign-up|account)",
+      "destination": "/app.html"
     }
   ],
   "headers": [

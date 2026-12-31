@@ -1,5 +1,5 @@
 import { CalendarClock, House, KeyRound, PlaneLanding, PlaneTakeoff } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import ArrivalPlan from '../components/ArrivalPlan'
 import { DeadlineNotes } from '../components/DeadlineInfo'
@@ -19,6 +19,7 @@ import { stepFromHash } from '../content/taskNames'
 import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
 import { ChecklistProgressProvider, useChecklistProgress } from '../contexts/ChecklistProgressContext'
 import { useLocale } from '../contexts/LocaleContext'
+import { useDevice } from '../hooks/useDevice'
 import { useSettleInSteps } from '../hooks/useSettleInSteps'
 import { useVisitState } from '../hooks/useVisitState'
 import { useTranslations } from '../utils/translations'
@@ -53,7 +54,7 @@ function PlanProgress({ steps, path, arrival }) {
   return <ListProgress houses={houses} />
 }
 
-function Plan({ steps, path, arrival, setArrival }) {
+function Plan({ steps, path, arrival }) {
   const { language } = useLocale()
   const t = useTranslations(language)
   const { hash } = useLocation()
@@ -101,7 +102,6 @@ function Plan({ steps, path, arrival, setArrival }) {
         next={nextDeadline}
         onArrivalChange={(value) => {
           writeArrival(value)
-          setArrival(value)
           setToggledStages([])
         }}
       />
@@ -162,7 +162,7 @@ function Plan({ steps, path, arrival, setArrival }) {
 function SettleIn({ path = null }) {
   const { language, country } = useLocale()
   const t = useTranslations(language)
-  const [arrival, setArrival] = useState(readArrival)
+  const arrival = useDevice(readArrival)
   const { steps: settleIn, loading } = useSettleInSteps(language, country)
   // The steps of a path are stored here, so they also show when Sanity cannot be reached.
   const steps = useMemo(() => (loading ? settleIn : pathSteps(path, settleIn, language)), [path, settleIn, language, loading])
@@ -198,7 +198,7 @@ function SettleIn({ path = null }) {
           <p className="mt-2 text-sm leading-relaxed text-gray-600">{t('stepsInEnglish')}</p>
         ) : null}
       </PlanTitle>
-      <Plan steps={steps} path={path} arrival={arrival} setArrival={setArrival} />
+      <Plan steps={steps} path={path} arrival={arrival} />
     </ChecklistProgressProvider>
   )
 }

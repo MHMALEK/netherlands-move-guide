@@ -3,8 +3,8 @@ import { readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
+import { handleAccount } from './src/server/account.js'
 import { findAnswer } from './src/server/findAnswer.js'
-import { handleProgress } from './src/server/progress.js'
 import { handleShare } from './src/server/share.js'
 
 function readBody(req) {
@@ -28,6 +28,7 @@ function localApi() {
     configureServer(server) {
       const env = loadEnv(server.config.mode, process.cwd(), '')
       process.env.CLERK_SECRET_KEY ||= env.CLERK_SECRET_KEY
+      if (env.DATABASE_URL) process.env.DATABASE_URL ||= env.DATABASE_URL
       if (env.SANITY_WRITE_TOKEN) process.env.SANITY_WRITE_TOKEN ||= env.SANITY_WRITE_TOKEN
       server.middlewares.use(async (req, res, next) => {
         const url = req.url?.split('?')[0]
@@ -56,18 +57,19 @@ function localApi() {
           }
           return
         }
-        if (url === '/api/progress') {
+        if (url === '/api/account') {
           try {
             const raw = req.method === 'PUT' ? await readBody(req) : ''
             const body = raw ? JSON.parse(raw) : {}
-            const result = await handleProgress({
+            const result = await handleAccount({
               method: req.method,
               authorization: req.headers.authorization,
               body,
             })
             sendJson(res, result.status, result.body)
-          } catch {
-            sendJson(res, 400, { error: 'Bad progress' })
+          } catch (error) {
+            console.error(error)
+            sendJson(res, 500, { error: 'failed' })
           }
           return
         }
@@ -115,10 +117,19 @@ function offlineFiles() {
   }
 }
 
+/** Only whether there is a token or a database, never what it is: this ends up in the browser. */
+function whatIsOpen(mode) {
+  const env = loadEnv(mode, process.cwd(), '')
+  const signIn = env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY || env.VITE_CLERK_PUBLISHABLE_KEY
+  return {
+    __SHARING_OPEN__: JSON.stringify(Boolean(env.SANITY_WRITE_TOKEN)),
+    __ACCOUNTS_OPEN__: JSON.stringify(Boolean(signIn && env.DATABASE_URL)),
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ mode, isSsrBuild }) => ({
-  // Only whether there is a token, never the token: this ends up in the browser.
-  define: { __SHARING_OPEN__: JSON.stringify(Boolean(loadEnv(mode, process.cwd(), '').SANITY_WRITE_TOKEN)) },
+  define: whatIsOpen(mode),
   plugins: [react(), localApi(), offlineFiles()],
   build: { copyPublicDir: !isSsrBuild },
   envPrefix: ['VITE_', 'NEXT_PUBLIC_'],
