@@ -175,8 +175,8 @@ export const PAGE_HEADS = {
   '/articles': {
     title: { en: 'Articles about living in the Netherlands', fa: 'مقاله‌ها دربارهٔ زندگی در هلند' },
     description: {
-      en: 'Longer reads about immigration, housing, work and school in the Netherlands.',
-      fa: 'نوشته‌های بلندتر دربارهٔ مهاجرت، خانه، کار و مدرسه در هلند.',
+      en: 'Residence permits, renting, work and school in the Netherlands: what to do, checked against official pages, with the best pages to read.',
+      fa: 'اجازهٔ اقامت، اجارهٔ خانه، کار و مدرسه در هلند: چه کنید، بر اساس صفحه‌های رسمی و با لینک بهترین صفحه‌ها.',
     },
   },
   '/install': {
