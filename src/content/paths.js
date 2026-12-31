@@ -379,8 +379,8 @@ const PARTNER_STEPS = [
       fa: 'اگر از راه سفارت درخواست می‌دهید، تا ۳ هفته بعد از وقت سفارت مدارک را به IND بفرستید و هزینه را بپردازید.',
     },
     howTo: {
-      en: 'IND asks a few questions and then gives the document list for your situation.\n\nStart with marriage and birth certificates. They often have to be legalised in the country they come from and translated, and that takes time. You need them again for the municipality.\n\nIND advises not to stay in the Netherlands while you wait for the MVV.',
-      fa: 'IND چند سؤال می‌پرسد و بعد فهرست مدارک مناسب وضعیت شما را می‌دهد.\n\nاز سند ازدواج و شناسنامه شروع کنید. اغلب باید در همان کشور تأیید (legalisation) و بعد ترجمه شوند و این کار زمان می‌برد. در شهرداری هم دوباره لازمشان دارید.\n\nIND توصیه می‌کند تا وقتی منتظر MVV هستید در هلند نمانید.',
+      en: 'IND asks a few questions and then gives the document list for your situation.\n\nStart with marriage and birth certificates. They often have to be translated and legalised in the country they come from, and that takes time. The order differs per country, so check it before you start. You need them again for the municipality.\n\nIND advises not to stay in the Netherlands while you wait for the MVV.',
+      fa: 'IND چند سؤال می‌پرسد و بعد فهرست مدارک مناسب وضعیت شما را می‌دهد.\n\nاز سند ازدواج و شناسنامه شروع کنید. اغلب باید در همان کشور ترجمه و تأیید (legalisation) شوند و این کار زمان می‌برد. ترتیب کار در هر کشور فرق می‌کند، پس قبل از شروع آن را ببینید. در شهرداری هم دوباره لازمشان دارید.\n\nIND توصیه می‌کند تا وقتی منتظر MVV هستید در هلند نمانید.',
     },
     officialLink: {
       url: 'https://ind.nl/en/apply-for-mvv-and-residence-permit-from-abroad',
