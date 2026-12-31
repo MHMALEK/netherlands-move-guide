@@ -33,7 +33,7 @@ export function OutsideLink({ href, children }) {
   )
 }
 
-function InsideLink({ to, children }) {
+export function InsideLink({ to, children }) {
   return (
     <Link to={to} className={LINK}>
       {children}
@@ -66,18 +66,47 @@ function Part({ label, body, strong = false, ordered = false }) {
 }
 
 /**
- * A row with the short answer, that opens in place for the rest. `#id` in the address opens it too.
- * `parts` are `{ label, body, strong, ordered }`, `links` are `{ href, title }`, and a `task` leads to its own page.
+ * What an entry says after its short answer. `parts` are `{ label, body, strong, ordered }`, `links` are
+ * `{ href, title }`, and a `task` leads to its own page.
  */
-function Entry({ id, title, language: textLanguage = 'en', say = '', text, more = '', parts = [], links = [], see = null, task = '', picture = '', letter = '' }) {
+export function EntryBody({ say = '', more = '', parts = [], links = [], see = null, task = '' }) {
   const { language } = useLocale()
   const t = useTranslations(language)
+  const topic = task ? taskLink(task, language) : null
+
+  return (
+    <div className="space-y-3 pb-3">
+      {say ? (
+        <p className="text-sm text-gray-600">
+          {t('soundsLike')} <span className="font-semibold text-gray-900">{say}</span>
+        </p>
+      ) : null}
+      {more ? <p className="leading-relaxed text-gray-800">{more}</p> : null}
+      {parts
+        .filter((part) => part.body?.length)
+        .map((part) => (
+          <Part key={part.label} {...part} />
+        ))}
+      <div className="flex flex-wrap gap-x-6">
+        {links.map((link) => (
+          <OutsideLink key={link.href + link.title} href={link.href}>
+            {link.title}
+          </OutsideLink>
+        ))}
+        {see ? <InsideLink to={see.href}>{see.title}</InsideLink> : null}
+        {topic ? <InsideLink to={topic.href}>{topic.title}</InsideLink> : null}
+      </div>
+    </div>
+  )
+}
+
+/** A row with the short answer, that opens in place for the rest. `#id` in the address opens it too. */
+function Entry({ id, title, language: textLanguage = 'en', text, picture = '', letter = '', ...rest }) {
+  const { language } = useLocale()
   const { hash, key } = useLocation()
   // `true` is open. A key is the visit in which it was closed, so a later link to it opens it again.
   const [state, setState] = useVisitState(`entry.${id}`, null)
   const open = state === true || (hash === `#${id}` && state !== key)
-  const topic = task ? taskLink(task, language) : null
-  const shown = parts.filter((part) => part.body?.length)
 
   return (
     <li id={id} {...englishProps(textLanguage === 'en', language)} className="scroll-mt-20 border-b border-gray-200 last:border-b-0">
@@ -98,26 +127,7 @@ function Entry({ id, title, language: textLanguage = 'en', say = '', text, more 
         </button>
       </h3>
       <Reveal open={open}>
-        <div className="space-y-3 pb-3">
-          {say ? (
-            <p className="text-sm text-gray-600">
-              {t('soundsLike')} <span className="font-semibold text-gray-900">{say}</span>
-            </p>
-          ) : null}
-          {more ? <p className="leading-relaxed text-gray-800">{more}</p> : null}
-          {shown.map((part) => (
-            <Part key={part.label} {...part} />
-          ))}
-          <div className="flex flex-wrap gap-x-6">
-            {links.map((link) => (
-              <OutsideLink key={link.href + link.title} href={link.href}>
-                {link.title}
-              </OutsideLink>
-            ))}
-            {see ? <InsideLink to={see.href}>{see.title}</InsideLink> : null}
-            {topic ? <InsideLink to={topic.href}>{topic.title}</InsideLink> : null}
-          </div>
-        </div>
+        <EntryBody {...rest} />
       </Reveal>
     </li>
   )
