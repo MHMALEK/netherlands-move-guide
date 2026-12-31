@@ -91,6 +91,7 @@ export const PICTOGRAMS = {
 /** The picture of each page in `USEFUL_PAGES`, by its id. */
 export const PAGE_PICTURES = {
   'urgent-help': 'phone',
+  how: 'question',
   letters: 'letter',
   words: 'words',
   tips: 'bulb',
@@ -185,7 +186,7 @@ export function appLook({ id, title = '' }) {
 
 export const appGroupPicture = (groupId) => APP_GROUP_PICTURES[groupId] ?? 'apps'
 
-/** The groups inside words, tips, letters and free help. */
+/** The groups inside everyday questions, words, tips, letters and free help. */
 export const SUBJECT_PICTURES = {
   letters: 'letter',
   government: 'government',
@@ -204,7 +205,10 @@ export const SUBJECT_PICTURES = {
   renting: 'key',
   care: 'doctor',
   newcomers: 'question',
+  start: 'arrived',
+  family: 'family',
+  papers: 'permit',
 }
 
 /** The picture next to a search result, by its type. */
-export const RESULT_PICTURES = { ...PAGE_PICTURES, urgent: 'phone', tasks: 'route' }
+export const RESULT_PICTURES = { ...PAGE_PICTURES, urgent: 'phone', howto: 'question', plans: 'compass', tasks: 'route' }

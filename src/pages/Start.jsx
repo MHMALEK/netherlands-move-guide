@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { useLocation, useNavigationType } from 'react-router-dom'
-import AskInWords from '../components/AskInWords'
 import InstallRow from '../components/InstallRow'
 import Options from '../components/Options'
 import PageTitle from '../components/PageTitle'
@@ -46,7 +45,6 @@ function Home({ firstQuery }) {
       ) : (
         <>
           <Options />
-          <AskInWords />
           <ShareInvite />
           <InstallRow />
         </>

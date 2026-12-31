@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { matchTimeline, normalizeChoice } from './matchTimeline.js'
+import { matchTimeline, plansFor } from './matchTimeline.js'
 
 test('moving to the Netherlands opens settle in', () => {
   assert.deepEqual(matchTimeline('I am moving to the Netherlands'), {
@@ -58,11 +58,18 @@ test('blank text does not choose', () => {
   assert.equal(matchTimeline('   ').type, 'empty')
 })
 
-test('a model answer outside the stored choices is dropped', () => {
-  assert.equal(normalizeChoice({ choice: 'schools' }), null)
-  assert.equal(normalizeChoice({ choice: 'settle-in' }).id, 'settle-in')
-  assert.equal(normalizeChoice({ clarify: 'family-visit-or-live' }).questionId, 'family-visit-or-live')
+test('"ind" inside another word is not the IND', () => {
+  assert.equal(matchTimeline('find a doctor').type, 'none')
+  assert.equal(matchTimeline('letter from the IND').id, 'ind')
 })
+
+test('a sentence can have a plan, and a single word is only a search', () => {
+  assert.deepEqual(plansFor('my parents want to visit'), ['family-visit'])
+  assert.deepEqual(plansFor('my parents are coming here'), ['family-visit', 'bring-family'])
+  assert.deepEqual(plansFor('BSN'), [])
+  assert.deepEqual(plansFor('where can I buy a bicycle'), [])
+})
+
 test('the same questions in Persian open the same timelines', () => {
   const opens = {
     'می‌خواهم به هلند مهاجرت کنم': 'settle-in',

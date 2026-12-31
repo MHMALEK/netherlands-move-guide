@@ -42,17 +42,22 @@ function InsideLink({ to, children }) {
   )
 }
 
-/** One labelled part of an entry. `body` is a sentence or a list of them. */
-function Part({ label, body, strong = false }) {
+/** One labelled part of an entry. `body` is a sentence or a list of them, numbered when the order matters. */
+function Part({ label, body, strong = false, ordered = false }) {
+  const List = ordered ? 'ol' : 'ul'
   return (
     <div className={strong ? 'rounded-xl bg-sign-tint px-4 py-3' : ''}>
       <h4 className="text-sm font-bold text-gray-950">{label}</h4>
       {Array.isArray(body) ? (
-        <ul className="mt-1 list-disc space-y-1 ps-5 leading-relaxed text-gray-700 marker:text-gray-400">
+        <List
+          className={`mt-1 space-y-1 leading-relaxed text-gray-700 ${
+            ordered ? 'list-decimal ps-6 marker:font-semibold marker:text-gray-600' : 'list-disc ps-5 marker:text-gray-400'
+          }`}
+        >
           {body.map((line) => (
             <li key={line}>{line}</li>
           ))}
-        </ul>
+        </List>
       ) : (
         <p className="mt-0.5 leading-relaxed text-gray-800">{body}</p>
       )}
@@ -62,7 +67,7 @@ function Part({ label, body, strong = false }) {
 
 /**
  * A row with the short answer, that opens in place for the rest. `#id` in the address opens it too.
- * `parts` are `{ label, body, strong }`, `links` are `{ href, title }`, and a `task` leads to its own page.
+ * `parts` are `{ label, body, strong, ordered }`, `links` are `{ href, title }`, and a `task` leads to its own page.
  */
 function Entry({ id, title, language: textLanguage = 'en', say = '', text, more = '', parts = [], links = [], see = null, task = '', picture = '', letter = '' }) {
   const { language } = useLocale()

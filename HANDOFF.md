@@ -84,35 +84,24 @@ The first header was only the word “hometo.nl” on a beige page. The person d
 Behavior:
 
 - A tap sets a timeline id. No model call.
-- Typed text is `POST /api/choose-timeline` with `{ "text" }`.
-- The response is only `{ type, id, questionId }`.
-  - `type: "timeline"` and an id opens that guide.
-  - `type: "clarify"` and `questionId` shows a stored question.
-  - `type: "none"` shows “We have no data yet.”
-- Stored questions:
-  - `family-visit-or-live`: “Is this a short visit, or are they coming to live here?” Skip opens `family-visit`.
-  - `settle-or-ind`: “Do you want the steps to set up life here, or the residence-permit path?” Skip opens `settle-in`.
-- The last choice is saved in `localStorage` as `hometo.choice.v1`.
-- Settle-in is the only timeline with `stored: true`. The landing does not render the Sanity checklist itself. “Open these steps” goes to `/global`, which still loads every Sanity phase with no timeline filter.
-- The other three choices show “No steps are stored for this yet.”
-- In local dev, Vite serves `/api/choose-timeline` (`vite.config.js`). On Vercel, `api/choose-timeline.js` does it. `vercel.json` must not rewrite `/api` to `index.html`.
+- What someone types is searched in the browser (`src/content/infoSearch.js`, entries in `src/hooks/useSearchEntries.js`). Only when they press "Let AI look for it" does the question go to `POST /api/find-answer` with `{ "text" }`. It answers `{ "hrefs" }`: stored pages, never a text. The button shows with `VITE_AI_SEARCH=true`.
+- A sentence such as "my parents want to visit" also shows the plan it is about (`plansFor` in `src/content/matchTimeline.js`), next to the other results.
+- In local dev, Vite serves `/api/find-answer` (`vite.config.js`). On Vercel, `api/find-answer.js` does it. `vercel.json` must not rewrite `/api` to `index.html`.
 
 Matching:
 
-- Typed text is matched by the model when `OPENAI_API_KEY` is set. Optional `OPENAI_MODEL` (default `gpt-4o-mini`) and `OPENAI_BASE_URL`.
-- The model may return only a stored timeline id, a stored `clarify` id, or `none`. `normalizeChoice` in `src/content/matchTimeline.js` drops anything else.
-- The model must not write a plan, a step, or an article.
-- If the key is missing or the call fails, `matchTimeline` uses a phrase list and returns the same shape. The buttons still work with no model.
-- The Sanity API and the model do different jobs. Sanity returns stored steps. The model only names which timeline to open.
+- The model may return only ids from the list in `src/server/findAnswer.js`. Anything else is dropped, and it must not write a plan, a step, or an article.
+- On Vercel the deployment signs in to the AI Gateway by itself. `OPENAI_API_KEY`, `OPENAI_BASE_URL` and `OPENAI_MODEL` point it to another service.
+- If the service is missing or fails, the search results stay and the page says it did not work.
 
 Code map:
 
 - `src/pages/Start.jsx` — landing UI
 - `src/content/timelines.js` — the four timelines and the two follow-up questions
-- `src/content/matchTimeline.js` — phrase fallback and validation of the model answer
-- `src/content/chooseTimeline.js` — model call, then phrase fallback
+- `src/content/matchTimeline.js` — the plans a sentence is about, by a phrase list
+- `src/server/findAnswer.js` — the list of pages the model may pick from, and the model call
 - `src/content/matchTimeline.test.js` — `node --test src/content/matchTimeline.test.js`
-- `api/choose-timeline.js` — Vercel route
+- `api/find-answer.js` — Vercel route
 - `src/App.jsx` — routes
 
 ## Official pages already found for later tickets

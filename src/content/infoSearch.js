@@ -17,26 +17,84 @@ export function plain(text) {
     .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660))
 }
 
-function score(entry, words) {
-  const title = plain(entry.title)
-  const text = plain(`${entry.text ?? ''} ${entry.also ?? ''}`)
-  if (!words.every((word) => title.includes(word) || text.includes(word))) return 0
-  if (title.startsWith(words[0])) return 3
-  return words.some((word) => title.includes(word)) ? 2 : 1
+/** Words that are in every question and say nothing about what someone looks for. */
+const FILLER = new Set(
+  plain(`
+    a an the i im my me we our you your it is am are be do does did can could should would will how what where when who which why
+    to for of in on at with from and or if get find need want have has there this that about please help
+    netherlands holland nl here new now go make take use dont not cannot cant near nearby
+    چطور چطوری چگونه چجوری چه جوری چی چیست کجا کی کدام آیا از به در با برای را رو که و یا یک یه من ما این آن
+    می‌توانم میتونم می‌شود میشه باید می‌خواهم میخوام لازم دارم دارد است هست هستم کنم بکنم کنیم کردن کرد بگیرم گرفتن پیدا هلند لطفا نزدیک نزدیکم
+  `).split(/\s+/),
+)
+
+const wordsOf = (text) => text.split(/[\s.,;:!?؟،؛"'“”«»()/]+/).filter(Boolean)
+
+/** "What do I do" in Persian has the word for "work" in it. */
+const withoutWhatToDo = (text) => text.replace(/(^|\s)(چه ?کار|چی ?کار|چکار)(?=\s|$)/g, ' ')
+
+/** What someone looks for. "How do I find a doctor?" is about "doctor". */
+export function searchWords(query) {
+  const all = wordsOf(withoutWhatToDo(plain(query).replace(/['’]/g, '')))
+  const words = all.filter((word) => !FILLER.has(word))
+  return [...new Set(words.length ? words : all)]
 }
 
-/** Results per type, best match first. Types with nothing are left out. */
+/** The word itself, or without an ending: "doctors", «دکترم», «خانه‌ام». */
+function forms(word) {
+  const stem = /[a-z]/.test(word) ? word.replace(/(?<=[a-z]{3})(?<!s)s$/, '') : word.replace(/(?<=..)(هایم|های|هام|ها|ام|ای|م)$/, '')
+  return stem.length >= 3 ? [word, stem] : [word]
+}
+
+/** Three letters or fewer are in many words: "ind" is in "find". They count at the start of a word only. */
+const isIn = (text, form) => (form.length > 3 ? text.includes(form) : ` ${text}`.includes(` ${form}`))
+const has = (text, word) => forms(word).some((form) => isIn(text, form))
+const spaced = (text) => wordsOf(withoutWhatToDo(plain(text))).join(' ')
+
+/** Whether a text has every word of a question that matters. */
+export function hasWords(text, query) {
+  const words = searchWords(query)
+  const inText = spaced(text)
+  return words.every((word) => has(inText, word))
+}
+
+/**
+ * Results per type, best match first. Types with nothing are left out.
+ * When no entry has every word, the entries with the most telling words are given, marked `partial`.
+ */
 export function searchInfo(entries, query, types) {
-  const words = plain(query).split(/\s+/).filter(Boolean)
-  if (!words.length || plain(query).trim().length < 2) return []
-  const found = entries
-    .map((entry) => ({ entry, rank: score(entry, words) }))
-    .filter(({ rank }) => rank > 0)
+  if (plain(query).trim().length < 2) return []
+  const words = searchWords(query)
+  if (!words.length) return []
+
+  const looked = entries.map((entry) => {
+    const title = spaced(entry.title)
+    const text = spaced(`${entry.text ?? ''} ${entry.also ?? ''}`)
+    const inTitle = words.filter((word) => has(title, word))
+    return { entry, title, inTitle, matched: words.filter((word) => inTitle.includes(word) || has(text, word)) }
+  })
+
+  // A word that few entries have says more than one that is everywhere.
+  const weight = Object.fromEntries(
+    words.map((word) => [word, Math.log(1 + entries.length / (1 + looked.filter(({ matched }) => matched.includes(word)).length))]),
+  )
+  const sum = (list) => list.reduce((total, word) => total + weight[word], 0)
+  const complete = looked.filter(({ matched }) => matched.length === words.length)
+  const best = Math.max(...looked.map(({ matched }) => sum(matched)))
+  const partial = complete.length === 0
+  const kept = partial ? looked.filter(({ matched }) => matched.length && sum(matched) >= best * 0.7) : complete
+
+  const found = kept
+    .map(({ entry, title, inTitle, matched }) => ({
+      entry,
+      rank: sum(matched) + sum(inTitle) + words.filter((word) => ` ${title} `.includes(` ${word} `)).length / 2 + (title.startsWith(words[0]) ? 0.5 : 0),
+    }))
     .sort((a, b) => b.rank - a.rank)
+
   return types
     .map((type) => {
       const all = found.filter(({ entry }) => entry.type === type).map(({ entry }) => entry)
-      return { type, items: all.slice(0, MAX_PER_TYPE), total: all.length }
+      return { type, items: all.slice(0, MAX_PER_TYPE), total: all.length, partial }
     })
     .filter((group) => group.total > 0)
 }

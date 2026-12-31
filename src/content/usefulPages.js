@@ -12,6 +12,17 @@ export const USEFUL_PAGES = [
     },
   },
   {
+    id: 'how',
+    href: '/how',
+    short: { en: 'How do I…?', fa: 'چطور…؟', fr: 'Comment… ?' },
+    title: { en: 'How do I…?', fa: 'چطور…؟', fr: 'Comment… ?' },
+    summary: {
+      en: 'Find a doctor, open a bank account, extend a permit: the usual questions with the steps',
+      fa: 'پیدا کردن پزشک، حساب بانکی، تمدید اقامت: سؤال‌های همیشگی با قدم‌هایشان',
+      fr: 'Trouver un médecin, ouvrir un compte, prolonger un permis : les questions courantes, étape par étape',
+    },
+  },
+  {
     id: 'letters',
     href: '/letters',
     short: { en: 'Letters', fa: 'نامه‌ها', fr: 'Courriers' },

@@ -12,7 +12,7 @@ function SiteFooter({ planHref }) {
   const links = [
     { to: '/start', label: t('navHome') },
     { to: planHref, label: t('navPlan') },
-    ...USEFUL_PAGES.slice(0, 5).map((page) => ({ to: page.href, label: inLanguage(page.title, language) })),
+    ...USEFUL_PAGES.slice(0, 6).map((page) => ({ to: page.href, label: inLanguage(page.title, language) })),
     ...(SHARING_OPEN ? [{ to: '/shared', label: inLanguage(SHARING.title, language) }] : []),
     { to: '/install', label: t('installLink') },
   ]
