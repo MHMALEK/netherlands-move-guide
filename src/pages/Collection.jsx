@@ -2,6 +2,8 @@ import { ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { OutsideLink, PhoneButton } from '../components/Entry'
 import PageTitle from '../components/PageTitle'
+import Pictogram from '../components/Pictogram'
+import { PAGE_PICTURES } from '../content/pictograms'
 import { urgentHelpIn } from '../content/persian'
 import { taskLink } from '../content/taskNames'
 import { URGENT_HELP } from '../content/urgentHelp'
@@ -16,6 +18,8 @@ const COLLECTIONS = {
   },
 }
 
+const ITEM_PICTURES = { police: 'police', 'after-hours-doctor': 'doctor', 'lost-passport': 'permit' }
+
 const LINK = 'inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-sign underline-offset-4 hover:underline'
 
 /** Entries with an official page. An entry may also lead to the task it belongs to. */
@@ -27,13 +31,14 @@ function Collection({ id }) {
 
   return (
     <>
-      <PageTitle parent={{ to: '/start', label: t('navHome') }} title={title} intro={t(intro)} />
+      <PageTitle parent={{ to: '/start', label: t('navHome') }} title={title} intro={t(intro)} picture={PAGE_PICTURES[id]} urgent />
       <ul className="space-y-4">
         {urgentHelpIn(items, language).map((item) => {
           const task = item.task ? taskLink(item.task, language) : null
           return (
-            <li key={item.id} id={item.id} className="panel scroll-mt-20 py-5">
-              <h2 className="text-lg font-bold leading-snug">{item.term}</h2>
+            <li key={item.id} id={item.id} className="panel relative scroll-mt-20 py-5">
+              <Pictogram name={ITEM_PICTURES[item.id]} className="absolute end-4 top-4 size-10 sm:end-5" />
+              <h2 className="pe-14 text-lg font-bold leading-snug">{item.term}</h2>
               <p className="mt-1 leading-relaxed text-gray-700">{item.meaning}</p>
               {item.phones ? (
                 <div className="mt-3 flex flex-wrap gap-2">

@@ -1,8 +1,7 @@
-import { Smartphone } from 'lucide-react'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
 import { useInstalled } from '../utils/webApp'
-import { IconTile, LinkRow } from './InfoSections'
+import { LinkRow } from './InfoSections'
 
 /** Leads to the install page. Gone once the site is opened from its icon. */
 function InstallRow() {
@@ -13,7 +12,7 @@ function InstallRow() {
     <ul className="panel mt-8">
       <LinkRow
         to="/install"
-        icon={<IconTile icon={Smartphone} />}
+        picture="install"
         title={t('installTitle')}
         text={t('installText')}
       />

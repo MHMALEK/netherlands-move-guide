@@ -1,10 +1,11 @@
 import { useId } from 'react'
 import { searchInfo } from '../content/infoSearch'
+import { RESULT_PICTURES } from '../content/pictograms'
 import { useLocale } from '../contexts/LocaleContext'
 import { TYPES, useSearchEntries } from '../hooks/useSearchEntries'
 import { useTranslations } from '../utils/translations'
 import { ExternalRow } from './Directory'
-import { LinkRow } from './InfoSections'
+import { GroupHeading, LinkRow } from './InfoSections'
 
 /** What a search over the whole site finds, on Home and in the panel of the header. */
 function SearchResults({ query }) {
@@ -23,9 +24,9 @@ function SearchResults({ query }) {
   }
   return groups.map((group) => (
     <section key={group.type} aria-labelledby={`${id}-${group.type}`} className="mt-8">
-      <h2 id={`${id}-${group.type}`} className="text-lg font-bold">
+      <GroupHeading id={`${id}-${group.type}`} picture={RESULT_PICTURES[group.type]}>
         {t(`found_${group.type}`)}
-      </h2>
+      </GroupHeading>
       <ul className="panel mt-3">
         {group.items.map((item) =>
           item.external ? (

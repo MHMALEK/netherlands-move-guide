@@ -16,6 +16,8 @@
   --sign: #0a4da2;
   --sign-dark: #083c80;
   --sign-tint: #e3edfa;
+  --sign-light: #a9c6ee;
+  --sign-soft: #c9dbf4;
   --head: #0b2f6b;
   --due: #ff8b3d;
   --due-dark: #a63f06;
@@ -47,6 +49,13 @@
   .safe-x {
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);
+  }
+  /* A choice gives way a little under the finger. */
+  .press {
+    transition: transform 120ms ease-out, border-color 120ms ease-out;
+  }
+  .press:active {
+    transform: scale(0.98);
   }
   .touch-manipulation {
     touch-action: manipulation;
@@ -112,6 +121,129 @@ html[lang='fa'] :is(.leading-tight, .leading-snug) {
 
 .prose[dir="ltr"] p {
   text-align: left;
+}
+
+/* Pictures: src/content/pictograms.js, rules in docs/icons.md. */
+.pictogram {
+  --pic-b: var(--sign);
+  --pic-d: var(--head);
+  --pic-l: var(--sign-light);
+  --pic-w: #fff;
+  --pic-o: var(--due);
+}
+.pictogram-urgent {
+  --pic-b: #c81e1e;
+  --pic-d: #8f1414;
+  --pic-l: #f7b4b4;
+}
+.pic-b { fill: var(--pic-b); }
+.pic-d { fill: var(--pic-d); }
+.pic-l { fill: var(--pic-l); }
+.pic-w { fill: var(--pic-w); }
+.pic-o { fill: var(--pic-o); }
+.pic-line {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pic-line.pic-b { stroke: var(--pic-b); }
+.pic-line.pic-d { stroke: var(--pic-d); }
+.pic-line.pic-l { stroke: var(--pic-l); }
+.pic-line.pic-w { stroke: var(--pic-w); }
+.pic-line.pic-o { stroke: var(--pic-o); }
+
+/* Motion. It shows what changed after a tap; only the street on Home moves by itself, once per visit. */
+
+/* Opens to the height of what is inside. See Reveal.jsx. */
+.reveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 220ms cubic-bezier(0.2, 0, 0, 1), visibility 220ms;
+}
+.reveal[data-open='true'] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+.reveal > div {
+  min-height: 0;
+  overflow: hidden;
+}
+/* Once open, focus rings and shadows may stick out again. */
+.reveal[data-open='true'][data-rest='true'] > div {
+  overflow: visible;
+}
+/* While PagePlace looks for the right place on the page, nothing may still be growing. */
+html[data-settling] .reveal {
+  transition: none;
+}
+
+.turn {
+  transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* The tick is drawn, then the line goes through the name. */
+@keyframes draw-tick {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+.tick path {
+  stroke-dasharray: 24;
+}
+input:checked + span .tick-now path {
+  animation: draw-tick 240ms 60ms ease-out backwards;
+}
+.strike {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 56% / 0 1.5px;
+  transition: background-size 260ms 80ms ease-out;
+}
+[dir='rtl'] .strike {
+  background-position-x: 100%;
+}
+.strike[data-done='true'] {
+  background-size: 100% 1.5px;
+}
+
+/* The street on Home: the houses come up, and the last one finds its place between them. */
+@keyframes house-rise {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+@keyframes house-land {
+  0% { transform: translateY(-110%); }
+  70% { transform: translateY(0); }
+  84% { transform: translateY(-5%); }
+  100% { transform: none; }
+}
+.street-play .street-house {
+  animation: house-rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--n) * 55ms);
+}
+.street-play .street-home {
+  animation: house-land 620ms 620ms cubic-bezier(0.4, 0, 0.6, 1) backwards;
+}
+
+/* From a choice to its page: the picture that was tapped becomes the picture of the page. See PictureLink.jsx. */
+.page-picture {
+  view-transition-name: page-picture;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 160ms;
+}
+::view-transition-group(page-picture) {
+  animation-duration: 300ms;
+  animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }
 
 /* Wizard animations */

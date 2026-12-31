@@ -5,6 +5,8 @@ import { englishProps } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
 import { useVisitState } from '../hooks/useVisitState'
 import { useTranslations } from '../utils/translations'
+import Pictogram, { LetterTile } from './Pictogram'
+import Reveal from './Reveal'
 
 const LINK = 'inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-sign underline-offset-4 hover:underline'
 
@@ -62,7 +64,7 @@ function Part({ label, body, strong = false }) {
  * A row with the short answer, that opens in place for the rest. `#id` in the address opens it too.
  * `parts` are `{ label, body, strong }`, `links` are `{ href, title }`, and a `task` leads to its own page.
  */
-function Entry({ id, title, language: textLanguage = 'en', say = '', text, more = '', parts = [], links = [], see = null, task = '' }) {
+function Entry({ id, title, language: textLanguage = 'en', say = '', text, more = '', parts = [], links = [], see = null, task = '', picture = '', letter = '' }) {
   const { language } = useLocale()
   const t = useTranslations(language)
   const { hash, key } = useLocation()
@@ -81,14 +83,16 @@ function Entry({ id, title, language: textLanguage = 'en', say = '', text, more 
           onClick={() => setState(open ? key : true)}
           className="group flex min-h-14 w-full touch-manipulation items-start gap-3 py-3.5 text-start"
         >
+          {picture ? <Pictogram name={picture} className="mt-0.5 size-10" /> : null}
+          {letter ? <LetterTile letter={letter} className="mt-0.5 size-10" /> : null}
           <span className="min-w-0 flex-1">
             <span className="block font-semibold leading-snug group-hover:text-sign">{title}</span>
             <span className="mt-0.5 block text-[0.9375rem] font-normal leading-relaxed text-gray-700">{text}</span>
           </span>
-          <ChevronDown className={`mt-0.5 size-5 shrink-0 text-gray-500 ${open ? 'rotate-180' : ''}`} aria-hidden />
+          <ChevronDown className={`mt-0.5 size-5 shrink-0 text-gray-500 turn ${open ? 'rotate-180' : ''}`} aria-hidden />
         </button>
       </h3>
-      {open ? (
+      <Reveal open={open}>
         <div className="space-y-3 pb-3">
           {say ? (
             <p className="text-sm text-gray-600">
@@ -109,7 +113,7 @@ function Entry({ id, title, language: textLanguage = 'en', say = '', text, more 
             {topic ? <InsideLink to={topic.href}>{topic.title}</InsideLink> : null}
           </div>
         </div>
-      ) : null}
+      </Reveal>
     </li>
   )
 }

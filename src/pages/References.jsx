@@ -1,6 +1,7 @@
 import Directory from '../components/Directory'
 import PageTitle from '../components/PageTitle'
 import { OFFICIAL_LINKS } from '../content/officialLinks'
+import { PAGE_PICTURES } from '../content/pictograms'
 import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
 import { WEB_LINKS } from '../content/webLinks'
 import { useLocale } from '../contexts/LocaleContext'
@@ -32,7 +33,7 @@ export function WebsitesPage() {
   const t = useTranslations(language)
   return (
     <>
-      <PageTitle parent={{ to: '/start', label: t('navHome') }} title={titleOf('websites', language)} intro={t('usefulWebIntro')} />
+      <PageTitle parent={{ to: '/start', label: t('navHome') }} picture={PAGE_PICTURES.websites} title={titleOf('websites', language)} intro={t('usefulWebIntro')} />
       <Directory
         groups={linkGroups(WEB_LINKS, WEB_TOPICS, (id) => t(`usefulWebFilter_${id}`), language)}
         searchLabel={t('searchWebsites')}
@@ -49,7 +50,7 @@ export function GovernmentPage() {
   const t = useTranslations(language)
   return (
     <>
-      <PageTitle parent={{ to: '/start', label: t('navHome') }} title={titleOf('government', language)} intro={t('officialSourcesIntro')} />
+      <PageTitle parent={{ to: '/start', label: t('navHome') }} picture={PAGE_PICTURES.government} title={titleOf('government', language)} intro={t('officialSourcesIntro')} />
       <Directory
         groups={linkGroups(OFFICIAL_LINKS, OFFICIAL_TOPICS, (id) => t(`officialFilter_${id}`), language)}
         searchLabel={t('searchGovernment')}

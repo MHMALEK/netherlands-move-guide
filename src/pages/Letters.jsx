@@ -1,9 +1,10 @@
-import { CalendarClock, ChevronRight, CircleCheck, ExternalLink, MailOpen, MailQuestion, ShieldCheck, TriangleAlert } from 'lucide-react'
+import { CalendarClock, ChevronRight, CircleCheck, ExternalLink, MailOpen, ShieldCheck, TriangleAlert } from 'lucide-react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { ExternalRow } from '../components/Directory'
-import { IconTile, LinkRow } from '../components/InfoSections'
+import { GroupHeading, LinkRow } from '../components/InfoSections'
 import PageTitle from '../components/PageTitle'
 import { ANY_LETTER, findSender, LETTER_HELP, letterPath, LETTERS_CHECKED, SENDER_GROUPS, SENDERS, URGENCY } from '../content/letters'
+import { SUBJECT_PICTURES } from '../content/pictograms'
 import { englishProps } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
@@ -124,13 +125,14 @@ export function LettersPage() {
       <PageTitle
         parent={{ to: '/start', label: t('navHome') }}
         title="I got a Dutch letter"
+        picture="letter"
         intro="Who is it from? Look for the name at the top of the letter. You don’t have to upload or fill in anything."
       />
       {SENDER_GROUPS.map((group) => (
         <section key={group.id} aria-labelledby={`from-${group.id}`} className="mt-8 first-of-type:mt-0">
-          <h2 id={`from-${group.id}`} className="text-lg font-bold">
+          <GroupHeading id={`from-${group.id}`} picture={SUBJECT_PICTURES[group.id]}>
             {group.title}
-          </h2>
+          </GroupHeading>
           <ul className="panel mt-3">
             {SENDERS.filter((sender) => sender.group === group.id).map((sender) => (
               <LinkRow
@@ -146,7 +148,7 @@ export function LettersPage() {
       <ul className="panel mt-8">
         <LinkRow
           to={letterPath(ANY)}
-          icon={<IconTile icon={MailQuestion} />}
+          picture="question"
           title="Someone else, or I can’t tell"
           text="How to find the date, the amount and the deadline in any letter"
         />
@@ -158,7 +160,7 @@ export function LettersPage() {
 function AnyLetter({ parent }) {
   return (
     <EnglishText>
-      <PageTitle parent={parent} title="Read any Dutch letter" intro="Look for these words. They tell you what the letter wants from you, and when." />
+      <PageTitle parent={parent} title="Read any Dutch letter" picture="question" intro="Look for these words. They tell you what the letter wants from you, and when." />
       <dl className="panel">
         {ANY_LETTER.look.map(({ dutch, meaning }) => (
           <div key={dutch} className="border-b border-gray-200 py-3 last:border-b-0">
@@ -191,7 +193,7 @@ export function LetterPage() {
 
   return (
     <EnglishText>
-      <PageTitle parent={parent} title={sender.dutch} intro={sender.name === sender.dutch ? sender.hint : `${sender.name}. ${sender.hint}`}>
+      <PageTitle parent={parent} title={sender.dutch} picture="letter" intro={sender.name === sender.dutch ? sender.hint : `${sender.name}. ${sender.hint}`}>
         {sender.letters.length > 1 ? (
           <nav aria-labelledby="which" className="mt-5">
             <p id="which" className="font-semibold">

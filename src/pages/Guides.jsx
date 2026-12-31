@@ -3,6 +3,7 @@ import Directory from '../components/Directory'
 import Entry, { PhoneButton } from '../components/Entry'
 import PageTitle from '../components/PageTitle'
 import { entriesIn, inGroups, scamEntry, tipEntry, wordEntry } from '../content/entries'
+import { PAGE_PICTURES, SUBJECT_PICTURES } from '../content/pictograms'
 import { afterAScamIn, scamsIn, tipGroupsIn, tipsIn, wordGroupsIn, wordsIn } from '../content/persian'
 import { AFTER_A_SCAM, SCAMS } from '../content/scams'
 import { TIP_GROUPS, TIPS } from '../content/tips'
@@ -11,6 +12,7 @@ import { WORD_GROUPS, WORDS } from '../content/words'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
 
+const withPictures = (groups) => groups.map((group) => ({ ...group, picture: SUBJECT_PICTURES[group.id] }))
 const showEntry = (item) => <Entry key={item.id} {...item} />
 
 function useHome(id) {
@@ -22,13 +24,14 @@ function useHome(id) {
 
 export function WordsPage() {
   const { t, language, title, parent } = useHome('words')
-  const groups = useMemo(() => inGroups(wordGroupsIn(WORD_GROUPS, language), wordsIn(WORDS, language), wordEntry, language), [language])
+  const groups = useMemo(() => withPictures(inGroups(wordGroupsIn(WORD_GROUPS, language), wordsIn(WORDS, language), wordEntry, language)), [language])
   return (
     <>
       <PageTitle
         parent={parent}
         title={title}
         intro={t('wordsIntro')}
+        picture={PAGE_PICTURES.words}
       />
       <Directory groups={groups} searchLabel={t('searchWords')} noResults={t('noResults')} renderItem={showEntry} />
     </>
@@ -37,13 +40,14 @@ export function WordsPage() {
 
 export function TipsPage() {
   const { t, language, title, parent } = useHome('tips')
-  const groups = useMemo(() => inGroups(tipGroupsIn(TIP_GROUPS, language), tipsIn(TIPS, language), tipEntry, language), [language])
+  const groups = useMemo(() => withPictures(inGroups(tipGroupsIn(TIP_GROUPS, language), tipsIn(TIPS, language), tipEntry, language)), [language])
   return (
     <>
       <PageTitle
         parent={parent}
         title={title}
         intro={t('tipsIntro')}
+        picture={PAGE_PICTURES.tips}
       />
       <Directory groups={groups} searchLabel={t('searchTips')} noResults={t('noResults')} renderItem={showEntry} />
     </>
@@ -58,6 +62,7 @@ export function ScamsPage() {
         parent={parent}
         title={title}
         intro={t('scamsIntro')}
+        picture={PAGE_PICTURES.scams}
       />
       <section aria-labelledby="after" className="panel py-5">
         <h2 id="after" className="text-lg font-bold">

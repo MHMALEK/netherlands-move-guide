@@ -60,7 +60,7 @@ function ArticleIndex() {
 
   return (
     <>
-      <PageTitle parent={{ to: '/start', label: t('navHome') }} title={t('articles')} />
+      <PageTitle parent={{ to: '/start', label: t('navHome') }} title={t('articles')} picture="articles" />
       {articles?.length ? (
         <ul className="panel">
           {articles.map((stored) => articleIn(stored, language)).map((article) => (
