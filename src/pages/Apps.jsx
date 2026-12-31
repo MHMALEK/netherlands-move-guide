@@ -6,6 +6,7 @@ import SearchField from '../components/SearchField'
 import { APP_GUIDE, APP_STAGES, appPath } from '../content/appGuide'
 import { appEntry, entriesIn } from '../content/entries'
 import { searchInfo } from '../content/infoSearch'
+import { appGroupHead } from '../content/pageHead'
 import { appGroupPicture, appLook } from '../content/pictograms'
 import { appGroupsIn, appIn, appStageIn } from '../content/persian'
 import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
@@ -138,7 +139,7 @@ export function AppGroupPage() {
   if (!group && !loading) return <Navigate to="/apps" replace />
   return (
     <>
-      <PageTitle parent={{ to: '/apps', label: inLanguage(APPS_TITLE, language) }} title={group?.title ?? ''} intro={group?.intro} picture={appGroupPicture(groupId)} />
+      <PageTitle parent={{ to: '/apps', label: inLanguage(APPS_TITLE, language) }} title={group?.title ?? ''} intro={group?.intro} picture={appGroupPicture(groupId)} head={group ? appGroupHead(group, language) : null} />
       {group ? (
         <ul className="panel">
           {group.items.map((app) => (

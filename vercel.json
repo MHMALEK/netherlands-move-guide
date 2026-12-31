@@ -2,13 +2,87 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "framework": "vite",
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/ir",
+      "destination": "/fa/global",
+      "permanent": true
+    },
+    {
+      "source": "/ir/post/:slug",
+      "destination": "/fa/global/post/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/ir/blog",
+      "destination": "/fa/articles",
+      "permanent": true
+    },
+    {
+      "source": "/ir/blog/:slug",
+      "destination": "/fa/articles/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/ir/:path*",
+      "destination": "/fa/global",
+      "permanent": true
+    },
+    {
+      "source": "/:page(info|guides)",
+      "destination": "/start",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
-      "source": "/((?!api/).*)",
-      "destination": "/index.html"
+      "source": "/:locale(global|fr|en|de|nl)/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/fa/global/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/articles/:slug",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/fa/articles/:slug",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/shared/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/fa/shared/:path*",
+      "destination": "/app.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)\\.md",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
+      "source": "/llms.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
     }
   ]
 }
-
-
-
