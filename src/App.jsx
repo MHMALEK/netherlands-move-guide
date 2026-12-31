@@ -12,7 +12,7 @@ import NotFound from './pages/NotFound'
 import Install from './pages/Install'
 import { LetterPage, LettersPage } from './pages/Letters'
 import PostDetail from './pages/PostDetail'
-import { HowToPage, QuestionPage, ScamsPage, TipsPage, WordsPage } from './pages/Guides'
+import { ExplorePage, HowToPage, QuestionPage, ScamsPage, TipsPage, WordsPage } from './pages/Guides'
 import { GovernmentPage, WebsitesPage } from './pages/References'
 import Help from './pages/Help'
 import SettleIn from './pages/SettleIn'
@@ -73,6 +73,7 @@ function App() {
           <Route path="/how/:id" element={<QuestionPage />} />
           <Route path="/words" element={<WordsPage />} />
           <Route path="/tips" element={<TipsPage />} />
+          <Route path="/explore" element={<ExplorePage />} />
           <Route path="/urgent-help" element={<Collection id="urgent-help" />} />
           <Route path="/scams" element={<ScamsPage />} />
           <Route path="/help" element={<Help />} />

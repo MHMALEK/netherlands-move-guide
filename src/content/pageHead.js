@@ -123,6 +123,13 @@ export const PAGE_HEADS = {
       fa: 'چیزهایی که تازه‌واردها در هلند معمولاً دیر می‌فهمند: نامه‌ها، سلامت، پول، خانه، رفت‌وآمد و خرید. هر کدام با صفحهٔ رسمی.',
     },
   },
+  '/explore': {
+    title: { en: 'Places to see in the Netherlands, and fun facts', fa: 'جاهای دیدنی هلند و نکات جالب' },
+    description: {
+      en: 'The best-known sights in the Netherlands, tips for a day out when you live here, and a few fun facts. One line each, with a link to a good page about it.',
+      fa: 'معروف‌ترین جاهای دیدنی هلند، چند نکته برای گردش وقتی اینجا زندگی می‌کنید و چیزهای جالب دربارهٔ کشور. هر کدام یک خط، با لینک یک صفحهٔ خوب.',
+    },
+  },
   '/urgent-help': {
     title: { en: 'Emergency numbers and urgent help in the Netherlands', fa: 'شماره‌های اضطراری و کمک فوری در هلند' },
     description: {

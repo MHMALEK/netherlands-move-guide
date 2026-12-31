@@ -87,6 +87,10 @@ export const PICTOGRAMS = {
   people: [c('l', 11, 16, 5.5), c('l', 37, 16, 5.5), p('l', 'M2 38v-5a9 9 0 0 1 18 0v5ZM28 38v-5a9 9 0 0 1 18 0v5Z'), c('b', 24, 13.5, 7.5), p('b', 'M11.5 42v-6.500a12.5 12.5 0 0 1 25 0V42a1.5 1.5 0 0 1-1.5 1.500H13a1.5 1.5 0 0 1-1.5-1.500Z'), r('o', 20.5, 32, 7, 6, 1.7)],
   documents: [r('l', 13, 4, 28, 35, 4), p('b', 'M10 9h16l9 9v22a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V13a4 4 0 0 1 4-4Z'), s('w', 'M13 22h14M13 28.500h14', 2.8), s('o', 'M13 35.500h7', 3)],
   wait: [r('d', 9, 4, 30, 6, 2.5), r('d', 9, 38, 30, 6, 2.5), p('l', 'M13 10h22c0 8-5 11-8 14 3 3 8 6 8 14H13c0-8 5-11 8-14-3-3-8-6-8-14Z'), p('b', 'M17 15.500h14c-1.2 3.5-4.5 5.5-7 8-2.5-2.5-5.8-4.5-7-8Z'), p('o', 'M16 38c.7-4 4-6.5 8-9 4 2.5 7.3 5 8 9Z')],
+  windmill: [p('b', 'M18 21h12l4 22H14Z'), p('o', 'M21 43v-6a3 3 0 0 1 6 0v6Z'), p('d', 'M17 22a7 7 0 0 1 14 0Z'), s('l', 'M11 7l26 24M37 7 11 31', 4.5), c('d', 24, 19, 3)],
+  canal_houses: [p('b', 'M4 34V16h3v-4h3V8h4v4h3v4h3v18Z'), p('d', 'M18 34V13l6-7 6 7v21Z'), p('b', 'M30 34V18c0-5 3-8 7-8s7 3 7 8v16Z'), r('w', 9, 19, 5, 6, 1), r('w', 21.5, 15, 5, 6, 1), r('w', 34.5, 18, 5, 6, 1), r('o', 21.5, 26, 5, 8, 1), s('l', 'M4 40c3.500-3 6.500-3 10 0s6.500 3 10 0 6.500-3 10 0 6.500 3 10 0', 3.5)],
+  tulip: [s('d', 'M24 24v19', 3.5), p('b', 'M23 43C12 42 8 35 8 27c8 1 14 6 15 16ZM25 43c11-1 15-8 15-16-8 1-14 6-15 16Z'), p('o', 'M13 7l6 5 5-8 5 8 6-5v10a11 11 0 0 1-22 0Z')],
+  painting: [s('d', 'M15 13 24 4l9 9', 3), r('b', 4, 12, 40, 31, 4), r('w', 9, 17, 30, 21, 1.5), c('o', 31, 24, 3.5), p('l', 'M9 38V33l9-9 11 14ZM25 33l5-4 9 7v2H29Z')],
   question: [p('b', 'M9 5h30a5 5 0 0 1 5 5v21a5 5 0 0 1-5 5H27l-9 8v-8H9a5 5 0 0 1-5-5V10a5 5 0 0 1 5-5Z'), s('w', 'M18.5 16a5.5 5.5 0 1 1 8.5 4.600c-1.8 1.2-3 2-3 4', 3.6), c('o', 24, 30, 2.6)],
 }
 
@@ -101,6 +105,7 @@ export const PAGE_PICTURES = {
   scams: 'scam',
   help: 'help',
   apps: 'apps',
+  explore: 'windmill',
   websites: 'websites',
   government: 'government',
   articles: 'articles',
@@ -190,7 +195,7 @@ export function appLook({ id, title = '' }) {
 
 export const appGroupPicture = (groupId) => APP_GROUP_PICTURES[groupId] ?? 'apps'
 
-/** The groups inside everyday questions, words, tips, letters and free help. */
+/** The groups inside everyday questions, words, tips, places, letters and free help. */
 export const SUBJECT_PICTURES = {
   letters: 'letter',
   government: 'government',
@@ -212,6 +217,11 @@ export const SUBJECT_PICTURES = {
   start: 'arrived',
   family: 'family',
   papers: 'permit',
+  cities: 'canal_houses',
+  outdoors: 'tulip',
+  museums: 'painting',
+  residents: 'star',
+  facts: 'bulb',
 }
 
 /** The picture next to a search result, by its type. */
