@@ -1,10 +1,13 @@
 import { Navigate, Route, Routes, useParams } from 'react-router-dom'
+import AccountSync from './components/AccountSync'
 import AppShell from './components/AppShell'
 import ErrorBoundary from './components/ErrorBoundary'
 import MetaTags from './components/MetaTags'
 import PagePlace from './components/PagePlace'
+import { ACCOUNTS_OPEN } from './content/accounts'
 import { PATH_IDS } from './content/paths'
 import { getAvailableLocales, LocaleProvider, useLocale } from './contexts/LocaleContext'
+import Account from './pages/Account'
 import { AppGroupPage, AppsPage } from './pages/Apps'
 import Blog from './pages/Blog'
 import Collection from './pages/Collection'
@@ -15,6 +18,7 @@ import PostDetail from './pages/PostDetail'
 import { ExplorePage, HowToPage, QuestionPage, ScamsPage, TipsPage, WordsPage } from './pages/Guides'
 import { GovernmentPage, WebsitesPage } from './pages/References'
 import Help from './pages/Help'
+import SignInPage from './pages/SignIn'
 import SettleIn from './pages/SettleIn'
 import Asylum from './pages/Asylum'
 import Stay from './pages/Stay'
@@ -54,6 +58,7 @@ function App() {
   return (
     <ErrorBoundary>
       <PagePlace />
+      {ACCOUNTS_OPEN ? <AccountSync /> : null}
       <Routes>
         <Route path="/" element={<Navigate to="/start" replace />} />
         <Route element={<Shell />}>
@@ -82,6 +87,9 @@ function App() {
           <Route path="/help" element={<Help />} />
           <Route path="/shared" element={<Shared />} />
           <Route path="/shared/new" element={<ShareForm />} />
+          <Route path="/account" element={<Account />} />
+          <Route path="/sign-in" element={<SignInPage key="sign-in" />} />
+          <Route path="/sign-up" element={<SignInPage key="sign-up" isNew />} />
           <Route path="/install" element={<Install />} />
           <Route path="/apps" element={<AppsPage />} />
           <Route path="/apps/:groupId" element={<AppGroupPage />} />

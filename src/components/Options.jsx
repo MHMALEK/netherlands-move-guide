@@ -4,6 +4,7 @@ import { DATED_PATHS, LISTS, readLastList, SETTLE_IN_PATHS, writeStage } from '.
 import { REASONS, START_OPTIONS } from '../content/timelines'
 import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
+import { useDevice } from '../hooks/useDevice'
 import { useTranslations } from '../utils/translations'
 import { LinkRow } from './InfoSections'
 import Pictogram from './Pictogram'
@@ -53,7 +54,7 @@ function Group({ id, title, list, children }) {
 function Options() {
   const { language } = useLocale()
   const t = useTranslations(language)
-  const lastList = readLastList()
+  const lastList = useDevice(readLastList)
   const current = LISTS.find((list) => list.href === lastList || (list.id === 'settle-in' && SETTLE_IN_PATHS.includes(lastList)))
   return (
     <>

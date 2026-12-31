@@ -1,7 +1,11 @@
 import { Plus, X } from 'lucide-react'
 import { useState } from 'react'
-import { addOwnTask, readOwnTasks, removeOwnTask, toggleOwnTask, writeOwnTasks } from '../content/ownTasks'
+import { ACCOUNT_TEXT } from '../content/accounts'
+import { addOwnTask, newTaskId, readOwnTasks, removeOwnTask, toggleOwnTask, writeOwnTasks } from '../content/ownTasks'
+import { inLanguage } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
+import { useKeptIn } from '../hooks/useAccount'
+import { useDevice } from '../hooks/useDevice'
 import { trackEvent } from '../utils/analytics'
 import { useTranslations } from '../utils/translations'
 import TaskCheckbox from './TaskCheckbox'
@@ -9,18 +13,15 @@ import TaskCheckbox from './TaskCheckbox'
 function OwnTasks() {
   const { language } = useLocale()
   const t = useTranslations(language)
-  const [tasks, setTasks] = useState(readOwnTasks)
+  const keptIn = useKeptIn()
+  const tasks = useDevice(readOwnTasks)
   const [text, setText] = useState('')
 
-  const save = (next) => {
-    writeOwnTasks(next)
-    setTasks(next)
-  }
   const add = (event) => {
     event.preventDefault()
-    const next = addOwnTask(tasks, text, `${Date.now()}`)
+    const next = addOwnTask(tasks, text, newTaskId())
     if (next === tasks) return
-    save(next)
+    writeOwnTasks(next)
     setText('')
     trackEvent('own_task_added')
   }
@@ -36,7 +37,7 @@ function OwnTasks() {
             <li key={task.id} className="flex items-start border-b border-gray-200">
               <TaskCheckbox
                 checked={task.done}
-                onChange={() => save(toggleOwnTask(tasks, task.id))}
+                onChange={() => writeOwnTasks(toggleOwnTask(tasks, task.id))}
                 label={t('markDone').replace('{task}', task.text)}
               />
               <span
@@ -47,7 +48,7 @@ function OwnTasks() {
               </span>
               <button
                 type="button"
-                onClick={() => save(removeOwnTask(tasks, task.id))}
+                onClick={() => writeOwnTasks(removeOwnTask(tasks, task.id))}
                 aria-label={t('ownRemove').replace('{task}', task.text)}
                 className="flex size-12 shrink-0 items-center justify-center text-gray-500 hover:text-gray-950"
               >
@@ -77,7 +78,9 @@ function OwnTasks() {
           ) : null}
         </form>
       </div>
-      <p className="mt-2 text-sm text-gray-600">{t('ownPrivacy')}</p>
+      {keptIn === 'paused' ? null : (
+        <p className="mt-2 text-sm text-gray-600">{keptIn === 'account' ? inLanguage(ACCOUNT_TEXT.ownTasksSaved, language) : t('ownPrivacy')}</p>
+      )}
     </section>
   )
 }

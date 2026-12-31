@@ -1,132 +1,33 @@
 /* eslint-disable react-refresh/only-export-components -- hook + provider belong together */
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react'
-import {
-  clearDeviceTicks,
-  mergeTicks,
-  readDeviceTicks,
-  writeDeviceTicks,
-} from '../content/deviceTicks'
-import { useAccount } from '../hooks/useAccount'
+import { createContext, useCallback, useContext, useMemo } from 'react'
+import { readDeviceTicks, writeDeviceTicks } from '../content/deviceTicks'
+import { useDevice } from '../hooks/useDevice'
 import { useLocale } from './LocaleContext'
 import { trackEvent } from '../utils/analytics'
 
 const ChecklistProgressContext = createContext(null)
 
-/** Throws when the account cannot be read, so a failed read is never mistaken for "no ticks". */
-async function readAccountTicks(token, storageKey) {
-  const response = await fetch('/api/progress', {
-    headers: { Authorization: `Bearer ${token}` },
-  })
-  if (!response.ok) throw new Error('progress read failed')
-  const data = await response.json()
-  const ids = data?.ticks?.[storageKey]
-  return Array.isArray(ids) ? ids : []
-}
-
-async function writeAccountTicks(token, storageKey, ids) {
-  const response = await fetch('/api/progress', {
-    method: 'PUT',
-    headers: {
-      Authorization: `Bearer ${token}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({ storageKey, ids }),
-  })
-  if (!response.ok) throw new Error('progress save failed')
-}
-
 /**
- * Someone who signs in has their ticks on the account. For everyone else they stay on the
- * device, and are merged into the account if they sign in later.
+ * The ticks are in this browser. For someone with an account `AccountSync` keeps them the same as the account.
  * Plans can share a key and show different steps, so a tick for a step that is not in `steps` is kept, not counted.
  * `isPrivate` leaves a list out of the statistics.
  */
 export function ChecklistProgressProvider({ steps, children, storageKey: storageKeyProp, isPrivate = false }) {
   const { locale } = useLocale()
-  const { isLoaded, isSignedIn, getToken, clerk } = useAccount()
-  /** Offered, never needed: the site works in full without an account. */
-  const openSignIn = isLoaded && !isSignedIn ? () => clerk.openSignIn() : null
   const storageKey = storageKeyProp || `hometo.checklist.v1.${locale}`
-  const [completedIds, setCompletedIds] = useState(() => new Set(readDeviceTicks(storageKey)))
-  const [accountKey, setAccountKey] = useState(null)
-  const onAccount = Boolean(isSignedIn) && accountKey === storageKey
-  const saveTimer = useRef(null)
-  const getTokenRef = useRef(getToken)
-
-  useEffect(() => {
-    getTokenRef.current = getToken
-  }, [getToken])
-
-  const scheduleSave = useCallback(
-    (ids) => {
-      window.clearTimeout(saveTimer.current)
-      saveTimer.current = window.setTimeout(async () => {
-        try {
-          const token = await getTokenRef.current()
-          if (!token) return
-          await writeAccountTicks(token, storageKey, [...ids])
-          clearDeviceTicks(storageKey)
-        } catch {
-          /* the tick stays on screen until the next successful save */
-        }
-      }, 300)
-    },
-    [storageKey],
-  )
-
-  useEffect(() => {
-    let cancel = false
-    const load = async () => {
-      setAccountKey(null)
-      setCompletedIds(new Set(readDeviceTicks(storageKey)))
-      if (!isSignedIn) return
-      try {
-        const token = await getTokenRef.current()
-        if (!token || cancel) return
-        const accountIds = await readAccountTicks(token, storageKey)
-        if (cancel) return
-        const deviceIds = readDeviceTicks(storageKey)
-        const merged = new Set(mergeTicks(accountIds, deviceIds))
-        setCompletedIds(merged)
-        setAccountKey(storageKey)
-        if (deviceIds.length) scheduleSave(merged)
-      } catch {
-        /* keep using the device ticks; the next visit tries again */
-      }
-    }
-    load()
-    return () => {
-      cancel = true
-    }
-  }, [isSignedIn, storageKey, scheduleSave])
+  const ticks = useDevice(() => readDeviceTicks(storageKey).join('\n'))
+  const completedIds = useMemo(() => new Set(ticks ? ticks.split('\n') : []), [ticks])
 
   const toggleStep = useCallback(
     (id) => {
-      setCompletedIds((prev) => {
-        const wasDone = prev.has(id)
-        const next = new Set(prev)
-        if (wasDone) next.delete(id)
-        else next.add(id)
-        if (onAccount) scheduleSave(next)
-        else writeDeviceTicks(storageKey, next)
-        if (!isPrivate) queueMicrotask(() => {
-          trackEvent(
-            wasDone ? 'checklist_step_uncompleted' : 'checklist_step_completed',
-            { step_id: id },
-          )
-        })
-        return next
-      })
+      const next = new Set(readDeviceTicks(storageKey))
+      const wasDone = next.has(id)
+      if (wasDone) next.delete(id)
+      else next.add(id)
+      writeDeviceTicks(storageKey, next)
+      if (!isPrivate) trackEvent(wasDone ? 'checklist_step_uncompleted' : 'checklist_step_completed', { step_id: id })
     },
-    [onAccount, scheduleSave, storageKey, isPrivate],
+    [storageKey, isPrivate],
   )
 
   const isDone = useCallback((id) => completedIds.has(id), [completedIds])
@@ -156,15 +57,7 @@ export function ChecklistProgressProvider({ steps, children, storageKey: storage
     [steps, completedIds],
   )
 
-  const nextIncompleteStep = useMemo(() => {
-    const list = steps ?? []
-    for (const s of list) {
-      if (!completedIds.has(s.id)) {
-        return { id: s.id, title: s.title }
-      }
-    }
-    return null
-  }, [steps, completedIds])
+  const nextIncompleteStep = (steps ?? []).find((step) => !completedIds.has(step.id)) ?? null
 
   const value = useMemo(
     () => ({
@@ -176,15 +69,8 @@ export function ChecklistProgressProvider({ steps, children, storageKey: storage
       nextIncompleteStep,
       completedCount: (steps ?? []).filter((step) => completedIds.has(step.id)).length,
       totalCount: steps?.length ?? 0,
-      onAccount,
-      openSignIn,
     }),
-    // `openSignIn` follows these two.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     [
-      isLoaded,
-      isSignedIn,
-      onAccount,
       completedIds,
       toggleStep,
       isDone,

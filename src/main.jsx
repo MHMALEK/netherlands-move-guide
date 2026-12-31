@@ -1,7 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
-import { ClerkProvider } from '@clerk/react'
 import { PostHogProvider } from '@posthog/react'
 import { Analytics } from '@vercel/analytics/react'
 import './index.css'
@@ -11,7 +10,9 @@ import { startVisit } from './content/visitMemory.js'
 import { fillStored } from './hooks/useStored.js'
 import { loadPersian } from './content/persian.js'
 import { moveOldPersianTicks } from './content/deviceTicks.js'
-import { clerkPublishableKey } from './components/AccountButton.jsx'
+import AccountProvider from './components/AccountProvider.jsx'
+import { ACCOUNTS_OPEN } from './content/accounts.js'
+import { deviceChanged } from './content/deviceStore.js'
 import {
   posthogProjectToken,
   posthogProviderOptions,
@@ -47,13 +48,16 @@ const withAnalytics = shouldEnablePostHog ? (
 const stored = document.getElementById('stored-text')
 if (stored) fillStored(JSON.parse(stored.textContent))
 
-function show() {
+// Someone ticks something in another tab.
+window.addEventListener('storage', deviceChanged)
+
+function show(localization) {
   createRoot(document.getElementById('root')).render(
     <StrictMode>
-      {clerkPublishableKey ? (
-        <ClerkProvider publishableKey={clerkPublishableKey} afterSignOutUrl="/">
+      {ACCOUNTS_OPEN ? (
+        <AccountProvider isPersian={isPersian} localization={localization}>
           {withAnalytics}
-        </ClerkProvider>
+        </AccountProvider>
       ) : (
         withAnalytics
       )}
@@ -63,5 +67,7 @@ function show() {
 }
 
 // Without the Persian texts the pages still work, with the English ones.
-if (isPersian) loadPersian().catch(console.error).finally(show)
-else show()
+if (isPersian) {
+  const forms = ACCOUNTS_OPEN ? import('@clerk/localizations/fa-IR').then(({ faIR }) => faIR).catch(console.error) : undefined
+  Promise.all([forms, loadPersian().catch(console.error)]).then(([localization]) => show(localization))
+} else show()

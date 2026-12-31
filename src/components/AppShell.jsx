@@ -1,12 +1,14 @@
 import { Link, Outlet, useLocation } from 'react-router-dom'
-import { House, Phone, Route } from 'lucide-react'
+import { CircleUserRound, House, Phone, Route } from 'lucide-react'
 import { useEffect } from 'react'
+import { ACCOUNT_TEXT, ACCOUNTS_OPEN } from '../content/accounts'
 import { isListPath, LISTS, readLastList, SETTLE_IN_PATHS, writeLastList } from '../content/lists'
 import { PAGE_PICTURES, PLAN_PICTURES } from '../content/pictograms'
 import { otherLanguage, writeLanguage } from '../content/siteLanguage'
 import { keepSearchOnLoad } from '../content/visitMemory'
 import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
+import { useDevice } from '../hooks/useDevice'
 import { useOfflineText } from '../hooks/useOfflineText'
 import { useTranslations } from '../utils/translations'
 import AccountButton from './AccountButton'
@@ -16,10 +18,13 @@ import OfflineNote from './OfflineNote'
 import SiteFooter from './SiteFooter'
 import SiteSearch from './SiteSearch'
 
-/** Which of the three places a page belongs to. Home has everything, and asks nothing of anyone. */
+const ACCOUNT_PAGES = ['/account', '/sign-in', '/sign-up']
+
+/** Which place of the menu a page belongs to. Home has everything, and asks nothing of anyone. */
 function placeOf(pathname) {
   if (isListPath(pathname)) return 'tasks'
   if (pathname === '/urgent-help') return 'urgent'
+  if (ACCOUNT_PAGES.includes(pathname)) return 'account'
   return 'home'
 }
 
@@ -114,6 +119,11 @@ function SideBar({ pathname, tasksHref }) {
             ))}
           </ul>
         </div>
+        {ACCOUNTS_OPEN ? (
+          <SideLink to="/account" active={ACCOUNT_PAGES.includes(pathname)} strong icon={CircleUserRound}>
+            {inLanguage(ACCOUNT_TEXT.title, language)}
+          </SideLink>
+        ) : null}
       </nav>
     </div>
   )
@@ -127,6 +137,7 @@ function TabBar({ pathname, tasksHref }) {
     { id: 'home', to: '/start', label: t('navHome'), icon: House },
     { id: 'tasks', to: tasksHref, label: t('navPlan'), icon: Route },
     { id: 'urgent', to: '/urgent-help', label: t('navUrgent'), icon: Phone },
+    ...(ACCOUNTS_OPEN ? [{ id: 'account', to: '/account', label: inLanguage(ACCOUNT_TEXT.tab, language), icon: CircleUserRound }] : []),
   ]
   return (
     <nav
@@ -137,8 +148,8 @@ function TabBar({ pathname, tasksHref }) {
         {/* The mark behind the picture of this tab. It slides to the next one. */}
         <li
           aria-hidden
-          className="absolute top-1.5 flex w-1/3 justify-center transition-[inset-inline-start] duration-200 ease-out"
-          style={{ insetInlineStart: `${(tabs.findIndex(({ id }) => id === current) * 100) / tabs.length}%` }}
+          className="absolute top-1.5 flex justify-center transition-[inset-inline-start] duration-200 ease-out"
+          style={{ width: `${100 / tabs.length}%`, insetInlineStart: `${(tabs.findIndex(({ id }) => id === current) * 100) / tabs.length}%` }}
         >
           <span className={`h-8 w-16 rounded-full ${current === 'urgent' ? 'bg-red-100' : 'bg-sign-tint'}`} />
         </li>
@@ -170,7 +181,8 @@ function TabBar({ pathname, tasksHref }) {
 function AppShell() {
   const { language } = useLocale()
   const { pathname } = useLocation()
-  const tasksHref = isListPath(pathname) ? pathname : readLastList() || '/global'
+  const lastList = useDevice(readLastList)
+  const tasksHref = isListPath(pathname) ? pathname : lastList || '/global'
 
   useOfflineText(language)
 
