@@ -4,7 +4,8 @@
  *
  * `deadline` is the id of an official deadline in personalDeadlines.js: its words come from there, and its date once the arrival day is known.
  * `official` marks a time limit that an official page gives but that does not count from arrival. The other times are advice.
- * `who` says for whom it is, when that is not everyone. `see` is the page here that says how, `link` the official page.
+ * `who` says for whom it is, when that is not everyone. `link` is the official page and comes first; `see` is our page about it.
+ * Keep `text` to a sentence or two: what the official page explains well is linked, not repeated.
  */
 
 /** The day every official page below was last compared with this text. */
@@ -20,8 +21,8 @@ export const AFTER_MOVING = [
         deadline: 'municipality',
         title: { en: 'Register with your municipality', fa: 'در شهرداری (gemeente) ثبت‌نام کنید' },
         text: {
-          en: 'This comes first, because you get your BSN here. Work, a bank, insurance and DigiD all ask for that number.',
-          fa: 'اول این کار، چون شمارهٔ BSN را همین‌جا می‌گیرید. کار، بانک، بیمه و DigiD همه این شماره را می‌خواهند.',
+          en: 'You get your BSN here, the number that work, a bank and insurance ask for.',
+          fa: 'شمارهٔ BSN را همین‌جا می‌گیرید. کار، بانک و بیمه این شماره را می‌خواهند.',
         },
         who: { en: 'If you stay longer than 4 months', fa: 'اگر بیشتر از ۴ ماه می‌مانید' },
         see: { href: '/topic/municipality', title: { en: 'How to register', fa: 'روش ثبت‌نام' } },
@@ -35,8 +36,8 @@ export const AFTER_MOVING = [
         when: { en: 'As soon as you have a BSN', fa: 'همین که BSN گرفتید' },
         title: { en: 'Apply for DigiD and open a bank account', fa: 'برای DigiD درخواست بدهید و حساب بانکی باز کنید' },
         text: {
-          en: 'DigiD is your login for the government, tax and health care. The code comes by post, so your address must be registered first.',
-          fa: 'با DigiD وارد سایت‌های دولت، مالیات و درمان می‌شوید. کد آن با پست می‌آید، پس اول باید آدرس شما ثبت شده باشد.',
+          en: 'DigiD is your login for the government. The code comes by post to your registered address.',
+          fa: 'با DigiD وارد سایت‌های دولتی می‌شوید. کد آن با پست به آدرس ثبت‌شدهٔ شما می‌آید.',
         },
         see: { href: '/topic/digid', title: { en: 'How to get DigiD', fa: 'روش گرفتن DigiD' } },
         link: {
@@ -49,8 +50,8 @@ export const AFTER_MOVING = [
         when: { en: 'As soon as you have an address', fa: 'همین که آدرس داشتید' },
         title: { en: 'Register with a family doctor (huisarts)', fa: 'نزد پزشک خانواده (huisarts) ثبت‌نام کنید' },
         text: {
-          en: 'Do it before you are ill. Some practices are full, and you usually need this doctor to see a specialist.',
-          fa: 'قبل از اینکه مریض شوید این کار را بکنید. بعضی مطب‌ها پر هستند و برای رفتن پیش متخصص معمولاً به این پزشک نیاز دارید.',
+          en: 'Do it before you are ill, because some practices are full.',
+          fa: 'قبل از اینکه مریض شوید این کار را بکنید، چون بعضی مطب‌ها پر هستند.',
         },
         see: { href: '/how#find-gp', title: { en: 'How to find a doctor', fa: 'روش پیدا کردن پزشک' } },
         link: {
@@ -99,8 +100,8 @@ export const AFTER_MOVING = [
         deadline: 'health-insurance',
         title: { en: 'Take out Dutch health insurance', fa: 'بیمهٔ درمانی هلندی بگیرید' },
         text: {
-          en: 'Do not wait for the last day. Care you received before the policy starts is not paid back.',
-          fa: 'تا روز آخر صبر نکنید. هزینهٔ درمان قبل از شروع بیمه برگردانده نمی‌شود.',
+          en: 'Do not wait for the last day.',
+          fa: 'تا روز آخر صبر نکنید.',
         },
         who: {
           en: 'If you live or work here. For students and people with an employer abroad it can be different.',
@@ -117,8 +118,8 @@ export const AFTER_MOVING = [
         deadline: 'driving-licence',
         title: { en: 'Switch to a Dutch driving licence', fa: 'گواهینامهٔ هلندی بگیرید' },
         text: {
-          en: 'After these days you may not drive on your foreign licence. Exchanging it or taking the tests takes time, so start early.',
-          fa: 'بعد از این مدت با گواهینامهٔ خارجی اجازهٔ رانندگی ندارید. تبدیل یا امتحان دادن زمان می‌برد، پس زود شروع کنید.',
+          en: 'After that you may not drive on your foreign licence, so start early.',
+          fa: 'بعد از آن با گواهینامهٔ خارجی اجازهٔ رانندگی ندارید، پس زود شروع کنید.',
         },
         who: { en: 'If your licence is from outside the EU and EFTA', fa: 'اگر گواهینامهٔ شما از خارج از اتحادیهٔ اروپا و EFTA است' },
         see: { href: '/how#driving-licence', title: { en: 'Exchange or take the tests', fa: 'تبدیل یا امتحان' } },
@@ -132,8 +133,8 @@ export const AFTER_MOVING = [
         deadline: 'household-goods',
         title: { en: 'Bring your household goods without import duty', fa: 'وسایل خانه را بدون عوارض گمرکی بیاورید' },
         text: {
-          en: 'Customs has more conditions, so read them before you ship anything.',
-          fa: 'گمرک شرط‌های دیگری هم دارد. قبل از فرستادن وسایل آن‌ها را بخوانید.',
+          en: 'Read the conditions before you ship anything.',
+          fa: 'قبل از فرستادن وسایل شرط‌های گمرک را بخوانید.',
         },
         who: { en: 'If you moved from outside the EU', fa: 'اگر از خارج از اتحادیهٔ اروپا آمده‌اید' },
         see: { href: '/topic/belongings', title: { en: 'Moving your belongings', fa: 'آوردن وسایل' } },
@@ -154,8 +155,8 @@ export const AFTER_MOVING = [
         when: { en: 'Spring, before 1 May', fa: 'بهار، قبل از ۱ مه' },
         title: { en: 'File your tax return', fa: 'اظهارنامهٔ مالیاتی بدهید' },
         text: {
-          en: 'For the year in which you moved there is another form, the M form, with later dates: for 2025 it was from 1 May to 1 July 2026. If you get a letter, follow the date in it.',
-          fa: 'برای سالی که به هلند آمده‌اید فرم دیگری (M-biljet) هست که تاریخش دیرتر است: برای سال ۲۰۲۵ از ۱ مه تا ۱ ژوئیهٔ ۲۰۲۶ بود. اگر نامه گرفتید، تاریخ نامه درست است.',
+          en: 'The year in which you moved has its own form (M form) with later dates. If you get a letter, follow the date in it.',
+          fa: 'سالی که به هلند آمده‌اید فرم خودش (M-biljet) را دارد و تاریخش دیرتر است. اگر نامه گرفتید، تاریخ نامه درست است.',
         },
         who: {
           en: 'If you get a letter about it. Without one you can still file, and may get money back.',
@@ -173,8 +174,8 @@ export const AFTER_MOVING = [
         when: { en: 'November and December', fa: 'نوامبر و دسامبر' },
         title: { en: 'Check your health insurance', fa: 'بیمهٔ درمانی را بررسی کنید' },
         text: {
-          en: 'The policy for the next year comes in November. This is the time to change to another insurer: take out the new policy by 31 December.',
-          fa: 'شرایط سال بعد در نوامبر برایتان می‌آید. این بهترین وقت برای عوض کردن بیمه است: تا ۳۱ دسامبر بیمهٔ تازه را بگیرید.',
+          en: 'To change to another insurer, take out the new policy by 31 December.',
+          fa: 'اگر می‌خواهید بیمه را عوض کنید، تا ۳۱ دسامبر بیمهٔ تازه را بگیرید.',
         },
         link: {
           url: 'https://www.government.nl/documents/question-and-answer/health-insurance/when-and-how-can-i-change-my-health-insurance',
@@ -187,8 +188,8 @@ export const AFTER_MOVING = [
         when: { en: 'Until 31 December of the next year', fa: 'تا ۳۱ دسامبر سال بعد' },
         title: { en: 'Apply for benefits you have a right to', fa: 'کمک‌هزینه‌هایی را که حق شماست بگیرید' },
         text: {
-          en: 'There is help for health insurance, rent and children. Report every change in income or home, or you may have to pay money back.',
-          fa: 'برای بیمهٔ درمانی، اجاره و بچه کمک‌هزینه هست. هر تغییر در درآمد یا خانه را خبر بدهید، وگرنه شاید مجبور شوید پول را پس بدهید.',
+          en: 'For health insurance, rent and children. Report changes in income or home, or you may have to pay money back.',
+          fa: 'برای بیمهٔ درمانی، اجاره و بچه. تغییر درآمد یا خانه را خبر بدهید، وگرنه شاید مجبور شوید پول را پس بدهید.',
         },
         who: {
           en: 'If your income is low and your permit allows it',
@@ -212,8 +213,8 @@ export const AFTER_MOVING = [
         when: { en: 'Up to 5 days after you move house', fa: 'تا ۵ روز بعد از اسباب‌کشی' },
         title: { en: 'Report your new address', fa: 'آدرس تازه را خبر بدهید' },
         text: {
-          en: 'You can do it from 4 weeks before. Official letters go to the address the municipality has.',
-          fa: 'از ۴ هفته قبل هم می‌شود. نامه‌های رسمی به آدرسی می‌روند که شهرداری از شما دارد.',
+          en: 'You can do it from 4 weeks before.',
+          fa: 'از ۴ هفته قبل هم می‌شود.',
         },
         see: { href: '/how#move-house', title: { en: 'What to arrange when you move', fa: 'کارهای اسباب‌کشی' } },
         link: {
@@ -227,8 +228,8 @@ export const AFTER_MOVING = [
         when: { en: 'Within 4 weeks of the change', fa: 'تا ۴ هفته بعد از تغییر' },
         title: { en: 'Tell IND when your work or relationship changes', fa: 'تغییر کار یا رابطه را به IND خبر بدهید' },
         text: {
-          en: 'A new employer, losing your job, or a relationship that ends can affect your right to stay. Get advice early.',
-          fa: 'کارفرمای تازه، از دست دادن کار یا تمام شدن رابطه می‌تواند روی حق اقامت شما اثر بگذارد. زود مشورت بگیرید.',
+          en: 'It can affect your right to stay, so get advice early.',
+          fa: 'این تغییر می‌تواند روی حق اقامت شما اثر بگذارد، پس زود مشورت بگیرید.',
         },
         who: { en: 'If you have a residence permit', fa: 'اگر کارت اقامت دارید' },
         see: { href: '/help', title: { en: 'Free legal help', fa: 'کمک حقوقی رایگان' } },
@@ -249,8 +250,8 @@ export const AFTER_MOVING = [
         when: { en: 'From 3 months before your permit ends', fa: 'از ۳ ماه قبل از پایان کارت اقامت' },
         title: { en: 'Extend your residence permit', fa: 'اقامت خود را تمدید کنید' },
         text: {
-          en: 'Apply while it is still valid. A gap can cost you years when you later ask for permanent residence or a Dutch passport.',
-          fa: 'تا کارت معتبر است درخواست بدهید. اگر در اقامت فاصله بیفتد، شاید برای اقامت دائم یا پاسپورت هلندی سال‌ها عقب بیفتید.',
+          en: 'Apply while it is still valid. A gap can delay permanent residence or a Dutch passport by years.',
+          fa: 'تا کارت معتبر است درخواست بدهید. فاصله در اقامت می‌تواند اقامت دائم یا پاسپورت هلندی را سال‌ها عقب بیندازد.',
         },
         who: { en: 'If you have a temporary residence permit', fa: 'اگر اقامت موقت دارید' },
         see: { href: '/how#extend-permit', title: { en: 'How to extend it', fa: 'روش تمدید' } },
@@ -265,8 +266,8 @@ export const AFTER_MOVING = [
         when: { en: 'Within 3 years of the date in your DUO letter', fa: 'تا ۳ سال بعد از تاریخ نامهٔ DUO' },
         title: { en: 'Finish civic integration (inburgering)', fa: 'دورهٔ ادغام (inburgering) را تمام کنید' },
         text: {
-          en: 'You learn Dutch and take exams. The first letter can come up to 8 weeks after you have a BSN, a permit and a registered address. You can start with Dutch before it.',
-          fa: 'هلندی یاد می‌گیرید و امتحان می‌دهید. نامهٔ اول تا ۸ هفته بعد از داشتن BSN، کارت اقامت و آدرس ثبت‌شده می‌آید. یادگیری هلندی را می‌توانید قبل از آن شروع کنید.',
+          en: 'You learn Dutch and take exams. You can start with Dutch before the letter comes.',
+          fa: 'هلندی یاد می‌گیرید و امتحان می‌دهید. یادگیری هلندی را می‌توانید قبل از آمدن نامه شروع کنید.',
         },
         who: {
           en: 'Only if DUO sends you a letter. Not for EU citizens or a temporary stay such as study.',
@@ -284,8 +285,8 @@ export const AFTER_MOVING = [
         when: { en: 'After 5 years in a row with a valid permit', fa: 'بعد از ۵ سال پیاپی با اقامت معتبر' },
         title: { en: 'Permanent residence or Dutch nationality', fa: 'اقامت دائم یا تابعیت هلند' },
         text: {
-          en: 'You can usually apply from then on. For both you usually have to pass the civic integration exam. Rules change, so check with IND before you count on a date.',
-          fa: 'معمولاً از این زمان می‌توانید درخواست بدهید. برای هر دو معمولاً باید امتحان ادغام را قبول شوید. قوانین عوض می‌شوند، پس قبل از حساب کردن روی یک تاریخ، سایت IND را ببینید.',
+          en: 'For both you usually have to pass the civic integration exam. Rules change, so check with IND before you count on a date.',
+          fa: 'برای هر دو معمولاً باید امتحان ادغام را قبول شوید. قوانین عوض می‌شوند، پس قبل از حساب کردن روی یک تاریخ، سایت IND را ببینید.',
         },
         see: { href: '/how#become-dutch', title: { en: 'How to become Dutch', fa: 'روش گرفتن تابعیت' } },
         link: {
