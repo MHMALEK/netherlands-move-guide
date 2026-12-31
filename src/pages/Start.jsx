@@ -5,6 +5,7 @@ import Options from '../components/Options'
 import PageTitle from '../components/PageTitle'
 import SearchField from '../components/SearchField'
 import SearchResults from '../components/SearchResults'
+import ShareInvite from '../components/ShareInvite'
 import { HomeStreet } from '../components/Street'
 import TopicChips from '../components/TopicChips'
 import { readVisit, writeVisit } from '../content/visitMemory'
@@ -44,6 +45,7 @@ function Home({ firstQuery }) {
       ) : (
         <>
           <Options />
+          <ShareInvite />
           <InstallRow />
         </>
       )}

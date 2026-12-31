@@ -11,6 +11,7 @@ import { PATH_IDS, PATHS } from '../content/paths'
 import { SCAMS } from '../content/scams'
 import { appGroupsIn, articleIn, scamsIn, senderIn, storedStepsIn, tipsIn, urgentHelpIn, wordsIn } from '../content/persian'
 import { taskName, taskSlug } from '../content/taskNames'
+import { SHARING_OPEN } from '../content/sharing'
 import { TIMELINES } from '../content/timelines'
 import { TIPS } from '../content/tips'
 import { topicPath } from '../content/topics'
@@ -19,13 +20,13 @@ import { inLanguage } from '../content/usefulPages'
 import { WEB_LINKS } from '../content/webLinks'
 import { WORDS } from '../content/words'
 import { useLocale } from '../contexts/LocaleContext'
-import { fetchArticles, fetchUsefulApps } from '../services/api'
+import { fetchArticles, fetchSharedPosts, fetchUsefulApps } from '../services/api'
 import { getTranslation } from '../utils/translations'
 import { useSettleInSteps } from './useSettleInSteps'
 import { useStored } from './useStored'
 
 /** The order of the results. Someone who needs help now finds that first. */
-export const TYPES = ['urgent', 'howto', 'plans', 'tasks', 'letters', 'words', 'tips', 'scams', 'help', 'apps', 'government', 'articles', 'websites']
+export const TYPES = ['urgent', 'howto', 'plans', 'tasks', 'letters', 'words', 'tips', 'scams', 'help', 'apps', 'government', 'articles', 'shared', 'websites']
 
 const ASYLUM_LIST = { ...LISTS.find((list) => list.id === 'asylum'), steps: ASYLUM_STEPS }
 
@@ -116,6 +117,8 @@ export function useSearchEntries() {
   const { data: apps } = useStored(`apps.${language}`, () => fetchUsefulApps(language, null))
   const { data: articles } = useStored(`articles.${language}`, () => fetchArticles(language))
 
+  const { data: shared } = useStored('shared', SHARING_OPEN ? fetchSharedPosts : async () => null)
+
   const stored = useMemo(() => storedEntries(language), [language])
 
   return [
@@ -146,6 +149,14 @@ export function useSearchEntries() {
       title: article.title,
       text: typeof article.shortDesc === 'string' ? article.shortDesc : '',
       href: `/articles/${article.slug?.current ?? article.slug}`,
+    })),
+    ...(shared ?? []).map((post) => ({
+      type: 'shared',
+      id: post._id,
+      title: post.title,
+      text: [post.city, post.body.slice(0, 120)].filter(Boolean).join('. '),
+      also: post.body,
+      href: `/shared#${post._id}`,
     })),
   ]
 }

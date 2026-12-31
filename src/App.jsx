@@ -16,6 +16,8 @@ import { GovernmentPage, WebsitesPage } from './pages/References'
 import Help from './pages/Help'
 import SettleIn from './pages/SettleIn'
 import Asylum from './pages/Asylum'
+import Shared from './pages/Shared'
+import ShareForm from './pages/ShareForm'
 import Start from './pages/Start'
 import Topic from './pages/Topic'
 import StoredList from './pages/StoredList'
@@ -69,6 +71,8 @@ function App() {
           <Route path="/urgent-help" element={<Collection id="urgent-help" />} />
           <Route path="/scams" element={<ScamsPage />} />
           <Route path="/help" element={<Help />} />
+          <Route path="/shared" element={<Shared />} />
+          <Route path="/shared/new" element={<ShareForm />} />
           <Route path="/install" element={<Install />} />
           <Route path="/apps" element={<AppsPage />} />
           <Route path="/apps/:groupId" element={<AppGroupPage />} />
