@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { isPersianPath, otherLanguage, startAddress } from './siteLanguage.js'
+import { couldReadPersian, isPersianPath, otherLanguage, pageOf, startAddress } from './siteLanguage.js'
 
 test('only /fa and what is under it is Persian', () => {
   assert.equal(isPersianPath('/fa'), true)
@@ -32,4 +32,16 @@ test('a link to an English page is never redirected', () => {
 test('the switch goes to the same page and back', () => {
   assert.equal(otherLanguage('en', '/topic/bsn').href, '/fa/topic/bsn')
   assert.equal(otherLanguage('fa', '/global', '#step-visa').href, '/global#step-visa')
+})
+
+test('both languages of a page have one name', () => {
+  assert.equal(pageOf('/fa/start'), '/start')
+  assert.equal(pageOf('/fa'), '/')
+  assert.equal(pageOf('/family-visit'), '/family-visit')
+})
+
+test('Persian is offered to someone who types it on an English page', () => {
+  assert.equal(couldReadPersian('en', 'پاسپورت'), true)
+  assert.equal(couldReadPersian('en', 'passport'), false)
+  assert.equal(couldReadPersian('fa', 'پاسپورت'), false)
 })
