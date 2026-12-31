@@ -1,0 +1,233 @@
+/**
+ * What search engines and shared links show of a page: its title, its description and its address in both languages.
+ * The build writes it into every page (scripts/prerender.mjs), and the browser updates it on the way to the next page.
+ */
+import { PERSIAN_BASE } from './siteLanguage.js'
+import { TOPICS } from './topics.js'
+import { inLanguage } from './usefulPages.js'
+
+export const SITE = 'https://www.hometo.nl'
+const NAME = 'hometo.nl'
+
+/** The pages with a fixed address. The title is what someone would search for, not the heading on the page. */
+export const PAGE_HEADS = {
+  '/start': {
+    title: { en: 'Moving to the Netherlands: free step-by-step guide', fa: 'مهاجرت به هلند: راهنمای رایگان و قدم‌به‌قدم' },
+    description: {
+      en: 'Free guide for newcomers in the Netherlands: what to do and when, BSN, DigiD, health insurance, a doctor, a bank account and Dutch letters, with the official pages. No account needed.',
+      fa: 'راهنمای رایگان فارسی برای تازه‌واردها در هلند: چه کاری را کی انجام دهید، BSN، DigiD، بیمه، پزشک، حساب بانکی و نامه‌های هلندی، با لینک صفحه‌های رسمی. بدون نیاز به حساب.',
+    },
+  },
+  '/global': {
+    title: { en: 'Moving to the Netherlands checklist: before and after you arrive', fa: 'چک‌لیست مهاجرت به هلند: قبل و بعد از رسیدن' },
+    description: {
+      en: 'Every step of moving to the Netherlands in order: documents, registering, BSN, DigiD, insurance, housing and more. With the deadlines and the official page for each step.',
+      fa: 'همهٔ کارهای مهاجرت به هلند به ترتیب: مدارک، ثبت‌نام در شهرداری، BSN، DigiD، بیمه، خانه و بقیه. با مهلت‌ها و صفحهٔ رسمی هر کار.',
+    },
+  },
+  '/work': {
+    title: { en: 'Moving to the Netherlands for work: checklist', fa: 'مهاجرت کاری به هلند: کارها به ترتیب' },
+    description: {
+      en: 'The steps for a highly skilled migrant, or anyone who comes to the Netherlands for a job: permit, employer, the 30% facility, registering and settling in.',
+      fa: 'قدم‌ها برای نیروی متخصص و هر کسی که برای کار به هلند می‌آید: اقامت، کارفرما، تخفیف مالیاتی ۳۰٪، ثبت‌نام و جا افتادن.',
+    },
+  },
+  '/study': {
+    title: { en: 'Moving to the Netherlands to study: checklist for students', fa: 'مهاجرت تحصیلی به هلند: کارهای دانشجو به ترتیب' },
+    description: {
+      en: 'The steps for an international student in the Netherlands: residence permit, finding a room, insurance, registering, and working next to your study.',
+      fa: 'قدم‌ها برای دانشجوی خارجی در هلند: اقامت، پیدا کردن اتاق، بیمه، ثبت‌نام در شهرداری و کار در کنار درس.',
+    },
+  },
+  '/partner': {
+    title: { en: 'Moving to the Netherlands with or to your partner: checklist', fa: 'مهاجرت به هلند با همسر یا پیش همسر: کارها به ترتیب' },
+    description: {
+      en: 'The steps for someone who comes to the Netherlands with, or to join, a partner or family member: permit, work, registering and settling in.',
+      fa: 'قدم‌ها برای کسی که همراه همسر یا خانواده یا پیش آن‌ها به هلند می‌آید: اقامت، کار، ثبت‌نام و جا افتادن.',
+    },
+  },
+  '/asylum': {
+    title: { en: 'Asylum in the Netherlands: the procedure step by step', fa: 'پناهندگی در هلند: مراحل به ترتیب' },
+    description: {
+      en: 'The asylum procedure in the Netherlands in order: applying, the interviews, waiting, a permit or a refusal, the time limits, and who helps you for free.',
+      fa: 'روند پناهندگی در هلند به ترتیب: درخواست، مصاحبه‌ها، انتظار، گرفتن اقامت یا رد شدن، مهلت‌ها، و کسانی که رایگان کمک می‌کنند.',
+    },
+  },
+  '/ind': {
+    title: { en: 'Dutch residence permit (IND): the steps in order', fa: 'اجازهٔ اقامت هلند (IND): قدم‌ها به ترتیب' },
+    description: {
+      en: 'How to get a residence permit for the Netherlands: which permit, whether you need an MVV, applying and what comes after. Each step links to its IND page.',
+      fa: 'چطور اقامت هلند بگیرید: کدام اجازه، آیا MVV لازم است، درخواست و مراحل بعد از آن. هر قدم با لینک صفحهٔ خودش در IND.',
+    },
+  },
+  '/family-visit': {
+    title: { en: 'Family or friends visiting the Netherlands: visa and steps', fa: 'دعوت خانواده یا دوستان به هلند: ویزا و قدم‌ها' },
+    description: {
+      en: 'What to arrange when family or friends visit you in the Netherlands for a short stay: visa, invitation, insurance and arrival, with the official pages.',
+      fa: 'برای سفر کوتاه خانواده یا دوستان به هلند چه باید کرد: ویزا، دعوت‌نامه، بیمه و ورود، با صفحه‌های رسمی.',
+    },
+  },
+  '/bring-family': {
+    title: { en: 'Bring your partner or family to the Netherlands: the steps', fa: 'آوردن همسر یا خانواده به هلند: قدم‌ها' },
+    description: {
+      en: 'The steps to let your partner or family come and live with you in the Netherlands, each with its official IND page.',
+      fa: 'قدم‌ها برای اینکه همسر یا خانواده‌تان بیایند و در هلند با شما زندگی کنند، هر کدام با صفحهٔ رسمی IND.',
+    },
+  },
+  '/timeline': {
+    title: { en: 'After moving to the Netherlands: what to do, and when', fa: 'بعد از مهاجرت به هلند: چه کاری را کی انجام دهید' },
+    description: {
+      en: 'One timeline from your first week to five years in the Netherlands: registering, insurance, driving licence, tax, integration and permanent residence, with the official deadlines.',
+      fa: 'یک خط زمانی از هفتهٔ اول تا پنج سال زندگی در هلند: ثبت‌نام، بیمه، گواهینامه، مالیات، دورهٔ ادغام (inburgering) و اقامت دائم، با مهلت‌های رسمی.',
+    },
+  },
+  '/how': {
+    title: { en: 'How do I…? Everyday questions in the Netherlands', fa: 'چطور…؟ سؤال‌های روزمره در هلند' },
+    description: {
+      en: 'Register with the municipality, get a BSN or DigiD, find a doctor (GP), open a bank account, extend a permit: short answers with steps and the official page.',
+      fa: 'ثبت‌نام در شهرداری، گرفتن BSN و DigiD، پیدا کردن پزشک خانواده، باز کردن حساب بانکی، تمدید اقامت: جواب کوتاه با قدم‌ها و صفحهٔ رسمی.',
+    },
+  },
+  '/letters': {
+    title: { en: 'Got a letter in Dutch? What it means and what to do', fa: 'نامهٔ هلندی گرفته‌اید؟ معنی آن و کاری که باید بکنید' },
+    description: {
+      en: 'Letters from the Belastingdienst, CJIB, IND, your gemeente and others explained: what it is, how urgent it is and what to do.',
+      fa: 'توضیح نامه‌های Belastingdienst، CJIB، IND، شهرداری و بقیه به فارسی: نامه چیست، چقدر فوری است و چه باید کرد.',
+    },
+  },
+  '/letters/other': {
+    title: { en: 'How to understand any official Dutch letter', fa: 'چطور هر نامهٔ رسمی هلندی را بفهمیم' },
+    description: {
+      en: 'The Dutch words to look for on any letter: the date, the amount, the last day, and what to always do.',
+      fa: 'کلمه‌هایی که باید روی هر نامهٔ هلندی پیدا کنید: تاریخ، مبلغ، آخرین روز، و کارهایی که همیشه باید بکنید.',
+    },
+  },
+  '/words': {
+    title: { en: 'Dutch words on letters, bills and contracts explained', fa: 'معنی کلمه‌های هلندی روی نامه، قبض و قرارداد' },
+    description: {
+      en: 'What aanslag, eigen risico, huurtoeslag and other Dutch official words mean, how they sound, and what to do when you see them.',
+      fa: 'کلمه‌هایی مثل aanslag و eigen risico و huurtoeslag یعنی چه، چطور تلفظ می‌شوند و وقتی آن‌ها را می‌بینید چه باید بکنید.',
+    },
+  },
+  '/tips': {
+    title: { en: 'Living in the Netherlands: good to know', fa: 'زندگی در هلند: چیزهایی که خوب است بدانید' },
+    description: {
+      en: 'Things newcomers in the Netherlands often find out too late, about letters, health, money, home, travel and shops. Each with its official page.',
+      fa: 'چیزهایی که تازه‌واردها در هلند معمولاً دیر می‌فهمند: نامه‌ها، سلامت، پول، خانه، رفت‌وآمد و خرید. هر کدام با صفحهٔ رسمی.',
+    },
+  },
+  '/urgent-help': {
+    title: { en: 'Emergency numbers and urgent help in the Netherlands', fa: 'شماره‌های اضطراری و کمک فوری در هلند' },
+    description: {
+      en: 'Who to call in the Netherlands: 112, the police, a doctor outside opening hours, or when you lose your passport.',
+      fa: 'در هلند با چه کسی تماس بگیرید: ۱۱۲، پلیس، پزشک خارج از ساعت کاری، یا وقتی پاسپورت گم می‌شود.',
+    },
+  },
+  '/scams': {
+    title: { en: 'Common scams in the Netherlands and what to do', fa: 'کلاهبرداری‌های رایج در هلند و کاری که باید بکنید' },
+    description: {
+      en: 'Rental fraud, fake government messages and other scams that target newcomers: how they go, how to notice them, and what to do if you paid.',
+      fa: 'کلاهبرداری اجارهٔ خانه، پیام‌های جعلی دولتی و موارد دیگر: چطور پیش می‌روند، از کجا بفهمید، و اگر پول داده‌اید چه کنید.',
+    },
+  },
+  '/help': {
+    title: { en: 'Free help for newcomers in the Netherlands', fa: 'کمک رایگان برای مهاجران در هلند' },
+    description: {
+      en: 'Free or cheap help near you: legal advice, letters and forms, refugees, learning Dutch, work and renting. Who it is for and what it costs.',
+      fa: 'کمک رایگان یا ارزان نزدیک شما: مشاورهٔ حقوقی، نامه و فرم، پناهندگی، یادگیری هلندی، کار و اجارهٔ خانه. برای چه کسی است و چقدر هزینه دارد.',
+    },
+  },
+  '/apps': {
+    title: { en: 'Useful Dutch apps for newcomers: which to install first', fa: 'اپ‌های لازم در هلند: اول کدام را نصب کنید' },
+    description: {
+      en: 'The apps people in the Netherlands use for transport, money, government, health, homes and groceries, what each one is for, and which to get first.',
+      fa: 'اپ‌هایی که در هلند برای رفت‌وآمد، پول، کارهای دولتی، سلامت، خانه و خرید لازم می‌شود، هر کدام به چه درد می‌خورد و اول کدام را بگیرید.',
+    },
+  },
+  '/websites': {
+    title: { en: 'Useful websites for expats in the Netherlands', fa: 'وب‌سایت‌های مفید برای مهاجران در هلند' },
+    description: {
+      en: 'Guides, communities, news in English and welcome centres for newcomers in the Netherlands.',
+      fa: 'راهنماها، انجمن‌ها، خبر به انگلیسی و مراکز خوش‌آمدگویی برای تازه‌واردها در هلند.',
+    },
+  },
+  '/government': {
+    title: { en: 'Official Dutch government websites in one list', fa: 'سایت‌های رسمی دولت هلند در یک فهرست' },
+    description: {
+      en: 'The official pages for immigration, work, tax, DigiD and transport in the Netherlands, each with a short explanation.',
+      fa: 'صفحه‌های رسمی هلند برای مهاجرت، کار، مالیات، DigiD و رفت‌وآمد، هر کدام با یک توضیح کوتاه.',
+    },
+  },
+  '/articles': {
+    title: { en: 'Articles about living in the Netherlands', fa: 'مقاله‌ها دربارهٔ زندگی در هلند' },
+    description: {
+      en: 'Residence permits, renting, work and school in the Netherlands: what to do, checked against official pages, with the best pages to read.',
+      fa: 'اجازهٔ اقامت، اجارهٔ خانه، کار و مدرسه در هلند: چه کنید، بر اساس صفحه‌های رسمی و با لینک بهترین صفحه‌ها.',
+    },
+  },
+  '/install': {
+    title: { en: 'Put hometo.nl on your phone', fa: 'نصب hometo.nl روی گوشی' },
+    description: {
+      en: 'Add hometo.nl to your home screen on iPhone or Android. It is free, and it also opens without internet.',
+      fa: 'hometo.nl را روی صفحهٔ اصلی آیفون یا اندروید بگذارید. رایگان است و بدون اینترنت هم باز می‌شود.',
+    },
+  },
+}
+
+const LONGEST = 200
+
+/** The first sentences that fit. */
+export function shorten(text, longest = LONGEST) {
+  const line = String(text ?? '').replace(/\s+/g, ' ').trim()
+  if (line.length <= longest) return line
+  const cut = line.slice(0, longest)
+  const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('؟ '), cut.lastIndexOf('? '))
+  return end > longest / 3 ? cut.slice(0, end + 1) : `${cut.slice(0, cut.lastIndexOf(' '))}…`
+}
+
+/** `title` and `description` are what the page itself says. A page with its own words here uses those. */
+export function headFor({ pathname, language, title = '', description = '' }) {
+  const own = PAGE_HEADS[pathname]
+  const name = own ? inLanguage(own.title, language) : title
+  return {
+    title: name ? `${name} | ${NAME}` : inLanguage(PAGE_HEADS['/start'].title, language),
+    description: shorten(own ? inLanguage(own.description, language) : description || inLanguage(PAGE_HEADS['/start'].description, language)),
+  }
+}
+
+export function topicHead(slug, name, summary, language) {
+  const label = TOPICS.find((topic) => topic.slug === slug)?.label
+  if (label) return { title: `${inLanguage(label, language)} ${language === 'fa' ? 'در هلند' : 'in the Netherlands'}`, description: summary }
+  return { title: `${name}: ${language === 'fa' ? 'مهاجرت به هلند' : 'moving to the Netherlands'}`, description: summary }
+}
+
+/** Someone who searches types the country too. The question on the page does not need it. */
+export function questionHead(question, answer, language) {
+  if (/Dutch|Netherlands|هلند/.test(question)) return { title: question, description: answer }
+  return { title: language === 'fa' ? `${question} (در هلند)` : question.replace(/\?$/, ' in the Netherlands?'), description: answer }
+}
+
+export function letterHead(sender, language) {
+  const names = sender.letters.map((letter) => letter.dutch).join(language === 'fa' ? '، ' : ', ')
+  const known = sender.name === sender.dutch ? sender.dutch : `${sender.dutch} (${sender.name})`
+  return language === 'fa'
+    ? { title: `نامه از ${known}: معنی و کاری که باید بکنید`, description: `این نامه یعنی چه، چقدر فوری است و چه باید کرد: ${names}.` }
+    : { title: `Letter from ${known}: what it means and what to do`, description: `What the letter means, how urgent it is and what to do: ${names}.` }
+}
+
+export const appGroupHead = (group, language) => ({
+  title: language === 'fa' ? `${group.title}: اپ‌های هلندی` : `${group.title}: Dutch apps`,
+  description: group.intro,
+})
+
+/** The address of the page in both languages. `pathname` is the one the router gives, without /fa. */
+export function pageAddresses(pathname, language) {
+  const en = `${SITE}${pathname}`
+  const fa = `${SITE}${PERSIAN_BASE}${pathname}`
+  return { en, fa, canonical: language === 'fa' ? fa : en }
+}
+
+const INDEXED_UNDER = /^\/(topic|how|letters|apps|articles)\/[^/]+$/
+
+/** Old addresses, the form and pages that do not exist stay out of search engines. */
+export const isIndexed = (pathname) => pathname === '/shared' || Boolean(PAGE_HEADS[pathname]) || INDEXED_UNDER.test(pathname)

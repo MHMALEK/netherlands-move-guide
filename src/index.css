@@ -163,7 +163,8 @@ html[lang='fa'] :is(.leading-tight, .leading-snug) {
 }
 .reveal[data-open='true'] {
   grid-template-rows: 1fr;
-  visibility: visible;
+  /* Not `visible`: one that is open inside a closed one stays hidden. */
+  visibility: inherit;
 }
 .reveal > div {
   min-height: 0;

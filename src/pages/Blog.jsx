@@ -6,7 +6,7 @@ import PageTitle from '../components/PageTitle'
 import { formatDate } from '../content/personalDeadlines'
 import { inLanguage } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
-import { useArticles } from '../hooks/useArticles'
+import { useArticle, useArticles } from '../hooks/useArticles'
 import { useTranslations } from '../utils/translations'
 
 /** Every sentence of an article, in the order someone reads them. */
@@ -98,12 +98,20 @@ function ArticleIndex() {
 function Article({ slug }) {
   const { language } = useLocale()
   const t = useTranslations(language)
-  const { data: articles, loading } = useArticles()
-  const article = articles?.find((item) => item.slug === slug)
+  const { data: article, loading } = useArticle(slug)
   const parent = { to: '/articles', label: t('articles') }
 
   if (!article) {
-    return <PageTitle parent={parent} title={t(loading ? 'loading' : 'postNotFound')} />
+    return (
+      <>
+        <PageTitle parent={parent} title={loading ? null : t('postNotFound')} />
+        {loading ? (
+          <p className="py-12 text-gray-600" role="status">
+            {t('loading')}
+          </p>
+        ) : null}
+      </>
+    )
   }
 
   return (

@@ -41,13 +41,13 @@ function Moment({ item, deadline }) {
         </p>
       ) : null}
       <div className="mt-1 flex flex-wrap gap-x-6">
+        <OutsideLink href={item.link.url}>{inLanguage(item.link.title, language)}</OutsideLink>
         {item.see ? (
           <Link to={item.see.href} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-sign underline-offset-4 hover:underline">
             {inLanguage(item.see.title, language)}
             <ChevronRight className="size-4 rtl:rotate-180" aria-hidden />
           </Link>
         ) : null}
-        <OutsideLink href={item.link.url}>{inLanguage(item.link.title, language)}</OutsideLink>
       </div>
     </li>
   )

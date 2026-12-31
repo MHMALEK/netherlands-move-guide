@@ -5,7 +5,8 @@
 const VERSION = 'dev'
 const FILES = []
 
-const SHELL = '/index.html'
+// The page without text. Every other page has the text of its own address in it.
+const SHELL = '/app.html'
 const FILE_CACHE = `hometo-files-${VERSION}`
 // Outlives deploys: the text someone already has must stay readable.
 const TEXT_CACHE = 'hometo-text-v1'
@@ -17,7 +18,7 @@ const textCache = () => caches.open(TEXT_CACHE)
 
 async function storeFile(cache, path) {
   const response = await fetch(path, { cache: 'reload' })
-  // The host answers a missing file with index.html. Never store that under the name of a script.
+  // A host may answer a missing file with a page. Never store that under the name of a script.
   const isPage = (response.headers.get('content-type') || '').includes('text/html')
   if (!response.ok || isPage !== (path === SHELL)) throw new Error(`Cannot store ${path}`)
   await cache.put(path, response)
