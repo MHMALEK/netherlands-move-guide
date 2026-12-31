@@ -56,6 +56,14 @@ export const TIMELINES = [
     stored: true,
     href: '/ind',
   },
+  {
+    id: 'stay',
+    title: { en: 'Permanent residence and Dutch passport', fa: 'اقامت دائم و پاسپورت هلندی' },
+    summary: { en: 'What to do from the first day, and when you can apply.', fa: 'از روز اول چه کار کنید و کی می‌توانید درخواست بدهید.' },
+    also: 'citizenship citizen nationality naturalisation naturalization naturalisatie permanent resident تابعیت شهروندی نچرالیزیشن اقامت دایم پاس هلندی',
+    stored: true,
+    href: '/stay',
+  },
 ]
 
 /** The first question on the first page. Choosing is never needed: the last one is the plan for everyone. */
@@ -79,6 +87,11 @@ export const START_OPTIONS = [
     option: { en: 'Residence permit', fa: 'اجازهٔ اقامت' },
     summary: { en: 'The order of the steps at IND', fa: 'مراحل کار در IND به ترتیب' },
     href: '/ind',
+  },
+  {
+    option: { en: 'I want to stay for good', fa: 'می‌خواهم برای همیشه بمانم' },
+    summary: { en: 'Permanent residence and a Dutch passport', fa: 'اقامت دائم و پاسپورت هلندی' },
+    href: '/stay',
   },
   {
     option: { en: 'Family or friends visit me', fa: 'خانواده یا دوستانم به دیدنم می‌آیند' },

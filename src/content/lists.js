@@ -44,6 +44,7 @@ export const LISTS = [
   ...PATH_IDS.map(pathList),
   { id: 'asylum', href: '/asylum', title: { en: 'Asylum', fa: 'پناهندگی', fr: 'Asile' } },
   { id: 'ind', href: '/ind', title: { en: 'Residence permit', fa: 'اجازهٔ اقامت', fr: 'Permis de séjour' } },
+  { id: 'stay', href: '/stay', title: { en: 'Permanent residence and Dutch passport', fa: 'اقامت دائم و پاسپورت هلندی', fr: 'Séjour permanent et passeport' } },
   { id: 'family-visit', href: '/family-visit', title: { en: 'Family visit', fa: 'دیدار خانواده', fr: 'Visite de proches' } },
   { id: 'bring-family', href: '/bring-family', title: { en: 'Bring partner or family', fa: 'آوردن همسر یا خانواده', fr: 'Faire venir sa famille' } },
 ]

@@ -928,6 +928,33 @@ export const HOWTO = [
     also: 'degree credential evaluation recognition university certificate idw nuffic diplomawaardering دانشنامه لیسانس دانشگاه ارزیابی معادل سازی',
   },
   {
+    id: 'permanent-residence',
+    group: 'papers',
+    question: { en: 'How do I get permanent residence?', fa: 'چطور اقامت دائم بگیرم؟' },
+    answer: {
+      en: 'Usually after 5 years in a row with a valid permit. You apply to the IND online.',
+      fa: 'معمولاً بعد از ۵ سال پیاپی با اقامت معتبر. اینترنتی از IND درخواست می‌کنید.',
+    },
+    steps: {
+      en: [
+        'Check that your permit is not for a “temporary” purpose, such as study.',
+        'Pass the civic integration exam, or show that you do not have to. Check the income rule too.',
+        'Apply before your permit ends. You can start 3 months before.',
+      ],
+      fa: [
+        'ببینید اقامت شما برای هدف «موقت» نباشد، مثل تحصیل.',
+        'امتحان ادغام (inburgering) را قبول شوید یا نشان دهید که معاف هستید. شرط درآمد را هم ببینید.',
+        'قبل از پایان اقامت درخواست بدهید. از ۳ ماه قبل می‌توانید شروع کنید.',
+      ],
+    },
+    link: {
+      url: 'https://ind.nl/en/extend-renew-and-change/permanent-residency/permanent-residence-permit',
+      title: { en: 'Permanent residence permit', fa: 'اقامت دائم (به انگلیسی)' },
+    },
+    see: { href: '/stay', title: { en: 'The whole plan, step by step', fa: 'برنامهٔ کامل، قدم به قدم' } },
+    also: 'permanent resident indefinite long-term eu verblijfsvergunning onbepaalde tijd اقامت دایم همیشگی',
+  },
+  {
     id: 'become-dutch',
     group: 'papers',
     question: { en: 'How do I become a Dutch citizen?', fa: 'چطور شهروند هلند شوم؟' },
@@ -953,6 +980,7 @@ export const HOWTO = [
       url: 'https://ind.nl/en/dutch-citizenship/becoming-a-dutch-national-through-naturalisation',
       title: { en: 'Naturalisation', fa: 'گرفتن تابعیت (به انگلیسی)' },
     },
+    see: { href: '/stay', title: { en: 'The whole plan, step by step', fa: 'برنامهٔ کامل، قدم به قدم' } },
     also: 'citizenship nationality passport naturalisation naturalization naturalisatie permanent تابعیت شهروندی پاسپورت هلندی',
   },
   {
