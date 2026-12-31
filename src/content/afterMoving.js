@@ -288,7 +288,7 @@ export const AFTER_MOVING = [
           en: 'For both you usually have to pass the civic integration exam. Rules change, so check with IND before you count on a date.',
           fa: 'برای هر دو معمولاً باید امتحان ادغام را قبول شوید. قوانین عوض می‌شوند، پس قبل از حساب کردن روی یک تاریخ، سایت IND را ببینید.',
         },
-        see: { href: '/how#become-dutch', title: { en: 'How to become Dutch', fa: 'روش گرفتن تابعیت' } },
+        see: { href: '/stay', title: { en: 'The plan for both, step by step', fa: 'برنامهٔ هر دو، قدم به قدم' } },
         link: {
           url: 'https://ind.nl/en/replace-extend-renew-and-change/permanent-residency/permanent-residence-permit',
           title: { en: 'IND: permanent residence', fa: 'IND: اقامت دائم (به انگلیسی)' },

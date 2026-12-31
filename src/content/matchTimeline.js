@@ -10,6 +10,7 @@ const ASYLUM = ['asylum', 'refugee', 'ter apel', 'پناهند', 'پناهجو']
 const PARTNER = ['join my', 'with my partner', 'with my husband', 'with my wife', 'my partner lives', 'my husband lives', 'my wife lives', 'با همسر', 'همراه همسر', 'پیش همسر', 'پیش خانواده']
 const STUDY = ['study', 'student', 'university', 'دانشجو', 'تحصیل', 'دانشگاه']
 const WORK = ['highly skilled', 'job offer', 'work permit', 'work visa', 'for work', 'for a job', 'kennismigrant', 'نیروی متخصص', 'برای کار', 'ویزای کار', 'ویزای کاری']
+const STAY = ['permanent residen', 'permanent permit', 'long term resident', 'citizenship', 'become a dutch citizen', 'naturali', 'dutch passport', 'dutch nationality', 'become dutch', 'اقامت دائم', 'اقامت دایم', 'پاسپورت هلند', 'تابعیت', 'شهروند هلند', 'نچرال']
 /** Persian, spelled as `plain` leaves it: no half spaces, no vowel marks. */
 const FA = {
   visit: ['دیدن', 'دیدار', 'سر بزن', 'مهمان', 'توریست', 'سفر کوتاه', 'تعطیلات', 'ویزای کوتاه', 'چند روز', 'یک هفته', 'دو هفته', 'دعوت'],
@@ -37,6 +38,7 @@ export function matchTimeline(raw) {
 
   if (hits(text, ASYLUM.map(plain))) return chosen('asylum')
   if (!visit && !/\bbring\b/.test(text) && !hits(text, FA.bring)) {
+    if (hits(text, STAY.map(plain))) return chosen('stay')
     if (hits(text, PARTNER.map(plain))) return chosen('partner')
     if (hits(text, STUDY.map(plain))) return chosen('study')
     if (hits(text, WORK.map(plain))) return chosen('work')
