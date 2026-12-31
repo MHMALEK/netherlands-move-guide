@@ -1025,8 +1025,12 @@ export function howToEntry(item, language = 'en') {
     links: [item.link, item.more].filter(Boolean).map(({ url, title }) => ({ href: url, title: own(title) })),
     see: item.see ? { href: item.see.href, title: own(item.see.title) } : null,
     task: item.task,
+    own: howToPath(item.id),
   }
 }
+
+export const howToPath = (id) => `/how/${id}`
+export const findQuestion = (id) => HOWTO.find((item) => item.id === id)
 
 export const howToGroupsIn = (language) =>
   HOWTO_GROUPS.map((group) => ({

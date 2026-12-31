@@ -2,10 +2,10 @@ import { Show, SignInButton, UserButton } from '@clerk/react'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
 
-export const clerkPublishableKey =
-  import.meta.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ||
-  import.meta.env.VITE_CLERK_PUBLISHABLE_KEY ||
-  ''
+/** The build writes the pages as someone without an account sees them. */
+export const clerkPublishableKey = import.meta.env.SSR
+  ? ''
+  : import.meta.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY || import.meta.env.VITE_CLERK_PUBLISHABLE_KEY || ''
 
 function AccountButton() {
   const { language } = useLocale()

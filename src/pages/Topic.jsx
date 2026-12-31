@@ -5,6 +5,7 @@ import PageTitle from '../components/PageTitle'
 import StepDetails from '../components/StepDetails'
 import { ARRIVAL_DEADLINES, findStepFor } from '../content/personalDeadlines'
 import { TOPIC_PICTURES } from '../content/pictograms'
+import { topicHead } from '../content/pageHead'
 import { taskName, taskSlug } from '../content/taskNames'
 import { isTopic } from '../content/topics'
 import { useLocale } from '../contexts/LocaleContext'
@@ -23,7 +24,7 @@ function Topic() {
   if (!isTopic(slug)) return <Navigate to="/start" replace />
   return (
     <>
-      <PageTitle parent={{ to: '/start', label: t('navHome') }} title={step ? taskName(step, language) : ''} picture={TOPIC_PICTURES[slug] ?? 'route'} />
+      <PageTitle parent={{ to: '/start', label: t('navHome') }} title={step ? taskName(step, language) : ''} picture={TOPIC_PICTURES[slug] ?? 'route'} head={step ? topicHead(slug, taskName(step, language), step.summary, language) : null} />
       {step ? (
         <>
           <div className="panel py-5">

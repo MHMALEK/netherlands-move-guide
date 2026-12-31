@@ -43,11 +43,12 @@ export function InsideLink({ to, children }) {
 }
 
 /** One labelled part of an entry. `body` is a sentence or a list of them, numbered when the order matters. */
-function Part({ label, body, strong = false, ordered = false }) {
+function Part({ label, body, strong = false, ordered = false, as = 'h4' }) {
+  const Heading = as
   const List = ordered ? 'ol' : 'ul'
   return (
     <div className={strong ? 'rounded-xl bg-sign-tint px-4 py-3' : ''}>
-      <h4 className="text-sm font-bold text-gray-950">{label}</h4>
+      <Heading className="text-sm font-bold text-gray-950">{label}</Heading>
       {Array.isArray(body) ? (
         <List
           className={`mt-1 space-y-1 leading-relaxed text-gray-700 ${
@@ -67,13 +68,12 @@ function Part({ label, body, strong = false, ordered = false }) {
 
 /**
  * What an entry says after its short answer. `parts` are `{ label, body, strong, ordered }`, `links` are
- * `{ href, title }`, and a `task` leads to its own page.
+ * `{ href, title }`, a `task` leads to its own page, and `own` is the address of the page of the entry itself.
  */
-export function EntryBody({ say = '', more = '', parts = [], links = [], see = null, task = '' }) {
+export function EntryBody({ say = '', more = '', parts = [], links = [], see = null, task = '', own = '', headings = 'h4' }) {
   const { language } = useLocale()
   const t = useTranslations(language)
   const topic = task ? taskLink(task, language) : null
-
   return (
     <div className="space-y-3 pb-3">
       {say ? (
@@ -85,7 +85,7 @@ export function EntryBody({ say = '', more = '', parts = [], links = [], see = n
       {parts
         .filter((part) => part.body?.length)
         .map((part) => (
-          <Part key={part.label} {...part} />
+          <Part key={part.label} as={headings} {...part} />
         ))}
       <div className="flex flex-wrap gap-x-6">
         {links.map((link) => (
@@ -95,6 +95,7 @@ export function EntryBody({ say = '', more = '', parts = [], links = [], see = n
         ))}
         {see ? <InsideLink to={see.href}>{see.title}</InsideLink> : null}
         {topic ? <InsideLink to={topic.href}>{topic.title}</InsideLink> : null}
+        {own ? <InsideLink to={own}>{t('questionPage')}</InsideLink> : null}
       </div>
     </div>
   )
