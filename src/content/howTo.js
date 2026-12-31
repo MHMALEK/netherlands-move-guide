@@ -882,14 +882,14 @@ export const HOWTO = [
     steps: {
       en: [
         'Choose your country on the government page to see how it goes for your document.',
-        'Not in Dutch, English, French or German? Have it translated by a sworn translator.',
-        'If the translator is sworn and registered in the Netherlands, the translation does not have to be legalised.',
+        'Not in Dutch, English, French or German? It also needs a translation by a sworn translator. Check on that page where to have it done, and whether it comes before or after the legalisation.',
+        'Document from Iran in Persian? Have it translated into English in Iran by a sworn translator. Then have the translation legalised by the Iranian Ministry of Justice, the Iranian Ministry of Foreign Affairs and the Dutch embassy in Tehran, in that order.',
         'Within the EU many documents need no legalisation.',
       ],
       fa: [
         'در صفحهٔ دولتی کشور خود را انتخاب کنید تا راهش را برای مدرکتان ببینید.',
-        'به هلندی، انگلیسی، فرانسوی یا آلمانی نیست؟ بدهید مترجم رسمی ترجمه کند.',
-        'اگر مترجم رسمی در هلند ثبت شده باشد، خود ترجمه تأیید لازم ندارد.',
+        'به هلندی، انگلیسی، فرانسوی یا آلمانی نیست؟ ترجمهٔ مترجم رسمی هم لازم دارد. در همان صفحه ببینید کجا ترجمه شود، و قبل از تأیید یا بعد از آن.',
+        'مدرک فارسی از ایران دارید؟ اول در ایران بدهید مترجم رسمی آن را به انگلیسی ترجمه کند. بعد ترجمه را به ترتیب دادگستری ایران، وزارت امور خارجهٔ ایران و سفارت هلند در تهران تأیید می‌کنند.',
         'در اتحادیهٔ اروپا خیلی از مدارک تأیید لازم ندارند.',
       ],
     },
@@ -898,8 +898,8 @@ export const HOWTO = [
       title: { en: 'Choose your country', fa: 'کشور خود را انتخاب کنید (به انگلیسی)' },
     },
     more: {
-      url: 'https://www.netherlandsworldwide.nl/legalisation/where-get-apostille',
-      title: { en: 'Apostille and translation', fa: 'آپوستیل و ترجمه (به انگلیسی)' },
+      url: 'https://www.netherlandsworldwide.nl/legalisation/foreign-documents/iran',
+      title: { en: 'Documents from Iran', fa: 'مدارک ایران (به انگلیسی)' },
     },
     also: 'legalisation legalization apostille sworn translator birth certificate marriage certificate vertaling سند ازدواج شناسنامه مترجم رسمی مهر سفارت',
   },
