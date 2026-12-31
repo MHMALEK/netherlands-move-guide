@@ -1,9 +1,12 @@
 import { useMemo } from 'react'
+import { Navigate, useParams } from 'react-router-dom'
 import Directory from '../components/Directory'
-import Entry, { PhoneButton } from '../components/Entry'
+import Entry, { EntryBody, PhoneButton } from '../components/Entry'
+import { LinkRow } from '../components/InfoSections'
 import PageTitle from '../components/PageTitle'
 import { entriesIn, inGroups, scamEntry, tipEntry, wordEntry } from '../content/entries'
-import { HOWTO_CHECKED, howToGroupsIn } from '../content/howTo'
+import { findQuestion, HOWTO_CHECKED, howToEntry, howToGroupsIn, howToPath } from '../content/howTo'
+import { questionHead } from '../content/pageHead'
 import { PAGE_PICTURES, SUBJECT_PICTURES } from '../content/pictograms'
 import { formatDate } from '../content/personalDeadlines'
 import { afterAScamIn, scamsIn, tipGroupsIn, tipsIn, wordGroupsIn, wordsIn } from '../content/persian'
@@ -31,6 +34,47 @@ export function HowToPage() {
     <>
       <PageTitle parent={parent} title={title} intro={t('howIntro')} picture={PAGE_PICTURES.how} />
       <Directory groups={groups} searchLabel={t('searchHow')} noResults={t('noResults')} renderItem={showEntry} />
+      <p className="mt-8 text-sm leading-relaxed text-gray-600">{t('howChecked').replace('{date}', formatDate(HOWTO_CHECKED, language))}</p>
+    </>
+  )
+}
+
+/** One question on a page of its own, for someone who comes from a search engine or a shared link. */
+export function QuestionPage() {
+  const { id } = useParams()
+  const { language } = useLocale()
+  const t = useTranslations(language)
+  const item = findQuestion(id)
+  if (!item) return <Navigate to="/how" replace />
+
+  const { title, text, ...details } = howToEntry(item, language)
+  const related = howToGroupsIn(language)
+    .find((group) => group.id === item.group)
+    .items.filter((other) => other.id !== id)
+  return (
+    <>
+      <PageTitle
+        parent={{ to: '/how', label: t('allHow') }}
+        title={title}
+        intro={text}
+        picture={SUBJECT_PICTURES[item.group] ?? PAGE_PICTURES.how}
+        head={questionHead(title, text, language)}
+      />
+      <div className="panel pb-2 pt-5">
+        <EntryBody {...details} own="" headings="h2" />
+      </div>
+      {related.length ? (
+        <section aria-labelledby="related" className="mt-8">
+          <h2 id="related" className="text-lg font-bold">
+            {t('otherQuestions')}
+          </h2>
+          <ul className="panel mt-3">
+            {related.map((other) => (
+              <LinkRow key={other.id} to={howToPath(other.id)} title={other.title} />
+            ))}
+          </ul>
+        </section>
+      ) : null}
       <p className="mt-8 text-sm leading-relaxed text-gray-600">{t('howChecked').replace('{date}', formatDate(HOWTO_CHECKED, language))}</p>
     </>
   )

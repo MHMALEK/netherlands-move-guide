@@ -44,11 +44,11 @@ function subscribeInstall(listener) {
   }
 }
 
-export const useInstalled = () => useSyncExternalStore(subscribeInstall, isInstalled)
+export const useInstalled = () => useSyncExternalStore(subscribeInstall, isInstalled, () => false)
 
 /** Opens the browser's install window, or is null where the browser has none (iPhone, Firefox). */
 export function useInstallPrompt() {
-  const prompt = useSyncExternalStore(subscribeInstall, () => installPrompt)
+  const prompt = useSyncExternalStore(subscribeInstall, () => installPrompt, () => null)
   if (!prompt) return null
   return async () => {
     // A prompt works once. Chrome sends a new one if the answer was no.
@@ -67,4 +67,4 @@ function subscribeOnline(listener) {
   }
 }
 
-export const useOnline = () => useSyncExternalStore(subscribeOnline, () => navigator.onLine)
+export const useOnline = () => useSyncExternalStore(subscribeOnline, () => navigator.onLine, () => true)

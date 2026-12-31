@@ -8,10 +8,11 @@ import { getAvailableLocales, LocaleProvider, useLocale } from './contexts/Local
 import { AppGroupPage, AppsPage } from './pages/Apps'
 import Blog from './pages/Blog'
 import Collection from './pages/Collection'
+import NotFound from './pages/NotFound'
 import Install from './pages/Install'
 import { LetterPage, LettersPage } from './pages/Letters'
 import PostDetail from './pages/PostDetail'
-import { HowToPage, ScamsPage, TipsPage, WordsPage } from './pages/Guides'
+import { HowToPage, QuestionPage, ScamsPage, TipsPage, WordsPage } from './pages/Guides'
 import { GovernmentPage, WebsitesPage } from './pages/References'
 import Help from './pages/Help'
 import SettleIn from './pages/SettleIn'
@@ -29,11 +30,10 @@ function LegacyWizardRedirect() {
   return <Navigate to={`/${locale}`} replace />
 }
 
-/** `/anything-else` used to show the settle-in guide, as if the address were right. */
 function LocaleHome() {
   const { locale } = useParams()
   const { language } = useLocale()
-  if (!getAvailableLocales().some(({ key }) => key === locale)) return <Navigate to="/start" replace />
+  if (!getAvailableLocales().some(({ key }) => key === locale)) return <NotFound />
   // In Persian there is one plan. /fa/fr would be two languages at once.
   if (language === 'fa' && locale !== 'global') return <Navigate to="/global" replace />
   return <SettleIn />
@@ -68,6 +68,7 @@ function App() {
           <Route path="/letters" element={<LettersPage />} />
           <Route path="/letters/:id" element={<LetterPage />} />
           <Route path="/how" element={<HowToPage />} />
+          <Route path="/how/:id" element={<QuestionPage />} />
           <Route path="/words" element={<WordsPage />} />
           <Route path="/tips" element={<TipsPage />} />
           <Route path="/urgent-help" element={<Collection id="urgent-help" />} />
@@ -86,12 +87,12 @@ function App() {
           <Route path="/:locale/blog/:slug" element={<Blog />} />
           <Route path="/:locale/blog" element={<Blog />} />
           <Route path="/:locale/post/:slug" element={<PostDetail />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
         <Route path="/info" element={<Navigate to="/start" replace />} />
         <Route path="/guides" element={<Navigate to="/start" replace />} />
         <Route path="/:locale/wizard" element={<LegacyWizardRedirect />} />
         <Route path="/:locale/guides" element={<Navigate to="/start" replace />} />
-        <Route path="*" element={<Navigate to="/start" replace />} />
       </Routes>
     </ErrorBoundary>
   )

@@ -98,7 +98,7 @@ function Article({ slug }) {
 
   return (
     <>
-      <PageTitle parent={{ to: '/articles', label: t('articles') }} title={article?.title} intro={articleExcerpt(article)} />
+      <PageTitle parent={{ to: '/articles', label: t('articles') }} title={article?.title} intro={articleExcerpt(article)} head={article ? { title: article.title, description: articleExcerpt(article) || article.paragraphs?.[0] } : null} />
       {!article ? (
         <p className="py-12 text-gray-600" role="status">
           {loading ? t('loading') : t('postNotFound')}
