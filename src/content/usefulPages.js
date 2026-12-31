@@ -100,6 +100,17 @@ export const USEFUL_PAGES = [
     },
   },
   {
+    id: 'explore',
+    href: '/explore',
+    short: { en: 'Places', fa: 'دیدنی‌ها', fr: 'À voir' },
+    title: { en: 'Places to see and fun facts', fa: 'جاهای دیدنی و نکات جالب', fr: 'Lieux à voir et anecdotes' },
+    summary: {
+      en: 'Windmills, islands, museums, and things you may not know about the country',
+      fa: 'آسیاب بادی، جزیره، موزه، و چیزهایی که شاید دربارهٔ هلند ندانید',
+      fr: 'Moulins, îles, musées et ce que vous ne savez peut-être pas sur le pays',
+    },
+  },
+  {
     id: 'websites',
     href: '/websites',
     short: { en: 'Websites', fa: 'سایت‌ها', fr: 'Sites' },
