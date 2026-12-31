@@ -18,7 +18,15 @@ function PagePlace() {
     const place = openingPlace({ isReturn, savedTop: readVisit(pathname, 'top'), hash })
     const started = Date.now()
     let timer = 0
+    let calm = 0
     settling.current = true
+    // What opens on arrival opens at once, so the place does not move away again.
+    document.documentElement.dataset.settling = ''
+    const rest = () => {
+      settling.current = false
+      window.clearTimeout(calm)
+      calm = window.setTimeout(() => delete document.documentElement.dataset.settling, 300)
+    }
 
     // Steps come from the network, so the page can be too short at first.
     const settle = () => {
@@ -31,12 +39,12 @@ function PagePlace() {
         window.scrollTo(0, place.top)
         there = Math.abs(window.scrollY - place.top) < 2
       }
-      if (there || Date.now() - started > GIVE_UP_MS) settling.current = false
+      if (there || Date.now() - started > GIVE_UP_MS) rest()
       else timer = window.setTimeout(settle, 50)
     }
     const stop = () => {
       window.clearTimeout(timer)
-      settling.current = false
+      rest()
     }
     settle()
 
@@ -50,6 +58,7 @@ function PagePlace() {
     window.addEventListener('scroll', remember, { passive: true })
     return () => {
       stop()
+      window.clearTimeout(calm)
       window.removeEventListener('wheel', stop)
       window.removeEventListener('touchmove', stop)
       window.removeEventListener('keydown', stop)

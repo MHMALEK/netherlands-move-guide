@@ -2,6 +2,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom'
 import { House, Phone, Route } from 'lucide-react'
 import { useEffect } from 'react'
 import { isListPath, LISTS, readLastList, SETTLE_IN_PATHS, writeLastList } from '../content/lists'
+import { PAGE_PICTURES, PLAN_PICTURES } from '../content/pictograms'
 import { otherLanguage, writeLanguage } from '../content/siteLanguage'
 import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
@@ -9,6 +10,7 @@ import { useOfflineText } from '../hooks/useOfflineText'
 import { useTranslations } from '../utils/translations'
 import AccountButton from './AccountButton'
 import LogoMark from './LogoMark'
+import Pictogram from './Pictogram'
 import OfflineNote from './OfflineNote'
 import SiteFooter from './SiteFooter'
 import SiteSearch from './SiteSearch'
@@ -50,7 +52,7 @@ function LanguageLink() {
   )
 }
 
-function SideLink({ to, active, strong = false, icon: Icon = null, children }) {
+function SideLink({ to, active, strong = false, icon: Icon = null, picture = '', urgent = false, children }) {
   return (
     <Link
       to={to}
@@ -61,6 +63,7 @@ function SideLink({ to, active, strong = false, icon: Icon = null, children }) {
       } ${strong ? 'font-semibold' : ''}`}
     >
       {Icon ? <Icon className="size-[1.125rem] shrink-0" aria-hidden /> : null}
+      {picture ? <Pictogram name={picture} urgent={urgent} className="size-6" /> : null}
       {children}
     </Link>
   )
@@ -78,10 +81,15 @@ function SideBar({ pathname, tasksHref }) {
           <SideLink to="/start" active={pathname === '/start'} strong icon={House}>
             {t('navHome')}
           </SideLink>
-          <ul className="mt-0.5 ps-7">
+          <ul className="mt-0.5">
             {USEFUL_PAGES.map((page) => (
               <li key={page.id}>
-                <SideLink to={page.href} active={pathname === page.href || pathname.startsWith(`${page.href}/`)}>
+                <SideLink
+                  to={page.href}
+                  active={pathname === page.href || pathname.startsWith(`${page.href}/`)}
+                  picture={PAGE_PICTURES[page.id]}
+                  urgent={page.id === 'urgent-help'}
+                >
                   {inLanguage(page.title, language)}
                 </SideLink>
               </li>
@@ -92,10 +100,10 @@ function SideBar({ pathname, tasksHref }) {
           <SideLink to={tasksHref} active={false} strong icon={Route}>
             {t('navPlan')}
           </SideLink>
-          <ul className="mt-0.5 ps-7">
+          <ul className="mt-0.5">
             {LISTS.map((list) => (
               <li key={list.id}>
-                <SideLink to={listHref(list)} active={pathname === listHref(list)}>
+                <SideLink to={listHref(list)} active={pathname === listHref(list)} picture={PLAN_PICTURES[list.id]}>
                   {inLanguage(list.title, language)}
                 </SideLink>
               </li>
@@ -121,7 +129,15 @@ function TabBar({ pathname, tasksHref }) {
       aria-label="hometo.nl"
       className="no-print safe-x fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
-      <ul className="mx-auto flex max-w-lg">
+      <ul className="relative mx-auto flex max-w-lg">
+        {/* The mark behind the picture of this tab. It slides to the next one. */}
+        <li
+          aria-hidden
+          className="absolute top-1.5 flex w-1/3 justify-center transition-[inset-inline-start] duration-200 ease-out"
+          style={{ insetInlineStart: `${(tabs.findIndex(({ id }) => id === current) * 100) / tabs.length}%` }}
+        >
+          <span className={`h-8 w-16 rounded-full ${current === 'urgent' ? 'bg-red-100' : 'bg-sign-tint'}`} />
+        </li>
         {tabs.map(({ id, to, label, icon }) => {
           const Picture = icon
           return (
@@ -131,7 +147,7 @@ function TabBar({ pathname, tasksHref }) {
                 // A second tap on the page you are on goes back to its top.
                 state={{ keepPlace: pathname !== to }}
                 aria-current={current === id ? 'page' : undefined}
-                className={`flex h-16 touch-manipulation flex-col items-center justify-center gap-1 text-xs font-medium ${
+                className={`relative flex h-16 touch-manipulation flex-col items-center justify-center gap-1 text-xs font-medium ${
                   current !== id ? 'text-gray-600' : id === 'urgent' ? 'text-red-700' : 'text-sign'
                 }`}
               >

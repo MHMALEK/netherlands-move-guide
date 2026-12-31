@@ -101,6 +101,7 @@ function Procedure({ stages, steps }) {
           count={t('tasksDone')
             .replace('{done}', number.format(stage.steps.filter((step) => isDone(step.id)).length))
             .replace('{total}', number.format(stage.steps.length))}
+          share={stage.steps.filter((step) => isDone(step.id)).length / stage.steps.length}
           open={!closedStages.includes(stage.id)}
           onToggle={() => setClosedStages(toggled(closedStages, stage.id))}
         >
@@ -125,7 +126,7 @@ function Asylum() {
 
   return (
     <ChecklistProgressProvider steps={steps} storageKey={ASYLUM_STORAGE_KEY} isPrivate>
-      <PlanTitle title={inLanguage(TITLE, language)} intro={inLanguage(TEXT.intro, language)}>
+      <PlanTitle title={inLanguage(TITLE, language)} intro={inLanguage(TEXT.intro, language)} picture="asylum">
         <ListProgress />
         <PathChips current="asylum" />
       </PlanTitle>

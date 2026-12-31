@@ -1,26 +1,12 @@
-import {
-  Bike,
-  Bolt,
-  HeartPulse,
-  House,
-  IdCard,
-  LayoutGrid,
-  Newspaper,
-  Package,
-  ShieldCheck,
-  ShoppingBag,
-  Users,
-  Utensils,
-  Wallet,
-} from 'lucide-react'
 import { Navigate, useParams } from 'react-router-dom'
 import Entry from '../components/Entry'
-import { IconTile, LinkRow } from '../components/InfoSections'
+import { GroupHeading, LinkRow } from '../components/InfoSections'
 import PageTitle from '../components/PageTitle'
 import SearchField from '../components/SearchField'
 import { APP_GUIDE, APP_STAGES, appPath } from '../content/appGuide'
 import { appEntry, entriesIn } from '../content/entries'
 import { searchInfo } from '../content/infoSearch'
+import { appGroupPicture, appLook } from '../content/pictograms'
 import { appGroupsIn, appIn, appStageIn } from '../content/persian'
 import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
@@ -28,21 +14,6 @@ import { useStored } from '../hooks/useStored'
 import { useVisitState } from '../hooks/useVisitState'
 import { fetchUsefulApps } from '../services/api'
 import { useTranslations } from '../utils/translations'
-
-const ICONS = {
-  'getting-around': Bike,
-  money: Wallet,
-  official: IdCard,
-  health: HeartPulse,
-  home: House,
-  'energy-internet': Bolt,
-  food: Utensils,
-  shopping: ShoppingBag,
-  'post-moving': Package,
-  'safety-language': ShieldCheck,
-  people: Users,
-  news: Newspaper,
-}
 
 function useAppGroups() {
   const { language } = useLocale()
@@ -63,9 +34,9 @@ function Stage({ stage: stored }) {
       </h3>
       <p className="text-sm text-gray-600">{stage.text}</p>
       <ul className="panel mt-2">
-        {stage.group ? <LinkRow to={appPath(stage.group.id)} title={stage.group.title} text={stage.group.text} /> : null}
+        {stage.group ? <LinkRow to={appPath(stage.group.id)} title={stage.group.title} text={stage.group.text} picture={appGroupPicture(stage.group.id)} /> : null}
         {stage.apps.map((id) => (
-          <Entry key={id} {...appEntry(appIn(guide(id), language), language)} />
+          <Entry key={id} {...appEntry(appIn(guide(id), language), language)} {...appLook(guide(id))} />
         ))}
       </ul>
     </section>
@@ -77,6 +48,7 @@ function Found({ groups, query, noResults }) {
   const entries = groups.flatMap((group) =>
     entriesIn(group.items, appEntry, language).map((entry) => ({
       ...entry,
+      ...appLook(entry),
       type: group.id,
       also: `${group.title} ${group.text} ${entry.also}`,
     })),
@@ -91,9 +63,7 @@ function Found({ groups, query, noResults }) {
   }
   return found.map(({ type, items }) => (
     <section key={type} aria-labelledby={`found-${type}`} className="mt-8 first:mt-6">
-      <h2 id={`found-${type}`} className="text-lg font-bold">
-        {groups.find((group) => group.id === type).title}
-      </h2>
+      <GroupHeading id={`found-${type}`}>{groups.find((group) => group.id === type).title}</GroupHeading>
       <ul className="panel mt-3">
         {items.map((item) => (
           <Entry key={item.id} {...item} />
@@ -116,6 +86,7 @@ export function AppsPage() {
         parent={{ to: '/start', label: t('navHome') }}
         title={inLanguage(APPS_TITLE, language)}
         intro={t('appsIntro')}
+        picture="apps"
       >
         <div className="mt-5">
           <SearchField id="app-search" value={search} onChange={setSearch} label={t('searchApps')} />
@@ -146,7 +117,7 @@ export function AppsPage() {
                   to={appPath(group.id)}
                   title={group.title}
                   text={group.text}
-                  icon={<IconTile icon={ICONS[group.id] ?? LayoutGrid} />}
+                  picture={appGroupPicture(group.id)}
                 />
               ))}
             </ul>
@@ -167,11 +138,11 @@ export function AppGroupPage() {
   if (!group && !loading) return <Navigate to="/apps" replace />
   return (
     <>
-      <PageTitle parent={{ to: '/apps', label: inLanguage(APPS_TITLE, language) }} title={group?.title ?? ''} intro={group?.intro} />
+      <PageTitle parent={{ to: '/apps', label: inLanguage(APPS_TITLE, language) }} title={group?.title ?? ''} intro={group?.intro} picture={appGroupPicture(groupId)} />
       {group ? (
         <ul className="panel">
           {group.items.map((app) => (
-            <Entry key={app.id} {...appEntry(app, language)} />
+            <Entry key={app.id} {...appEntry(app, language)} {...appLook(app)} />
           ))}
         </ul>
       ) : null}
