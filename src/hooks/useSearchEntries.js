@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { appPath } from '../content/appGuide'
 import { ASYLUM_STEPS } from '../content/asylum'
+import { DUTCH_TEXTS, dutchPath } from '../content/dutchTexts'
 import { appEntry, entriesIn, scamEntry, tipEntry, wordEntry } from '../content/entries'
 import { EXPLORE, exploreIn } from '../content/explore'
 import { HELP_CITIES, NATIONAL_HELP } from '../content/freeHelp'
@@ -10,7 +11,7 @@ import { LISTS, STORED_LISTS } from '../content/lists'
 import { OFFICIAL_LINKS } from '../content/officialLinks'
 import { PATH_IDS, PATHS } from '../content/paths'
 import { SCAMS } from '../content/scams'
-import { appGroupsIn, articleIn, scamsIn, senderIn, storedStepsIn, tipsIn, urgentHelpIn, wordsIn } from '../content/persian'
+import { appGroupsIn, scamsIn, senderIn, storedStepsIn, tipsIn, urgentHelpIn, wordsIn } from '../content/persian'
 import { STAY_STEPS } from '../content/stay'
 import { taskName, taskSlug } from '../content/taskNames'
 import { SHARING_OPEN } from '../content/sharing'
@@ -22,13 +23,14 @@ import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
 import { WEB_LINKS } from '../content/webLinks'
 import { WORDS } from '../content/words'
 import { useLocale } from '../contexts/LocaleContext'
-import { fetchArticles, fetchSharedPosts, fetchUsefulApps } from '../services/api'
+import { fetchSharedPosts, fetchUsefulApps } from '../services/api'
 import { getTranslation } from '../utils/translations'
+import { useArticles } from './useArticles'
 import { useSettleInSteps } from './useSettleInSteps'
 import { useStored } from './useStored'
 
 /** The order of the results. Someone who needs help now finds that first. */
-export const TYPES = ['urgent', 'howto', 'plans', 'tasks', 'letters', 'words', 'tips', 'scams', 'help', 'apps', 'government', 'articles', 'shared', 'explore', 'websites']
+export const TYPES = ['urgent', 'howto', 'plans', 'tasks', 'letters', 'say', 'words', 'tips', 'scams', 'help', 'apps', 'government', 'articles', 'shared', 'explore', 'websites']
 
 const ASYLUM_LIST = { ...LISTS.find((list) => list.id === 'asylum'), steps: ASYLUM_STEPS }
 const STAY_LIST = { ...LISTS.find((list) => list.id === 'stay'), steps: STAY_STEPS }
@@ -77,6 +79,14 @@ const storedEntries = (language) => [
       href: `${letterPath(sender.id)}#${letter.id}`,
     })),
   ),
+  ...DUTCH_TEXTS.map((item) => ({
+    type: 'say',
+    id: `say-${item.id}`,
+    title: inLanguage(item.title, language),
+    text: inLanguage(item.summary, language),
+    also: `${item.title.en} ${item.subject.nl} ${item.also} dutch email call phone ایمیل تلفن هلندی`,
+    href: dutchPath(item.id),
+  })),
   ...collection('words', '/words', entriesIn(wordsIn(WORDS, language), wordEntry, language)),
   ...collection('tips', '/tips', entriesIn(tipsIn(TIPS, language), tipEntry, language)),
   ...collection('scams', '/scams', entriesIn(scamsIn(SCAMS, language), scamEntry, language)),
@@ -130,7 +140,7 @@ export function useSearchEntries() {
   const { language } = useLocale()
   const { steps } = useSettleInSteps(language)
   const { data: apps } = useStored(`apps.${language}`, () => fetchUsefulApps(language, null))
-  const { data: articles } = useStored(`articles.${language}`, () => fetchArticles(language))
+  const { data: articles } = useArticles()
 
   const { data: shared } = useStored('shared', SHARING_OPEN ? fetchSharedPosts : async () => null)
 
@@ -158,12 +168,13 @@ export function useSearchEntries() {
         href: appPath(group.id, app.id),
       })),
     ),
-    ...(articles ?? []).map((article) => articleIn(article, language)).map((article) => ({
+    ...(articles ?? []).map((article) => ({
       type: 'articles',
-      id: article._id,
-      title: article.title,
-      text: typeof article.shortDesc === 'string' ? article.shortDesc : '',
-      href: `/articles/${article.slug?.current ?? article.slug}`,
+      id: `articles-${article.slug}`,
+      title: inLanguage(article.title, language),
+      text: inLanguage(article.summary, language),
+      also: [article.also, article.title.en, ...article.sections.flatMap(({ title }) => [title.en, title.fa])].join(' '),
+      href: `/articles/${article.slug}`,
     })),
     ...(shared ?? []).map((post) => ({
       type: 'shared',

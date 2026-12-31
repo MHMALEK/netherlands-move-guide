@@ -6,7 +6,8 @@ import { PostHogProvider } from '@posthog/react'
 import { Analytics } from '@vercel/analytics/react'
 import './index.css'
 import App from './App.jsx'
-import { isPersianPath, PERSIAN_BASE, readLanguage, startAddress, writeLanguage } from './content/siteLanguage.js'
+import { isPersianPath, pageOf, PERSIAN_BASE, readLanguage, startAddress, writeLanguage } from './content/siteLanguage.js'
+import { startVisit } from './content/visitMemory.js'
 import { fillStored } from './hooks/useStored.js'
 import { loadPersian } from './content/persian.js'
 import { moveOldPersianTicks } from './content/deviceTicks.js'
@@ -25,6 +26,7 @@ moveOldPersianTicks()
 const address = startAddress(window.location, { saved: readLanguage(), browser: navigator.language })
 if (address) window.history.replaceState(window.history.state, '', address)
 const isPersian = isPersianPath(window.location.pathname)
+startVisit(pageOf(window.location.pathname), performance.getEntriesByType('navigation')[0]?.type)
 if (isPersian && !readLanguage()) writeLanguage('fa')
 
 const app = (

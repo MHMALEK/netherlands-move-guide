@@ -53,7 +53,7 @@ function Home({ firstQuery }) {
   )
 }
 
-/** Back returns to the results. Opening Home, also from Home itself, starts with every choice again. */
+/** Back returns to the results. A refresh does not: `startVisit` forgets the search before this. Opening Home, also from Home itself, starts with every choice again. */
 function Start() {
   const { key, pathname } = useLocation()
   const isBack = useNavigationType() === 'POP'

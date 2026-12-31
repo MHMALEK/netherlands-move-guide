@@ -5,14 +5,12 @@
  */
 import { createHash } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
-import { ARTICLES_FA } from '../src/content/fa/articles.js'
 import { SETTLE_IN_FA } from '../src/content/fa/settleInSteps.js'
 
 const SEEN = new URL('../src/content/fa/sources.json', import.meta.url)
 const DATA = 'https://wdnm68zw.apicdn.sanity.io/v2024-01-01/data/query/production'
 const QUERY = `{
-  "steps": *[_type == "checklistItem"] | order(_id asc) { ..., "key": title },
-  "articles": *[_type == "article"] | order(_id asc) { ..., "key": slug.current }
+  "steps": *[_type == "checklistItem"] | order(_id asc) { ..., "key": title }
 }`
 
 const response = await fetch(`${DATA}?query=${encodeURIComponent(QUERY)}`)
@@ -31,7 +29,7 @@ const hashes = (items) => {
   }
   return byKey
 }
-const now = { steps: hashes(result.steps), articles: hashes(result.articles) }
+const now = { steps: hashes(result.steps) }
 
 if (process.argv.includes('--save')) {
   await writeFile(SEEN, `${JSON.stringify(now, null, 2)}\n`)
@@ -41,7 +39,6 @@ if (process.argv.includes('--save')) {
   const problems = []
   for (const [kind, persian] of [
     ['steps', SETTLE_IN_FA],
-    ['articles', ARTICLES_FA],
   ]) {
     for (const [key, hash] of Object.entries(now[kind])) {
       if (!persian[key]) problems.push(`No Persian text: ${key}`)

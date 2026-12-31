@@ -4,6 +4,7 @@
  */
 import { AFTER_MOVING, AFTER_MOVING_CHECKED } from '../content/afterMoving.js'
 import { ASYLUM_STEPS, asylumStages } from '../content/asylum.js'
+import { DUTCH_CHECKED } from '../content/dutchTexts.js'
 import { HELP_CHECKED } from '../content/freeHelp.js'
 import { findQuestion, HOWTO, HOWTO_CHECKED } from '../content/howTo.js'
 import { findSender, LETTERS_CHECKED } from '../content/letters.js'
@@ -23,9 +24,11 @@ const ORGANIZATION = { '@type': 'Organization', '@id': `${SITE}/#organization`, 
 
 const source = (link) => (link?.url ? { '@type': 'WebPage', name: inLanguage(link.title, 'en') || link.url, url: link.url } : undefined)
 
-const checkedOn = (pathname) => {
+const checkedOn = (pathname, article) => {
+  if (article) return article.checked
   if (/^\/how(\/|$)/.test(pathname)) return HOWTO_CHECKED
   if (pathname.startsWith('/letters')) return LETTERS_CHECKED
+  if (/^\/say(\/|$)/.test(pathname)) return DUTCH_CHECKED
   if (pathname === '/timeline') return AFTER_MOVING_CHECKED
   if (pathname === '/stay') return STAY_CHECKED
   return pathname === '/help' ? HELP_CHECKED : undefined
@@ -82,8 +85,9 @@ function mainEntity({ pathname, language, url, settleIn, article }) {
   if (article) {
     return {
       '@type': 'Article',
-      headline: article.title,
-      datePublished: article.publishedAt,
+      headline: inLanguage(article.title, language),
+      dateModified: article.checked,
+      citation: article.sections.flatMap(({ links = [] }) => links).map(({ url: address, title }) => source({ url: inLanguage(address, language), title })),
       author: { '@id': ORGANIZATION['@id'] },
       publisher: { '@id': ORGANIZATION['@id'] },
       mainEntityOfPage: url,
@@ -114,7 +118,7 @@ export function pageData({ pathname, language, title, description, canonical, he
     isPartOf: { '@id': `${SITE}/#website` },
     publisher: { '@id': ORGANIZATION['@id'] },
     isAccessibleForFree: true,
-    lastReviewed: checkedOn(pathname),
+    lastReviewed: checkedOn(pathname, article),
     citation: step ? source(readOfficialLink(step)) : undefined,
     mainEntity: isQuestions ? HOWTO.map((item) => question(item, language)) : mainEntity({ pathname, language, url: canonical, settleIn, article }),
   }

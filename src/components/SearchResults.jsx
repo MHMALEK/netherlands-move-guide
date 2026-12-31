@@ -5,6 +5,7 @@ import { RESULT_PICTURES } from '../content/pictograms'
 import { useLocale } from '../contexts/LocaleContext'
 import { TYPES, useSearchEntries } from '../hooks/useSearchEntries'
 import { useTranslations } from '../utils/translations'
+import PersianOffer from './PersianOffer'
 import AskAi from './AskAi'
 import { ExternalRow } from './Directory'
 import { GroupHeading, LinkRow } from './InfoSections'
@@ -29,6 +30,7 @@ function SearchResults({ query }) {
   const groups = withPlans(found, entries, query)
   return (
     <>
+      <PersianOffer query={query} />
       {groups.length ? null : (
         <p className="pt-8 text-gray-700">
           {t('homeNothingFound').split('{query}')[0]}

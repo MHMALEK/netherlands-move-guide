@@ -4,6 +4,7 @@
  * No amounts: they change every year, and the official page has them.
  */
 import { getTranslation } from '../utils/translations.js'
+import { dutchForQuestion } from './dutchTexts.js'
 
 /** The day every official page below was last read. Update it only after reading them all again. */
 export const HOWTO_CHECKED = '2026-12-31'
@@ -1024,6 +1025,7 @@ export function howToEntry(item, language = 'en') {
     parts: [{ label: getTranslation(language, 'whatToDo'), body: own(item.steps), ordered: true }],
     links: [item.link, item.more].filter(Boolean).map(({ url, title }) => ({ href: url, title: own(title) })),
     see: item.see ? { href: item.see.href, title: own(item.see.title) } : null,
+    dutch: dutchForQuestion(item.id, language),
     task: item.task,
     own: howToPath(item.id),
   }

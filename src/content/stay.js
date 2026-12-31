@@ -2,7 +2,9 @@
  * Permanent residence and Dutch nationality. A plan of its own, because it counts from years of legal stay and not
  * from the day someone arrived. General information only: IND decides, so no dates are calculated here.
  * All text is `{ en, fa }`. What is law and what is only a plan of the government never stand in the same list.
- * Check again: the fees each 1 January, the income amounts each 1 January and 1 July, and STAY_PROPOSALS.
+ * About Iranian nationality the page says only what government.nl says, and nothing about Iranian law.
+ * Check again: the fees each 1 January (those of 2027 come from the Staatscourant), and STAY_PROPOSALS. The 10 years were
+ * voted down by the House on 8 December 2026; some websites say they passed. Income amounts are only linked.
  */
 import { stepIn } from './paths.js'
 

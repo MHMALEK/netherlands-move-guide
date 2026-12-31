@@ -1,5 +1,7 @@
 import { APP_GUIDE, appPath } from '../content/appGuide.js'
+import { DUTCH_TEXTS, dutchPath } from '../content/dutchTexts.js'
 import { NATIONAL_HELP } from '../content/freeHelp.js'
+import { ARTICLES } from '../content/articles/index.js'
 import { HOWTO } from '../content/howTo.js'
 import { letterPath, SENDERS } from '../content/letters.js'
 import { SCAMS } from '../content/scams.js'
@@ -22,6 +24,7 @@ export const CATALOGUE = [
   ...on('/urgent-help', URGENT_HELP, (item) => item.term),
   ...TIMELINES.map((plan) => ({ id: `plan${plan.href}`, href: plan.href, about: `${plan.title.en}. ${plan.summary.en}` })),
   { id: 'timeline', href: '/timeline', about: 'Timeline for everyone after moving: deadlines in the first weeks, every year, and after 3 and 5 years' },
+  ...ARTICLES.map((article) => ({ id: `article/${article.slug}`, href: `/articles/${article.slug}`, about: `${article.title.en} ${article.summary.en}` })),
   ...Object.values(TASK_NAMES).map((task) => ({ id: `topic/${task.slug}`, href: `/topic/${task.slug}`, about: task.en })),
   ...SENDERS.flatMap((sender) =>
     sender.letters.map((letter) => ({
@@ -30,6 +33,7 @@ export const CATALOGUE = [
       about: `Letter from ${sender.dutch}: ${letter.name}`,
     })),
   ),
+  ...DUTCH_TEXTS.map((item) => ({ id: `say/${item.id}`, href: dutchPath(item.id), about: `Ready Dutch email and phone sentences: ${item.title.en}` })),
   ...on('/words', WORDS, (item) => `${item.term}: ${item.meaning}`),
   ...on('/tips', TIPS, (item) => item.term),
   ...on('/scams', SCAMS, (item) => `Scam: ${item.term}`),

@@ -4,6 +4,7 @@ import { useEffect } from 'react'
 import { isListPath, LISTS, readLastList, SETTLE_IN_PATHS, writeLastList } from '../content/lists'
 import { PAGE_PICTURES, PLAN_PICTURES } from '../content/pictograms'
 import { otherLanguage, writeLanguage } from '../content/siteLanguage'
+import { keepSearchOnLoad } from '../content/visitMemory'
 import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
 import { useOfflineText } from '../hooks/useOfflineText'
@@ -44,7 +45,10 @@ function LanguageLink() {
       href={other.href}
       lang={other.language}
       hrefLang={other.language}
-      onClick={() => writeLanguage(other.language)}
+      onClick={() => {
+        writeLanguage(other.language)
+        keepSearchOnLoad()
+      }}
       className="inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-semibold hover:underline focus-visible:outline-white"
     >
       {other.label}

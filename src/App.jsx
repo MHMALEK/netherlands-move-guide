@@ -24,6 +24,7 @@ import ShareForm from './pages/ShareForm'
 import Start from './pages/Start'
 import Topic from './pages/Topic'
 import StoredList from './pages/StoredList'
+import { SayPage, SayTextPage } from './pages/Say'
 import './App.css'
 
 function LegacyWizardRedirect() {
@@ -69,6 +70,8 @@ function App() {
           <Route path="/timeline" element={<AfterMoving />} />
           <Route path="/letters" element={<LettersPage />} />
           <Route path="/letters/:id" element={<LetterPage />} />
+          <Route path="/say" element={<SayPage />} />
+          <Route path="/say/:id" element={<SayTextPage />} />
           <Route path="/how" element={<HowToPage />} />
           <Route path="/how/:id" element={<QuestionPage />} />
           <Route path="/words" element={<WordsPage />} />
