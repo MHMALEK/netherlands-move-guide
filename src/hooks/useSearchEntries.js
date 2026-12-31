@@ -17,7 +17,7 @@ import { TIMELINES } from '../content/timelines'
 import { TIPS } from '../content/tips'
 import { topicPath } from '../content/topics'
 import { URGENT_HELP } from '../content/urgentHelp'
-import { inLanguage } from '../content/usefulPages'
+import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
 import { WEB_LINKS } from '../content/webLinks'
 import { WORDS } from '../content/words'
 import { useLocale } from '../contexts/LocaleContext'
@@ -44,6 +44,8 @@ const links = (type, items, language) =>
     external: true,
   }))
 
+const TIMELINE = USEFUL_PAGES.find((page) => page.id === 'timeline')
+
 const storedEntries = (language) => [
   ...collection('urgent', '/urgent-help', entriesIn(urgentHelpIn(URGENT_HELP, language), tipEntry, language)),
   ...collection('howto', '/how', entriesIn(HOWTO, howToEntry, language)),
@@ -55,6 +57,14 @@ const storedEntries = (language) => [
     also: `${plan.title.en} ${plan.summary.en}`,
     href: plan.href,
   })),
+  {
+    type: 'plans',
+    id: 'plans-timeline',
+    title: inLanguage(TIMELINE.title, language),
+    text: inLanguage(TIMELINE.summary, language),
+    also: `${TIMELINE.title.en} timeline deadlines dates years permanent residence تایم لاین خط زمانی مهلت تاریخ اقامت دائم`,
+    href: TIMELINE.href,
+  },
   ...SENDERS.map((sender) => senderIn(sender, language)).flatMap((sender) =>
     sender.letters.map((letter) => ({
       type: 'letters',

@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import ArrivalPlan from '../components/ArrivalPlan'
 import { DeadlineNotes } from '../components/DeadlineInfo'
+import { LinkRow } from '../components/InfoSections'
 import { ListProgress, SavedNote } from '../components/ListProgress'
 import OwnTasks from '../components/OwnTasks'
 import PathChips from '../components/PathChips'
@@ -15,7 +16,7 @@ import { PATHS, pathSteps } from '../content/paths'
 import { formatDate, localToday, readArrival, writeArrival } from '../content/personalDeadlines'
 import { PLAN_PICTURES } from '../content/pictograms'
 import { stepFromHash } from '../content/taskNames'
-import { inLanguage } from '../content/usefulPages'
+import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
 import { ChecklistProgressProvider, useChecklistProgress } from '../contexts/ChecklistProgressContext'
 import { useLocale } from '../contexts/LocaleContext'
 import { useSettleInSteps } from '../hooks/useSettleInSteps'
@@ -29,6 +30,8 @@ const STAGE_LOOK = {
   later: { icon: <CalendarClock />, title: 'stageLater' },
   anytime: { icon: <KeyRound />, title: 'stageAnytime' },
 }
+
+const TIMELINE = USEFUL_PAGES.find((page) => page.id === 'timeline')
 
 const toggled = (ids, id) => (ids.includes(id) ? ids.filter((item) => item !== id) : [...ids, id])
 
@@ -144,6 +147,10 @@ function Plan({ steps, path, arrival, setArrival }) {
       </Timeline>
 
       <OwnTasks />
+
+      <ul className="panel mt-8">
+        <LinkRow to="/timeline" picture="timeline" title={inLanguage(TIMELINE.title, language)} text={t('afterMovingFromPlan')} />
+      </ul>
 
       <DeadlineNotes />
       <SavedNote />
