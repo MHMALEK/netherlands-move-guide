@@ -257,7 +257,7 @@ export const STORED_APPS_FA = {
   Vattenfall: ENERGY,
   Eneco: ENERGY,
   Essent: ENERGY,
-  'Facebook Groups': 'گروه‌های محلی و گروه‌های مهاجران.',
+  'Facebook Groups': { title: 'گروه‌های فیسبوک (Facebook Groups)', text: 'گروه‌های محلی و گروه‌های مهاجران.' },
   Shiply: 'شرکت حمل برای جابه‌جا کردن مبلمان یا کارتن پیدا کنید.',
   AnyVan: 'سفارش وانت و باربری.',
   Eurosender: 'فرستادن کارتن و پالت به کشورهای دیگر.',
@@ -286,7 +286,7 @@ export const STORED_APPS_FA = {
   Uber: 'سفارش تاکسی.',
   Swapfiets: 'اجارهٔ ماهانهٔ دوچرخه، همراه با تعمیر.',
   'Donkey Republic': 'اجارهٔ دوچرخه، دقیقه‌ای، ساعتی یا روزانه.',
-  'Marktplaats (bikes)': 'خرید ارزان دوچرخهٔ دست دوم از آدم‌های نزدیک.',
+  'Marktplaats (bikes)': { title: 'Marktplaats (دوچرخه)', text: 'خرید ارزان دوچرخهٔ دست دوم از آدم‌های نزدیک.' },
   'OV-chipkaart (being replaced)': {
     title: 'OV-chipkaart (دارد جایگزین می‌شود)',
     text: 'کارت قدیمی حمل‌ونقل عمومی. فروش کارت بی‌نام از ۱ ژوئیهٔ ۲۰۲۶ تمام شده است. تازه آمده‌اید؟ از کارت بانکی یا OV-pas با OVpay استفاده کنید.',

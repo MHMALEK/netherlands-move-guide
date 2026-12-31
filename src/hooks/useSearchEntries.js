@@ -1,19 +1,19 @@
 import { useMemo } from 'react'
 import { appPath } from '../content/appGuide'
-import { appEntry, entriesIn, scamEntry, tipEntry, wordEntry } from '../content/entries'
 import { ASYLUM_STEPS } from '../content/asylum'
+import { appEntry, entriesIn, scamEntry, tipEntry, wordEntry } from '../content/entries'
 import { HELP_CITIES, NATIONAL_HELP } from '../content/freeHelp'
+import { letterPath, SENDERS } from '../content/letters'
 import { LISTS, STORED_LISTS } from '../content/lists'
 import { OFFICIAL_LINKS } from '../content/officialLinks'
 import { PATH_IDS, PATHS } from '../content/paths'
 import { SCAMS } from '../content/scams'
-import { appGroupsIn, articleIn, scamsIn, storedStepsIn, tipsIn, urgentHelpIn, wordsIn } from '../content/persian'
+import { appGroupsIn, articleIn, scamsIn, senderIn, storedStepsIn, tipsIn, urgentHelpIn, wordsIn } from '../content/persian'
 import { taskName, taskSlug } from '../content/taskNames'
 import { TIPS } from '../content/tips'
 import { topicPath } from '../content/topics'
 import { URGENT_HELP } from '../content/urgentHelp'
 import { inLanguage } from '../content/usefulPages'
-import { letterPath, SENDERS } from '../content/letters'
 import { WEB_LINKS } from '../content/webLinks'
 import { WORDS } from '../content/words'
 import { useLocale } from '../contexts/LocaleContext'
@@ -42,13 +42,13 @@ const links = (type, items, language) =>
 
 const storedEntries = (language) => [
   ...collection('urgent', '/urgent-help', entriesIn(urgentHelpIn(URGENT_HELP, language), tipEntry, language)),
-  ...SENDERS.flatMap((sender) =>
+  ...SENDERS.map((sender) => senderIn(sender, language)).flatMap((sender) =>
     sender.letters.map((letter) => ({
       type: 'letters',
       id: `letters-${letter.id}`,
       title: letter.name,
       text: `${sender.dutch}: ${letter.dutch}`,
-      also: `${sender.name} ${sender.hint} letter brief`,
+      also: `${sender.name} ${sender.hint} letter brief نامه`,
       href: `${letterPath(sender.id)}#${letter.id}`,
     })),
   ),

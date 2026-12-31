@@ -3,6 +3,7 @@
  * Without a Persian text the English one stays, marked as English so that the page can show it left to right.
  */
 import { buildAppGroups } from './appGuide.js'
+import { URGENCY } from './letters.js'
 
 let texts = {}
 
@@ -106,4 +107,35 @@ export function installStepsIn(kind, guide, language) {
   const text = textFor('INSTALL_FA', kind)
   if (language !== 'fa' || !text) return guide
   return { ...guide, ...text, steps: guide.steps.map((step, index) => ({ ...step, text: text.steps[index] ?? step.text })) }
+}
+
+const letterLinks = (item, text) => ({ link: titled(item.link, text.link), more: titled(item.more, text.more) })
+
+export function senderIn(sender, language) {
+  const text = textFor('SENDERS_FA', sender?.id)
+  if (language !== 'fa' || !text) return sender
+  return {
+    ...sender,
+    name: text.name,
+    hint: text.hint,
+    real: { ...sender.real, checks: text.real.checks, ...letterLinks(sender.real, text.real) },
+    letters: sender.letters.map((letter) => {
+      const letterText = text.letters[letter.id]
+      return letterText ? { ...letter, ...letterText, ...letterLinks(letter, letterText) } : letter
+    }),
+  }
+}
+
+export const senderGroupsIn = groupsWith('SENDER_GROUPS_FA')
+export const urgencyIn = (urgency, language) => ((language === 'fa' && textFor('URGENCY_FA', urgency)) || URGENCY[urgency])
+export const letterHelpIn = (places, language) => places.map((place) => fieldsIn(place, textFor('LETTER_HELP_FA', place.id), language))
+
+export function anyLetterIn(letter, language) {
+  const text = texts.ANY_LETTER_FA
+  if (language !== 'fa' || !text) return letter
+  return {
+    look: letter.look.map((item, index) => ({ ...item, meaning: text.look[index] ?? item.meaning })),
+    steps: text.steps,
+    link: titled(letter.link, text.link),
+  }
 }
