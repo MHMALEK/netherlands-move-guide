@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { appPath } from '../content/appGuide'
 import { ASYLUM_STEPS } from '../content/asylum'
 import { appEntry, entriesIn, scamEntry, tipEntry, wordEntry } from '../content/entries'
+import { EXPLORE, exploreIn } from '../content/explore'
 import { HELP_CITIES, NATIONAL_HELP } from '../content/freeHelp'
 import { HOWTO, howToEntry } from '../content/howTo'
 import { letterPath, SENDERS } from '../content/letters'
@@ -27,7 +28,7 @@ import { useSettleInSteps } from './useSettleInSteps'
 import { useStored } from './useStored'
 
 /** The order of the results. Someone who needs help now finds that first. */
-export const TYPES = ['urgent', 'howto', 'plans', 'tasks', 'letters', 'words', 'tips', 'scams', 'help', 'apps', 'government', 'articles', 'shared', 'websites']
+export const TYPES = ['urgent', 'howto', 'plans', 'tasks', 'letters', 'words', 'tips', 'scams', 'help', 'apps', 'government', 'articles', 'shared', 'explore', 'websites']
 
 const ASYLUM_LIST = { ...LISTS.find((list) => list.id === 'asylum'), steps: ASYLUM_STEPS }
 
@@ -78,6 +79,8 @@ const storedEntries = (language) => [
   ...collection('words', '/words', entriesIn(wordsIn(WORDS, language), wordEntry, language)),
   ...collection('tips', '/tips', entriesIn(tipsIn(TIPS, language), tipEntry, language)),
   ...collection('scams', '/scams', entriesIn(scamsIn(SCAMS, language), scamEntry, language)),
+  // Each one leads straight to the page about it.
+  ...EXPLORE.map((item) => ({ ...exploreIn(item, language), type: 'explore', id: `explore-${item.id}`, external: true })),
   ...NATIONAL_HELP.map((item) => ({
     type: 'help',
     id: `help-${item.id}`,
