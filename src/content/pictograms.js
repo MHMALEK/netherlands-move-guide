@@ -21,6 +21,7 @@ const HANDSET =
 export const PICTOGRAMS = {
   // Pages
   phone: [p('b', HANDSET), s('o', 'M28 7.500A12.5 12.5 0 0 1 40.5 20', 3.5), s('l', 'M28 14a6 6 0 0 1 6 6', 3.5)],
+  timeline: [s('l', 'M11 9v30', 4), c('b', 11, 9, 5.5), c('b', 11, 24, 5.5), c('o', 11, 39, 5.5), r('b', 21, 4.5, 23, 9, 3), r('d', 21, 19.5, 17, 9, 3), r('b', 21, 34.5, 23, 9, 3)],
   letter: [p('d', 'M5 20 24 6l19 14v4H5Z'), r('w', 10, 11, 28, 24, 2), s('l', 'M16 17.500h16M16 23h10', 2.5), c('o', 35, 13, 6), p('b', 'M5 20.5 24 33l19-12.500V39a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4Z')],
   words: [p('l', 'M22 17h18a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4v5l-6-5H22a4 4 0 0 1-4-4V21a4 4 0 0 1 4-4Z'), p('b', 'M8 5h20a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4H16l-6 6v-6H8a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4Z'), s('w', 'M13 21l5-11 5 11M15 17.500h6', 2.6), c('o', 37.5, 32.5, 2.6)],
   police: [p('b', SHIELD), p('o', 'M24 12l3.500 7.300 8 1-5.900 5.500 1.500 7.900-7.100-3.900-7.100 3.900 1.500-7.900-5.900-5.500 8-1Z')],
@@ -92,6 +93,7 @@ export const PICTOGRAMS = {
 export const PAGE_PICTURES = {
   'urgent-help': 'phone',
   how: 'question',
+  timeline: 'timeline',
   letters: 'letter',
   words: 'words',
   tips: 'bulb',

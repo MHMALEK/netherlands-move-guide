@@ -23,6 +23,17 @@ export const USEFUL_PAGES = [
     },
   },
   {
+    id: 'timeline',
+    href: '/timeline',
+    short: { en: 'After moving', fa: 'بعد از مهاجرت', fr: 'Après l’arrivée' },
+    title: { en: 'After moving: what, and when', fa: 'بعد از مهاجرت: چه کاری، چه وقت', fr: 'Après l’arrivée : quoi, et quand' },
+    summary: {
+      en: 'The important moments for everyone, from the first week to five years',
+      fa: 'کارها و تاریخ‌های مهم برای همه، از هفتهٔ اول تا پنج سال بعد',
+      fr: 'Les moments importants pour tous, de la première semaine à cinq ans',
+    },
+  },
+  {
     id: 'letters',
     href: '/letters',
     short: { en: 'Letters', fa: 'نامه‌ها', fr: 'Courriers' },
