@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { openingPlace, readVisit, writeVisit } from './visitMemory.js'
+import { keepSearchOnLoad, openingPlace, readVisit, startVisit, writeVisit } from './visitMemory.js'
 
 test('a new page opens at the top, and Back opens where it was left', () => {
   assert.deepEqual(openingPlace({ isReturn: false, savedTop: 900, hash: '' }), { top: 0 })
@@ -26,4 +26,40 @@ test('each history entry keeps its own state', () => {
   delete globalThis.sessionStorage
   assert.deepEqual(readVisit('a', 'open', ['fallback']), ['fallback'])
   assert.doesNotThrow(() => writeVisit('a', 'open', []))
+})
+
+test('a refresh starts without the old search, a real Back and a language switch keep it', () => {
+  const store = new Map()
+  globalThis.sessionStorage = {
+    getItem: (key) => store.get(key) ?? null,
+    setItem: (key, value) => store.set(key, value),
+    removeItem: (key) => store.delete(key),
+  }
+  const search = () => {
+    writeVisit('/start', 'query', 'passport')
+    writeVisit('/start', 'top', 300)
+  }
+  search()
+  startVisit('/start', 'back_forward')
+  assert.equal(readVisit('/start', 'query', ''), 'passport')
+
+  startVisit('/how', 'reload')
+  assert.equal(readVisit('/start', 'query', ''), 'passport', 'a refresh of a result keeps the search to go back to')
+
+  keepSearchOnLoad()
+  startVisit('/start', 'navigate')
+  assert.equal(readVisit('/start', 'query', ''), 'passport')
+
+  startVisit('/start', 'reload')
+  assert.equal(readVisit('/start', 'query', ''), '')
+  assert.equal(readVisit('/start', 'top'), 0)
+
+  writeVisit('/words', 'filter', { search: 'gemeente', groupId: '' })
+  startVisit('/words', 'navigate')
+  assert.equal(readVisit('/words', 'filter', null), null)
+
+  writeVisit('/start', 'top', 900)
+  startVisit('/start', 'reload')
+  assert.equal(readVisit('/start', 'top'), 900, 'without a search the place on the page stays')
+  delete globalThis.sessionStorage
 })

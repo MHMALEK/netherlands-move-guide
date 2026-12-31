@@ -22,6 +22,16 @@ export function startAddress({ pathname, search = '', hash = '' }, { saved = '',
   return pathname === '/' && wantsPersian ? `${PERSIAN_BASE}/start${rest}` : ''
 }
 
+/** The address as the router gives it: without /fa. */
+export function pageOf(pathname) {
+  return isPersianPath(pathname) ? pathname.slice(PERSIAN_BASE.length) || '/' : pathname
+}
+
+/** Someone who types Persian on an English page may not know that the site is in Persian too. */
+export function couldReadPersian(language, text) {
+  return language !== 'fa' && /[\u0600-\u06FF]/.test(text)
+}
+
 /** The same page in the other language. `pathname` is the one the router gives, without /fa. */
 export function otherLanguage(language, pathname, hash = '') {
   return language === 'fa'
