@@ -3,6 +3,7 @@
 import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router-dom/server'
 import App from './App.jsx'
+import { DUTCH_TEXTS, dutchPath } from './content/dutchTexts.js'
 import { HOWTO, howToPath } from './content/howTo.js'
 import { SENDERS } from './content/letters.js'
 import { isIndexed, PAGE_HEADS, pageAddresses, SITE } from './content/pageHead.js'
@@ -52,6 +53,7 @@ export function pathnames() {
     ...Object.keys(PAGE_HEADS),
     ...stored.get('steps.en.null').steps.map(taskSlug).filter(isTopic).map((slug) => `/topic/${slug}`),
     ...HOWTO.map(({ id }) => howToPath(id)),
+    ...DUTCH_TEXTS.map(({ id }) => dutchPath(id)),
     ...SENDERS.map(({ id }) => `/letters/${id}`),
     ...appGroupsIn(stored.get('apps.en'), 'en').map(({ id }) => `/apps/${id}`),
     ...stored.get('articles.en').map((article) => `/articles/${slugOf(article)}`),

@@ -4,6 +4,7 @@
  */
 import { AFTER_MOVING, AFTER_MOVING_CHECKED } from '../content/afterMoving.js'
 import { ASYLUM_STEPS, asylumStages } from '../content/asylum.js'
+import { DUTCH_CHECKED } from '../content/dutchTexts.js'
 import { HELP_CHECKED } from '../content/freeHelp.js'
 import { findQuestion, HOWTO, HOWTO_CHECKED } from '../content/howTo.js'
 import { findSender, LETTERS_CHECKED } from '../content/letters.js'
@@ -25,6 +26,7 @@ const source = (link) => (link?.url ? { '@type': 'WebPage', name: inLanguage(lin
 const checkedOn = (pathname) => {
   if (/^\/how(\/|$)/.test(pathname)) return HOWTO_CHECKED
   if (pathname.startsWith('/letters')) return LETTERS_CHECKED
+  if (/^\/say(\/|$)/.test(pathname)) return DUTCH_CHECKED
   if (pathname === '/timeline') return AFTER_MOVING_CHECKED
   return pathname === '/help' ? HELP_CHECKED : undefined
 }
