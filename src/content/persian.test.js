@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { translations } from '../utils/translations.js'
-import { ARTICLES_FA } from './fa/articles.js'
+import { ARTICLES } from './articles/index.js'
 import { DEADLINES_FA } from './fa/deadlines.js'
 import { SETTLE_IN_FA } from './fa/settleInSteps.js'
 import { STORED_STEPS_FA } from './fa/storedSteps.js'
@@ -21,7 +21,6 @@ import {
   anyLetterIn,
   appGroupsIn,
   appStageIn,
-  articleIn,
   deadlineIn,
   installStepsIn,
   letterHelpIn,
@@ -113,8 +112,6 @@ test('every label has a Persian text with the same places to fill in', () => {
 test('the English pages keep the English text', () => {
   const step = { title: 'Visa / permit status', summary: 'English' }
   assert.equal(settleInStepIn(step, 'en'), step)
-  const article = { slug: { current: Object.keys(ARTICLES_FA)[0] }, title: 'English' }
-  assert.equal(articleIn(article, 'en'), article)
 })
 
 test('a step without a Persian text stays, in English', () => {
@@ -124,7 +121,7 @@ test('a step without a Persian text stays, in English', () => {
 
 test('a phone number in Persian text keeps its order', () => {
   // Between Persian words a browser shows 0900-8844 as 8844-0900, unless \u2066 and \u2069 stand around it.
-  const texts = JSON.stringify([SETTLE_IN_FA, STORED_STEPS_FA, URGENT_HELP_FA, DEADLINES_FA, ARTICLES_FA, WORDS_FA, TIPS_FA, SCAMS_FA, AFTER_A_SCAM_FA, APPS_FA, STORED_APPS_FA, INSTALL_FA, SENDERS_FA, ANY_LETTER_FA, LETTER_HELP_FA])
+  const texts = JSON.stringify([SETTLE_IN_FA, STORED_STEPS_FA, URGENT_HELP_FA, DEADLINES_FA, ARTICLES, WORDS_FA, TIPS_FA, SCAMS_FA, AFTER_A_SCAM_FA, APPS_FA, STORED_APPS_FA, INSTALL_FA, SENDERS_FA, ANY_LETTER_FA, LETTER_HELP_FA])
   const bare = texts.replace(/https?:[^\s"]+/g, '').match(/(?<![\u2066\d-])\+?\d+[- ]\d+/g)
   assert.equal(bare, null)
 })

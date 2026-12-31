@@ -1,6 +1,5 @@
 /** All the longer Persian texts, as one file that only the Persian pages load. */
 export * from './apps.js'
-export * from './articles.js'
 export * from './deadlines.js'
 export * from './install.js'
 export * from './letters.js'

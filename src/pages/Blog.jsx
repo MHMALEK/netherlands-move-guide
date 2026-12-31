@@ -1,87 +1,94 @@
-import { ExternalLink } from 'lucide-react'
 import { useParams } from 'react-router-dom'
-import { PortableText } from '@portabletext/react'
+import { InsideLink, OutsideLink } from '../components/Entry'
 import { LinkRow } from '../components/InfoSections'
 import LinkedText, { WordLinks } from '../components/LinkedText'
 import PageTitle from '../components/PageTitle'
-import { articleIn } from '../content/persian'
-import { englishProps } from '../content/usefulPages'
-import { fetchArticleBySlug, fetchArticles, urlFor } from '../services/api'
+import { formatDate } from '../content/personalDeadlines'
+import { inLanguage } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
-import { useStored } from '../hooks/useStored'
+import { useArticles } from '../hooks/useArticles'
 import { useTranslations } from '../utils/translations'
 
-const textOf = (block) => (block.children ?? []).map(({ text }) => text ?? '').join('')
-/** Without bold words or links of its own. */
-const isPlain = (block) => (block.children ?? []).every(({ marks }) => !marks?.length)
+/** Every sentence of an article, in the order someone reads them. */
+const textsOf = ({ short, sections }, language) =>
+  [short, ...sections.flatMap(({ text, steps, points }) => [text, steps, points])].flatMap((lines) => (lines ? inLanguage(lines, language) : []))
 
-const portableTextComponents = {
-  block: {
-    h2: ({ children }) => <h2 className="mb-3 mt-6 text-xl font-semibold text-gray-900">{children}</h2>,
-    h3: ({ children }) => <h3 className="mb-2 mt-5 text-lg font-semibold text-gray-900">{children}</h3>,
-    normal: ({ value, children }) => (
-      <p className="mb-4 text-base leading-relaxed text-gray-700">{isPlain(value) ? <LinkedText>{textOf(value)}</LinkedText> : children}</p>
-    ),
-  },
-  marks: {
-    strong: ({ children }) => <strong className="font-semibold text-gray-900">{children}</strong>,
-    em: ({ children }) => <em className="italic">{children}</em>,
-    link: ({ value, children }) => (
-      <a href={value?.href} className="font-medium text-sign underline underline-offset-2" target="_blank" rel="noopener noreferrer">
-        {children}
-      </a>
-    ),
-  },
-  list: {
-    bullet: ({ children }) => <ul className="mb-4 list-disc space-y-1 ps-5 text-gray-700">{children}</ul>,
-    number: ({ children }) => <ol className="mb-4 list-decimal space-y-1 ps-5 text-gray-700">{children}</ol>,
-  },
-  types: {
-    image: ({ value }) => {
-      if (!value?.asset) return null
-      return (
-        <img src={urlFor(value).width(1200).url()} alt={value.alt || ''} className="my-6 w-full rounded-xl" />
-      )
-    },
-  },
+function Lines({ lines, ordered = false }) {
+  const List = ordered ? 'ol' : 'ul'
+  return (
+    <List
+      className={`space-y-2 leading-relaxed text-gray-800 ${
+        ordered ? 'list-decimal ps-6 marker:font-semibold marker:text-gray-600' : 'list-disc ps-5 marker:text-gray-400'
+      }`}
+    >
+      {lines.map((line) => (
+        <li key={line}>
+          <LinkedText>{line}</LinkedText>
+        </li>
+      ))}
+    </List>
+  )
 }
 
-/** The stored articles have text without a type, and PortableText leaves those out: the page was empty. */
-const withSpans = (blocks) =>
-  blocks.map((block) => ({ ...block, children: block.children?.map((child) => ({ _type: 'span', ...child })) }))
-
-function articleSlug(article) {
-  if (!article?.slug) return ''
-  return typeof article.slug === 'string' ? article.slug : article.slug.current || ''
+function Links({ links = [], see = [] }) {
+  const { language } = useLocale()
+  return (
+    <div className="flex flex-wrap gap-x-6">
+      {links.map(({ url, title }) => {
+        const href = typeof url === 'string' ? url : inLanguage(url, language)
+        return (
+          <OutsideLink key={href} href={href}>
+            {inLanguage(title, language)}
+          </OutsideLink>
+        )
+      })}
+      {see.map(({ href, title }) => (
+        <InsideLink key={href} to={href}>
+          {inLanguage(title, language)}
+        </InsideLink>
+      ))}
+    </div>
+  )
 }
 
-function articleExcerpt(article) {
-  const value = article?.excerpt || article?.shortDesc
-  return typeof value === 'string' ? value : ''
+function Section({ id, title, text, steps, points, links, see }) {
+  const { language } = useLocale()
+  return (
+    <section id={id} aria-labelledby={`${id}-title`} className="scroll-mt-20 space-y-3 border-t border-gray-200 pb-3 pt-6">
+      <h2 id={`${id}-title`} className="text-xl font-bold leading-snug">
+        {inLanguage(title, language)}
+      </h2>
+      {text
+        ? inLanguage(text, language).map((line) => (
+            <p key={line} className="leading-relaxed text-gray-800">
+              <LinkedText>{line}</LinkedText>
+            </p>
+          ))
+        : null}
+      {steps ? <Lines ordered lines={inLanguage(steps, language)} /> : null}
+      {points ? <Lines lines={inLanguage(points, language)} /> : null}
+      <Links links={links} see={see} />
+    </section>
+  )
 }
 
 function ArticleIndex() {
   const { language } = useLocale()
   const t = useTranslations(language)
-  const { data: articles, loading } = useStored(`articles.${language}`, () => fetchArticles(language))
+  const { data: articles, loading } = useArticles()
 
   return (
     <>
       <PageTitle parent={{ to: '/start', label: t('navHome') }} title={t('articles')} picture="articles" />
-      {articles?.length ? (
+      {articles ? (
         <ul className="panel">
-          {articles.map((stored) => articleIn(stored, language)).map((article) => (
-            <LinkRow
-              key={article._id}
-              to={`/articles/${articleSlug(article)}`}
-              title={article.title}
-              text={articleExcerpt(article)}
-            />
+          {articles.map(({ slug, title, summary }) => (
+            <LinkRow key={slug} to={`/articles/${slug}`} title={inLanguage(title, language)} text={inLanguage(summary, language)} />
           ))}
         </ul>
       ) : (
         <p className="py-12 text-gray-600" role="status">
-          {loading ? t('loading') : t('noArticles')}
+          {t(loading ? 'loading' : 'noArticles')}
         </p>
       )}
     </>
@@ -91,53 +98,53 @@ function ArticleIndex() {
 function Article({ slug }) {
   const { language } = useLocale()
   const t = useTranslations(language)
-  const { data, loading } = useStored(`article.${slug}.${language}`, () => fetchArticleBySlug(slug, language))
-  const article = data ? articleIn(data, language) : null
-  const body = [article?.content, article?.longDesc].find(Array.isArray)
-  const texts = article?.paragraphs ?? (body ?? []).filter((block) => block._type === 'block' && isPlain(block)).map(textOf)
+  const { data: articles, loading } = useArticles()
+  const article = articles?.find((item) => item.slug === slug)
+  const parent = { to: '/articles', label: t('articles') }
+
+  if (!article) {
+    return <PageTitle parent={parent} title={t(loading ? 'loading' : 'postNotFound')} />
+  }
 
   return (
     <>
-      <PageTitle parent={{ to: '/articles', label: t('articles') }} title={article?.title} intro={articleExcerpt(article)} />
-      {!article ? (
-        <p className="py-12 text-gray-600" role="status">
-          {loading ? t('loading') : t('postNotFound')}
-        </p>
-      ) : (
-        <WordLinks texts={texts}>
-          <article {...englishProps(!article.paragraphs, language)} className="panel py-5">
-            {article.mainImage ? (
-              <img src={urlFor(article.mainImage).width(1400).url()} alt="" className="w-full rounded-xl" />
-            ) : null}
-            {article.paragraphs ? (
-              <div className="space-y-4 leading-relaxed text-gray-700 [&:not(:first-child)]:mt-6">
-                {article.paragraphs.map((paragraph) => (
-                  <p key={paragraph}>
-                    <LinkedText>{paragraph}</LinkedText>
-                  </p>
-                ))}
-              </div>
-            ) : body ? (
-              <div className="mt-6">
-                <PortableText value={withSpans(body)} components={portableTextComponents} />
-              </div>
-            ) : typeof article.longDesc === 'string' ? (
-              <p className="mt-6 leading-relaxed text-gray-700">{article.longDesc}</p>
-            ) : null}
-            {typeof article.source === 'string' && article.source.startsWith('http') ? (
-              <a
-                href={article.source}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex min-h-11 items-center gap-1.5 break-all text-sm font-semibold text-sign underline-offset-4 hover:underline"
-              >
-                {article.source}
-                <ExternalLink className="size-4 shrink-0" aria-hidden />
-              </a>
-            ) : null}
-          </article>
-        </WordLinks>
-      )}
+      <PageTitle parent={parent} title={inLanguage(article.title, language)} intro={inLanguage(article.summary, language)} />
+      <WordLinks texts={textsOf(article, language)}>
+        <article className="panel py-5">
+          <section aria-labelledby="short-title" className="space-y-2 rounded-xl bg-sign-tint px-4 py-3">
+            <h2 id="short-title" className="font-bold">
+              {t('articleShort')}
+            </h2>
+            <Lines lines={inLanguage(article.short, language)} />
+          </section>
+          {article.read?.length ? (
+            <section aria-labelledby="read-title" className="mt-5">
+              <h2 id="read-title" className="font-bold">
+                {t('articleRead')}
+              </h2>
+              <Links links={article.read} />
+            </section>
+          ) : null}
+          <nav aria-labelledby="contents-title" className="no-print mb-4 mt-4">
+            <h2 id="contents-title" className="font-bold">
+              {t('articleContents')}
+            </h2>
+            <ul className="mt-1 grid gap-x-6 sm:grid-cols-2">
+              {article.sections.map(({ id, title }) => (
+                <li key={id}>
+                  <a href={`#${id}`} className="flex min-h-11 items-center py-1 leading-snug text-sign underline-offset-4 hover:underline">
+                    {inLanguage(title, language)}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          {article.sections.map((section) => (
+            <Section key={section.id} {...section} />
+          ))}
+        </article>
+      </WordLinks>
+      <p className="mt-6 text-sm leading-relaxed text-gray-600">{t('howChecked').replace('{date}', formatDate(article.checked, language))}</p>
     </>
   )
 }

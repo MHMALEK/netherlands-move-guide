@@ -1,0 +1,23 @@
+/**
+ * The articles, in the order the site shows them. One file per article, English and Persian side by side.
+ * Pages load this file on demand (see `useArticles`), so it does not make the first visit heavier.
+ *
+ * An article: { slug, checked, title, summary, short, read, also, sections }.
+ *   `checked`  the day every official page in it was last read. Update it only after reading them all again.
+ *   `summary`  one sentence, shown in the list and under the title.
+ *   `short`    the points someone needs who reads nothing else.
+ *   `read`     the best pages about the whole subject elsewhere, `{ url, title }`. Where a good page exists, link to it
+ *              and keep our own text to what someone needs to act.
+ *   `also`     other words people search for it, in both languages.
+ * A section: { id, title, text, steps, points, links, see }.
+ *   `text` paragraphs, `steps` numbered, `points` with bullets. Each is `{ en: [], fa: [] }` with as many lines in both.
+ *   `links` official pages, `{ url, title }`. `url` can be `{ en, fa }` when the page exists in Persian. A section without one has to have a `see`.
+ *   `see`   pages of this site, `{ href, title }`, with the address without `/fa`.
+ * Plain text only, and no amounts of money: they change, and the official page has them.
+ */
+import home from './finding-first-home-netherlands.js'
+import permits from './understanding-dutch-immigration-process.js'
+import school from './dutch-education-system-explained.js'
+import work from './working-netherlands-complete-guide.js'
+
+export const ARTICLES = [permits, home, work, school]
