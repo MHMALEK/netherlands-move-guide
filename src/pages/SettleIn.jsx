@@ -13,6 +13,7 @@ import { currentStage, nextCard, planStages } from '../content/datePlan'
 import { LISTS, readStage } from '../content/lists'
 import { PATHS, pathSteps } from '../content/paths'
 import { formatDate, localToday, readArrival, writeArrival } from '../content/personalDeadlines'
+import { PLAN_PICTURES } from '../content/pictograms'
 import { stepFromHash } from '../content/taskNames'
 import { inLanguage } from '../content/usefulPages'
 import { ChecklistProgressProvider, useChecklistProgress } from '../contexts/ChecklistProgressContext'
@@ -37,14 +38,25 @@ function stageNote({ id, until, after }, t, language, path) {
   return after ? t('stageAfter').replace('{date}', formatDate(after, language)) : ''
 }
 
-function Plan({ steps, path }) {
+/** The stages of the plan as houses, for the picture at the top. */
+function PlanProgress({ steps, path, arrival }) {
+  const { language } = useLocale()
+  const { isDone } = useChecklistProgress()
+  const today = localToday()
+  const current = currentStage({ arrival, stage: readStage(), today })
+  const houses = planStages(steps, { arrival, today, language, hideDeadlines: PATHS[path]?.hideDeadlines })
+    .map(({ id, cards }) => ({ id, current: id === current, tasks: cards.filter(({ step }) => step).map(({ step }) => isDone(step.id)) }))
+    .filter(({ tasks }) => tasks.length > 0)
+  return <ListProgress houses={houses} />
+}
+
+function Plan({ steps, path, arrival, setArrival }) {
   const { language } = useLocale()
   const t = useTranslations(language)
   const { hash } = useLocation()
   const { isDone } = useChecklistProgress()
   const number = new Intl.NumberFormat(language)
   const today = localToday()
-  const [arrival, setArrival] = useState(readArrival)
   const [openIds, setOpenIds] = useVisitState('open-steps', [])
   const [toggledStages, setToggledStages] = useVisitState('toggled-stages', [])
 
@@ -95,6 +107,7 @@ function Plan({ steps, path }) {
       <Timeline>
         {stages.map((stage) => {
           const tasks = stage.cards.filter((card) => card.step)
+          const doneCount = tasks.filter(({ step }) => isDone(step.id)).length
           return (
             <Stage
               key={stage.id}
@@ -104,8 +117,9 @@ function Plan({ steps, path }) {
               note={stageNote(stage, t, language, path)}
               badge={stage.id === current ? t('stageCurrent') : ''}
               current={stage.id === current}
+              share={tasks.length ? doneCount / tasks.length : 0}
               count={t('tasksDone')
-                .replace('{done}', number.format(tasks.filter(({ step }) => isDone(step.id)).length))
+                .replace('{done}', number.format(doneCount))
                 .replace('{total}', number.format(tasks.length))}
               open={isOpen(stage)}
               onToggle={() => setToggledStages(toggled(toggledStages, stage.id))}
@@ -141,16 +155,19 @@ function Plan({ steps, path }) {
 function SettleIn({ path = null }) {
   const { language, country } = useLocale()
   const t = useTranslations(language)
+  const [arrival, setArrival] = useState(readArrival)
   const { steps: settleIn, loading } = useSettleInSteps(language, country)
   // The steps of a path are stored here, so they also show when Sanity cannot be reached.
   const steps = useMemo(() => (loading ? settleIn : pathSteps(path, settleIn, language)), [path, settleIn, language, loading])
   const { title: titles, intro } = PATHS[path] ?? LISTS[0]
   const title = inLanguage(titles, language)
 
+  const picture = PLAN_PICTURES[path ?? 'settle-in']
+
   if (!steps.length) {
     return (
       <>
-        <PlanTitle title={title} />
+        <PlanTitle title={title} picture={picture} />
         <p className="py-12 text-gray-700" role="status">
           {loading ? t('loading') : t('noChecklist')}
         </p>
@@ -159,8 +176,8 @@ function SettleIn({ path = null }) {
   }
   return (
     <ChecklistProgressProvider steps={steps}>
-      <PlanTitle title={title} intro={intro ? inLanguage(intro, language) : ''}>
-        <ListProgress />
+      <PlanTitle title={title} intro={intro ? inLanguage(intro, language) : ''} picture={picture}>
+        <PlanProgress steps={steps} path={path} arrival={arrival} />
         <PathChips current={path ?? 'settle-in'} />
         {path ? (
           <p className="mt-3 text-sm leading-relaxed text-gray-600">
@@ -174,7 +191,7 @@ function SettleIn({ path = null }) {
           <p className="mt-2 text-sm leading-relaxed text-gray-600">{t('stepsInEnglish')}</p>
         ) : null}
       </PlanTitle>
-      <Plan steps={steps} path={path} />
+      <Plan steps={steps} path={path} arrival={arrival} setArrival={setArrival} />
     </ChecklistProgressProvider>
   )
 }

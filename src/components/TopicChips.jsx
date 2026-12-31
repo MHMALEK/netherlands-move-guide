@@ -1,21 +1,24 @@
-import { Link } from 'react-router-dom'
+import { TOPIC_PICTURES } from '../content/pictograms'
 import { TOPICS, topicPath } from '../content/topics'
 import { inLanguage } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
+import Pictogram from './Pictogram'
+import PictureLink from './PictureLink'
 
 /** What people look up most, under an empty search field. */
 function TopicChips() {
   const { language } = useLocale()
   return (
-    <ul className="mt-3 flex flex-wrap gap-x-2 gap-y-2">
+    <ul className="-mx-2 mt-4 grid grid-cols-4 gap-y-1">
       {TOPICS.map(({ slug, label }) => (
         <li key={slug}>
-          <Link
+          <PictureLink
             to={topicPath(slug)}
-            className="inline-flex min-h-10 touch-manipulation items-center rounded-full bg-sign-tint px-3.5 text-sm font-semibold text-sign hover:underline"
+            className="press flex h-full touch-manipulation flex-col items-center gap-1.5 rounded-xl px-1 py-2 text-center text-[0.8125rem] font-medium leading-tight text-gray-900 hover:bg-sign-tint sm:text-sm"
           >
+            <Pictogram name={TOPIC_PICTURES[slug]} className="size-10 sm:size-12" />
             {inLanguage(label, language)}
-          </Link>
+          </PictureLink>
         </li>
       ))}
     </ul>

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronLeft } from 'lucide-react'
+import Pictogram from './Pictogram'
 
 /** The page above this one. A fixed link, so it also works for someone who arrived from a search engine. */
 function ParentLink({ to, children }) {
@@ -16,18 +17,21 @@ function ParentLink({ to, children }) {
   )
 }
 
-/** The white band under the header that says where you are. `parent` is `{ to, label }`. */
-function PageTitle({ title, intro = '', parent = null, top = null, children = null }) {
+/** The white band under the header that says where you are. `parent` is `{ to, label }`, `picture` a name from pictograms.js. */
+function PageTitle({ title, intro = '', parent = null, top = null, picture = '', urgent = false, children = null }) {
   useEffect(() => {
     if (title) document.title = `${title} — hometo.nl`
   }, [title])
 
   return (
     <div className={`page-band mb-6 pb-6 ${parent || top ? 'pt-3' : 'pt-7'}`}>
+      {picture ? (
+        <Pictogram name={picture} urgent={urgent} className="page-picture absolute end-0 top-3 size-12 sm:top-6 sm:size-24" />
+      ) : null}
       {parent ? <ParentLink to={parent.to}>{parent.label}</ParentLink> : null}
       {top}
-      {title ? <h1 className="text-[1.75rem] font-bold leading-tight tracking-tight sm:text-4xl">{title}</h1> : null}
-      {intro ? <p className="mt-2 leading-relaxed text-gray-600">{intro}</p> : null}
+      {title ? <h1 className={`text-[1.75rem] font-bold leading-tight tracking-tight sm:text-4xl ${picture ? 'sm:pe-28' : ''}`}>{title}</h1> : null}
+      {intro ? <p className={`mt-2 leading-relaxed text-gray-600 ${picture ? 'sm:pe-28' : ''}`}>{intro}</p> : null}
       {children}
     </div>
   )

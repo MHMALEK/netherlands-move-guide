@@ -8,7 +8,7 @@ import { LISTS, STORED_LISTS } from '../content/lists'
 import { OFFICIAL_LINKS } from '../content/officialLinks'
 import { PATH_IDS, PATHS } from '../content/paths'
 import { SCAMS } from '../content/scams'
-import { appGroupsIn, articleIn, scamsIn, storedStepsIn, tipsIn, urgentHelpIn, wordsIn } from '../content/persian'
+import { appGroupsIn, articleIn, scamsIn, senderIn, storedStepsIn, tipsIn, urgentHelpIn, wordsIn } from '../content/persian'
 import { taskName, taskSlug } from '../content/taskNames'
 import { SHARING_OPEN } from '../content/sharing'
 import { TIPS } from '../content/tips'
@@ -43,13 +43,13 @@ const links = (type, items, language) =>
 
 const storedEntries = (language) => [
   ...collection('urgent', '/urgent-help', entriesIn(urgentHelpIn(URGENT_HELP, language), tipEntry, language)),
-  ...SENDERS.flatMap((sender) =>
+  ...SENDERS.map((sender) => senderIn(sender, language)).flatMap((sender) =>
     sender.letters.map((letter) => ({
       type: 'letters',
       id: `letters-${letter.id}`,
       title: letter.name,
       text: `${sender.dutch}: ${letter.dutch}`,
-      also: `${sender.name} ${sender.hint} letter brief`,
+      also: `${sender.name} ${sender.hint} letter brief نامه`,
       href: `${letterPath(sender.id)}#${letter.id}`,
     })),
   ),

@@ -1,9 +1,11 @@
 import { ExternalLink, Phone } from 'lucide-react'
 import { useId, useState } from 'react'
 import { Link, useLocation, useNavigationType } from 'react-router-dom'
+import { GroupHeading } from '../components/InfoSections'
 import PageTitle from '../components/PageTitle'
 import { HELP_CHECKED, HELP_CITIES, HELP_NEEDS, helpByNeed, NATIONAL_HELP } from '../content/freeHelp'
 import { formatDate } from '../content/personalDeadlines'
+import { SUBJECT_PICTURES } from '../content/pictograms'
 import { inLanguage } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
 import { useVisitState } from '../hooks/useVisitState'
@@ -94,9 +96,9 @@ function CityHelp() {
 
   return (
     <section id={city ? `city-${city.id}` : undefined} aria-labelledby="help-city" className="panel scroll-mt-20 py-5">
-      <h2 id="help-city" className="text-lg font-bold">
+      <GroupHeading id="help-city" picture="townhall">
         {t('helpCityTitle')}
-      </h2>
+      </GroupHeading>
       <label htmlFor={selectId} className="mt-1 block leading-relaxed text-gray-700">
         {t('helpCityIntro')}
       </label>
@@ -151,7 +153,7 @@ function NationalHelp() {
     save(id)
   }
   const chip = (active) =>
-    `inline-flex min-h-10 touch-manipulation items-center rounded-full border px-3.5 text-sm font-medium ${
+    `press inline-flex min-h-10 touch-manipulation items-center rounded-full border px-3.5 text-sm font-medium ${
       active ? 'border-sign bg-sign text-white' : 'border-gray-300 bg-white text-gray-800 hover:border-sign'
     }`
 
@@ -175,9 +177,9 @@ function NationalHelp() {
       </div>
       {helpByNeed(needId).map((need) => (
         <section key={need.id} aria-labelledby={`need-${need.id}`} className="mt-7">
-          <h3 id={`need-${need.id}`} className="font-bold text-gray-700">
+          <GroupHeading as="h3" id={`need-${need.id}`} picture={SUBJECT_PICTURES[need.id]}>
             {inLanguage(need.name, language)}
-          </h3>
+          </GroupHeading>
           <ul className="mt-3 space-y-4">
             {need.items.map((item) => (
               <li key={item.id} id={item.id} className="panel scroll-mt-20 py-5">
@@ -197,7 +199,7 @@ function Help() {
   const t = useTranslations(language)
   return (
     <>
-      <PageTitle parent={{ to: '/start', label: t('navHome') }} title={t('helpTitle')} intro={t('helpIntro')}>
+      <PageTitle parent={{ to: '/start', label: t('navHome') }} title={t('helpTitle')} intro={t('helpIntro')} picture="help">
         <p className="mt-3 text-sm font-medium text-red-700">
           {t('helpDanger')}{' '}
           <a href="tel:112" className="font-bold underline underline-offset-4">
