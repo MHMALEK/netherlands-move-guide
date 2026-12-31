@@ -1,6 +1,7 @@
 import { BRING_FAMILY_STEPS, BRING_FAMILY_STORAGE_KEY } from './bringFamily.js'
 import { FAMILY_VISIT_STEPS, FAMILY_VISIT_STORAGE_KEY } from './familyVisit.js'
 import { IND_STEPS, IND_STORAGE_KEY } from './ind.js'
+import { PATH_IDS, PATHS } from './paths.js'
 import { readSavedChoice } from './returnVisit.js'
 import { timelineById } from './timelines.js'
 
@@ -35,15 +36,22 @@ export const STORED_LISTS = {
   },
 }
 
-/** The lists in the menu. */
+const pathList = (id) => ({ id, href: `/${id}`, title: PATHS[id].title })
+
+/** The lists in the menu. The first is the plan for everyone, then one per reason for coming. */
 export const LISTS = [
   { id: 'settle-in', href: '/global', title: { en: 'Moving to the Netherlands', fa: 'مهاجرت به هلند', fr: 'S’installer aux Pays-Bas' } },
+  ...PATH_IDS.map(pathList),
+  { id: 'asylum', href: '/asylum', title: { en: 'Asylum', fa: 'پناهندگی', fr: 'Asile' } },
   { id: 'ind', href: '/ind', title: { en: 'Residence permit', fa: 'اجازهٔ اقامت', fr: 'Permis de séjour' } },
   { id: 'family-visit', href: '/family-visit', title: { en: 'Family visit', fa: 'دیدار خانواده', fr: 'Visite de proches' } },
   { id: 'bring-family', href: '/bring-family', title: { en: 'Bring partner or family', fa: 'آوردن همسر یا خانواده', fr: 'Faire venir sa famille' } },
 ]
 
 export const SETTLE_IN_PATHS = ['/global', '/fr', '/en', '/de', '/nl']
+
+/** The plans that count from an arrival date. */
+export const DATED_PATHS = [...SETTLE_IN_PATHS, ...PATH_IDS.map((id) => `/${id}`)]
 
 export function isListPath(path) {
   return SETTLE_IN_PATHS.includes(path) || LISTS.some((list) => list.href === path)

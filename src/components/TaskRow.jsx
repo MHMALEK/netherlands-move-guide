@@ -9,7 +9,7 @@ import DeadlineInfo from './DeadlineInfo'
 import StepDetails from './StepDetails'
 import TaskCheckbox from './TaskCheckbox'
 
-/** An official deadline stands out. A suggested time stays quiet and is never late. */
+/** An official deadline stands out. One that does not count from arrival has only `when`, and no date. A suggested time stays quiet and is never late. */
 function DueLine({ deadline, suggested }) {
   const { language } = useLocale()
   const t = useTranslations(language)
@@ -103,7 +103,7 @@ function TaskRow({ step, deadline = null, suggested = null, isNext = false, open
       title={name}
       done={done}
       isNext={isNext}
-      due={<DueLine deadline={deadline} suggested={suggested} />}
+      due={<DueLine deadline={deadline ?? (step.rule ? { when: step.rule } : null)} suggested={suggested} />}
       leading={<TaskCheckbox checked={done} onChange={() => toggleStep(step.id)} label={t('markDone').replace('{task}', name)} />}
       open={open}
       onToggle={() => onToggle(step.id)}

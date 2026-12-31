@@ -6,6 +6,10 @@ const BRING = ['bring my', 'bring a', 'live here', 'live with', 'to live', 'comi
 const IND = ['ind', 'residence permit', 'mvv']
 const SETTLE = ['settle', 'moving to', 'move to', 'bsn', 'digid', 'first weeks', 'municipality', 'after i arrive']
 
+const ASYLUM = ['asylum', 'refugee', 'ter apel', 'پناهند', 'پناهجو']
+const PARTNER = ['join my', 'with my partner', 'with my husband', 'with my wife', 'my partner lives', 'my husband lives', 'my wife lives', 'با همسر', 'همراه همسر', 'پیش همسر', 'پیش خانواده']
+const STUDY = ['study', 'student', 'university', 'دانشجو', 'تحصیل', 'دانشگاه']
+const WORK = ['highly skilled', 'job offer', 'work permit', 'work visa', 'for work', 'for a job', 'kennismigrant', 'نیروی متخصص', 'برای کار', 'ویزای کار', 'ویزای کاری']
 /** Persian, spelled as `plain` leaves it: no half spaces, no vowel marks. */
 const FA = {
   visit: ['دیدن', 'دیدار', 'سر بزن', 'مهمان', 'توریست', 'سفر کوتاه', 'تعطیلات', 'ویزای کوتاه', 'چند روز', 'یک هفته', 'دو هفته', 'دعوت'],
@@ -33,6 +37,12 @@ export function matchTimeline(raw) {
   const settle = hits(text, [...SETTLE, ...FA.settle])
   const familyWord = /\b(family|parents|mother|father|partner|wife|husband|kids|children|friend|friends)\b/.test(text) || hits(text, FA.family)
 
+  if (hits(text, ASYLUM.map(plain))) return chosen('asylum')
+  if (!visit && !/\bbring\b/.test(text) && !hits(text, FA.bring)) {
+    if (hits(text, PARTNER.map(plain))) return chosen('partner')
+    if (hits(text, STUDY.map(plain))) return chosen('study')
+    if (hits(text, WORK.map(plain))) return chosen('work')
+  }
   if (visit && bring) return clarify('family-visit-or-live')
   if (visit) return chosen('family-visit')
   if (bring) return chosen('bring-family')

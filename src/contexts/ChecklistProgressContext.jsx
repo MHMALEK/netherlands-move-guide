@@ -46,8 +46,10 @@ async function writeAccountTicks(token, storageKey, ids) {
 /**
  * Someone who signs in has their ticks on the account. For everyone else they stay on the
  * device, and are merged into the account if they sign in later.
+ * Plans can share a key and show different steps, so a tick for a step that is not in `steps` is kept, not counted.
+ * `isPrivate` leaves a list out of the statistics.
  */
-export function ChecklistProgressProvider({ steps, children, storageKey: storageKeyProp }) {
+export function ChecklistProgressProvider({ steps, children, storageKey: storageKeyProp, isPrivate = false }) {
   const { locale } = useLocale()
   const { isLoaded, isSignedIn, getToken, clerk } = useAccount()
   /** Offered, never needed: the site works in full without an account. */
@@ -106,17 +108,6 @@ export function ChecklistProgressProvider({ steps, children, storageKey: storage
     }
   }, [isSignedIn, storageKey, scheduleSave])
 
-  useEffect(() => {
-    if (!steps?.length) return
-    const valid = new Set(steps.map((step) => step.id))
-    setCompletedIds((prev) => {
-      const next = new Set([...prev].filter((id) => valid.has(id)))
-      if (next.size === prev.size) return prev
-      if (onAccount) scheduleSave(next)
-      return next
-    })
-  }, [steps, storageKey, onAccount, scheduleSave])
-
   const toggleStep = useCallback(
     (id) => {
       setCompletedIds((prev) => {
@@ -126,7 +117,7 @@ export function ChecklistProgressProvider({ steps, children, storageKey: storage
         else next.add(id)
         if (onAccount) scheduleSave(next)
         else writeDeviceTicks(storageKey, next)
-        queueMicrotask(() => {
+        if (!isPrivate) queueMicrotask(() => {
           trackEvent(
             wasDone ? 'checklist_step_uncompleted' : 'checklist_step_completed',
             { step_id: id },
@@ -135,7 +126,7 @@ export function ChecklistProgressProvider({ steps, children, storageKey: storage
         return next
       })
     },
-    [onAccount, scheduleSave, storageKey],
+    [onAccount, scheduleSave, storageKey, isPrivate],
   )
 
   const isDone = useCallback((id) => completedIds.has(id), [completedIds])
@@ -183,7 +174,7 @@ export function ChecklistProgressProvider({ steps, children, storageKey: storage
       isPhaseComplete,
       getPhaseProgress,
       nextIncompleteStep,
-      completedCount: completedIds.size,
+      completedCount: (steps ?? []).filter((step) => completedIds.has(step.id)).length,
       totalCount: steps?.length ?? 0,
       onAccount,
       openSignIn,
@@ -200,7 +191,7 @@ export function ChecklistProgressProvider({ steps, children, storageKey: storage
       isPhaseComplete,
       getPhaseProgress,
       nextIncompleteStep,
-      steps?.length,
+      steps,
     ],
   )
 

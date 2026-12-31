@@ -60,6 +60,13 @@ html {
   -webkit-overflow-scrolling: touch;
 }
 
+/* On a phone the search panel fills the screen, so the page behind it must not move. */
+@media (max-width: 639px) {
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
 /* Better text rendering on mobile */
 body {
   -webkit-font-smoothing: antialiased;
