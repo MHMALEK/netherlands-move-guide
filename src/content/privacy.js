@@ -169,6 +169,17 @@ export const privacySections = ({ ai = false, sharing = SHARING_OPEN, reports = 
   ...(sharing ? [SHARED_TEXTS] : []),
 ]
 
+/** Name and address as the owner of the site gave them for this page. */
+export const CONTACT = {
+  name: 'Mehrab consultancy',
+  email: 'info@mehrab-consultancy.nl',
+  title: { en: 'Who runs this site', fa: 'این سایت را چه کسی اداره می‌کند' },
+  text: {
+    en: 'hometo.nl is run by {name}. For a question about your data, or to see, correct or delete it, send an email to:',
+    fa: 'hometo.nl را {name} اداره می‌کند. برای سؤال دربارهٔ اطلاعاتتان یا برای دیدن، درست کردن یا پاک کردنشان، به این نشانی ایمیل بزنید:',
+  },
+}
+
 export const SERVICES_TEXT = {
   title: { en: 'The services we use', fa: 'سرویس‌هایی که استفاده می‌کنیم' },
   intro: {
