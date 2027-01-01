@@ -139,27 +139,16 @@ export default {
       id: 'meet',
       title: { en: 'Meeting people', fa: 'آشنا شدن با مردم' },
       text: {
-        en: [
-          'Joining a club or volunteering is the easiest way in, and you practise Dutch. Almost half of the people here volunteer, most of all at sports clubs. Do you wait for a decision on asylum? You may volunteer too, but the organisation needs a declaration from UWV.',
-        ],
-        fa: [
-          'عضو شدن در یک باشگاه یا کار داوطلبانه ساده‌ترین راه است و هلندی هم تمرین می‌کنید. تقریباً نیمی از مردم کار داوطلبانه می‌کنند، بیشتر از همه در باشگاه‌های ورزشی. منتظر جواب پناهندگی هستید؟ شما هم می‌توانید، ولی سازمان باید از UWV تأییدیه بگیرد.',
-        ],
+        en: ['Joining a club or volunteering is the easiest way in, and you practise Dutch. Almost half of the people here volunteer, most of all at sports clubs.'],
+        fa: ['عضو شدن در یک باشگاه یا کار داوطلبانه ساده‌ترین راه است و هلندی هم تمرین می‌کنید. تقریباً نیمی از مردم کار داوطلبانه می‌کنند، بیشتر از همه در باشگاه‌های ورزشی.'],
       },
       links: [
         {
           url: 'https://www.cbs.nl/nl-nl/nieuws/2026/24/vrijwilligerswerk-blijft-op-niveau-van-voor-de-coronapandemie',
           title: { en: 'CBS: who volunteers (in Dutch)', fa: 'CBS: آمار کار داوطلبانه (به هلندی)' },
         },
-        {
-          url: 'https://www.rijksoverheid.nl/vraag-en-antwoord/asielbeleid/mogen-asielzoekers-vrijwilligerswerk-doen',
-          title: { en: 'Volunteering during asylum (in Dutch)', fa: 'کار داوطلبانه در دورهٔ پناهندگی (به هلندی)' },
-        },
       ],
-      see: [
-        { href: '/help#language-coach', title: { en: 'Find a language buddy', fa: 'پیدا کردن همراه زبان' } },
-        { href: '/how#learn-dutch', title: { en: 'How do I learn Dutch?', fa: 'چطور هلندی یاد بگیرم؟' } },
-      ],
+      see: [{ href: '/articles/make-friends', title: { en: 'How do I make friends here?', fa: 'چطور اینجا دوست پیدا کنم؟' } }],
     },
   ],
 }

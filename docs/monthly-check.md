@@ -34,6 +34,7 @@ Read the official page again for everything that carries a date in its text, and
 - `articles/cost-of-living.js`, `which-allowances.js`, `allowance-pay-back.js`, `bills-and-debts.js`, `childcare-and-costs.js`: the articles with amounts (`figures`). The comment at the top says where each comes from.
 - `articles/do-i-have-to-integrate.js`, `integration-exam.js`, `integration-exam-abroad.js`: exam fees and fines (`figures`), and what changes in the integration law.
 - `articles/primary-to-secondary-school.js`: the dates of the school year. Each autumn, read the timeline of the new year.
+- `articles/make-friends.js`: once a year, whether the groups still meet and the apps still exist.
 - `src/content/articles/*`: the comment at the top of the file, if there is one, and the oldest `checked` dates first.
 - `paths.js`, `letters.js`, `howTo.js`, `freeHelp.js`, `dutchTexts.js`, `afterMoving.js`, `personalDeadlines.js`, `asylum.js`.
 

@@ -85,9 +85,9 @@ export const SUBJECTS = [
   {
     id: 'daily-life',
     picture: 'canal_houses',
-    title: { en: 'Laws and daily life', fa: 'قانون و زندگی روزمره' },
-    text: { en: 'Rules, organisations and how people do things', fa: 'قانون‌ها، سازمان‌ها و عادت‌های مردم' },
-    articles: ['dutch-rules', 'who-is-who', 'culture-and-daily-life'],
+    title: { en: 'Friends, daily life and laws', fa: 'دوست، زندگی روزمره و قانون' },
+    text: { en: 'Meeting people, how people do things, rules, organisations', fa: 'آشنا شدن با مردم، عادت‌ها، قانون‌ها، سازمان‌ها' },
+    articles: ['make-friends', 'culture-and-daily-life', 'dutch-rules', 'who-is-who'],
   },
 ]
 
