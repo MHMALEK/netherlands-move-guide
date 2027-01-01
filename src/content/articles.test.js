@@ -13,6 +13,11 @@ import { TIPS } from './tips.js'
 import { USEFUL_PAGES } from './usefulPages.js'
 import { WORDS } from './words.js'
 
+/** The numbers of a line, "€1,914" and «۱۹۱۴» alike. */
+const numbersIn = (text) =>
+  (text.replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x06f0)).replace(/٫/g, '.').replace(/٬/g, ',').match(/\d[\d,.-]*/g) ?? [])
+    .map((number) => number.replace(/,|[.-]+$/g, ''))
+    .sort()
 const isPersian = (text) => /[\u0600-\u06ff]/.test(text)
 const ANCHORS = { '/how': HOWTO, '/scams': SCAMS, '/words': WORDS, '/help': NATIONAL_HELP, '/tips': TIPS, ...Object.fromEntries(ARTICLES.map(({ slug, sections }) => [`/articles/${slug}`, sections])) }
 const PAGES = new Set([
@@ -73,5 +78,12 @@ for (const article of ARTICLES) {
     }
   })
 
-  test(`${slug}: no amounts of money`, () => assert.equal(JSON.stringify(article).includes('€'), false))
+  test(`${slug}: amounts of money only with the year they are for, and the same in both languages`, () => {
+    assert.equal(JSON.stringify(article).includes('€'), Boolean(article.figures))
+    if (!article.figures) return
+    assert.ok(Number(checked.slice(0, 4)) >= article.figures)
+    for (const { en, fa } of [short, ...sections.flatMap(({ text, steps, points }) => [text, steps, points])].filter(Boolean)) {
+      en.forEach((line, index) => assert.deepEqual(numbersIn(line), numbersIn(fa[index]), line))
+    }
+  })
 }

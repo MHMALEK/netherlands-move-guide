@@ -2,8 +2,9 @@
  * The articles, in the order the site shows them. One file per article, English and Persian side by side.
  * Pages load this file on demand (see `useArticles`), so it does not make the first visit heavier.
  *
- * An article: { slug, checked, title, summary, short, read, also, sections }.
+ * An article: { slug, checked, figures, title, summary, short, read, also, sections }.
  *   `checked`  the day every official page in it was last read. Update it only after reading them all again.
+ *   `figures`  the year its amounts are for. Only for an article that is about amounts: they have to be looked up every year.
  *   `summary`  one sentence, shown in the list and under the title.
  *   `short`    the points someone needs who reads nothing else.
  *   `read`     the best pages about the whole subject elsewhere, `{ url, title }`. Where a good page exists, link to it
@@ -13,7 +14,7 @@
  *   `text` paragraphs, `steps` numbered, `points` with bullets. Each is `{ en: [], fa: [] }` with as many lines in both.
  *   `links` official pages, `{ url, title }`. `url` can be `{ en, fa }` when the page exists in Persian. A section without one has to have a `see`.
  *   `see`   pages of this site, `{ href, title }`, with the address without `/fa`.
- * Plain text only, and no amounts of money: they change, and the official page has them.
+ * Plain text only, and no amounts of money without `figures`: they change, and the official page has them.
  */
 import startBusiness from './start-business.js'
 import contracts from './work-contracts.js'
@@ -34,6 +35,10 @@ import rentingRights from './renting-rights-and-contracts.js'
 import permits from './understanding-dutch-immigration-process.js'
 import school from './dutch-education-system-explained.js'
 import taxes from './taxes.js'
+import costOfLiving from './cost-of-living.js'
+import allowances from './which-allowances.js'
+import payBack from './allowance-pay-back.js'
+import debts from './bills-and-debts.js'
 import whoIsWho from './who-is-who.js'
 import work from './working-netherlands-complete-guide.js'
 import healthInsurance from './health-insurance-explained.js'
@@ -62,6 +67,10 @@ export const ARTICLES = [
   dentist,
   pregnancy,
   mentalHealth,
+  costOfLiving,
+  allowances,
+  payBack,
+  debts,
   taxes,
   exchangeLicence,
   dutchLicence,

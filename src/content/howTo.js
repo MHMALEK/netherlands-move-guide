@@ -756,7 +756,7 @@ export const HOWTO = [
       url: 'https://www.belastingdienst.nl/wps/wcm/connect/bldcontenten/belastingdienst/individuals/benefits/how_do_benefits_work/i_want_to_apply_for_a_benefit/i_want_to_apply_for_a_benefit',
       title: { en: 'Applying for a benefit', fa: 'درخواست کمک‌هزینه (به انگلیسی)' },
     },
-    see: { href: '/help#library-desk', title: { en: 'Free help in the library', fa: 'کمک رایگان در کتابخانه' } },
+    see: { href: '/articles/which-allowances', title: { en: 'Which ones can I get, and with which permit?', fa: 'کدام به من می‌رسد و با کدام اقامت؟' } },
     also: 'allowance zorgtoeslag huurtoeslag kindgebonden budget kinderopvangtoeslag subsidy low income یارانه کمک هزینه اجاره درمان درآمد کم',
   },
   {
@@ -906,7 +906,7 @@ export const HOWTO = [
       url: 'https://geldfit.nl/english/',
       title: { en: 'Geldfit in English', fa: 'Geldfit (به انگلیسی)' },
     },
-    see: { href: '/help#geldfit', title: { en: 'Who helps with money and debts', fa: 'چه کسی برای بدهی کمک می‌کند' } },
+    see: { href: '/articles/bills-and-debts', title: { en: 'Collectors, bailiffs and free debt help', fa: 'وصول طلب، مأمور اجرا و کمک رایگان برای بدهی' } },
     also: 'debt payment arrangement money problems invoice fine schulden rekening بدهی قرض قسط جریمه پول ندارم',
   },
   {
