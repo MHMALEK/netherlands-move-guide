@@ -258,7 +258,7 @@ export const HOWTO = [
       url: 'https://www.ikwilleren.nl/',
       title: { en: 'Find lessons near you (Dutch)', fa: 'کلاس نزدیک خودتان را پیدا کنید (به هلندی)' },
     },
-    see: { href: '/help#language-point', title: { en: 'Free help with learning Dutch', fa: 'کمک رایگان برای یادگیری هلندی' } },
+    see: { href: '/articles/learn-dutch', title: { en: 'Free or paid, and choosing a school', fa: 'رایگان یا پولی، و انتخاب مدرسه' } },
     also: 'language course class lesson speak inburgering nt2 taal cursus زبان کلاس کورس',
   },
   {

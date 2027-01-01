@@ -364,6 +364,7 @@ const PARTNER_STEPS = [
       url: 'https://ind.nl/en/civic-integration-exam-abroad',
       title: { en: 'IND: civic integration exam abroad', fa: 'صفحهٔ IND: امتحان در خارج از هلند' },
     },
+    see: { href: '/articles/integration-exam-abroad', title: { en: 'The exam abroad: who, what and how', fa: 'امتحان خارج: چه کسی، چه چیزی و چطور' } },
     checkedOn: CHECKED,
   },
   {
@@ -444,6 +445,7 @@ const PARTNER_STEPS = [
       url: 'https://www.inburgeren.nl/en/integration-in-the-netherlands/',
       title: { en: 'DUO: civic integration', fa: 'صفحهٔ DUO: inburgering' },
     },
+    see: { href: '/articles/do-i-have-to-integrate', title: { en: 'Who has to, the routes and extra time', fa: 'چه کسی باید، مسیرها و وقت اضافه' } },
     checkedOn: CHECKED,
   },
   {

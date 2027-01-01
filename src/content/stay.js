@@ -200,13 +200,14 @@ export const STAY_STAGES = [
           fa: 'برای هر دو راه امتحان ادغام (inburgering) در سطح A2 لازم است، مگر اینکه معاف باشید.',
         },
         howTo: {
-          en: 'This is also for people who never had to do civic integration, such as many highly skilled migrants.\n\nWhere to learn is on our page with everyday questions, under “How do I learn Dutch?”.',
-          fa: 'این برای کسانی هم هست که هیچ‌وقت مجبور به دورهٔ ادغام نبوده‌اند، مثل خیلی از نیروهای متخصص.\n\nجاهای یادگیری در صفحهٔ سؤال‌های روزمرهٔ همین سایت است، زیر سؤال یاد گرفتن هلندی.',
+          en: 'This is also for people who never had to do civic integration, such as many highly skilled migrants.',
+          fa: 'این برای کسانی هم هست که هیچ‌وقت مجبور به دورهٔ ادغام نبوده‌اند، مثل خیلی از نیروهای متخصص.',
         },
         officialLink: {
           url: 'https://ind.nl/en/dutch-citizenship/civic-integration-for-naturalisation',
           title: { en: 'IND: civic integration for naturalisation', fa: 'صفحهٔ IND: ادغام برای تابعیت' },
         },
+        see: { href: '/dutch', title: { en: 'Plan: Dutch, up to the exam', fa: 'برنامه: هلندی، تا امتحان' } },
         checkedOn: CHECKED,
       },
     ],
@@ -231,6 +232,7 @@ export const STAY_STAGES = [
           url: 'https://ind.nl/en/dutch-citizenship/civic-integration-for-naturalisation',
           title: { en: 'IND: exam and exemptions', fa: 'صفحهٔ IND: امتحان و معافیت‌ها' },
         },
+        see: { href: '/articles/integration-exam', title: { en: 'The parts, the cost and the results', fa: 'بخش‌ها، هزینه و نتیجه' } },
         checkedOn: CHECKED,
       },
       {

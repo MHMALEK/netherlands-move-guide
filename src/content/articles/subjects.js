@@ -25,6 +25,14 @@ export const SUBJECTS = [
     articles: ['understanding-dutch-immigration-process', 'problems-with-your-permit', 'dutch-passport-and-nationality'],
   },
   {
+    id: 'dutch',
+    picture: 'say',
+    title: { en: 'Learning Dutch and the exam', fa: 'یادگیری هلندی و امتحان آن' },
+    text: { en: 'Free and paid lessons, who has to integrate, the exams', fa: 'کلاس رایگان و پولی، inburgering برای چه کسی است، امتحان‌ها' },
+    plans: [{ href: '/dutch', title: { en: 'Plan: Dutch, from your first word to the diploma', fa: 'برنامه: هلندی، از اولین کلمه تا دیپلم' } }],
+    articles: ['learn-dutch', 'do-i-have-to-integrate', 'integration-exam', 'integration-exam-abroad'],
+  },
+  {
     id: 'home',
     picture: 'key',
     title: { en: 'Renting and buying a home', fa: 'اجاره و خرید خانه' },

@@ -128,6 +128,7 @@ export const PLAN_PICTURES = {
   stay: 'passport',
   housing: 'house',
   job: 'work',
+  dutch: 'say',
   'family-visit': 'visit',
   'bring-family': 'family',
 }

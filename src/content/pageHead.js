@@ -67,6 +67,13 @@ export const PAGE_HEADS = {
       fa: 'قبل از امضای قرارداد، در ماه اول، هر سال و وقتی کار تمام می‌شود چه کنید، با مهلت‌ها و صفحه‌های رسمی.',
     },
   },
+  '/dutch': {
+    title: { en: 'Learning Dutch, step by step up to the integration exam', fa: 'یادگیری هلندی، قدم به قدم تا امتحان اینبورخرینگ' },
+    description: {
+      en: 'A plan for learning Dutch: the exam abroad, the letter from DUO, free and paid lessons, registering for the integration exams, and the diploma for a passport.',
+      fa: 'برنامهٔ یادگیری هلندی: امتحان خارج از هلند، نامهٔ DUO، کلاس رایگان و پولی، ثبت‌نام امتحان‌های اینبورخرینگ و دیپلم لازم برای اقامت دائم و پاسپورت.',
+    },
+  },
   '/housing': {
     title: { en: 'Renting or buying a home in the Netherlands: steps and sites', fa: 'اجاره و خرید خانه در هلند: قدم‌ها و سایت‌ها' },
     description: {

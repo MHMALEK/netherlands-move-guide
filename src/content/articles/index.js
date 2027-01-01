@@ -41,6 +41,10 @@ import payBack from './allowance-pay-back.js'
 import debts from './bills-and-debts.js'
 import whoIsWho from './who-is-who.js'
 import work from './working-netherlands-complete-guide.js'
+import learnDutch from './learn-dutch.js'
+import mustIntegrate from './do-i-have-to-integrate.js'
+import integrationExam from './integration-exam.js'
+import examAbroad from './integration-exam-abroad.js'
 import healthInsurance from './health-insurance-explained.js'
 import gp from './gp-not-taken-seriously.js'
 import urgentCare from './urgent-medical-help.js'
@@ -52,6 +56,10 @@ export const ARTICLES = [
   permits,
   permitProblems,
   nationality,
+  learnDutch,
+  mustIntegrate,
+  integrationExam,
+  examAbroad,
   home,
   rentingRights,
   buying,

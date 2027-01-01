@@ -32,6 +32,6 @@ test('a link to another page of the site leads to something that exists', () => 
     const [path, id] = see.href.split('#')
     if (path === '/how') assert.ok(HOWTO.some((item) => item.id === id), see.href)
     else if (path.startsWith('/topic/')) assert.ok(isTopic(path.slice(7)), see.href)
-    else assert.ok(['/help', '/stay'].includes(see.href), see.href)
+    else assert.ok(['/help', '/stay', '/dutch'].includes(see.href), see.href)
   }
 })
