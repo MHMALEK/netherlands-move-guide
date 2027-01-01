@@ -12,11 +12,12 @@ import { WORDS } from './words.js'
 
 const isPersian = (text) => /[\u0600-\u06ff]/.test(text)
 const ANCHORS = { '/how': HOWTO, '/scams': SCAMS, '/words': WORDS, '/help': NATIONAL_HELP, '/tips': TIPS }
+for (const { slug, sections } of ARTICLES) ANCHORS[`/articles/${slug}`] = sections
 const PAGES = new Set([
   ...USEFUL_PAGES.map(({ href }) => href),
   ...PATH_IDS.map((id) => `/${id}`),
   ...ARTICLES.map(({ slug }) => `/articles/${slug}`),
-  ...['/global', '/ind', '/bring-family', '/family-visit', '/asylum'],
+  ...['/global', '/ind', '/bring-family', '/family-visit', '/asylum', '/job'],
 ])
 
 test('every article file is in the list, and has its own address', async () => {

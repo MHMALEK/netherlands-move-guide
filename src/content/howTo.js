@@ -916,12 +916,12 @@ export const HOWTO = [
       en: [
         'Regulated, such as a doctor or teacher? Contact the authority for that profession.',
         'Not regulated? You can ask for a credential evaluation at mijnidw.nl. It is not free.',
-        'Allow at least 10 working weeks.',
+        'Allow about 14 working weeks. Do you have to do the integration course? Ask DUO for the letter that makes it free.',
       ],
       fa: [
         'شغلتان مجوز می‌خواهد، مثل پزشک یا معلم؟ با مرجع همان شغل تماس بگیرید.',
         'مجوز نمی‌خواهد؟ می‌توانید در mijnidw.nl درخواست ارزیابی مدرک بدهید. رایگان نیست.',
-        'دست‌کم ۱۰ هفتهٔ کاری وقت در نظر بگیرید.',
+        'حدود ۱۴ هفتهٔ کاری وقت در نظر بگیرید. باید دورهٔ ادغام (inburgering) را بگذرانید؟ از DUO نامه‌ای بخواهید که آن را رایگان می‌کند.',
       ],
     },
     link: { url: 'https://www.idw.nl/en/to-work', title: { en: 'Working with a foreign diploma', fa: 'کار با مدرک خارجی (به انگلیسی)' } },
