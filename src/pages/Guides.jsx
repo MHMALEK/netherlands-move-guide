@@ -1,9 +1,13 @@
 import { useMemo } from 'react'
-import { Navigate, useParams } from 'react-router-dom'
+import { Navigate, useLocation, useParams } from 'react-router-dom'
 import Directory from '../components/Directory'
 import Entry, { EntryBody, PhoneButton } from '../components/Entry'
+import Fold from '../components/Fold'
 import { LinkRow } from '../components/InfoSections'
 import PageTitle from '../components/PageTitle'
+import SearchField from '../components/SearchField'
+import SearchResults from '../components/SearchResults'
+import SheetLink from '../components/SheetLink'
 import { entriesIn, inGroups, scamEntry, tipEntry, wordEntry } from '../content/entries'
 import { EARLY_CHECKED, earlyGroupsIn } from '../content/early'
 import { exploreGroupsIn } from '../content/explore'
@@ -13,10 +17,12 @@ import { PAGE_PICTURES, SUBJECT_PICTURES } from '../content/pictograms'
 import { formatDate } from '../content/personalDeadlines'
 import { afterAScamIn, scamsIn, tipGroupsIn, tipsIn, wordGroupsIn, wordsIn } from '../content/persian'
 import { AFTER_A_SCAM, SCAMS } from '../content/scams'
+import { oldSubjectPath, SUBJECTS, subjectPath, TOOL_PAGES } from '../content/subjects'
 import { TIP_GROUPS, TIPS } from '../content/tips'
 import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
 import { WORD_GROUPS, WORDS } from '../content/words'
 import { useLocale } from '../contexts/LocaleContext'
+import { useVisitState } from '../hooks/useVisitState'
 import { useTranslations } from '../utils/translations'
 
 const withPictures = (groups) => groups.map((group) => ({ ...group, picture: SUBJECT_PICTURES[group.id] }))
@@ -30,14 +36,62 @@ function usePageTitle(id) {
   return { t, language, title }
 }
 
+/** Everything to look up: the search, six subjects, the tools, and all questions behind one line. */
 export function HowToPage() {
-  const { t, language, title } = usePageTitle('how')
-  const groups = useMemo(() => withPictures(howToGroupsIn(language)), [language])
+  const { language } = useLocale()
+  const t = useTranslations(language)
+  const { hash } = useLocation()
+  const [query, setQuery] = useVisitState('query', '')
+  const id = hash.slice(1)
+  // `/how#id` was the address of a question before it had a page, `/articles#id` that of a subject.
+  if (findQuestion(id)) return <Navigate to={howToPath(id)} replace />
+  if (oldSubjectPath(hash)) return <Navigate to={oldSubjectPath(hash)} replace />
+  const searching = query.trim().length >= 2
   return (
     <>
-      <PageTitle title={title} intro={t('howIntro')} picture={PAGE_PICTURES.how} />
-      <Directory groups={groups} searchLabel={t('searchHow')} noResults={t('noResults')} renderItem={showQuestion} />
-      <p className="mt-8 text-sm leading-relaxed text-gray-600">{t('howChecked').replace('{date}', formatDate(HOWTO_CHECKED, language))}</p>
+      <PageTitle title={t('navGuides')}>
+        <div className="mt-4">
+          <SearchField id="how-search" value={query} onChange={setQuery} label={t('homeSearchLabel')} placeholder={t('homeSearchExample')} />
+        </div>
+      </PageTitle>
+      {searching ? (
+        <div className="ph-no-capture">
+          <SearchResults query={query.trim()} />
+        </div>
+      ) : (
+        <>
+          <ul className="-mt-2">
+            {SUBJECTS.map(({ id: subject, picture, title, text }) => (
+              <LinkRow key={subject} to={subjectPath(subject)} picture={picture} title={inLanguage(title, language)} text={inLanguage(text, language)} />
+            ))}
+          </ul>
+          <h2 className="mt-8 font-semibold text-gray-600">{t('guidesTools')}</h2>
+          <ul>
+            {TOOL_PAGES.map(({ href, title }) => (
+              <LinkRow key={href} to={href} title={inLanguage(title, language)} />
+            ))}
+          </ul>
+          <Fold summary={t('allHow')} className="mt-6 border-y border-gray-300">
+            {howToGroupsIn(language).map((group) => (
+              <section key={group.id} aria-labelledby={`group-${group.id}`} className="mb-4">
+                <h3 id={`group-${group.id}`} className="font-semibold text-gray-600">
+                  {group.title}
+                </h3>
+                <ul>
+                  {group.items.map((item) => (
+                    <li key={item.id}>
+                      <SheetLink to={howToPath(item.id)} className="flex min-h-11 items-center py-1 font-medium leading-snug text-sign underline-offset-4 hover:underline">
+                        {item.title}
+                      </SheetLink>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </Fold>
+          <p className="mt-6 text-sm leading-relaxed text-gray-600">{t('howChecked').replace('{date}', formatDate(HOWTO_CHECKED, language))}</p>
+        </>
+      )}
     </>
   )
 }

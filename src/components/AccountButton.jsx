@@ -5,7 +5,7 @@ import { inLanguage } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
 import { useKeptIn } from '../hooks/useAccount'
 
-/** In the header. On a phone only the picture, a wide screen has room for the word too. */
+/** In the header. A phone has no room for it: there it is in the footer and under the steps. */
 function AccountButton() {
   const { language } = useLocale()
   const { pathname } = useLocation()
@@ -17,7 +17,7 @@ function AccountButton() {
     <Link
       to={known ? '/account' : signInPath(pathname)}
       aria-label={label}
-      className="inline-flex min-h-11 min-w-11 touch-manipulation items-center justify-center gap-1.5 rounded-lg text-sm font-semibold hover:underline focus-visible:outline-white lg:px-2"
+      className="hidden min-h-11 min-w-11 touch-manipulation items-center justify-center gap-1.5 rounded-lg text-sm font-semibold hover:underline focus-visible:outline-white sm:inline-flex lg:px-2"
     >
       <CircleUserRound className="size-6 lg:size-5" aria-hidden />
       <span className="hidden lg:inline">{label}</span>

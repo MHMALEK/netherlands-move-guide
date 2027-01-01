@@ -357,7 +357,7 @@ export const SUBJECTS = [
   },
 ]
 
-/** What someone needs whatever the subject is. On the page with the subjects, under them. */
+/** What someone needs whatever the subject is. On the page with the questions, under the subjects. */
 export const TOOL_PAGES = [
   row('/letters', 'I got a Dutch letter', 'یک نامه برایم آمده'),
   row('/say', 'What do I say in Dutch?', 'به هلندی چه بگویم؟'),
@@ -374,7 +374,8 @@ export const HELP_PAGES = [
 /** The plan of someone's own move, and the one timeline for everyone that its last part comes from. */
 export const PLAN_PAGES = ['/global', '/work', '/study', '/partner', '/timeline']
 
-export const GUIDES_PATH = '/articles'
+/** The page of the menu that every subject and tool is under. */
+export const GUIDES_PATH = '/how'
 export const subjectPath = (id, group = '') => `/subject/${id}${group ? `#${group}` : ''}`
 export const findSubject = (id) => SUBJECTS.find((subject) => subject.id === id)
 
@@ -407,7 +408,7 @@ export const placeOfPage = (pathname) => (TOOL_HREFS.includes(pathname) ? undefi
 export function parentOf(pathname, language) {
   const place = placeOfPage(pathname)
   if (place) return { to: subjectPath(place.subject.id, place.group.items.length > 1 ? place.group.id : ''), label: inLanguage(place.subject.title, language) }
-  if (TOOL_HREFS.includes(pathname) || pathname === '/how' || pathname.startsWith('/subject/')) return { to: GUIDES_PATH, label: inLanguage({ en: 'Guides', fa: 'راهنماها' }, language) }
+  if (TOOL_HREFS.includes(pathname) || pathname === '/articles' || pathname.startsWith('/subject/')) return { to: GUIDES_PATH, label: inLanguage({ en: 'Questions', fa: 'سؤال‌ها' }, language) }
   if (HELP_HREFS.includes(pathname)) return { to: '/urgent-help', label: inLanguage({ en: 'Urgent help', fa: 'کمک فوری' }, language) }
   return null
 }

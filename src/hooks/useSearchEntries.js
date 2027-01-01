@@ -8,6 +8,7 @@ import { EARLY } from '../content/early'
 import { EXPLORE, exploreIn } from '../content/explore'
 import { HELP_CITIES, NATIONAL_HELP } from '../content/freeHelp'
 import { GUIDE_PLANS } from '../content/guidePlans'
+import { GUIDE_PATH, GUIDE_TEXT } from '../content/guideSteps'
 import { HOWTO, howToEntry } from '../content/howTo'
 import { letterPath, SENDERS } from '../content/letters'
 import { LISTS, STORED_LISTS } from '../content/lists'
@@ -60,6 +61,14 @@ const TIMELINE = USEFUL_PAGES.find((page) => page.id === 'timeline')
 const storedEntries = (language) => [
   ...collection('urgent', '/urgent-help', entriesIn(urgentHelpIn(URGENT_HELP, language), tipEntry, language)),
   ...collection('howto', '/how', entriesIn(HOWTO, howToEntry, language)),
+  {
+    type: 'plans',
+    id: 'plans-steps',
+    title: inLanguage(GUIDE_TEXT.title, language),
+    text: inLanguage(PAGE_HEADS[GUIDE_PATH].description, language),
+    also: `${GUIDE_TEXT.title.en} start begin first newcomer just arrived what to do order step by step شروع اول تازه وارد تازه رسیدم رسیدم قدم به قدم ترتیب`,
+    href: GUIDE_PATH,
+  },
   ...[...TIMELINES, ...GUIDE_PLANS].map((plan) => ({
     type: 'plans',
     id: `plans-${plan.id}`,

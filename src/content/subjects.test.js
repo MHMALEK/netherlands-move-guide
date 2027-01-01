@@ -63,7 +63,7 @@ test('six subjects, each short enough to choose from, in both languages', () => 
 test('the page above a page is its subject', () => {
   assert.deepEqual(parentOf('/articles/taxes', 'en'), { to: '/subject/work#allowances', label: 'Work and money' })
   assert.deepEqual(parentOf('/articles/find-a-job', 'en'), { to: '/subject/work#job', label: 'Work and money' })
-  assert.equal(parentOf('/words', 'en').to, '/articles')
+  assert.equal(parentOf('/words', 'en').to, '/how')
   assert.equal(parentOf('/scams', 'en').to, '/urgent-help')
   assert.equal(parentOf('/global', 'en'), null)
   assert.equal(placeOfPage('/how/bsn').group.id, 'register')

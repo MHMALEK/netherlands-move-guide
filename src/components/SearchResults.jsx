@@ -23,7 +23,7 @@ function withPlans(groups, entries, query) {
 }
 
 /** Few at first, so that the best ones are seen. The rest is one tap away. */
-const FIRST_GROUPS = 5
+const FIRST_GROUPS = 3
 const FIRST_ITEMS = 3
 
 const MORE = 'min-h-11 touch-manipulation text-sm font-semibold text-sign underline-offset-4 hover:underline'

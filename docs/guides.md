@@ -8,12 +8,20 @@ For people who have just moved, or are thinking about it. They should find one t
 
 | Place | What is there, and nothing else |
 | --- | --- |
-| Home | search, the next task (or "why are you coming?"), the six subjects |
-| My plan | the tasks of someone's own move. The next 3 on top, then closed stages, the last one is the years after. Everything to change about it is behind one line |
-| Guides | everything to read or use, under its subject |
-| Urgent help | phone numbers, free help, scams |
+| Home | search, the next step with its deadline, four questions |
+| Step by step (`/steps`) | the nine steps of `src/content/guideSteps.js`, one on a screen. What is not for everyone is behind a closed line, and so are the full plans per reason for coming (`/global`, `/work`, …) |
+| Questions (`/how`) | everything to look up: the search, the six subjects, the tools, all questions behind one line |
+| Urgent help, in the header | phone numbers, free help, scams |
 
-The account is in the header. Home, the menu and the footer stay as they are: if something must be added there, something else leaves.
+What belongs on Home or in the menu tells someone what to do now. Articles are support: they are found with the search, under a subject, or from the step that needs them. Apps too: the bank apps are in the step for the bank.
+
+On a phone the account is in the footer, on a wide screen in the header. Home, the menu and the footer stay as they are: if something must be added there, something else leaves.
+
+## The nine steps
+
+- A step says until when, why in one sentence, at most 3 things to bring, and one main button. A longer explanation goes in the question or article behind that button.
+- There are nine. A new one replaces another one. A task for some people goes in `ONLY_FOR_SOME`.
+- A step shares its tick with the task on the full plan. Its deadline comes from `personalDeadlines.js`, never written in the step.
 
 ## Where something new goes
 
@@ -37,8 +45,8 @@ Explain a fact in one of these and link to it from the others. Before adding a q
 
 - **One main button per item** (`MainButton`, orange): the official page, or our short answer. At most one other link stays in sight, the rest goes under "More links" (`MoreLinks`).
 - **A short answer opens over the page**, not as a new page: links to `/how#…` and `/topic/…` go through `InsideLink` or `SheetLink` (`src/content/sheets.js` says which). Back closes it. Plans, articles and checks are pages.
-- **Plans and timelines** use `Stage` with rows (`TaskRow`, `Row`): name and deadline only, the rest on a tap. In a guide the stage where someone is now starts open (`useStages`). In My plan all stages start closed, because the next tasks are above them.
-- **Every row that opens** has the same down arrow (`Fold`, `KeptDetails`, `Row`), every row that leads to a page the arrow to the side (`LinkRow`). Lists are white panels with lines, no loose cards.
+- **Plans and timelines** use `Stage` with rows (`TaskRow`, `Row`): name and deadline only, the rest on a tap. In a guide the stage where someone is now starts open (`useStages`). In a full plan all stages start closed, because the next tasks are above them.
+- **Every row that opens** has the same down arrow (`Fold`, `KeptDetails`, `Row`), every row that leads to a page the arrow to the side (`LinkRow`). Lists are white panels with lines, no loose cards, no shadows.
 - What is closed is still in the HTML, for search engines.
 
 ## How a long guide looks

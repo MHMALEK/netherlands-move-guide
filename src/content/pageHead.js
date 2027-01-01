@@ -18,6 +18,13 @@ export const PAGE_HEADS = {
       fa: 'راهنمای رایگان فارسی برای تازه‌واردها در هلند: چه کاری را کی انجام دهید، BSN، DigiD، بیمه، پزشک، حساب بانکی و نامه‌های هلندی، با لینک صفحه‌های رسمی. بدون نیاز به حساب.',
     },
   },
+  '/steps': {
+    title: { en: 'First steps in the Netherlands: 9 things to do, in order', fa: '۹ قدم اول در هلند: چه کاری، تا کی، با چه مدارکی' },
+    description: {
+      en: 'What to do first when you move to the Netherlands, one step at a time: documents, registering, BSN, bank, DigiD, health insurance and a doctor. With your own dates.',
+      fa: 'بعد از آمدن به هلند اول چه کنید، یکی یکی: مدارک، ثبت‌نام در شهرداری، BSN، بانک، DigiD، بیمه و پزشک. با تاریخ‌های خودتان.',
+    },
+  },
   '/global': {
     title: { en: 'Moving to the Netherlands checklist: before and after you arrive', fa: 'چک‌لیست مهاجرت به هلند: قبل و بعد از رسیدن' },
     description: {
@@ -353,7 +360,7 @@ export function pageAddresses(pathname, language) {
   return { en, fa, canonical: language === 'fa' ? fa : en }
 }
 
-const INDEXED_UNDER = /^\/(topic|how|letters|say|apps|articles|permits)\/[^/]+$/
+const INDEXED_UNDER = /^\/(steps|topic|how|letters|say|apps|articles|permits)\/[^/]+$/
 
 /** Old addresses, the form and pages that do not exist stay out of search engines. */
 export const isIndexed = (pathname) => pathname === '/shared' || Boolean(PAGE_HEADS[pathname]) || INDEXED_UNDER.test(pathname)

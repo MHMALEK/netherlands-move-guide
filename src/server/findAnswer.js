@@ -34,6 +34,7 @@ export const CATALOGUE = [
   ...on('/how', HOWTO, (item) => `${item.question.en} (${latin(item.also)})`),
   ...on('/urgent-help', URGENT_HELP, (item) => item.term),
   ...[...TIMELINES, ...GUIDE_PLANS].map((plan) => ({ id: `plan${plan.href}`, href: plan.href, about: `${plan.title.en}. ${plan.summary.en}` })),
+  { id: 'steps', href: '/steps', about: 'Just arrived or about to move, where do I begin: the first 9 steps in order, each with its deadline' },
   { id: 'timeline', href: '/timeline', about: 'Timeline for everyone after moving: deadlines in the first weeks, every year, and after 3 and 5 years' },
   { id: 'tool/allowances', href: ALLOWANCES_PATH, about: `${ALLOWANCES_TITLE.en} A few questions about your permit, home, children and income` },
   { id: 'tool/documents', href: BRING_PATH, about: `${BRING_TITLE.en} Your own list for the gemeente (BSN), IND, embassy, bank, GP, school or first day at work` },

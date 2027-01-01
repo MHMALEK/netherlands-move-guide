@@ -16,7 +16,7 @@ function SearchField({ id, value, onChange, label, placeholder = label, ref }) {
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
         autoComplete="off"
-        className="block h-12 w-full rounded-xl border border-gray-300 bg-white pe-3 ps-11 text-base outline-none placeholder:text-gray-600 focus:border-sign focus:ring-1 focus:ring-sign"
+        className="block h-12 w-full rounded-xl border border-gray-300 bg-white pe-3 ps-11 text-base text-gray-950 outline-none placeholder:text-gray-600 focus:border-sign focus:ring-1 focus:ring-sign"
       />
     </div>
   )

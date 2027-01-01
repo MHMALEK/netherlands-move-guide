@@ -7,7 +7,6 @@ import Moments from '../components/Moments'
 import PageTitle from '../components/PageTitle'
 import { Stage, Timeline } from '../components/Timeline'
 import { AFTER_MOVING, AFTER_MOVING_CHECKED, stageNow } from '../content/afterMoving'
-import { readLastList } from '../content/lists'
 import { formatDate, localToday, readArrival } from '../content/personalDeadlines'
 import { PAGE_PICTURES } from '../content/pictograms'
 import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
@@ -25,7 +24,6 @@ function AfterMoving() {
   const t = useTranslations(language)
   const { hash } = useLocation()
   const arrival = useDevice(readArrival)
-  const lastList = useDevice(readLastList)
   const now = stageNow(arrival, localToday())
   const open = useStages(now)
   const [openItems, setOpenItems] = useVisitState('open-items', [])
@@ -49,7 +47,7 @@ function AfterMoving() {
   return (
     <>
       <PageTitle
-        parent={{ to: lastList || '/global', label: t('navPlan') }}
+        parent={{ to: '/steps', label: t('navPlan') }}
         title={inLanguage(title, language)}
         intro={t('afterMovingIntro')}
         picture={PAGE_PICTURES.timeline}
