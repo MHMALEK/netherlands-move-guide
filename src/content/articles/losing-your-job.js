@@ -234,6 +234,7 @@ export default {
         { url: 'https://ind.nl/en/report-changes-in-situation', title: { en: 'IND: reporting a change', fa: 'IND: خبر دادن تغییر (به انگلیسی)' } },
       ],
       see: [
+        { href: '/how#permit-job-lost', title: { en: 'My permit when I lose my job', fa: 'اقامتم وقتی بیکار شوم' } },
         { href: '/how#cannot-pay', title: { en: 'I cannot pay my bills', fa: 'نمی‌توانم قبض‌ها را بدهم' } },
         { href: '/help#geldfit', title: { en: 'Free help with money', fa: 'کمک رایگان برای پول' } },
       ],

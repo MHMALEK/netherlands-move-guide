@@ -248,8 +248,8 @@ export const JOB_STAGES = [
           fa: 'نامه نیامده؟ اگر فقط بخشی از سال کار کرده‌اید باز هم بدهید. اغلب پول پس می‌گیرید.',
         },
         officialLink: {
-          url: 'https://www.belastingdienst.nl/wps/wcm/connect/en/individuals/individuals',
-          title: { en: 'Belastingdienst: for individuals', fa: 'Belastingdienst: برای افراد (به انگلیسی)' },
+          url: 'https://www.belastingdienst.nl/wps/wcm/connect/en/individuals/content/filing-an-online-tax-return-in-4-steps',
+          title: { en: 'Belastingdienst: filing in 4 steps', fa: 'Belastingdienst: اظهارنامه در ۴ قدم (به انگلیسی)' },
         },
         see: see('taxes#return', 'The tax return', 'اظهارنامهٔ مالیاتی'),
       },
