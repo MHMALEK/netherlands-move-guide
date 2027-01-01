@@ -34,6 +34,9 @@ import buying from './buying-a-home.js'
 import rentingRights from './renting-rights-and-contracts.js'
 import permits from './understanding-dutch-immigration-process.js'
 import school from './dutch-education-system-explained.js'
+import childcare from './childcare-and-costs.js'
+import newToDutch from './child-new-to-dutch-school.js'
+import secondary from './primary-to-secondary-school.js'
 import taxes from './taxes.js'
 import costOfLiving from './cost-of-living.js'
 import allowances from './which-allowances.js'
@@ -87,5 +90,5 @@ export const ARTICLES = [
   rules,
   whoIsWho,
   culture,
-  school,
+  school, childcare, newToDutch, secondary,
 ]

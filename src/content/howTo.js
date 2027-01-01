@@ -968,6 +968,7 @@ export const HOWTO = [
       url: 'https://www.rijksoverheid.nl/themas/onderwijs/basisonderwijs/onderwijs-voor-nieuwkomers',
       title: { en: 'School for newcomers (Dutch)', fa: 'مدرسه برای تازه‌واردها (به هلندی)' },
     },
+    see: { href: '/articles/child-new-to-dutch-school', title: { en: 'My child speaks no Dutch', fa: 'بچه‌ام هلندی بلد نیست' } },
     also: 'kid kids children education primary secondary basisschool isk آموزش دبستان دبیرستان فرزند بچه',
   },
   {
@@ -996,7 +997,7 @@ export const HOWTO = [
       url: 'https://www.workinnl.nl/en/living-in-nl/childcare/daycare/default.aspx',
       title: { en: 'Daycare', fa: 'مهدکودک (به انگلیسی)' },
     },
-    see: { href: '/how#benefits', title: { en: 'How to apply for benefits', fa: 'درخواست کمک‌هزینه' } },
+    see: { href: '/articles/childcare-and-costs', title: { en: 'Kinds, costs and the contract', fa: 'نوع‌ها، هزینه و قرارداد' } },
     also: 'daycare nursery babysitter childminder kinderopvang bso creche مهد کودک پرستار بچه',
   },
   {

@@ -9,7 +9,7 @@ export default {
   short: {
     en: [
       'Children may start at 4 and must go to school from 5 to 16. After that they continue until 18, or until they have a basic qualification.',
-      'This also goes for children who have just arrived and speak no Dutch. There are special language classes for them.',
+      'This also goes for children who have just arrived and speak no Dutch. There are language classes for them.',
       'You choose a school yourself. Contact it as soon as you have an address, because some have a waiting list.',
       'Around age 12 a child goes to one of three levels: vmbo, havo or vwo. Changing level later is possible.',
       'School is free. The contribution that schools ask for trips and parties is voluntary.',
@@ -46,11 +46,13 @@ export default {
         en: [
           'Most children start on the day after they turn 4. From the first day of the month after they turn 5, school is compulsory (leerplicht). This also goes for children who have just arrived.',
           'It stays compulsory until 16. At 16 and 17 a child has to go on learning until there is a diploma of havo, vwo or mbo level 2.',
+          'A 5-year-old may stay at home up to 5 hours a week if a full week is too much. Tell the head teacher. Is your child ill? Call the school the same morning.',
           'You cannot take a child on holiday outside the school holidays. You can get a fine. Ask the head teacher first for a wedding, a funeral or a religious day.',
         ],
         fa: [
           'بیشتر بچه‌ها درست بعد از تولد ۴ سالگی شروع می‌کنند. از اولین روزِ ماهِ بعد از تولد ۵ سالگی، مدرسه اجباری است (leerplicht). این برای بچه‌هایی که تازه رسیده‌اند هم هست.',
           'تا ۱۶ سالگی اجباری می‌ماند. در ۱۶ و ۱۷ سالگی باید ادامه بدهد تا دیپلم havo یا vwo، یا مدرک mbo سطح ۲ بگیرد.',
+          'اگر هفتهٔ کامل برای بچهٔ ۵ ساله زیاد است، می‌تواند تا ۵ ساعت در هفته در خانه بماند. به مدیر خبر بدهید. بچه مریض است؟ همان صبح به مدرسه زنگ بزنید.',
           'نمی‌توانید بچه را بیرون از تعطیلات مدرسه به سفر ببرید. ممکن است جریمه شوید. برای عروسی، خاک‌سپاری یا روز مذهبی اول با مدیر مدرسه صحبت کنید.',
         ],
       },
@@ -62,6 +64,10 @@ export default {
         {
           url: 'https://www.nuffic.nl/en/education-systems/the-netherlands/primary-and-secondary-education',
           title: { en: 'Primary and secondary education', fa: 'دبستان و دبیرستان (به انگلیسی)' },
+        },
+        {
+          url: 'https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/leerplicht/leerplicht-kind-niet-naar-school',
+          title: { en: 'When a child may stay at home (Dutch)', fa: 'کی بچه می‌تواند به مدرسه نرود (به هلندی)' },
         },
       ],
     },
@@ -103,58 +109,45 @@ export default {
       title: { en: 'My child does not speak Dutch', fa: 'بچه‌ام هلندی بلد نیست' },
       text: {
         en: [
-          'That is no reason to wait or to be refused. Young children often join the normal class and get extra help. Many towns also have a newcomer class (taalklas or nieuwkomersklas), after which the child goes to a normal school.',
-          'From 12 to 18 there is the international transition class (ISK). It is mainly about Dutch, usually for 1 to 2 years. After that your child moves to vmbo, havo, vwo or mbo.',
-          'Staying only for a short time? An international school teaches in English. It costs money, often a lot, and your child learns less Dutch there. Keep speaking your own language at home: it does not stand in the way of Dutch.',
+          'That is no reason to wait or to be refused. Young children often join the normal class with extra help, or first go to a language class (taalklas). From 12 to 18 there is the newcomer school (ISK).',
         ],
         fa: [
-          'این دلیلی برای صبر کردن یا رد شدن نیست. بچه‌های کوچک اغلب به کلاس عادی می‌روند و کمک اضافه می‌گیرند. خیلی از شهرها کلاس تازه‌واردها (taalklas یا nieuwkomersklas) هم دارند که بچه بعد از آن به مدرسهٔ عادی می‌رود.',
-          'از ۱۲ تا ۱۸ سالگی کلاس بین‌المللی (ISK) هست. بیشتر دربارهٔ زبان هلندی است و معمولاً ۱ تا ۲ سال طول می‌کشد. بعد از آن بچه به vmbo، havo، vwo یا mbo می‌رود.',
-          'فقط مدت کوتاهی می‌مانید؟ مدرسهٔ بین‌المللی به انگلیسی درس می‌دهد. پولی است، اغلب گران، و بچه آنجا کمتر هلندی یاد می‌گیرد. در خانه به زبان خودتان حرف بزنید: مانع یاد گرفتن هلندی نمی‌شود.',
+          'این دلیلی برای صبر کردن یا رد شدن نیست. بچه‌های کوچک اغلب با کمک اضافه به کلاس عادی می‌روند، یا اول به کلاس زبان (taalklas). از ۱۲ تا ۱۸ سالگی مدرسهٔ تازه‌واردها (ISK) هست.',
         ],
       },
-      links: [
-        {
-          url: 'https://www.rijksoverheid.nl/themas/onderwijs/basisonderwijs/onderwijs-voor-nieuwkomers',
-          title: { en: 'School for newcomers (Dutch)', fa: 'مدرسه برای تازه‌واردها (به هلندی)' },
-        },
-        { url: 'https://www.workinnl.nl/en/education/primary-education/default.aspx', title: { en: 'Primary school, by Work in NL', fa: 'دبستان، از Work in NL (به انگلیسی)' } },
-      ],
+      see: [{ href: '/articles/child-new-to-dutch-school', title: { en: 'Which school, and how to register', fa: 'کدام مدرسه، و چطور ثبت‌نام کنم' } }],
     },
     {
-      id: 'group-8',
-      title: { en: 'What happens at age 12?', fa: 'در ۱۲ سالگی چه می‌شود؟' },
-      text: {
+      id: 'support',
+      title: { en: 'My child needs extra help, or a school says no', fa: 'بچه‌ام کمک بیشتری لازم دارد، یا مدرسه‌ای نه می‌گوید' },
+      points: {
         en: [
-          'Primary school has 8 years, from group 1 to group 8. In group 8 the teacher advises which level of secondary school fits your child. This advice (schooladvies) matters: the secondary school must accept it.',
-          'In January you get a first advice. Then your child does a test (doorstroomtoets). Is the result higher than the advice? Then the school raises the advice, unless it can explain why that is not good for your child. A lower result changes nothing.',
-          'You register at a secondary school in the last week of March. In your town it can be earlier, so ask at the beginning of group 8. Go to the open days in winter.',
-          'Has your child lived here for less than 4 years and is the Dutch not good enough yet? Then the test may not be needed. Talk with the teacher, and say so if you think the advice only looks at language.',
+          'Your child has a disability, an illness or trouble with learning: say so when you register. Do it in writing, at least 10 weeks before the start.',
+          'The school must then find a fitting place, at that school or at another one. It has 6 weeks to decide, and can take 4 more.',
+          'A school refuses your child: ask for the reasons in writing. You can object within 6 weeks.',
+          'You cannot solve it with the school: an education consultant (onderwijsconsulent) helps for free.',
+          'Any question about school: Ouders & Onderwijs gives free advice to parents, \u2066088-6050101\u2069.',
         ],
         fa: [
-          'دبستان ۸ سال است، از گروه ۱ تا گروه ۸. در گروه ۸ معلم می‌گوید کدام سطح دبیرستان به بچهٔ شما می‌خورد. این نظر (schooladvies) مهم است: دبیرستان باید آن را قبول کند.',
-          'در ژانویه نظر اول را می‌گیرید. بعد بچه یک آزمون می‌دهد (doorstroomtoets). نتیجه بالاتر از نظر معلم است؟ پس مدرسه نظر را بالا می‌برد، مگر این که توضیح بدهد چرا برای بچه خوب نیست. نتیجهٔ پایین‌تر چیزی را عوض نمی‌کند.',
-          'ثبت‌نام دبیرستان در هفتهٔ آخر مارس است. در شهر شما شاید زودتر باشد، پس اول گروه ۸ بپرسید. در زمستان به روزهای بازدید مدرسه‌ها بروید.',
-          'بچه کمتر از ۴ سال اینجاست و هلندی‌اش هنوز کافی نیست؟ پس شاید آزمون لازم نباشد. با معلم صحبت کنید و اگر فکر می‌کنید نظر او فقط بر اساس زبان است، بگویید.',
+          'بچه معلولیت، بیماری یا مشکل یادگیری دارد: موقع ثبت‌نام بگویید. این کار را کتبی و دست‌کم ۱۰ هفته قبل از شروع انجام بدهید.',
+          'بعد مدرسه باید جای مناسبی پیدا کند، در همان مدرسه یا مدرسهٔ دیگر. ۶ هفته برای تصمیم وقت دارد و می‌تواند ۴ هفته اضافه کند.',
+          'مدرسه بچه را قبول نمی‌کند: دلیلش را کتبی بخواهید. تا ۶ هفته می‌توانید اعتراض کنید.',
+          'با مدرسه حل نمی‌شود: مشاور آموزش (onderwijsconsulent) رایگان کمک می‌کند.',
+          'هر سؤالی دربارهٔ مدرسه: Ouders & Onderwijs به پدر و مادرها رایگان مشاوره می‌دهد، \u2066088-6050101\u2069.',
         ],
       },
       links: [
-        {
-          url: 'https://www.rijksoverheid.nl/themas/onderwijs/schooladvies-en-doorstroomtoets-basisschool/tijdlijn-schooladvies-2027',
-          title: { en: 'All dates for 2027 (Dutch)', fa: 'همهٔ تاریخ‌های ۲۰۲۷ (به هلندی)' },
-        },
-        {
-          url: 'https://www.rijksoverheid.nl/themas/onderwijs/schooladvies-en-doorstroomtoets-basisschool/toelating-voortgezet-onderwijs-gebaseerd-op-definitief-schooladvies',
-          title: { en: 'How the advice works (Dutch)', fa: 'نظر مدرسه چطور است (به هلندی)' },
-        },
+        { url: 'https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/passend-onderwijs/hoe-krijgt-mijn-kind-passend-onderwijs', title: { en: 'Extra support at school (Dutch)', fa: 'کمک بیشتر در مدرسه (به هلندی)' } },
+        { url: 'https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/basisonderwijs/mag-een-basisschool-mijn-kind-weigeren', title: { en: 'May a school refuse my child? (Dutch)', fa: 'مدرسه می‌تواند بچه‌ام را رد کند؟ (به هلندی)' } },
+        { url: 'https://oudersenonderwijs.nl/', title: { en: 'Ouders & Onderwijs (Dutch)', fa: 'Ouders & Onderwijs (به هلندی)' } },
       ],
     },
     {
       id: 'levels',
       title: { en: 'What are vmbo, havo and vwo?', fa: 'vmbo، havo و vwo یعنی چه؟' },
       text: {
-        en: ['They differ in length and in what comes after. None of them is a dead end: with a diploma a child can often move on to the next level.'],
-        fa: ['فرقشان در مدت و در راه بعد از آن است. هیچ‌کدام بن‌بست نیست: با دیپلم اغلب می‌شود به سطح بعدی رفت.'],
+        en: ['At the end of primary school, around age 12, the teacher advises a level. The levels differ in length and in what comes after. None of them is a dead end: with a diploma a child can often move on to the next level.'],
+        fa: ['در پایان دبستان، حدود ۱۲ سالگی، معلم یک سطح پیشنهاد می‌دهد. فرق سطح‌ها در مدت و در راه بعد از آن است. هیچ‌کدام بن‌بست نیست: با دیپلم اغلب می‌شود به سطح بعدی رفت.'],
       },
       points: {
         en: [
@@ -179,6 +172,7 @@ export default {
           title: { en: 'The whole system in short', fa: 'کل سیستم به طور خلاصه (به انگلیسی)' },
         },
       ],
+      see: [{ href: '/articles/primary-to-secondary-school', title: { en: 'How the level is decided, and the dates', fa: 'سطح چطور معلوم می‌شود، و تاریخ‌ها' } }],
     },
     {
       id: 'costs',
