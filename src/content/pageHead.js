@@ -74,6 +74,13 @@ export const PAGE_HEADS = {
       fa: 'برنامهٔ یادگیری هلندی: امتحان خارج از هلند، نامهٔ DUO، کلاس رایگان و پولی، ثبت‌نام امتحان‌های اینبورخرینگ و دیپلم لازم برای اقامت دائم و پاسپورت.',
     },
   },
+  '/allowances': {
+    title: { en: 'Which Dutch allowances (toeslagen) can I get? Check for newcomers', fa: 'کدام کمک‌هزینهٔ هلند (toeslagen) به من می‌رسد؟' },
+    description: {
+      en: 'A few short questions about your permit, home, children and income. See which of zorgtoeslag, huurtoeslag, kinderbijslag, kindgebonden budget and kinderopvangtoeslag may be for you, and why.',
+      fa: 'چند سؤال کوتاه دربارهٔ اقامت، خانه، بچه و درآمد. ببینید zorgtoeslag، huurtoeslag، kinderbijslag، kindgebonden budget یا kinderopvangtoeslag به شما می‌رسد یا نه، و چرا.',
+    },
+  },
   '/housing': {
     title: { en: 'Renting or buying a home in the Netherlands: steps and sites', fa: 'اجاره و خرید خانه در هلند: قدم‌ها و سایت‌ها' },
     description: {

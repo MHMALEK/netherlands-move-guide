@@ -45,12 +45,12 @@ const SECTIONS = [
     points: {
       en: [
         'Your browser keeps your ticks, your arrival date, your own tasks, your language and the plan you opened last. We cannot see your arrival date or your own tasks.',
-        'What you fill in for a Dutch email or phone call stays in that browser tab. It is not sent to us.',
+        'What you fill in for a Dutch email or phone call, or answer in the allowance check, stays in that browser tab. It is not sent to us.',
         'To remove all of it, delete the data of hometo.nl in the settings of your browser.',
       ],
       fa: [
         'مرورگر شما تیک‌ها، تاریخ ورود، کارهای خودتان، زبان و آخرین برنامه‌ای را که باز کرده‌اید نگه می‌دارد. ما تاریخ ورود و کارهای خودتان را نمی‌بینیم.',
-        'چیزی که برای ایمیل یا تماس هلندی وارد می‌کنید در همان برگهٔ مرورگر می‌ماند و برای ما فرستاده نمی‌شود.',
+        'چیزی که برای ایمیل یا تماس هلندی وارد می‌کنید یا در بررسی کمک‌هزینه جواب می‌دهید در همان برگهٔ مرورگر می‌ماند و برای ما فرستاده نمی‌شود.',
         'برای پاک کردن همهٔ این‌ها، اطلاعات hometo.nl را در تنظیمات مرورگرتان پاک کنید.',
       ],
     },

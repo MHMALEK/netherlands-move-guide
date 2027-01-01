@@ -224,6 +224,11 @@ function Article({ slug }) {
             </h2>
             <Lines lines={inLanguage(article.short, language)} />
           </section>
+          {article.check ? (
+            <ul className="mt-3">
+              <LinkRow to={article.check.href} picture="question" title={inLanguage(article.check.title, language)} />
+            </ul>
+          ) : null}
           <Sections sections={article.sections} />
           {article.read?.length ? (
             <section aria-labelledby="read-title" className="mt-6">

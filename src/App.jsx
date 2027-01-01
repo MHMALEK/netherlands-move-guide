@@ -8,6 +8,7 @@ import { ACCOUNTS_OPEN } from './content/accounts'
 import { PATH_IDS } from './content/paths'
 import { getAvailableLocales, LocaleProvider, useLocale } from './contexts/LocaleContext'
 import Account from './pages/Account'
+import Allowances from './pages/Allowances'
 import { AppGroupPage, AppsPage } from './pages/Apps'
 import Blog from './pages/Blog'
 import Collection from './pages/Collection'
@@ -77,6 +78,7 @@ function App() {
           <Route path="/permits" element={<PermitsPage />} />
           <Route path="/permits/compare" element={<ComparePermitsPage />} />
           <Route path="/permits/:id" element={<PermitPage />} />
+          <Route path="/allowances" element={<Allowances />} />
           <Route path="/dutch" element={<Dutch />} />
           <Route path="/job" element={<Job />} />
           <Route path="/housing" element={<Housing />} />

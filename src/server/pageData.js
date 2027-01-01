@@ -3,6 +3,7 @@
  * with the official page each text comes from and the day it was last checked.
  */
 import { AFTER_MOVING, AFTER_MOVING_CHECKED } from '../content/afterMoving.js'
+import { ALLOWANCES_CHECKED, ALLOWANCES_PATH } from '../content/allowances.js'
 import { ASYLUM_STEPS, asylumStages } from '../content/asylum.js'
 import { DUTCH_CHECKED } from '../content/dutchTexts.js'
 import { EARLY, EARLY_CHECKED } from '../content/early.js'
@@ -35,6 +36,7 @@ const checkedOn = (pathname, article) => {
   if (pathname === '/timeline') return AFTER_MOVING_CHECKED
   if (pathname === '/tips') return EARLY_CHECKED
   if (pathname === '/stay') return STAY_CHECKED
+  if (pathname === ALLOWANCES_PATH) return ALLOWANCES_CHECKED
   if (/^\/permits(\/|$)/.test(pathname)) return PERMITS_CHECKED
   const plan = GUIDE_PLANS.find(({ href }) => href === pathname)
   if (plan) return plan.checked

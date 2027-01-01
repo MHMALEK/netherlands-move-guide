@@ -9,6 +9,7 @@
  *   `short`    the points someone needs who reads nothing else.
  *   `read`     the best pages about the whole subject elsewhere, `{ url, title }`. Where a good page exists, link to it
  *              and keep our own text to what someone needs to act.
+ *   `check`    a page of this site with questions that gives a personal answer, `{ href, title }`. Shown under the short version.
  *   `also`     other words people search for it, in both languages.
  * A section: { id, title, text, steps, points, links, see }.
  *   `text` paragraphs, `steps` numbered, `points` with bullets. Each is `{ en: [], fa: [] }` with as many lines in both.

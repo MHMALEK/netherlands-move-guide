@@ -36,6 +36,7 @@ export default {
     TEST,
     { url: `${T}/nl/toeslagen-2027/topics/veranderingen-toeslagen-2027`, title: { en: 'What changes in 2027 (in Dutch)', fa: 'تغییرهای ۲۰۲۷ (به هلندی)' } },
   ],
+  check: { href: '/allowances', title: { en: 'Which ones can I get? Answer a few questions', fa: 'کدام به من می‌رسد؟ به چند سؤال جواب بدهید' } },
   also: 'toeslag toeslagen allowance allowances benefit benefits subsidy zorgtoeslag huurtoeslag kindgebonden budget kinderopvangtoeslag kinderbijslag child benefit healthcare rent housing childcare toeslagpartner low income income limit residence permit student یارانه کمک هزینه کمک دولتی کمک هزینه اجاره کمک هزینه بیمه کمک هزینه بچه مهدکودک درآمد کم سقف درآمد با کدام اقامت دانشجو همسر',
   sections: [
     {

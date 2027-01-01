@@ -32,6 +32,7 @@ Read the official page again for everything that carries a date in its text, and
 - `src/content/stay.js`: the comment at the top says what to look up, and `STAY_PROPOSALS` holds plans that are not law.
 - `src/content/housing.js`: `HOUSING_FIGURES` holds the amounts of the year, and the sites change their names and prices.
 - `articles/cost-of-living.js`, `which-allowances.js`, `allowance-pay-back.js`, `bills-and-debts.js`, `childcare-and-costs.js`: the articles with amounts (`figures`). The comment at the top says where each comes from.
+- `src/content/allowances.js`: `ALLOWANCE_LIMITS` and the texts with a year, each 1 January, together with `articles/which-allowances.js`. The comment at the top says where the rules come from.
 - `articles/do-i-have-to-integrate.js`, `integration-exam.js`, `integration-exam-abroad.js`: exam fees and fines (`figures`), and what changes in the integration law.
 - `articles/primary-to-secondary-school.js`: the dates of the school year. Each autumn, read the timeline of the new year.
 - `articles/make-friends.js`: once a year, whether the groups still meet and the apps still exist.
