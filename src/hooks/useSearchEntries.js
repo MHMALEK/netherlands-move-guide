@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { ALLOWANCES_PATH, ALLOWANCES_TITLE } from '../content/allowances'
 import { appPath } from '../content/appGuide'
 import { ASYLUM_STEPS } from '../content/asylum'
 import { DUTCH_TEXTS, dutchPath } from '../content/dutchTexts'
@@ -73,6 +74,14 @@ const storedEntries = (language) => [
     text: inLanguage(TIMELINE.summary, language),
     also: `${TIMELINE.title.en} timeline deadlines dates years permanent residence تایم لاین خط زمانی مهلت تاریخ اقامت دائم`,
     href: TIMELINE.href,
+  },
+  {
+    type: 'plans',
+    id: 'plans-allowances',
+    title: inLanguage(ALLOWANCES_TITLE, language),
+    text: inLanguage(PAGE_HEADS[ALLOWANCES_PATH].description, language),
+    also: `${ALLOWANCES_TITLE.en} toeslag toeslagen allowance benefit benefits subsidy check calculator low income zorgtoeslag huurtoeslag kinderbijslag kindgebonden budget kinderopvangtoeslag کمک هزینه کمک هزینه‌ها یارانه کمک دولتی درآمد کم محاسبه`,
+    href: ALLOWANCES_PATH,
   },
   {
     type: 'plans',

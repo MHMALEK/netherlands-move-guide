@@ -1,9 +1,9 @@
 /** Someone's asylum procedure is nobody else's business, so nothing about that page is sent. */
 const withoutAsylum = (event) => (event && JSON.stringify(event.properties ?? {}).includes('/asylum') ? null : event)
 
-/** What someone types on the pages with Dutch texts stays with them. Only that a page was opened is counted. */
-const withoutDutchTexts = (event) => {
-  const onPage = /\/say(\/|$|[?#])/.test(event?.properties?.$current_url ?? '')
+/** What someone fills in for a Dutch text or the allowance check stays with them. Only that a page was opened is counted. */
+const withoutAnswers = (event) => {
+  const onPage = /\/(?:say|allowances)(\/|$|[?#])/.test(event?.properties?.$current_url ?? '')
   return onPage && !['$pageview', '$pageleave'].includes(event.event) ? null : event
 }
 
@@ -17,5 +17,5 @@ export const posthogProviderOptions = (apiHost) => ({
   api_host: apiHost,
   defaults: '2026-01-30',
   disable_session_recording: true,
-  before_send: [withoutAsylum, withoutDutchTexts],
+  before_send: [withoutAsylum, withoutAnswers],
 })

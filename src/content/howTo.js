@@ -756,7 +756,7 @@ export const HOWTO = [
       url: 'https://www.belastingdienst.nl/wps/wcm/connect/bldcontenten/belastingdienst/individuals/benefits/how_do_benefits_work/i_want_to_apply_for_a_benefit/i_want_to_apply_for_a_benefit',
       title: { en: 'Applying for a benefit', fa: 'درخواست کمک‌هزینه (به انگلیسی)' },
     },
-    see: { href: '/articles/which-allowances', title: { en: 'Which ones can I get, and with which permit?', fa: 'کدام به من می‌رسد و با کدام اقامت؟' } },
+    see: { href: '/allowances', title: { en: 'Which ones can I get? Answer a few questions', fa: 'کدام به من می‌رسد؟ به چند سؤال جواب بدهید' } },
     also: 'allowance zorgtoeslag huurtoeslag kindgebonden budget kinderopvangtoeslag subsidy low income یارانه کمک هزینه اجاره درمان درآمد کم',
   },
   {

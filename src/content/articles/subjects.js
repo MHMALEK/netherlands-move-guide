@@ -5,7 +5,7 @@
  *
  * A subject: { id, picture, title, text, plans, articles }.
  *   `text`      a few words about what is inside, so someone can choose without opening it.
- *   `plans`     pages with steps to tick about this subject, `{ href, title }`. They come first.
+ *   `plans`     pages with steps to tick or questions to answer about this subject, `{ href, title }`. They come first.
  *   `articles`  slugs, the question most people have first.
  */
 export const MOST_ARTICLES = 6
@@ -60,6 +60,7 @@ export const SUBJECTS = [
     picture: 'tax',
     title: { en: 'Money, allowances and tax', fa: 'پول، کمک‌هزینه و مالیات' },
     text: { en: 'Cost of living, allowances, bills and debts, your tax return', fa: 'هزینهٔ زندگی، کمک‌هزینه‌ها، قبض و بدهی، اظهارنامه' },
+    plans: [{ href: '/allowances', title: { en: 'Check: which allowances can I get?', fa: 'بررسی: کدام کمک‌هزینه به من می‌رسد؟' } }],
     articles: ['cost-of-living', 'which-allowances', 'allowance-pay-back', 'bills-and-debts', 'taxes'],
   },
   {
