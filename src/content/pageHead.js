@@ -53,6 +53,13 @@ export const PAGE_HEADS = {
       fa: 'کی می‌توانید اقامت دائم یا پاسپورت هلندی بگیرید، چطور سال‌هایتان حفظ می‌شود، امتحان، هزینه‌ها و اینکه تابعیت فعلی شما چه می‌شود.',
     },
   },
+  '/housing': {
+    title: { en: 'Renting or buying a home in the Netherlands: steps and sites', fa: 'اجاره و خرید خانه در هلند: قدم‌ها و سایت‌ها' },
+    description: {
+      en: 'How to rent a room, studio or house in the Netherlands, or buy one: the steps in order, the sites to search on, the deadlines, and the rent limits and taxes of 2027.',
+      fa: 'چطور در هلند اتاق، استودیو یا خانه اجاره کنید یا خانه بخرید: قدم‌ها به ترتیب، سایت‌های جستجو، مهلت‌ها، و سقف اجاره و مالیات سال ۲۰۲۷.',
+    },
+  },
   '/asylum': {
     title: { en: 'Asylum in the Netherlands: the procedure step by step', fa: 'پناهندگی در هلند: مراحل به ترتیب' },
     description: {

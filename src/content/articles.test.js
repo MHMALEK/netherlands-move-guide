@@ -3,6 +3,7 @@ import { readdir } from 'node:fs/promises'
 import test from 'node:test'
 import { ARTICLES } from './articles/index.js'
 import { NATIONAL_HELP } from './freeHelp.js'
+import { GUIDE_PLANS } from './guidePlans.js'
 import { HOWTO } from './howTo.js'
 import { PATH_IDS } from './paths.js'
 import { SCAMS } from './scams.js'
@@ -15,6 +16,7 @@ const ANCHORS = { '/how': HOWTO, '/scams': SCAMS, '/words': WORDS, '/help': NATI
 const PAGES = new Set([
   ...USEFUL_PAGES.map(({ href }) => href),
   ...PATH_IDS.map((id) => `/${id}`),
+  ...GUIDE_PLANS.map(({ href }) => href),
   ...ARTICLES.map(({ slug }) => `/articles/${slug}`),
   ...['/global', '/ind', '/bring-family', '/family-visit', '/asylum'],
 ])
