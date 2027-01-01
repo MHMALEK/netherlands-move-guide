@@ -4,10 +4,10 @@ import { refugeeHelp } from '../refugeeHelp.js'
 export default {
   slug: 'driving',
   checked: '2026-12-31',
-  title: { en: 'Driving licence and driving', fa: 'گواهینامه و رانندگی' },
+  title: { en: 'Driving in the Netherlands: rules, car and accidents', fa: 'رانندگی در هلند: قوانین، ماشین و تصادف' },
   summary: {
-    en: 'How long your foreign licence works, whether you can exchange it, and the best pages about lessons, rules, cars and accidents.',
-    fa: 'گواهینامهٔ خارجی تا کی اعتبار دارد، عوض می‌شود یا نه، و بهترین صفحه‌ها دربارهٔ آموزش، قوانین، ماشین و تصادف.',
+    en: 'The traffic rules that surprise newcomers, what you need when you buy a car, and what to do after an accident or a fine.',
+    fa: 'قانون‌هایی که تازه‌واردها را غافلگیر می‌کند، کارهای لازم موقع خرید ماشین، و اینکه بعد از تصادف یا جریمه چه کنید.',
   },
   short: {
     en: [
@@ -26,60 +26,15 @@ export default {
   also: 'driving licence license rijbewijs rdw cbr theory exam car insurance apk wegenbelasting road tax accident fine 30% ruling Iran Iranian licence گواهینامه گواهی‌نامه رانندگی آیین نامه ماشین خودرو بیمه معاینه فنی تصادف جریمه تبدیل گواهینامه ایرانی',
   sections: [
     {
-      id: 'foreign-licence',
-      title: { en: 'Your foreign licence', fa: 'گواهینامهٔ خارجی شما' },
+      id: 'licence',
+      title: { en: 'Your licence', fa: 'گواهینامهٔ شما' },
       text: {
-        en: [
-          'It depends on the country that issued the licence. After the 185 days you may not drive, even if your exchange is still being handled.',
-          'Licences from the EU, EFTA and a short list of countries can be exchanged through your gemeente. With the expat scheme that works for any country. The licence must still be valid, and you need a health certificate from CBR, so start early.',
-        ],
-        fa: [
-          'به کشور صادرکننده بستگی دارد. بعد از ۱۸۵ روز نباید رانندگی کنید، حتی اگر درخواست تعویض هنوز در جریان باشد.',
-          'گواهینامهٔ اتحادیهٔ اروپا، EFTA و چند کشور دیگر از راه شهرداری عوض می‌شود. با طرح اکسپت، گواهینامهٔ هر کشوری عوض می‌شود. گواهینامه باید هنوز معتبر باشد و تأییدیهٔ سلامت از CBR لازم است، پس زود شروع کنید.',
-        ],
+        en: ['A licence from outside the EU and EFTA works for 185 days after you move. After that you exchange it, if you can, or take the Dutch tests. Each way has its own page.'],
+        fa: ['گواهینامهٔ خارج از اتحادیهٔ اروپا و EFTA تا ۱۸۵ روز بعد از آمدن اعتبار دارد. بعد از آن، اگر ممکن باشد عوضش می‌کنید، وگرنه امتحان هلند را می‌دهید. هر راه صفحهٔ خودش را دارد.'],
       },
-      links: [
-        {
-          url: 'https://www.rdw.nl/en/driving-licence/foreign-driving-licence/exchanging-a-foreign-driving-licence',
-          title: { en: 'RDW: countries and steps for exchanging', fa: 'RDW: کشورها و مراحل تعویض (به انگلیسی)' },
-        },
-        {
-          url: 'https://www.rdw.nl/en/driving-licence/foreign-driving-licence/driving-with-a-foreign-driving-licence',
-          title: { en: 'RDW: how long you may drive', fa: 'RDW: تا کی می‌توانید رانندگی کنید (به انگلیسی)' },
-        },
-      ],
-    },
-    {
-      id: 'dutch-licence',
-      title: { en: 'Getting a Dutch licence', fa: 'گرفتن گواهینامهٔ هلندی' },
-      text: {
-        en: ['You take both tests, also if you have driven for years.'],
-        fa: ['باید هر دو امتحان را بدهید، حتی اگر سال‌ها رانندگی کرده‌اید.'],
-      },
-      steps: {
-        en: [
-          'Choose a driving school (rijschool).',
-          'Pass the theory test. For a language other than Dutch or English, book an approved interpreter at least 2 weeks before.',
-          'Fill in the health declaration on Mijn CBR early, because it can take time.',
-          'Pass the driving test, then apply for the licence at your gemeente.',
-        ],
-        fa: [
-          'یک آموزشگاه رانندگی (rijschool) انتخاب کنید.',
-          'در آیین‌نامه قبول شوید. برای زبانی غیر از هلندی و انگلیسی، دست‌کم ۲ هفته قبل مترجم تأییدشده رزرو کنید.',
-          'فرم سلامت را زود در Mijn CBR پر کنید، چون ممکن است زمان ببرد.',
-          'در امتحان رانندگی قبول شوید و بعد گواهینامه را از شهرداری درخواست کنید.',
-        ],
-      },
-      links: [
-        refugeeHelp(100430, 'How to get a licence', 'چطور گواهینامه بگیرید'),
-        {
-          url: 'https://www.cbr.nl/nl/veelgestelde-vragen/kan-ik-het-theorie-examen-in-een-andere-taal-doen',
-          title: { en: 'CBR: theory test in another language', fa: 'CBR: آیین‌نامه به زبان دیگر (به انگلیسی و هلندی)' },
-        },
-        {
-          url: 'https://www.cbr.nl/nl/rijbewijs-halen/auto/je-autorijbewijs-halen/stappenplan',
-          title: { en: 'CBR: all steps (in Dutch)', fa: 'CBR: همهٔ مراحل (به هلندی)' },
-        },
+      see: [
+        { href: '/articles/exchange-driving-licence', title: { en: 'Can I exchange my foreign licence?', fa: 'می‌توانم گواهینامهٔ خارجی‌ام را عوض کنم؟' } },
+        { href: '/articles/get-dutch-driving-licence', title: { en: 'Getting a Dutch licence, step by step', fa: 'گرفتن گواهینامهٔ هلندی، قدم به قدم' } },
       ],
     },
     {
