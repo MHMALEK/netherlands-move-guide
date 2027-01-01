@@ -499,6 +499,7 @@ export const HOWTO = [
       url: 'https://www.workinnl.nl/en/employment/finding-work/default.aspx',
       title: { en: 'Finding work', fa: 'پیدا کردن کار (به انگلیسی)' },
     },
+    see: { href: '/articles/find-a-job', title: { en: 'Sites, CV, interview and fake offers', fa: 'سایت‌ها، رزومه، مصاحبه و آگهی جعلی' } },
     also: 'work vacancy employment unemployed cv uwv uitzendbureau baan vacature شغل استخدام بیکار کاریابی',
   },
   {
@@ -615,6 +616,7 @@ export const HOWTO = [
       url: 'https://business.gov.nl/starting-your-business/registering-your-business/registration-at-the-netherlands-chamber-of-commerce-kvk/',
       title: { en: 'Registering with KVK', fa: 'ثبت‌نام در KVK (به انگلیسی)' },
     },
+    see: { href: '/articles/start-business', title: { en: 'Freelancing or your own company', fa: 'فریلنسری یا شرکت خودتان' } },
     also: 'freelance freelancer self-employed zzp company entrepreneur kvk eenmanszaak bedrijf شرکت فریلنس خوداشتغالی اتاق بازرگانی',
   },
   {
@@ -796,13 +798,13 @@ export const HOWTO = [
       en: [
         'Check at the RDW whether your licence can be exchanged. That depends on the country, or on having the Expat Scheme (30% facility).',
         'You apply for the exchange at your gemeente, with a passport photo, your licence and usually a health certificate from the CBR.',
-        'Cannot be exchanged, as with an Iranian licence? Then you take the Dutch theory and practical tests at the CBR.',
+        'Cannot be exchanged, as with an Iranian licence without that scheme? Then you take the Dutch theory and practical tests at the CBR.',
         'Start early. You may not drive while the exchange is still running after the 185 days.',
       ],
       fa: [
         'در سایت RDW ببینید گواهینامهٔ شما قابل تبدیل است یا نه. به کشور بستگی دارد، یا به داشتن تخفیف مالیاتی ۳۰٪ (Expat Scheme).',
         'درخواست تبدیل را در شهرداری می‌دهید، با عکس، گواهینامه و معمولاً گواهی سلامت از CBR.',
-        'قابل تبدیل نیست، مثل گواهینامهٔ ایران؟ باید امتحان آیین‌نامه و رانندگی هلند را در CBR بدهید.',
+        'قابل تبدیل نیست، مثل گواهینامهٔ ایران بدون این تخفیف؟ باید امتحان آیین‌نامه و رانندگی هلند را در CBR بدهید.',
         'زود شروع کنید. بعد از ۱۸۵ روز، تا تمام شدن تبدیل نمی‌توانید رانندگی کنید.',
       ],
     },
@@ -814,6 +816,7 @@ export const HOWTO = [
       url: 'https://www.rdw.nl/en/driving-licence/foreign-driving-licence/driving-with-a-foreign-driving-licence',
       title: { en: 'Driving with a foreign licence', fa: 'رانندگی با گواهینامهٔ خارجی (به انگلیسی)' },
     },
+    see: { href: '/articles/exchange-driving-licence', title: { en: 'Everything about foreign licences', fa: 'همه چیز دربارهٔ گواهینامهٔ خارجی' } },
     also: 'driver license car driving test exchange convert rijbewijs cbr rdw گواهی نامه ماشین رانندگی تبدیل',
   },
   {
@@ -925,6 +928,7 @@ export const HOWTO = [
       ],
     },
     link: { url: 'https://www.idw.nl/en/to-work', title: { en: 'Working with a foreign diploma', fa: 'کار با مدرک خارجی (به انگلیسی)' } },
+    see: { href: '/articles/foreign-diploma', title: { en: 'Everything about foreign diplomas', fa: 'همه چیز دربارهٔ مدرک خارجی' } },
     also: 'degree credential evaluation recognition university certificate idw nuffic diplomawaardering دانشنامه لیسانس دانشگاه ارزیابی معادل سازی',
   },
   {

@@ -61,6 +61,7 @@ export default {
         { url: 'https://www.mijnpensioenoverzicht.nl/en', title: { en: 'See your pension', fa: 'بازنشستگی خود را ببینید (به انگلیسی)' } },
       ],
       see: [
+        { href: '/job', title: { en: 'Your job, step by step, to tick off', fa: 'کار شما، قدم به قدم، با تیک زدن' } },
         { href: '/words#loonstrook', title: { en: 'Words on your payslip', fa: 'کلمه‌های فیش حقوقی' } },
         { href: '/articles/taxes', title: { en: 'Taxes', fa: 'مالیات' } },
       ],
@@ -140,20 +141,24 @@ export default {
         en: [
           'You get at least 4 times your weekly hours per year: 20 days for full-time. Many employers give 25.',
           'Use the legal days before 1 July of the next year, or you may lose them.',
-          'The employer may only refuse your dates for a serious reason.',
+          'The employer may only refuse your dates for a serious reason, in writing and within 2 weeks.',
           'Public holidays, such as King’s Day, are not free by law. Your contract or CAO says so.',
           'You want a day off for Nowruz or Eid? Ask early. Some employers let you swap a Dutch holiday for it.',
         ],
         fa: [
           'سالی دست‌کم ۴ برابر ساعت کار هفتگی مرخصی دارید: برای تمام‌وقت ۲۰ روز. خیلی از کارفرماها ۲۵ روز می‌دهند.',
           'روزهای قانونی را قبل از ۱ ژوئیهٔ سال بعد استفاده کنید، وگرنه شاید از دست برود.',
-          'کارفرما فقط با دلیل جدی می‌تواند تاریخ شما را رد کند.',
+          'کارفرما فقط با دلیل جدی می‌تواند تاریخ شما را رد کند، کتبی و تا ۲ هفته.',
           'تعطیلات رسمی مثل روز پادشاه طبق قانون مرخصی نیست. قرارداد یا CAO آن را می‌گوید.',
           'برای نوروز یا عید مرخصی می‌خواهید؟ زود بپرسید. بعضی کارفرماها اجازه می‌دهند آن را با یک تعطیلی هلندی عوض کنید.',
         ],
       },
       links: [
         { url: 'https://www.juridischloket.nl/werk-en-inkomen/arbeidsvoorwaarden/vakantiedagen/', title: { en: 'Holiday days (Dutch)', fa: 'روزهای مرخصی (به هلندی)' } },
+        {
+          url: 'https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/vakantiedagen-en-vakantiegeld/hoe-kan-ik-mijn-vakantiedagen-opnemen',
+          title: { en: 'Asking for holiday (Dutch)', fa: 'درخواست مرخصی (به هلندی)' },
+        },
         { url: 'https://ondernemersplein.overheid.nl/wetten-en-regels/vakantierecht/', title: { en: 'The law on holidays (Dutch)', fa: 'قانون مرخصی (به هلندی)' } },
       ],
     },
@@ -193,7 +198,7 @@ export default {
       },
       points: {
         en: [
-          'Discrimination, also in job applications: call Discriminatie.nl on 0800-0880. It is free, and can be anonymous.',
+          'Discrimination, also in job applications: call Discriminatie.nl on \u20660800-0880\u2069. It is free, and can be anonymous.',
           'Bullying or sexual harassment: ask for the confidential adviser (vertrouwenspersoon), or talk to the company doctor or your union.',
           'Unsafe work: you may stop if there is direct serious danger. Tell your boss at once, and report it to the Labour Authority.',
           'Very long days, a debt to your employer, your passport taken, or threats: that can be exploitation. FairWork helps for free and in many languages. In danger, call 112.',

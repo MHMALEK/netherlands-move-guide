@@ -21,6 +21,7 @@ import Help from './pages/Help'
 import SignInPage from './pages/SignIn'
 import SettleIn from './pages/SettleIn'
 import Asylum from './pages/Asylum'
+import Job from './pages/Job'
 import Stay from './pages/Stay'
 import AfterMoving from './pages/AfterMoving'
 import Privacy from './pages/Privacy'
@@ -70,6 +71,7 @@ function App() {
           ))}
           <Route path="/asylum" element={<Asylum />} />
           <Route path="/stay" element={<Stay />} />
+          <Route path="/job" element={<Job />} />
           <Route path="/family-visit" element={<StoredList id="family-visit" />} />
           <Route path="/bring-family" element={<StoredList id="bring-family" />} />
           <Route path="/ind" element={<StoredList id="ind" />} />

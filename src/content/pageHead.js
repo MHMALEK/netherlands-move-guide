@@ -53,6 +53,13 @@ export const PAGE_HEADS = {
       fa: 'کی می‌توانید اقامت دائم یا پاسپورت هلندی بگیرید، چطور سال‌هایتان حفظ می‌شود، امتحان، هزینه‌ها و اینکه تابعیت فعلی شما چه می‌شود.',
     },
   },
+  '/job': {
+    title: { en: 'A job in the Netherlands, from search to the last day', fa: 'کار در هلند، از جست‌وجو تا روز آخر' },
+    description: {
+      en: 'What to do before you sign a contract, in the first month, every year and when your job ends, with the time limits and the official pages.',
+      fa: 'قبل از امضای قرارداد، در ماه اول، هر سال و وقتی کار تمام می‌شود چه کنید، با مهلت‌ها و صفحه‌های رسمی.',
+    },
+  },
   '/asylum': {
     title: { en: 'Asylum in the Netherlands: the procedure step by step', fa: 'پناهندگی در هلند: مراحل به ترتیب' },
     description: {

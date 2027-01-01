@@ -12,6 +12,7 @@ import { OFFICIAL_LINKS } from '../content/officialLinks'
 import { PATH_IDS, PATHS } from '../content/paths'
 import { SCAMS } from '../content/scams'
 import { appGroupsIn, scamsIn, senderIn, storedStepsIn, tipsIn, urgentHelpIn, wordsIn } from '../content/persian'
+import { JOB_STEPS, JOB_TITLE } from '../content/job'
 import { STAY_STEPS } from '../content/stay'
 import { taskName, taskSlug } from '../content/taskNames'
 import { SHARING_OPEN } from '../content/sharing'
@@ -34,6 +35,7 @@ export const TYPES = ['urgent', 'howto', 'plans', 'tasks', 'letters', 'say', 'wo
 
 const ASYLUM_LIST = { ...LISTS.find((list) => list.id === 'asylum'), steps: ASYLUM_STEPS }
 const STAY_LIST = { ...LISTS.find((list) => list.id === 'stay'), steps: STAY_STEPS }
+const JOB_LIST = { href: '/job', title: JOB_TITLE, steps: JOB_STEPS }
 
 const collection = (type, path, entries) =>
   entries.map(({ id, title, text, also }) => ({ type, id: `${type}-${id}`, title, text, also, href: `${path}#${id}` }))
@@ -124,7 +126,7 @@ const storedEntries = (language) => [
 
 /** The steps of each plan per reason for coming. Found by their English words too. */
 const pathEntries = (language) =>
-  [...PATH_IDS.map((id) => ({ href: `/${id}`, title: PATHS[id].title, steps: PATHS[id].steps })), ASYLUM_LIST, STAY_LIST].flatMap(({ href, title, steps }) =>
+  [...PATH_IDS.map((id) => ({ href: `/${id}`, title: PATHS[id].title, steps: PATHS[id].steps })), ASYLUM_LIST, STAY_LIST, JOB_LIST].flatMap(({ href, title, steps }) =>
     steps.map((step) => ({
       type: 'tasks',
       id: `${href}-${step.id}`,

@@ -177,7 +177,7 @@ export default {
           title: { en: 'How long probation may last (Dutch)', fa: 'دورهٔ آزمایشی چقدر است (به هلندی)' },
         },
       ],
-      see: [{ href: '/help#legal-desk', title: { en: 'Free legal help', fa: 'کمک حقوقی رایگان' } }],
+      see: [{ href: '/job', title: { en: 'Your job, step by step, to tick off', fa: 'کار شما، قدم به قدم، با تیک زدن' } }, { href: '/help#legal-desk', title: { en: 'Free legal help', fa: 'کمک حقوقی رایگان' } }],
     },
     {
       id: 'clauses',

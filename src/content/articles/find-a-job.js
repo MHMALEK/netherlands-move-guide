@@ -59,6 +59,7 @@ export default {
         { url: 'https://ind.nl/en/public-register-recognised-sponsors', title: { en: 'IND: list of recognised sponsors', fa: 'IND: فهرست اسپانسرهای رسمی (به انگلیسی)' } },
       ],
       see: [
+        { href: '/job', title: { en: 'Your job, step by step, to tick off', fa: 'کار شما، قدم به قدم، با تیک زدن' } },
         { href: '/articles/understanding-dutch-immigration-process', title: { en: 'Which residence permit do I need?', fa: 'کدام اجازهٔ اقامت را لازم دارم؟' } },
         { href: '/articles/foreign-diploma', title: { en: 'Using a foreign diploma', fa: 'استفاده از مدرک خارجی' } },
         { href: '/how#learn-dutch', title: { en: 'Learning Dutch', fa: 'یاد گرفتن هلندی' } },
@@ -151,7 +152,7 @@ export default {
       },
       links: [
         { url: 'https://www.workinnl.nl/en/contract-en/types/employement-agency-agreement/default.aspx', title: { en: 'Agency work, by Work in NL', fa: 'کار از طریق بنگاه، از Work in NL (به انگلیسی)' } },
-        { url: 'https://www.kvk.nl/waadi-check/', title: { en: 'KVK: Waadi check (Dutch)', fa: 'Waadi-check در KVK (به هلندی)' } },
+        { url: 'https://www.kvk.nl/waadi/check/', title: { en: 'KVK: Waadi check (Dutch)', fa: 'Waadi-check در KVK (به هلندی)' } },
         { url: 'https://www.toelatinguitleenmarkt.nl/over-de-wtta', title: { en: 'The admission of agencies (Dutch)', fa: 'مجوز بنگاه‌ها (به هلندی)' } },
       ],
       see: [{ href: '/articles/work-contracts#agency', title: { en: 'The agency contract', fa: 'قرارداد بنگاه' } }],

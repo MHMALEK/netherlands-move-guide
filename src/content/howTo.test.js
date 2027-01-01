@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { APP_GUIDE, APP_GROUPS } from './appGuide.js'
+import { ARTICLES } from './articles/index.js'
 import { NATIONAL_HELP } from './freeHelp.js'
 import { HOWTO, HOWTO_CHECKED, HOWTO_GROUPS, howToEntry, howToGroupsIn } from './howTo.js'
 import { searchInfo } from './infoSearch.js'
@@ -54,6 +55,7 @@ test('a link to another page of the site leads to something that exists', () => 
     const [path, id] = see.href.split('#')
     if (id) assert.ok(targets[path]?.includes(id), see.href)
     else if (path.startsWith('/apps/')) assert.ok(ids(APP_GROUPS).includes(path.slice(6)), see.href)
+    else if (path.startsWith('/articles/')) assert.ok(ARTICLES.some(({ slug }) => slug === path.slice(10)), see.href)
     else assert.ok(['/urgent-help', '/bring-family', '/stay'].includes(path), see.href)
   }
   assert.ok(APP_GUIDE.length)
