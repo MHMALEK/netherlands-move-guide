@@ -1,9 +1,9 @@
 /**
  * Amounts get old. Look them all up again each January (see docs/monthly-check.md):
- * rents: Pararius Huurmonitor and the Kamernet report (every quarter), Aedes; food: Nibud (every July);
+ * rents: Pararius Huurmonitor and the Kamernet report (every quarter), Aedes; food: Nibud (every January and July);
  * energy: CBS "De energierekening" (every February); health premium and eigen risico: November; local taxes: COELO (March);
  * students: Study in NL; minimum wage: 1 January and 1 July.
- * The food amounts of July 2026 were read on two other sites that quote Nibud: its own page refused to open for us. Compare them there first.
+ * The food amounts are those of July 2026, compared with Nibud's own table on 1 January 2027. The January 2027 amounts were not out yet.
  * "About €575" in `short` and `one-person` is food + health insurance + the higher energy amount.
  */
 export default {
