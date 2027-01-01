@@ -164,7 +164,7 @@ export default {
         { url: 'https://www.rijksoverheid.nl/themas/belastingen-uitkeringen-en-toeslagen/kinderopvangtoeslag/bedragen-kinderopvangtoeslag-2027', title: { en: 'What you get back per income (in Dutch)', fa: 'چقدر پس می‌گیرید، با هر درآمد (به هلندی)' } },
         { url: `${MOVING}/my_child_goes_to_a_childcare_centre/my_child_goes_to_a_childcare_centre`, title: { en: 'Childcare when you move here', fa: 'مهدکودک وقتی به هلند آمده‌اید (به انگلیسی)' } },
       ],
-      see: [{ href: '/how#childcare', title: { en: 'How do I find childcare?', fa: 'چطور مهدکودک پیدا کنم؟' } }],
+      see: [{ href: '/articles/childcare-and-costs', title: { en: 'Childcare: kinds, an example and finding a place', fa: 'مهدکودک: نوع‌ها، یک مثال و پیدا کردن جا' } }],
     },
     {
       id: 'partner',

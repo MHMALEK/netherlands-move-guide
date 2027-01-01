@@ -65,9 +65,15 @@ export const SUBJECTS = [
   {
     id: 'family',
     picture: 'family',
-    title: { en: 'Family and school', fa: 'خانواده و مدرسه' },
-    text: { en: 'Marriage, divorce, children and education', fa: 'ازدواج، طلاق، بچه‌ها و تحصیل' },
-    articles: ['family-and-marriage', 'dutch-education-system-explained'],
+    title: { en: 'Children, school and family', fa: 'بچه‌ها، مدرسه و خانواده' },
+    text: { en: 'Childcare, school, marriage and divorce', fa: 'مهدکودک، مدرسه، ازدواج و طلاق' },
+    articles: [
+      'childcare-and-costs',
+      'dutch-education-system-explained',
+      'child-new-to-dutch-school',
+      'primary-to-secondary-school',
+      'family-and-marriage',
+    ],
   },
   {
     id: 'getting-around',
