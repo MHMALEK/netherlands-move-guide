@@ -208,7 +208,7 @@ export default {
       },
       links: [
         {
-          url: 'https://www.juridischloket.nl/en/debts-and-collection/debt-collection-and-payment-arrears/what-can-i-do-if-i-have-unpaid-rent-(arrears)/',
+          url: 'https://www.juridischloket.nl/en/debts-and-collection/debt-collection-and-payment-arrears/what-can-i-do-if-i-have-unpaid-rent-%28arrears%29/',
           title: { en: 'What to do about unpaid rent', fa: 'با اجارهٔ عقب‌افتاده چه کنیم (به انگلیسی)' },
         },
       ],

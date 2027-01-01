@@ -120,7 +120,7 @@ export default {
           title: { en: 'Huurcommissie: check your rent', fa: 'Huurcommissie: بررسی اجاره (به انگلیسی)' },
         },
       ],
-      see: [{ href: '/articles/driving', title: { en: 'Driving licence and driving', fa: 'گواهینامه و رانندگی' } }],
+      see: [{ href: '/articles/driving', title: { en: 'Driving, buying a car and accidents', fa: 'رانندگی، خرید ماشین و تصادف' } }],
     },
     {
       id: 'complaint',
