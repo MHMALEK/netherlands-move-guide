@@ -3,6 +3,7 @@ import { CircleUserRound, House, Phone, Route } from 'lucide-react'
 import { useEffect } from 'react'
 import { ACCOUNT_TEXT, ACCOUNTS_OPEN } from '../content/accounts'
 import { isListPath, LISTS, readLastList, SETTLE_IN_PATHS, writeLastList } from '../content/lists'
+import { canReport, REPORTS_OPEN } from '../content/pageReport'
 import { PAGE_PICTURES, PLAN_PICTURES } from '../content/pictograms'
 import { otherLanguage, writeLanguage } from '../content/siteLanguage'
 import { keepSearchOnLoad } from '../content/visitMemory'
@@ -15,6 +16,7 @@ import AccountButton from './AccountButton'
 import LogoMark from './LogoMark'
 import Pictogram from './Pictogram'
 import OfflineNote from './OfflineNote'
+import PageReport from './PageReport'
 import SiteFooter from './SiteFooter'
 import SiteSearch from './SiteSearch'
 
@@ -208,6 +210,7 @@ function AppShell() {
           <main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-12 sm:px-6">
             <Outlet key={pathname} />
           </main>
+          {REPORTS_OPEN && canReport(pathname) ? <PageReport key={pathname} /> : null}
           <SiteFooter planHref={tasksHref} />
         </div>
       </div>
