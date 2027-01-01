@@ -1,20 +1,14 @@
-import { ExternalLink, FileText, Flag, FolderCheck, Hourglass, House } from 'lucide-react'
-import { useEffect, useMemo } from 'react'
-import { Link, useLocation } from 'react-router-dom'
-import KeptDetails from '../components/KeptDetails'
-import LinkedText, { WordLinks } from '../components/LinkedText'
+import { FileText, Flag, FolderCheck, Hourglass, House } from 'lucide-react'
+import { useMemo } from 'react'
+import { Link } from 'react-router-dom'
 import { ListProgress, SavedNote } from '../components/ListProgress'
 import PlanTitle from '../components/PlanTitle'
-import TaskRow from '../components/TaskRow'
-import { Stage, Timeline } from '../components/Timeline'
+import { InfoRows, StagePlan } from '../components/StagePlan'
 import { LISTS } from '../content/lists'
 import { STAY_CHECKED, STAY_CHOICES, STAY_PROPOSALS, STAY_SITUATIONS, STAY_STORAGE_KEY, stayStages } from '../content/stay'
-import { stepFromHash } from '../content/taskNames'
 import { inLanguage } from '../content/usefulPages'
-import { ChecklistProgressProvider, useChecklistProgress } from '../contexts/ChecklistProgressContext'
+import { ChecklistProgressProvider } from '../contexts/ChecklistProgressContext'
 import { useLocale } from '../contexts/LocaleContext'
-import { useVisitState } from '../hooks/useVisitState'
-import { useTranslations } from '../utils/translations'
 
 const ICONS = { count: <Hourglass />, prepare: <FolderCheck />, permanent: <House />, dutch: <FileText />, after: <Flag /> }
 
@@ -68,88 +62,7 @@ function Choices({ language }) {
   )
 }
 
-/** A closed row per item, with a short text and one official page. */
-function Rows({ id, title, note = '', items, language }) {
-  return (
-    <section aria-labelledby={id} className="mt-8">
-      <h2 id={id} className="text-lg font-bold">
-        {title}
-      </h2>
-      {note ? <p className="mt-1 text-sm leading-relaxed text-gray-700">{note}</p> : null}
-      <div className="mt-2 divide-y divide-gray-200 border-y border-gray-200">
-        {items.map((item) => (
-          <KeptDetails
-            key={item.id}
-            name={item.id}
-            summary={inLanguage(item.title, language)}
-            summaryClass="min-h-12 cursor-pointer py-3 font-semibold leading-snug"
-          >
-            <div className="pb-3">
-              <WordLinks texts={[inLanguage(item.text, language)]}>
-                <p className="leading-relaxed text-gray-700">
-                  <LinkedText>{inLanguage(item.text, language)}</LinkedText>
-                </p>
-              </WordLinks>
-              <a href={item.link.url} target="_blank" rel="noopener noreferrer" className={LINK}>
-                {inLanguage(item.link.title, language)}
-                <ExternalLink className="size-4 shrink-0" aria-hidden />
-              </a>
-            </div>
-          </KeptDetails>
-        ))}
-      </div>
-    </section>
-  )
-}
-
 /** No dates: which day counts depends on the permits someone had, and IND decides about that. */
-function Steps({ stages, steps }) {
-  const { language } = useLocale()
-  const t = useTranslations(language)
-  const { hash } = useLocation()
-  const { isDone } = useChecklistProgress()
-  const number = new Intl.NumberFormat(language)
-  const [openIds, setOpenIds] = useVisitState('open-steps', [])
-  const [closedStages, setClosedStages] = useVisitState('closed-stages', [])
-  const toggled = (ids, id) => (ids.includes(id) ? ids.filter((item) => item !== id) : [...ids, id])
-
-  // `/stay#step-stay-exam` opens that card. PagePlace then scrolls to it.
-  useEffect(() => {
-    const step = stepFromHash(hash, steps)
-    if (!step) return
-    setOpenIds([...new Set([...openIds, step.id])])
-    const stage = stages.find((item) => item.steps.includes(step))
-    setClosedStages(closedStages.filter((id) => id !== stage.id))
-    // Only when the address changes: after that the reader decides what is open.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [hash])
-
-  return (
-    <Timeline>
-      {stages.map((stage) => {
-        const done = stage.steps.filter((step) => isDone(step.id)).length
-        return (
-          <Stage
-            key={stage.id}
-            id={stage.id}
-            icon={ICONS[stage.id]}
-            title={inLanguage(stage.title, language)}
-            note={inLanguage(stage.note, language)}
-            count={t('tasksDone').replace('{done}', number.format(done)).replace('{total}', number.format(stage.steps.length))}
-            share={done / stage.steps.length}
-            open={!closedStages.includes(stage.id)}
-            onToggle={() => setClosedStages(toggled(closedStages, stage.id))}
-          >
-            {stage.steps.map((step) => (
-              <TaskRow key={step.id} step={step} open={openIds.includes(step.id)} onToggle={(id) => setOpenIds(toggled(openIds, id))} />
-            ))}
-          </Stage>
-        )
-      })}
-    </Timeline>
-  )
-}
-
 function Stay() {
   const { language } = useLocale()
   const stages = useMemo(() => stayStages(language), [language])
@@ -164,15 +77,14 @@ function Stay() {
         <ListProgress />
       </PlanTitle>
       <Choices language={language} />
-      <Rows id="stay-situations" title={inLanguage(TEXT.situations, language)} items={STAY_SITUATIONS} language={language} />
-      <Steps stages={stages} steps={steps} />
+      <InfoRows id="stay-situations" title={inLanguage(TEXT.situations, language)} items={STAY_SITUATIONS} />
+      <StagePlan stages={stages} icons={ICONS} />
       <SavedNote />
-      <Rows
+      <InfoRows
         id="stay-proposals"
         title={inLanguage(TEXT.proposals, language)}
         note={inLanguage(TEXT.proposalsNote, language).replace('{date}', checked)}
         items={STAY_PROPOSALS}
-        language={language}
       />
       <Link to="/timeline" className={`mt-6 ${LINK}`}>
         {inLanguage(TEXT.earlier, language)}

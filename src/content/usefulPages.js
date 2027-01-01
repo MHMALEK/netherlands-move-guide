@@ -178,7 +178,10 @@ const page = (id) => USEFUL_PAGES.find((item) => item.id === id)
 /** The page that helps with a settle-in step, by its Sanity title. */
 const PAGE_FOR_STEP = {
   'Temporary accommodation': RENTAL_SCAMS,
-  'Find long-term housing': RENTAL_SCAMS,
+  'Find long-term housing': {
+    href: '/housing',
+    title: { en: 'Sites to search on, and every step', fa: 'سایت‌های جستجو و همهٔ قدم‌ها', fr: 'Les sites et toutes les étapes' },
+  },
   'GP registration': DOCTOR,
   'Municipality registration': page('words'),
   'Get Dutch health insurance': page('words'),
