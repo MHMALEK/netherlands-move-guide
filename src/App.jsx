@@ -23,6 +23,7 @@ import SignInPage from './pages/SignIn'
 import SettleIn from './pages/SettleIn'
 import Asylum from './pages/Asylum'
 import Stay from './pages/Stay'
+import Housing from './pages/Housing'
 import AfterMoving from './pages/AfterMoving'
 import Privacy from './pages/Privacy'
 import Shared from './pages/Shared'
@@ -74,6 +75,7 @@ function App() {
           <Route path="/permits" element={<PermitsPage />} />
           <Route path="/permits/compare" element={<ComparePermitsPage />} />
           <Route path="/permits/:id" element={<PermitPage />} />
+          <Route path="/housing" element={<Housing />} />
           <Route path="/family-visit" element={<StoredList id="family-visit" />} />
           <Route path="/bring-family" element={<StoredList id="bring-family" />} />
           <Route path="/ind" element={<StoredList id="ind" />} />

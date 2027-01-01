@@ -3,8 +3,10 @@ import { appPath } from '../content/appGuide'
 import { ASYLUM_STEPS } from '../content/asylum'
 import { DUTCH_TEXTS, dutchPath } from '../content/dutchTexts'
 import { appEntry, entriesIn, scamEntry, tipEntry, wordEntry } from '../content/entries'
+import { EARLY } from '../content/early'
 import { EXPLORE, exploreIn } from '../content/explore'
 import { HELP_CITIES, NATIONAL_HELP } from '../content/freeHelp'
+import { GUIDE_PLANS } from '../content/guidePlans'
 import { HOWTO, howToEntry } from '../content/howTo'
 import { letterPath, SENDERS } from '../content/letters'
 import { LISTS, STORED_LISTS } from '../content/lists'
@@ -55,7 +57,7 @@ const TIMELINE = USEFUL_PAGES.find((page) => page.id === 'timeline')
 const storedEntries = (language) => [
   ...collection('urgent', '/urgent-help', entriesIn(urgentHelpIn(URGENT_HELP, language), tipEntry, language)),
   ...collection('howto', '/how', entriesIn(HOWTO, howToEntry, language)),
-  ...TIMELINES.map((plan) => ({
+  ...[...TIMELINES, ...GUIDE_PLANS].map((plan) => ({
     type: 'plans',
     id: `plans-${plan.id}`,
     title: inLanguage(plan.title, language),
@@ -114,6 +116,14 @@ const storedEntries = (language) => [
     href: dutchPath(item.id),
   })),
   ...collection('words', '/words', entriesIn(wordsIn(WORDS, language), wordEntry, language)),
+  ...EARLY.map((item) => ({
+    type: 'tips',
+    id: `tips-${item.id}`,
+    title: inLanguage(item.title, language),
+    text: inLanguage(item.text, language),
+    also: `${item.title.en} ${inLanguage(item.todo, language)} ${item.also}`,
+    href: `/tips#${item.id}`,
+  })),
   ...collection('tips', '/tips', entriesIn(tipsIn(TIPS, language), tipEntry, language)),
   ...collection('scams', '/scams', entriesIn(scamsIn(SCAMS, language), scamEntry, language)),
   // Each one leads straight to the page about it.
@@ -150,7 +160,7 @@ const storedEntries = (language) => [
 
 /** The steps of each plan per reason for coming. Found by their English words too. */
 const pathEntries = (language) =>
-  [...PATH_IDS.map((id) => ({ href: `/${id}`, title: PATHS[id].title, steps: PATHS[id].steps })), ASYLUM_LIST, STAY_LIST].flatMap(({ href, title, steps }) =>
+  [...PATH_IDS.map((id) => ({ href: `/${id}`, title: PATHS[id].title, steps: PATHS[id].steps })), ASYLUM_LIST, STAY_LIST, ...GUIDE_PLANS].flatMap(({ href, title, steps }) =>
     steps.map((step) => ({
       type: 'tasks',
       id: `${href}-${step.id}`,

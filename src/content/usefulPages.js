@@ -69,12 +69,12 @@ export const USEFUL_PAGES = [
   {
     id: 'tips',
     href: '/tips',
-    short: { en: 'Good to know', fa: 'خوب است بدانید', fr: 'Bon à savoir' },
-    title: { en: 'Good to know', fa: 'خوب است بدانید', fr: 'Bon à savoir' },
+    short: { en: 'Know this first', fa: 'اول این‌ها را بدانید', fr: 'À savoir d’abord' },
+    title: { en: '10 things to know early', fa: '۱۰ چیزی که زود باید بدانید', fr: '10 choses à savoir tôt' },
     summary: {
-      en: 'Things people only find out after a while',
-      fa: 'چیزهایی که معمولاً دیر می‌فهمیم',
-      fr: 'Ce que l’on découvre souvent trop tard',
+      en: 'One minute, if you just arrived or are thinking about coming',
+      fa: 'یک دقیقه، برای کسی که تازه آمده یا به مهاجرت فکر می‌کند',
+      fr: 'À lire vite si vous arrivez, ou si vous y pensez',
     },
   },
   {
@@ -178,7 +178,10 @@ const page = (id) => USEFUL_PAGES.find((item) => item.id === id)
 /** The page that helps with a settle-in step, by its Sanity title. */
 const PAGE_FOR_STEP = {
   'Temporary accommodation': RENTAL_SCAMS,
-  'Find long-term housing': RENTAL_SCAMS,
+  'Find long-term housing': {
+    href: '/housing',
+    title: { en: 'Sites to search on, and every step', fa: 'سایت‌های جستجو و همهٔ قدم‌ها', fr: 'Les sites et toutes les étapes' },
+  },
   'GP registration': DOCTOR,
   'Municipality registration': page('words'),
   'Get Dutch health insurance': page('words'),

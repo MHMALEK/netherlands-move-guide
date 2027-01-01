@@ -60,6 +60,13 @@ export const PAGE_HEADS = {
       fa: 'کار، تحصیل، همسر، کسب‌وکار یا سفر: هر ویزا یا اقامت هلند چه می‌خواهد، چقدر هزینه دارد، چقدر طول می‌کشد، چه حقی می‌دهد و چند سال تا پاسپورت مانده است.',
     },
   },
+  '/housing': {
+    title: { en: 'Renting or buying a home in the Netherlands: steps and sites', fa: 'اجاره و خرید خانه در هلند: قدم‌ها و سایت‌ها' },
+    description: {
+      en: 'How to rent a room, studio or house in the Netherlands, or buy one: the steps in order, the sites to search on, the deadlines, and the rent limits and taxes of 2027.',
+      fa: 'چطور در هلند اتاق، استودیو یا خانه اجاره کنید یا خانه بخرید: قدم‌ها به ترتیب، سایت‌های جستجو، مهلت‌ها، و سقف اجاره و مالیات سال ۲۰۲۷.',
+    },
+  },
   '/asylum': {
     title: { en: 'Asylum in the Netherlands: the procedure step by step', fa: 'پناهندگی در هلند: مراحل به ترتیب' },
     description: {
@@ -131,10 +138,10 @@ export const PAGE_HEADS = {
     },
   },
   '/tips': {
-    title: { en: 'Living in the Netherlands: good to know', fa: 'زندگی در هلند: چیزهایی که خوب است بدانید' },
+    title: { en: 'Moving to the Netherlands: 10 things to know early', fa: 'مهاجرت به هلند: ۱۰ چیزی که زود باید بدانید' },
     description: {
-      en: 'Things newcomers in the Netherlands often find out too late, about letters, health, money, home, travel and shops. Each with its official page.',
-      fa: 'چیزهایی که تازه‌واردها در هلند معمولاً دیر می‌فهمند: نامه‌ها، سلامت، پول، خانه، رفت‌وآمد و خرید. هر کدام با صفحهٔ رسمی.',
+      en: 'A short read for newcomers and for people thinking about moving: permit, home, BSN, health insurance, doctor, letters. What goes wrong, what to do, and the official page.',
+      fa: 'کوتاه، برای تازه‌واردها و کسانی که به مهاجرت فکر می‌کنند: اقامت، خانه، BSN، بیمه، پزشک و نامه‌ها. چرا مهم است، چه کار کنید، و صفحهٔ رسمی.',
     },
   },
   '/explore': {

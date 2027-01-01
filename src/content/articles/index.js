@@ -25,10 +25,12 @@ import culture from './culture-and-daily-life.js'
 import home from './finding-first-home-netherlands.js'
 import nationality from './dutch-passport-and-nationality.js'
 import permitProblems from './problems-with-your-permit.js'
+import buying from './buying-a-home.js'
+import rentingRights from './renting-rights-and-contracts.js'
 import permits from './understanding-dutch-immigration-process.js'
 import school from './dutch-education-system-explained.js'
 import taxes from './taxes.js'
 import whoIsWho from './who-is-who.js'
 import work from './working-netherlands-complete-guide.js'
 
-export const ARTICLES = [permits, permitProblems, nationality, home, work, taxes, startBusiness, exchangeLicence, dutchLicence, driving, family, rules, whoIsWho, culture, school]
+export const ARTICLES = [permits, permitProblems, nationality, home, rentingRights, buying, work, taxes, startBusiness, exchangeLicence, dutchLicence, driving, family, rules, whoIsWho, culture, school]
