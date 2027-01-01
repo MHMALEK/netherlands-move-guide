@@ -84,7 +84,6 @@ export function AppsPage() {
   return (
     <>
       <PageTitle
-        parent={{ to: '/start', label: t('navHome') }}
         title={inLanguage(APPS_TITLE, language)}
         intro={t('appsIntro')}
         picture="apps"

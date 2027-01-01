@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
 import { PRIVACY } from '../content/privacy'
 import { SHARING, SHARING_OPEN } from '../content/sharing'
-import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
+import { GUIDES_PATH } from '../content/subjects'
+import { inLanguage } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
 import LogoMark from './LogoMark'
 import { useTranslations } from '../utils/translations'
@@ -13,7 +14,9 @@ function SiteFooter({ planHref }) {
   const links = [
     { to: '/start', label: t('navHome') },
     { to: planHref, label: t('navPlan') },
-    ...USEFUL_PAGES.slice(0, 6).map((page) => ({ to: page.href, label: inLanguage(page.title, language) })),
+    { to: GUIDES_PATH, label: t('navGuides') },
+    { to: '/urgent-help', label: t('navUrgent') },
+    { to: '/help', label: t('helpTitle') },
     ...(SHARING_OPEN ? [{ to: '/shared', label: inLanguage(SHARING.title, language) }] : []),
     { to: '/install', label: t('installLink') },
     { to: '/privacy', label: inLanguage(PRIVACY.title, language) },

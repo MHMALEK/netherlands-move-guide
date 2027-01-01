@@ -19,6 +19,7 @@ import { senderIn, storedStepsIn, wordsIn } from '../content/persian.js'
 import { PERSIAN_BASE } from '../content/siteLanguage.js'
 import { readOfficialLink } from '../content/stepDetails.js'
 import { STAY_CHECKED, stayStages } from '../content/stay.js'
+import { GUIDES_PATH, parentOf, placeOfPage, subjectPath } from '../content/subjects.js'
 import { taskName, taskSlug } from '../content/taskNames.js'
 import { inLanguage } from '../content/usefulPages.js'
 import { BRING_CHECKED, BRING_PATH } from '../content/whatToBring.js'
@@ -117,13 +118,14 @@ export function pageData({ pathname, language, title, description, canonical, he
   const home = `${SITE}${language === 'fa' ? PERSIAN_BASE : ''}`
   const isQuestions = pathname === '/how'
   const step = pathname.startsWith('/topic/') ? settleIn.find((item) => taskSlug(item) === pathname.slice('/topic/'.length)) : null
-  const section = pathname.match(/^\/(how|letters|apps|articles|permits)\/./)?.[1]
   const parents = [{ name: getTranslation(language, 'navHome'), item: `${home}/start` }]
-  if (section === 'how') parents.push({ name: getTranslation(language, 'allHow'), item: `${home}/how` })
-  if (section === 'letters') parents.push({ name: getTranslation(language, 'allLetters'), item: `${home}/letters` })
-  if (section === 'apps') parents.push({ name: getTranslation(language, 'found_apps'), item: `${home}/apps` })
-  if (section === 'permits') parents.push({ name: inLanguage(PAGE_HEADS['/permits'].title, language), item: `${home}/permits` })
-  if (section === 'articles') parents.push({ name: getTranslation(language, 'articles'), item: `${home}/articles` })
+  const above = parentOf(pathname, language)
+  const subject = placeOfPage(pathname)?.subject
+  if (subject || above?.to === GUIDES_PATH) parents.push({ name: getTranslation(language, 'navGuides'), item: `${home}${GUIDES_PATH}` })
+  if (subject) parents.push({ name: inLanguage(subject.title, language), item: `${home}${subjectPath(subject.id)}` })
+  else if (above && above.to !== GUIDES_PATH) parents.push({ name: above.label, item: `${home}${above.to}` })
+  const section = above ? null : pathname.match(/^\/(letters|apps|permits|say)\/./)?.[1]
+  if (section) parents.push({ name: inLanguage(PAGE_HEADS[`/${section}`].title, language), item: `${home}/${section}` })
 
   const page = {
     '@type': isQuestions ? 'FAQPage' : 'WebPage',

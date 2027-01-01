@@ -16,7 +16,7 @@ Two kinds of icon, so that people know what they look at:
 
 ## The street
 
-`ProgressStreet` is the plan: a house per stage, a window per task, a light for each finished task. Asylum has the plain ring, on purpose.
+`HomeStreet` is on Home only. The plan has a small ring with the count next to it.
 
 ## Motion
 

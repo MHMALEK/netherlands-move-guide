@@ -111,7 +111,6 @@ const CHECK = { questionsFor, nextQuestion }
 
 function WhatToBring() {
   const { language } = useLocale()
-  const t = useTranslations(language)
   const [check, heading] = useQuestions(CHECK)
   // The ticks belong to one list: with other answers it is another list.
   const list = JSON.stringify(check.questions.map(({ id }) => check.answers[id]))
@@ -122,7 +121,6 @@ function WhatToBring() {
   return (
     <div className="ph-no-capture">
       <PageTitle
-        parent={{ to: '/articles#residence', label: t('articles') }}
         title={inLanguage(BRING_TITLE, language)}
         intro={check.question ? inLanguage(BRING_TEXT.intro, language) : ''}
         picture="documents"

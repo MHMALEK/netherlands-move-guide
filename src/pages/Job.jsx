@@ -8,7 +8,6 @@ import { USEFUL_PAGES, inLanguage } from '../content/usefulPages'
 import { ChecklistProgressProvider } from '../contexts/ChecklistProgressContext'
 import { useLocale } from '../contexts/LocaleContext'
 
-const ARTICLES = USEFUL_PAGES.find(({ id }) => id === 'articles')
 
 const ICONS = { search: <Search />, sign: <FileText />, start: <BadgeCheck />, year: <CalendarDays />, end: <Flag /> }
 
@@ -29,7 +28,6 @@ function Job() {
   return (
     <ChecklistProgressProvider steps={steps} storageKey={JOB_STORAGE_KEY}>
       <PageTitle
-        parent={{ to: '/articles#work', label: inLanguage(ARTICLES.title, language) }}
         title={inLanguage(JOB_TITLE, language)}
         intro={inLanguage(TEXT.intro, language)}
         picture="work"

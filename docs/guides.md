@@ -2,12 +2,24 @@
 
 For people who have just moved, or are thinking about it. They should find one thing quickly, not see everything at once.
 
-## Where it goes
+## The map
 
-- **Home, the bottom menu and the footer stay as they are.** A new guide gets no entry there. If something really belongs on Home, something else leaves.
-- **Articles** go in a subject in `src/content/articles/subjects.js`, at most 6 per subject.
-- **A plan page** (steps to tick, `StagePlan`) is listed under `plans` of its subject. At most one new one per subject, and only if no existing plan fits. It is not added to `LISTS`, `START_OPTIONS` or `USEFUL_PAGES`. Its storage key goes in `tickLists.js`, so that ticks are saved in accounts.
-- **A check** (short questions, a personal answer, such as `/allowances` and `/what-to-bring`) is listed under `plans` of its subject too. One question at a time (`src/components/Questions.jsx`), answers only in the browser tab, and its path in `withoutAnswers` of `analyticsOptions.js`.
+`src/content/subjects.js` is the map of the site: six subjects, each with a few groups of at most 6 pages. Every page has exactly one place on it, and `subjects.test.js` fails when one is missing or there twice. The link to the page above, the breadcrumbs for search engines and the menu are read from it.
+
+| Place | What is there, and nothing else |
+| --- | --- |
+| Home | search, the next task (or "why are you coming?"), the six subjects |
+| My plan | the tasks of someone's own move. The next 3 on top, then closed stages, the last one is the years after. Everything to change about it is behind one line |
+| Guides | everything to read or use, under its subject |
+| Urgent help | phone numbers, free help, scams |
+
+The account is in the header. Home, the menu and the footer stay as they are: if something must be added there, something else leaves.
+
+## Where something new goes
+
+- **In the group of its subject** in `subjects.js`. Two pages that answer the same need get one row: the other goes in `covers`, and the first page links to it.
+- **A plan page** (steps to tick, `StagePlan`): at most one new one per subject, and only if no existing plan fits. It is not added to `LISTS` or `USEFUL_PAGES`. Its storage key goes in `tickLists.js`, so that ticks are saved in accounts.
+- **A check** (short questions, a personal answer, such as `/allowances` and `/what-to-bring`): one question at a time (`src/components/Questions.jsx`), answers only in the browser tab, and its path in `withoutAnswers` of `analyticsOptions.js`.
 - Everything new can be found with the search (`src/hooks/useSearchEntries.js`). It shows the best 3 of at most 5 kinds first, so a title needs the word people type, and `also` the other words for it.
 
 ## One fact, one place
@@ -25,7 +37,7 @@ Explain a fact in one of these and link to it from the others. Before adding a q
 
 - **One main button per item** (`MainButton`, orange): the official page, or our short answer. At most one other link stays in sight, the rest goes under "More links" (`MoreLinks`).
 - **A short answer opens over the page**, not as a new page: links to `/how#…` and `/topic/…` go through `InsideLink` or `SheetLink` (`src/content/sheets.js` says which). Back closes it. Plans, articles and checks are pages.
-- **Plans and timelines** use `Stage` with rows (`TaskRow`, `Row`): name and deadline only, the rest on a tap. Only the stage where someone is now starts open (`useStages`).
+- **Plans and timelines** use `Stage` with rows (`TaskRow`, `Row`): name and deadline only, the rest on a tap. In a guide the stage where someone is now starts open (`useStages`). In My plan all stages start closed, because the next tasks are above them.
 - **Every row that opens** has the same down arrow (`Fold`, `KeptDetails`, `Row`), every row that leads to a page the arrow to the side (`LinkRow`). Lists are white panels with lines, no loose cards.
 - What is closed is still in the HTML, for search engines.
 

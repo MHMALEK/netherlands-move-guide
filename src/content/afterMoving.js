@@ -305,3 +305,6 @@ export function stageNow(arrival, today) {
   if (!arrival || today <= addMonths(arrival, 1)) return 'weeks'
   return today <= addMonths(arrival, 12) ? 'months' : 'yearly'
 }
+
+/** What comes after the tasks of the plan: every year, when something changes, and the years later. It is the last part of the plan. */
+export const YEARS_AFTER = AFTER_MOVING.filter(({ id }) => ['yearly', 'changes', 'years'].includes(id)).flatMap(({ items }) => items)

@@ -128,11 +128,10 @@ function PermitRow({ id }) {
 
 export function PermitsPage() {
   const { language } = useLocale()
-  const t = useTranslations(language)
   const say = (key) => inLanguage(TEXT[key], language)
   return (
     <>
-      <PageTitle parent={{ to: '/articles#residence', label: t('articles') }} title={say('title')} intro={say('intro')} picture="permit" />
+      <PageTitle title={say('title')} intro={say('intro')} picture="permit" />
       {/* The situations first: someone opens the one that is theirs and sees only those permits. */}
       <div className="panel divide-y divide-gray-200">
         {PERMIT_GROUPS.map((group) => (

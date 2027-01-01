@@ -1,19 +1,14 @@
-import { ChevronRight } from 'lucide-react'
-import { Link } from 'react-router-dom'
 import { TOPIC_PICTURES } from '../content/pictograms'
 import { TOPICS, topicPath } from '../content/topics'
 import { inLanguage } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
-import { useTranslations } from '../utils/translations'
 import Pictogram from './Pictogram'
 import PictureLink from './PictureLink'
 
 /** What people look up most, under an empty search field. */
 function TopicChips() {
   const { language } = useLocale()
-  const t = useTranslations(language)
   return (
-    <>
       <ul className="-mx-2 mt-4 grid grid-cols-4 gap-y-1">
         {TOPICS.map(({ slug, label }) => (
           <li key={slug}>
@@ -27,11 +22,7 @@ function TopicChips() {
           </li>
         ))}
       </ul>
-      <Link to="/how" className="mt-1 inline-flex min-h-11 touch-manipulation items-center gap-0.5 font-semibold text-sign hover:underline">
-        {t('allQuestions')}
-        <ChevronRight className="size-5 rtl:rotate-180" aria-hidden />
-      </Link>
-    </>
+
   )
 }
 

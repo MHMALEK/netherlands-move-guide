@@ -3,7 +3,7 @@ import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { ListProgress, SavedNote } from '../components/ListProgress'
 import MoreLinks from '../components/MoreLinks'
-import PlanTitle from '../components/PlanTitle'
+import PageTitle from '../components/PageTitle'
 import { InfoRows, StagePlan } from '../components/StagePlan'
 import { LISTS } from '../content/lists'
 import { STAY_CHECKED, STAY_CHOICES, STAY_PROPOSALS, STAY_SITUATIONS, STAY_STORAGE_KEY, stayStages } from '../content/stay'
@@ -76,9 +76,9 @@ function Stay() {
 
   return (
     <ChecklistProgressProvider steps={steps} storageKey={STAY_STORAGE_KEY}>
-      <PlanTitle title={inLanguage(TITLE, language)} intro={inLanguage(TEXT.intro, language)} picture="passport">
+      <PageTitle title={inLanguage(TITLE, language)} intro={inLanguage(TEXT.intro, language)} picture="passport">
         <ListProgress />
-      </PlanTitle>
+      </PageTitle>
       <Choices language={language} />
       <InfoRows id="stay-situations" title={inLanguage(TEXT.situations, language)} items={STAY_SITUATIONS} />
       <StagePlan stages={stages} icons={ICONS} />

@@ -41,7 +41,7 @@ import { ARRIVAL_DEADLINES, TB_TEST_NOTE } from './personalDeadlines.js'
 import * as FREE_HELP from './freeHelp.js'
 import { AFTER_A_SCAM, SCAMS } from './scams.js'
 import { TASK_NAMES } from './taskNames.js'
-import { QUESTIONS, START_OPTIONS, TIMELINES } from './timelines.js'
+import { QUESTIONS, TIMELINES } from './timelines.js'
 import { TIP_GROUPS, TIPS } from './tips.js'
 import { TOPICS } from './topics.js'
 import { URGENT_HELP } from './urgentHelp.js'
@@ -92,7 +92,6 @@ test('deadlines, urgent help, topics and questions have a Persian text', () => {
     assertPersian(title.fa, title.en)
     assertPersian(summary.fa, title.en)
   }
-  for (const { option } of START_OPTIONS) assertPersian(option.fa, option.en)
   for (const { prompt, options } of Object.values(QUESTIONS)) {
     assertPersian(prompt.fa, prompt.en)
     for (const { label } of options) assertPersian(label.fa, label.en)

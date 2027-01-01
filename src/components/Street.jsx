@@ -13,66 +13,7 @@ const GABLES = {
 }
 
 const ROOF = 21
-const WINDOW = { width: 7, height: 9, gapX: 5, gapY: 5 }
 const DOOR = { width: 9, height: 14 }
-const STREET_SHAPES = ['step', 'point', 'bell', 'neck', 'flat']
-
-/** Two windows next to each other in a small house, up to four in a large one. */
-const columnsFor = (count) => (count <= 6 ? 2 : count <= 12 ? 3 : 4)
-
-function build(house, index) {
-  const columns = columnsFor(house.tasks.length)
-  const rows = Math.ceil(house.tasks.length / columns)
-  const width = columns * WINDOW.width + (columns + 1) * WINDOW.gapX + 4
-  const height = ROOF + rows * (WINDOW.height + WINDOW.gapY) + DOOR.height + 3
-  return { ...house, columns, width, height, shape: STREET_SHAPES[index % STREET_SHAPES.length] }
-}
-
-/**
- * The plan as a street. Each part of the move is a house and each task a window, that lights up when it is done.
- * A house with every window lit has its door open. The count in words is next to it, so this is only a picture.
- */
-export function ProgressStreet({ houses }) {
-  const built = houses.map(build)
-  const gap = 3
-  const width = built.reduce((sum, house) => sum + house.width + gap, -gap)
-  const height = Math.max(...built.map((house) => house.height)) + 4
-  const starts = built.map((_, index) => built.slice(0, index).reduce((sum, house) => sum + house.width + gap, 0))
-
-  return (
-    <svg viewBox={`-3 0 ${width + 6} ${height}`} className="block h-24 max-w-full sm:h-28" aria-hidden="true">
-      {built.map((house, index) => {
-        const inside = house.columns * WINDOW.width + (house.columns - 1) * WINDOW.gapX
-        const left = (house.width - inside) / 2
-        const finished = house.tasks.every(Boolean)
-        return (
-          <g key={house.id} transform={`translate(${starts[index]} ${height - house.height})`}>
-            <path d={GABLES[house.shape](house.width, house.height)} fill={house.current ? 'var(--sign)' : index % 2 ? 'var(--head)' : 'var(--sign-dark)'} />
-            {house.tasks.map((done, number) => (
-              <rect
-                key={number}
-                x={left + (number % house.columns) * (WINDOW.width + WINDOW.gapX)}
-                y={ROOF + Math.floor(number / house.columns) * (WINDOW.height + WINDOW.gapY)}
-                width={WINDOW.width}
-                height={WINDOW.height}
-                rx="1"
-                fill={done ? 'var(--due)' : 'var(--sign-light)'}
-                fillOpacity={done ? 1 : 0.45}
-                className="transition-[fill,fill-opacity] duration-500"
-              />
-            ))}
-            <path
-              transform={`translate(${house.width / 2 - DOOR.width / 2} ${house.height - DOOR.height})`}
-              d={`M0 ${DOOR.height}V${DOOR.width / 2}a${DOOR.width / 2} ${DOOR.width / 2} 0 0 1 ${DOOR.width} 0V${DOOR.height}Z`}
-              fill={finished ? 'var(--due)' : '#fff'}
-              className="transition-[fill] duration-500"
-            />
-          </g>
-        )
-      })}
-    </svg>
-  )
-}
 
 /** `[gable, width, height]`, from the open place outwards. */
 const BLOCK = [

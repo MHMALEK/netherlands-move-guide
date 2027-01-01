@@ -1,19 +1,18 @@
 import { useEffect } from 'react'
 import { ChevronDown } from 'lucide-react'
-import { useLocation, useParams } from 'react-router-dom'
+import { Navigate, useLocation, useParams } from 'react-router-dom'
 import { InsideLink, OutsideLink } from '../components/Entry'
 import { LinkRow } from '../components/InfoSections'
 import LinkedText, { WordLinks } from '../components/LinkedText'
 import MoreLinks from '../components/MoreLinks'
 import PageTitle from '../components/PageTitle'
-import Pictogram from '../components/Pictogram'
 import Reveal from '../components/Reveal'
-import { subjectOf, SUBJECTS } from '../content/articles/subjects'
+import ShareInvite from '../components/ShareInvite'
 import { formatDate } from '../content/personalDeadlines'
+import { GUIDES_PATH, oldSubjectPath, SUBJECTS, subjectPath, TOOL_PAGES } from '../content/subjects'
 import { inLanguage } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
-import { useArticle, useArticles } from '../hooks/useArticles'
-import { useOpenRow } from '../hooks/useOpenRow'
+import { useArticle } from '../hooks/useArticles'
 import { useVisitState } from '../hooks/useVisitState'
 import { useTranslations } from '../utils/translations'
 
@@ -136,60 +135,30 @@ function Sections({ sections }) {
   )
 }
 
-function Subject({ id, picture, title, text, plans = [], articles }) {
-  const { language } = useLocale()
-  const [open, toggle] = useOpenRow(id)
-  return (
-    <li id={id} className="scroll-mt-20 border-b border-gray-200 last:border-b-0">
-      <h2>
-        <button
-          type="button"
-          aria-expanded={open}
-          aria-controls={`${id}-articles`}
-          onClick={toggle}
-          className="group flex min-h-16 w-full touch-manipulation items-center gap-3 py-3 text-start"
-        >
-          <Pictogram name={picture} />
-          <span className="min-w-0 flex-1">
-            <span className="block font-semibold leading-snug group-hover:text-sign">{inLanguage(title, language)}</span>
-            <span className="mt-0.5 block text-sm font-normal leading-relaxed text-gray-600">{inLanguage(text, language)}</span>
-          </span>
-          <ChevronDown className={`turn size-5 shrink-0 text-gray-500 ${open ? 'rotate-180' : ''}`} aria-hidden />
-        </button>
-      </h2>
-      <Reveal id={`${id}-articles`} open={open}>
-        <ul className="mb-3 rounded-xl bg-sign-tint px-4">
-          {plans.map((plan) => (
-            <LinkRow key={plan.href} to={plan.href} title={inLanguage(plan.title, language)} />
-          ))}
-          {articles.map((article) => (
-            <LinkRow key={article.slug} to={`/articles/${article.slug}`} title={inLanguage(article.title, language)} />
-          ))}
-        </ul>
-      </Reveal>
-    </li>
-  )
-}
-
-function ArticleIndex() {
+/** All guides and tools, by subject. */
+function GuideIndex() {
   const { language } = useLocale()
   const t = useTranslations(language)
-  const { data: articles, loading } = useArticles()
+  const { hash } = useLocation()
+  const moved = oldSubjectPath(hash)
+  if (moved) return <Navigate to={moved} replace />
 
   return (
     <>
-      <PageTitle parent={{ to: '/start', label: t('navHome') }} title={t('articles')} intro={t('articlesIntro')} picture="articles" />
-      {articles ? (
-        <ul className="panel">
-          {SUBJECTS.map((subject) => (
-            <Subject key={subject.id} {...subject} articles={subject.articles.map((slug) => articles.find((article) => article.slug === slug)).filter(Boolean)} />
-          ))}
-        </ul>
-      ) : (
-        <p className="py-12 text-gray-600" role="status">
-          {t(loading ? 'loading' : 'noArticles')}
-        </p>
-      )}
+      <PageTitle title={t('articles')} intro={t('articlesIntro')} />
+      <ul className="panel">
+        {SUBJECTS.map(({ id, picture, title, text }) => (
+          <LinkRow key={id} to={subjectPath(id)} picture={picture} title={inLanguage(title, language)} text={inLanguage(text, language)} />
+        ))}
+      </ul>
+      <h2 className="mt-8 text-lg font-bold">{t('guidesTools')}</h2>
+      <ul className="panel mt-3">
+        {TOOL_PAGES.map(({ href, title }) => (
+          <LinkRow key={href} to={href} title={inLanguage(title, language)} />
+        ))}
+        <LinkRow to="/how" title={t('allHow')} />
+      </ul>
+      <ShareInvite />
     </>
   )
 }
@@ -198,8 +167,7 @@ function Article({ slug }) {
   const { language } = useLocale()
   const t = useTranslations(language)
   const { data: article, loading } = useArticle(slug)
-  const subject = subjectOf(slug)
-  const parent = subject ? { to: `/articles#${subject.id}`, label: inLanguage(subject.title, language) } : { to: '/articles', label: t('articles') }
+  const parent = { to: GUIDES_PATH, label: t('navGuides') }
 
   if (!article) {
     return (
@@ -248,7 +216,7 @@ function Article({ slug }) {
 
 function Blog() {
   const { slug } = useParams()
-  return slug ? <Article key={slug} slug={slug} /> : <ArticleIndex />
+  return slug ? <Article key={slug} slug={slug} /> : <GuideIndex />
 }
 
 export default Blog

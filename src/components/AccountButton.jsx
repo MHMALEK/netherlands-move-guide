@@ -5,20 +5,22 @@ import { inLanguage } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
 import { useKeptIn } from '../hooks/useAccount'
 
-/** In the header of a wide screen. On a phone the account is in the menu at the bottom. */
+/** In the header. On a phone only the picture, a wide screen has room for the word too. */
 function AccountButton() {
   const { language } = useLocale()
   const { pathname } = useLocation()
   const keptIn = useKeptIn()
   if (!ACCOUNTS_OPEN) return null
   const known = keptIn === 'account'
+  const label = inLanguage(known ? ACCOUNT_TEXT.tab : ACCOUNT_TEXT.signIn, language)
   return (
     <Link
       to={known ? '/account' : signInPath(pathname)}
-      className="hidden min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm font-semibold hover:underline focus-visible:outline-white lg:inline-flex"
+      aria-label={label}
+      className="inline-flex min-h-11 min-w-11 touch-manipulation items-center justify-center gap-1.5 rounded-lg text-sm font-semibold hover:underline focus-visible:outline-white lg:px-2"
     >
-      <CircleUserRound className="size-5" aria-hidden />
-      {inLanguage(known ? ACCOUNT_TEXT.tab : ACCOUNT_TEXT.signIn, language)}
+      <CircleUserRound className="size-6 lg:size-5" aria-hidden />
+      <span className="hidden lg:inline">{label}</span>
     </Link>
   )
 }

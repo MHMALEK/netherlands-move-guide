@@ -99,7 +99,8 @@ export function DeadlineCard({ deadline, open, onToggle }) {
   )
 }
 
-function TaskRow({ step, deadline = null, suggested = null, isNext = false, open, onToggle }) {
+/** `place` starts the id of the row: a task can be in the list of what comes next and in its stage. */
+function TaskRow({ step, deadline = null, suggested = null, isNext = false, place = 'step', open, onToggle, onTick }) {
   const { language } = useLocale()
   const t = useTranslations(language)
   const { isDone, toggleStep } = useChecklistProgress()
@@ -108,12 +109,21 @@ function TaskRow({ step, deadline = null, suggested = null, isNext = false, open
 
   return (
     <Row
-      id={`step-${taskSlug(step)}`}
+      id={`${place}-${taskSlug(step)}`}
       title={name}
       done={done}
       isNext={isNext}
       due={<DueLine deadline={deadline ?? (step.rule ? { when: step.rule } : null)} suggested={suggested} />}
-      leading={<TaskCheckbox checked={done} onChange={() => toggleStep(step.id)} label={t('markDone').replace('{task}', name)} />}
+      leading={
+        <TaskCheckbox
+          checked={done}
+          onChange={() => {
+            toggleStep(step.id)
+            onTick?.(step.id)
+          }}
+          label={t('markDone').replace('{task}', name)}
+        />
+      }
       open={open}
       onToggle={() => onToggle(step.id)}
     >

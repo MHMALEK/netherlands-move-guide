@@ -9,7 +9,7 @@ import { StagePlan } from '../components/StagePlan'
 import { guidePlan } from '../content/guidePlans'
 import { HOUSING_CHECKED, HOUSING_FIGURES, HOUSING_MORE, HOUSING_ROUTES, HOUSING_SITES, HOUSING_STORAGE_KEY, housingRoute, housingStages } from '../content/housing'
 import { formatDate } from '../content/personalDeadlines'
-import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
+import { inLanguage } from '../content/usefulPages'
 import { ChecklistProgressProvider } from '../contexts/ChecklistProgressContext'
 import { useLocale } from '../contexts/LocaleContext'
 
@@ -25,7 +25,6 @@ const ICONS = {
   'buy-keys': <KeyRound />,
 }
 
-const ARTICLES = USEFUL_PAGES.find(({ id }) => id === 'articles')
 const TEXT = {
   intro: { en: 'Choose what you want to do. Each has its own steps, sites and amounts.', fa: 'انتخاب کنید چه می‌خواهید. هر کدام قدم‌ها، سایت‌ها و مبلغ‌های خودش را دارد.' },
   choose: { en: 'Rent or buy', fa: 'اجاره یا خرید' },
@@ -156,7 +155,6 @@ function Housing() {
   return (
     <>
       <PageTitle
-        parent={{ to: '/articles#home', label: inLanguage(ARTICLES.title, language) }}
         title={inLanguage(guidePlan('housing').title, language)}
         intro={inLanguage(TEXT.intro, language)}
         picture="house"

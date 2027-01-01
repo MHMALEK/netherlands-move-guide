@@ -71,3 +71,14 @@ export function nextCard(stages, isDone, current) {
   const here = [...stages.slice(from), ...stages.slice(0, from)].find((stage) => stage.cards.some(isOpen))?.cards.filter(isOpen) ?? []
   return due ?? here.find(({ deadline }) => deadline) ?? here[0] ?? null
 }
+
+/** The next few tasks, in the order someone would do them. */
+export function nextCards(stages, isDone, current, count) {
+  const found = []
+  while (found.length < count) {
+    const card = nextCard(stages, (id) => isDone(id) || found.some(({ step }) => step.id === id), current)
+    if (!card) break
+    found.push(card)
+  }
+  return found
+}

@@ -122,13 +122,11 @@ const CHECK = { questionsFor, nextQuestion, withAnswer }
 
 function Allowances() {
   const { language } = useLocale()
-  const t = useTranslations(language)
   const [check, heading] = useQuestions(CHECK)
 
   return (
     <div className="ph-no-capture">
       <PageTitle
-        parent={{ to: '/articles#money', label: t('articles') }}
         title={inLanguage(ALLOWANCES_TITLE, language)}
         intro={check.question ? inLanguage(ALLOWANCES_TEXT.intro, language) : ''}
         picture="tax"
