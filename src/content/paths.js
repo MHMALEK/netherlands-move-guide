@@ -357,8 +357,8 @@ const PARTNER_STEPS = [
       fa: 'قبل از درخواست. نتیجه ۱ سال اعتبار دارد، پس در همان یک سال درخواست بدهید.',
     },
     howTo: {
-      en: 'First check whether you are exempt. You are, for example, with some nationalities, or when your partner has an asylum permit or a temporary permit such as for study. The IND page has the full list.\n\nNot exempt? Register with DUO and take the exam at a Dutch embassy or consulate. The result comes within 8 weeks.\n\nOfficial study material: https://www.naarnederland.nl/en',
-      fa: 'اول ببینید معاف هستید یا نه. مثلاً بعضی ملیت‌ها معاف‌اند، یا وقتی همسرتان اقامت پناهندگی یا اقامت موقت (مثل تحصیل) دارد. فهرست کامل در صفحهٔ IND است.\n\nمعاف نیستید؟ در DUO ثبت‌نام کنید و امتحان را در سفارت یا کنسولگری هلند بدهید. جواب تا ۸ هفته می‌آید.\n\nکتاب و تمرین رسمی: https://www.naarnederland.nl/en',
+      en: 'First check whether you are exempt. You are, for example, with some nationalities, or when your partner has an asylum permit or a temporary permit such as for study. The IND page has the full list.\n\nNot exempt? Register with DUO and take the exam at a Dutch embassy or consulate. The result comes within 8 weeks.\n\nOfficial study material: https://english.naarnederland.nl/self-study-package',
+      fa: 'اول ببینید معاف هستید یا نه. مثلاً بعضی ملیت‌ها معاف‌اند، یا وقتی همسرتان اقامت پناهندگی یا اقامت موقت (مثل تحصیل) دارد. فهرست کامل در صفحهٔ IND است.\n\nمعاف نیستید؟ در DUO ثبت‌نام کنید و امتحان را در سفارت یا کنسولگری هلند بدهید. جواب تا ۸ هفته می‌آید.\n\nکتاب و تمرین رسمی: https://english.naarnederland.nl/self-study-package',
     },
     officialLink: {
       url: 'https://ind.nl/en/civic-integration-exam-abroad',

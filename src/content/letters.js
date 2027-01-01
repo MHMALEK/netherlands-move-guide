@@ -479,7 +479,7 @@ export const SENDERS = [
           'Pay the fine, also while you object. You get it back if you are right.',
         ],
         link: { url: 'https://www.hetcak.nl/en/uninsured/have-been-fined/disagree-with-fine/', title: 'What to do about the fine' },
-        more: { url: 'https://www.hetcak.nl/en/self-service/making-objection-0/', title: 'Object to the fine' },
+        more: { url: 'https://www.hetcak.nl/en/self-service/making-objection/', title: 'Object to the fine' },
       },
     ],
     real: {

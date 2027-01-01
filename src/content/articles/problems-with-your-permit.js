@@ -49,7 +49,7 @@ export default {
       links: [
         { url: 'https://ind.nl/en/after-your-application/object-to-or-appeal-decision', title: { en: 'IND: objecting to a decision', fa: 'IND: اعتراض به تصمیم (به انگلیسی)' } },
         {
-          url: 'https://ind.nl/en/residence-permits/short-stay/object-to-decision-on-schengen-or-transit-visa',
+          url: 'https://ind.nl/en/short-stay/object-to-decision-on-schengen-or-transit-visa',
           title: { en: 'IND: a refused Schengen visa', fa: 'IND: رد شدن ویزای شنگن (به انگلیسی)' },
         },
       ],

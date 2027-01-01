@@ -6,7 +6,7 @@
  *                                             the last run with the same folder
  *   npm run check:sources -- --list           only the links, nothing is opened
  *   npm run check:sources -- --hosts          only the websites
- *   … --only ind.nl                           only the links with this in their address
+ *   … --only ind.nl,www.rdw.nl                only these websites
  *
  * It changes nothing on the site. Behind a proxy, set NODE_USE_ENV_PROXY=1.
  */
@@ -18,12 +18,22 @@ import { fileURLToPath } from 'node:url'
 const root = fileURLToPath(new URL('..', import.meta.url))
 const argument = (name) => (process.argv.includes(name) ? process.argv[process.argv.indexOf(name) + 1] : '')
 const has = (name) => process.argv.includes(name)
-const only = argument('--only')
+const only = argument('--only').split(',').filter(Boolean)
 const texts = argument('--texts')
 
 const URLS = /https?:\/\/[^\s"'`<>\\)\]}]+/g
 /** Our own site, examples, names of formats, and addresses the code fills in. */
 const NOT_A_SOURCE = /^https?:\/\/((www\.)?hometo\.nl|example\.com|schema\.org|www\.w3\.org|[^/]*\$|[^/]*\.sanity\.io|[^/]*i\.posthog\.com)/
+
+/** Writes out `${IND}/fees` where the file says `const IND = 'https://…'`, and leaves out the line with the constant. */
+function withFullAddresses(code) {
+  let text = code
+  for (const [line, name, start] of code.matchAll(/^(?:export )?const (\w+) = ['"`](https?:\/\/[^'"`\n]+)['"`].*$/gm)) {
+    if (!code.includes(`\${${name}}`)) continue
+    text = text.replace(line, '').replaceAll(`\${${name}}`, () => start)
+  }
+  return text
+}
 
 /** `Map` of address to the places it stands in. */
 async function sources() {
@@ -31,7 +41,7 @@ async function sources() {
   const note = (text, place) => {
     for (const match of text.matchAll(URLS)) {
       const url = match[0].replace(/[.,;:]+$/, '').replace(/#.*$/, '')
-      if (NOT_A_SOURCE.test(url) || url.includes('${') || !url.includes(only)) continue
+      if (NOT_A_SOURCE.test(url) || url.includes('${') || !URL.canParse(url) || (only.length && !only.includes(new URL(url).hostname))) continue
       if (!found.has(url)) found.set(url, new Set())
       found.get(url).add(place)
     }
@@ -40,7 +50,7 @@ async function sources() {
     for (const entry of await readdir(join(root, folder), { recursive: true, withFileTypes: true })) {
       if (!entry.isFile() || !/\.(js|jsx|json)$/.test(entry.name) || entry.name.endsWith('.test.js')) continue
       const file = join(entry.parentPath, entry.name)
-      const lines = (await readFile(file, 'utf8')).split('\n')
+      const lines = withFullAddresses(await readFile(file, 'utf8')).split('\n')
       lines.forEach((line, index) => note(line, `${relative(root, file)}:${index + 1}`))
     }
   }
@@ -73,7 +83,7 @@ async function open(url) {
     try {
       const response = await fetch(url, {
         signal: AbortSignal.timeout(25_000),
-        headers: { 'User-Agent': 'Mozilla/5.0 (compatible; link check)', Accept: 'text/html,*/*', 'Accept-Language': 'en,nl;q=0.8' },
+        headers: { 'User-Agent': 'link-check/1.0', Accept: 'text/html,*/*', 'Accept-Language': 'en,nl;q=0.8' },
       })
       const { status } = response
       if (status >= 500 && attempt < 3) continue
@@ -119,8 +129,11 @@ const queue = [...byHost.values()]
 await Promise.all(
   Array.from({ length: 12 }, async () => {
     for (let urls = queue.shift(); urls; urls = queue.shift()) {
+      let silent = 0
       for (const url of urls) {
-        const result = await open(url)
+        // After two links without an answer the website itself is out of reach: waiting for the others takes minutes each.
+        const result = silent < 2 ? await open(url) : { state: 'failed', note: 'not tried: the links before it gave no answer' }
+        silent = result.state === 'failed' ? silent + 1 : 0
         // A page without text is made by its own JavaScript, so there is nothing to compare.
         const changes = texts && result.lines?.length ? await changesSince(url, result.lines) : null
         results.push({ url, places: [...all.get(url)], ...result, changes })
