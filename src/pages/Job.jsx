@@ -1,12 +1,14 @@
 import { BadgeCheck, CalendarDays, FileText, Flag, Search } from 'lucide-react'
 import { useMemo } from 'react'
 import { ListProgress, SavedNote } from '../components/ListProgress'
-import PlanTitle from '../components/PlanTitle'
+import PageTitle from '../components/PageTitle'
 import { InfoRows, StagePlan } from '../components/StagePlan'
 import { JOB_KINDS, JOB_STORAGE_KEY, JOB_TITLE, jobStages } from '../content/job'
-import { inLanguage } from '../content/usefulPages'
+import { USEFUL_PAGES, inLanguage } from '../content/usefulPages'
 import { ChecklistProgressProvider } from '../contexts/ChecklistProgressContext'
 import { useLocale } from '../contexts/LocaleContext'
+
+const ARTICLES = USEFUL_PAGES.find(({ id }) => id === 'articles')
 
 const ICONS = { search: <Search />, sign: <FileText />, start: <BadgeCheck />, year: <CalendarDays />, end: <Flag /> }
 
@@ -26,9 +28,14 @@ function Job() {
 
   return (
     <ChecklistProgressProvider steps={steps} storageKey={JOB_STORAGE_KEY}>
-      <PlanTitle title={inLanguage(JOB_TITLE, language)} intro={inLanguage(TEXT.intro, language)} picture="work">
+      <PageTitle
+        parent={{ to: '/articles#work', label: inLanguage(ARTICLES.title, language) }}
+        title={inLanguage(JOB_TITLE, language)}
+        intro={inLanguage(TEXT.intro, language)}
+        picture="work"
+      >
         <ListProgress />
-      </PlanTitle>
+      </PageTitle>
       <StagePlan stages={stages} icons={ICONS} />
       <SavedNote />
       <InfoRows id="job-kinds" title={inLanguage(TEXT.kinds, language)} items={JOB_KINDS} />

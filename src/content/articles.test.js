@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readdir } from 'node:fs/promises'
 import test from 'node:test'
 import { ARTICLES } from './articles/index.js'
+import { MOST_ARTICLES, SUBJECTS } from './articles/subjects.js'
 import { NATIONAL_HELP } from './freeHelp.js'
 import { GUIDE_PLANS } from './guidePlans.js'
 import { HOWTO } from './howTo.js'
@@ -12,19 +13,27 @@ import { USEFUL_PAGES } from './usefulPages.js'
 import { WORDS } from './words.js'
 
 const isPersian = (text) => /[\u0600-\u06ff]/.test(text)
-const ANCHORS = { '/how': HOWTO, '/scams': SCAMS, '/words': WORDS, '/help': NATIONAL_HELP, '/tips': TIPS }
-for (const { slug, sections } of ARTICLES) ANCHORS[`/articles/${slug}`] = sections
+const ANCHORS = { '/how': HOWTO, '/scams': SCAMS, '/words': WORDS, '/help': NATIONAL_HELP, '/tips': TIPS, ...Object.fromEntries(ARTICLES.map(({ slug, sections }) => [`/articles/${slug}`, sections])) }
 const PAGES = new Set([
   ...USEFUL_PAGES.map(({ href }) => href),
   ...PATH_IDS.map((id) => `/${id}`),
   ...GUIDE_PLANS.map(({ href }) => href),
   ...ARTICLES.map(({ slug }) => `/articles/${slug}`),
   ...['/global', '/ind', '/bring-family', '/family-visit', '/asylum'],
+  ...SUBJECTS.flatMap(({ plans = [] }) => plans.map(({ href }) => href)),
 ])
 
 test('every article file is in the list, and has its own address', async () => {
-  const files = (await readdir(new URL('./articles/', import.meta.url))).filter((file) => file !== 'index.js')
+  const files = (await readdir(new URL('./articles/', import.meta.url))).filter((file) => !['index.js', 'subjects.js'].includes(file))
   assert.deepEqual(ARTICLES.map(({ slug }) => `${slug}.js`).sort(), files.sort())
+})
+
+test('every article is in one subject, and no subject is too long to choose from', () => {
+  assert.deepEqual(SUBJECTS.flatMap(({ articles }) => articles).sort(), ARTICLES.map(({ slug }) => slug).sort())
+  for (const { id, title, text, articles, plans = [] } of SUBJECTS) {
+    assert.ok(articles.length <= MOST_ARTICLES, `${id} has ${articles.length} articles`)
+    for (const { en, fa } of [title, text, ...plans.map((plan) => plan.title)]) assert.ok(en && isPersian(fa), id)
+  }
 })
 
 for (const article of ARTICLES) {
