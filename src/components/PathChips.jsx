@@ -10,22 +10,23 @@ const CHIPS = [
   { id: 'asylum', href: '/asylum', label: 'pathAsylum' },
 ]
 
-/** Opens the same plan for another reason for coming. Plain links: nothing is asked and nothing is stored about it. */
-function PathChips({ current }) {
+/** Opens the plan for a reason for coming. Plain links: nothing is asked. Without `current` nobody chose yet, so the plan for everyone comes last. */
+function PathChips({ current = '', question = 'pathQuestion' }) {
   const { language } = useLocale()
   const t = useTranslations(language)
+  const chips = current ? CHIPS : [...CHIPS.slice(1), { ...CHIPS[0], label: 'pathOther' }]
   return (
-    <nav aria-label={t('pathQuestion')} className="no-print mt-4">
-      <p className="text-sm font-semibold text-gray-700" aria-hidden>
-        {t('pathQuestion')}
+    <nav aria-label={t(question)} className="no-print">
+      <p className={current ? 'text-sm font-semibold text-gray-700' : 'text-lg font-bold'} aria-hidden>
+        {t(question)}
       </p>
       <ul className="mt-2 flex flex-wrap gap-2">
-        {CHIPS.map(({ id, href, label }) => (
+        {chips.map(({ id, href, label }) => (
           <li key={id}>
             <Link
               to={href}
               aria-current={id === current ? 'page' : undefined}
-              className={`inline-flex min-h-10 touch-manipulation items-center rounded-full border px-3.5 text-sm font-semibold ${
+              className={`inline-flex min-h-11 touch-manipulation items-center rounded-full border px-3.5 text-sm font-semibold ${
                 id === current ? 'border-sign bg-sign text-white' : 'border-gray-300 bg-white text-sign hover:border-sign'
               }`}
             >

@@ -60,30 +60,29 @@ export function isListPath(path) {
   return SETTLE_IN_PATHS.includes(path) || LISTS.some((list) => list.href === path)
 }
 
+/** The plans of someone's own move. The other lists are guides with steps to tick, under their subject. */
+export const isOwnPlan = (path) => DATED_PATHS.includes(path) || path === '/asylum'
+
 export const LAST_LIST_KEY = 'hometo.last-list.v1'
 
 export function writeLastList(path) {
-  if (!isListPath(path) || readDevice(LAST_LIST_KEY) === path) return
+  if (!isOwnPlan(path) || readDevice(LAST_LIST_KEY) === path) return
   writeDevice(LAST_LIST_KEY, path)
   noteChanges([{ kind: 'setting', name: 'last-list', value: path }])
 }
 
-/** Where "My tasks" goes for someone who already has a list, or '' for someone new. */
+/** Where "My plan" goes for someone who already has one, or '' for someone new. A list that used to be a plan of its own leads to the plan for everyone. */
 export function readLastList() {
   const path = readDevice(LAST_LIST_KEY)
   // The Persian plan had this address before /fa.
   if (path === '/ir') return '/global'
-  if (isListPath(path)) return path
-  const saved = readSavedChoice()
-  return saved?.type === 'timeline' ? timelineById(saved.id).href : ''
+  const saved = isListPath(path) ? null : readSavedChoice()
+  const last = saved?.type === 'timeline' ? timelineById(saved.id).href : path
+  if (!isListPath(last)) return ''
+  return isOwnPlan(last) ? last : '/global'
 }
 
 export const STAGE_KEY = 'hometo.stage.v1'
 
-/** 'before' or 'arrived', from the first page. A real arrival date replaces it. */
-export function writeStage(stage) {
-  writeDevice(STAGE_KEY, stage)
-  noteChanges([{ kind: 'setting', name: 'stage', value: stage }])
-}
-
+/** 'before' or 'arrived', once chosen on the first page. A real arrival date replaces it. */
 export const readStage = () => readDevice(STAGE_KEY) ?? ''

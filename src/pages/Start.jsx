@@ -1,13 +1,11 @@
 import { useState } from 'react'
 import { useLocation, useNavigationType } from 'react-router-dom'
-import InstallRow from '../components/InstallRow'
-import Options from '../components/Options'
+import HomePlan from '../components/HomePlan'
 import PageTitle from '../components/PageTitle'
 import SearchField from '../components/SearchField'
 import SearchResults from '../components/SearchResults'
-import ShareInvite from '../components/ShareInvite'
 import { HomeStreet } from '../components/Street'
-import TopicChips from '../components/TopicChips'
+import SubjectTiles from '../components/SubjectTiles'
 import { readVisit, writeVisit } from '../content/visitMemory'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
@@ -34,7 +32,6 @@ function Home({ firstQuery }) {
             label={t('homeSearchLabel')}
             placeholder={t('homeSearchExample')}
           />
-          {searching ? null : <TopicChips />}
         </div>
         {searching ? null : <HomeStreet className="-mx-[50vw] -mb-6 mt-3 h-[4.5rem] w-[calc(100%+100vw)] max-w-none sm:h-24" />}
       </PageTitle>
@@ -44,9 +41,9 @@ function Home({ firstQuery }) {
         </div>
       ) : (
         <>
-          <Options />
-          <ShareInvite />
-          <InstallRow />
+          <HomePlan />
+          <h2 className="mb-3 mt-8 text-lg font-bold">{t('homeSubjects')}</h2>
+          <SubjectTiles />
         </>
       )}
     </>

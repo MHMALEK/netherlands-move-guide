@@ -23,19 +23,19 @@ const withPictures = (groups) => groups.map((group) => ({ ...group, picture: SUB
 const showEntry = (item) => <Entry key={item.id} {...item} />
 const showQuestion = (item) => <Entry key={item.id} {...item} folded />
 
-function useHome(id) {
+function usePageTitle(id) {
   const { language } = useLocale()
   const t = useTranslations(language)
   const title = inLanguage(USEFUL_PAGES.find((page) => page.id === id).title, language)
-  return { t, language, title, parent: { to: '/start', label: t('navHome') } }
+  return { t, language, title }
 }
 
 export function HowToPage() {
-  const { t, language, title, parent } = useHome('how')
+  const { t, language, title } = usePageTitle('how')
   const groups = useMemo(() => withPictures(howToGroupsIn(language)), [language])
   return (
     <>
-      <PageTitle parent={parent} title={title} intro={t('howIntro')} picture={PAGE_PICTURES.how} />
+      <PageTitle title={title} intro={t('howIntro')} picture={PAGE_PICTURES.how} />
       <Directory groups={groups} searchLabel={t('searchHow')} noResults={t('noResults')} renderItem={showQuestion} />
       <p className="mt-8 text-sm leading-relaxed text-gray-600">{t('howChecked').replace('{date}', formatDate(HOWTO_CHECKED, language))}</p>
     </>
@@ -84,12 +84,11 @@ export function QuestionPage() {
 }
 
 export function WordsPage() {
-  const { t, language, title, parent } = useHome('words')
+  const { t, language, title } = usePageTitle('words')
   const groups = useMemo(() => withPictures(inGroups(wordGroupsIn(WORD_GROUPS, language), wordsIn(WORDS, language), wordEntry, language)), [language])
   return (
     <>
       <PageTitle
-        parent={parent}
         title={title}
         intro={t('wordsIntro')}
         picture={PAGE_PICTURES.words}
@@ -100,12 +99,11 @@ export function WordsPage() {
 }
 
 export function TipsPage() {
-  const { t, language, title, parent } = useHome('tips')
+  const { t, language, title } = usePageTitle('tips')
   const groups = useMemo(() => withPictures(inGroups(tipGroupsIn(TIP_GROUPS, language), tipsIn(TIPS, language), tipEntry, language)), [language])
   return (
     <>
       <PageTitle
-        parent={parent}
         title={title}
         intro={t('tipsIntro')}
         picture={PAGE_PICTURES.tips}
@@ -130,22 +128,21 @@ export function TipsPage() {
 }
 
 export function ExplorePage() {
-  const { t, language, title, parent } = useHome('explore')
+  const { t, language, title } = usePageTitle('explore')
   const groups = useMemo(() => withPictures(exploreGroupsIn(language)), [language])
   return (
     <>
-      <PageTitle parent={parent} title={title} intro={t('exploreIntro')} picture={PAGE_PICTURES.explore} />
+      <PageTitle title={title} intro={t('exploreIntro')} picture={PAGE_PICTURES.explore} />
       <Directory groups={groups} searchLabel={t('searchExplore')} noResults={t('noResults')} />
     </>
   )
 }
 
 export function ScamsPage() {
-  const { t, language, title, parent } = useHome('scams')
+  const { t, language, title } = usePageTitle('scams')
   return (
     <>
       <PageTitle
-        parent={parent}
         title={title}
         intro={t('scamsIntro')}
         picture={PAGE_PICTURES.scams}

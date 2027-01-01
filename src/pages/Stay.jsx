@@ -2,7 +2,8 @@ import { FileText, Flag, FolderCheck, Hourglass, House } from 'lucide-react'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { ListProgress, SavedNote } from '../components/ListProgress'
-import PlanTitle from '../components/PlanTitle'
+import MoreLinks from '../components/MoreLinks'
+import PageTitle from '../components/PageTitle'
 import { InfoRows, StagePlan } from '../components/StagePlan'
 import { LISTS } from '../content/lists'
 import { STAY_CHECKED, STAY_CHOICES, STAY_PROPOSALS, STAY_SITUATIONS, STAY_STORAGE_KEY, stayStages } from '../content/stay'
@@ -75,9 +76,9 @@ function Stay() {
 
   return (
     <ChecklistProgressProvider steps={steps} storageKey={STAY_STORAGE_KEY}>
-      <PlanTitle title={inLanguage(TITLE, language)} intro={inLanguage(TEXT.intro, language)} picture="passport">
+      <PageTitle title={inLanguage(TITLE, language)} intro={inLanguage(TEXT.intro, language)} picture="passport">
         <ListProgress />
-      </PlanTitle>
+      </PageTitle>
       <Choices language={language} />
       <InfoRows id="stay-situations" title={inLanguage(TEXT.situations, language)} items={STAY_SITUATIONS} />
       <StagePlan stages={stages} icons={ICONS} />
@@ -88,16 +89,18 @@ function Stay() {
         note={inLanguage(TEXT.proposalsNote, language).replace('{date}', checked)}
         items={STAY_PROPOSALS}
       />
-      <div className="mt-6 flex flex-wrap gap-x-6">
-        <Link to="/articles/dutch-passport-and-nationality" className={LINK}>
-          {inLanguage(TEXT.children, language)}
-        </Link>
-        <Link to="/permits#routes" className={LINK}>
-          {inLanguage(TEXT.routes, language)}
-        </Link>
-        <Link to="/timeline" className={LINK}>
-          {inLanguage(TEXT.earlier, language)}
-        </Link>
+      <div className="mt-6">
+        <MoreLinks lead>
+          <Link to="/articles/dutch-passport-and-nationality" className={LINK}>
+            {inLanguage(TEXT.children, language)}
+          </Link>
+          <Link to="/permits#routes" className={LINK}>
+            {inLanguage(TEXT.routes, language)}
+          </Link>
+          <Link to="/timeline" className={LINK}>
+            {inLanguage(TEXT.earlier, language)}
+          </Link>
+        </MoreLinks>
       </div>
     </ChecklistProgressProvider>
   )

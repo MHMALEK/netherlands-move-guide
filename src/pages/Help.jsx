@@ -232,7 +232,7 @@ function Help() {
   const t = useTranslations(language)
   return (
     <>
-      <PageTitle parent={{ to: '/start', label: t('navHome') }} title={t('helpTitle')} intro={t('helpIntro')} picture="help">
+      <PageTitle title={t('helpTitle')} intro={t('helpIntro')} picture="help">
         <p className="mt-3 text-sm font-medium text-red-700">
           {t('helpDanger')}{' '}
           <a href="tel:112" className="font-bold underline underline-offset-4">

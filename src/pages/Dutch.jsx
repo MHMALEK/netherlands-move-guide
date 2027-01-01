@@ -8,7 +8,6 @@ import { USEFUL_PAGES, inLanguage } from '../content/usefulPages'
 import { ChecklistProgressProvider } from '../contexts/ChecklistProgressContext'
 import { useLocale } from '../contexts/LocaleContext'
 
-const ARTICLES = USEFUL_PAGES.find(({ id }) => id === 'articles')
 
 const ICONS = { before: <Plane />, start: <FileText />, learn: <BookOpen />, exam: <PencilLine />, after: <BadgeCheck /> }
 
@@ -29,7 +28,6 @@ function Dutch() {
   return (
     <ChecklistProgressProvider steps={steps} storageKey={DUTCH_STORAGE_KEY}>
       <PageTitle
-        parent={{ to: '/articles#dutch', label: inLanguage(ARTICLES.title, language) }}
         title={inLanguage(DUTCH_TITLE, language)}
         intro={inLanguage(TEXT.intro, language)}
         picture="say"

@@ -1,27 +1,26 @@
-import { CalendarClock, House, KeyRound, PlaneLanding, PlaneTakeoff } from 'lucide-react'
-import { useEffect, useMemo } from 'react'
-import { Link, useLocation } from 'react-router-dom'
-import ArrivalPlan from '../components/ArrivalPlan'
+import { CalendarClock, House, KeyRound, PlaneLanding, PlaneTakeoff, Repeat } from 'lucide-react'
+import { useEffect } from 'react'
+import { useLocation } from 'react-router-dom'
 import { DeadlineNotes } from '../components/DeadlineInfo'
-import { LinkRow } from '../components/InfoSections'
+import Fold from '../components/Fold'
 import { ListProgress, SavedNote } from '../components/ListProgress'
+import Moments from '../components/Moments'
+import NextTasks from '../components/NextTasks'
 import OwnTasks from '../components/OwnTasks'
-import PathChips from '../components/PathChips'
-import PermitOfPlan from '../components/PermitOfPlan'
-import PlanTitle from '../components/PlanTitle'
+import PlanHead from '../components/PlanHead'
 import TaskRow, { DeadlineCard } from '../components/TaskRow'
 import { Stage, Timeline } from '../components/Timeline'
-import { currentStage, nextCard, planStages } from '../content/datePlan'
-import { LISTS, readStage } from '../content/lists'
-import { PATHS, pathSteps } from '../content/paths'
-import { formatDate, localToday, readArrival, writeArrival } from '../content/personalDeadlines'
-import { PLAN_PICTURES } from '../content/pictograms'
+import { YEARS_AFTER } from '../content/afterMoving'
+import { nextCards } from '../content/datePlan'
+import { LISTS } from '../content/lists'
+import { PATHS } from '../content/paths'
+import { formatDate, readArrival, writeArrival } from '../content/personalDeadlines'
 import { stepFromHash } from '../content/taskNames'
-import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
 import { ChecklistProgressProvider, useChecklistProgress } from '../contexts/ChecklistProgressContext'
 import { useLocale } from '../contexts/LocaleContext'
 import { useDevice } from '../hooks/useDevice'
-import { useSettleInSteps } from '../hooks/useSettleInSteps'
+import { usePlan, usePlanSteps } from '../hooks/usePlan'
+import { useStages } from '../hooks/useStages'
 import { useVisitState } from '../hooks/useVisitState'
 import { useTranslations } from '../utils/translations'
 
@@ -33,8 +32,6 @@ const STAGE_LOOK = {
   anytime: { icon: <KeyRound />, title: 'stageAnytime' },
 }
 
-const TIMELINE = USEFUL_PAGES.find((page) => page.id === 'timeline')
-
 const toggled = (ids, id) => (ids.includes(id) ? ids.filter((item) => item !== id) : [...ids, id])
 
 function stageNote({ id, until, after }, t, language, path) {
@@ -43,53 +40,30 @@ function stageNote({ id, until, after }, t, language, path) {
   return after ? t('stageAfter').replace('{date}', formatDate(after, language)) : ''
 }
 
-/** The stages of the plan as houses, for the picture at the top. */
-function PlanProgress({ steps, path, arrival }) {
-  const { language } = useLocale()
-  const { isDone } = useChecklistProgress()
-  const today = localToday()
-  const current = currentStage({ arrival, stage: readStage(), today })
-  const houses = planStages(steps, { arrival, today, language, hideDeadlines: PATHS[path]?.hideDeadlines })
-    .map(({ id, cards }) => ({ id, current: id === current, tasks: cards.filter(({ step }) => step).map(({ step }) => isDone(step.id)) }))
-    .filter(({ tasks }) => tasks.length > 0)
-  return <ListProgress houses={houses} />
-}
-
 function Plan({ steps, path, arrival }) {
   const { language } = useLocale()
   const t = useTranslations(language)
   const { hash } = useLocation()
   const { isDone } = useChecklistProgress()
   const number = new Intl.NumberFormat(language)
-  const today = localToday()
   const [openIds, setOpenIds] = useVisitState('open-steps', [])
-  const [toggledStages, setToggledStages] = useVisitState('toggled-stages', [])
-
-  const stages = planStages(steps, { arrival, today, language, hideDeadlines: PATHS[path]?.hideDeadlines })
-  const current = currentStage({ arrival, stage: readStage(), today })
-  const next = nextCard(stages, isDone, current)
-  const nextDeadline = arrival
-    ? stages.flatMap((stage) => stage.cards).find(({ step, deadline }) => deadline && step && !isDone(step.id))?.deadline
-    : null
-
-  // What is behind someone starts closed, unless the next task is in there.
-  const past = stages.slice(
-    0,
-    Math.max(
-      0,
-      stages.findIndex(({ id }) => id === current),
-    ),
-  )
-  const startsOpen = (stage) => !past.includes(stage) || stage.cards.includes(next)
-  const isOpen = (stage) => startsOpen(stage) !== toggledStages.includes(stage.id)
+  const { stages, current } = usePlan(steps, path, arrival)
+  const [next] = nextCards(stages, isDone, current, 1)
+  // Every stage starts closed: what to do now is above them.
+  const open = useStages('')
 
   // `/global#step-digid` opens that card. PagePlace then scrolls to it.
   useEffect(() => {
+    const moment = YEARS_AFTER.find(({ id }) => `#${id}` === hash)
+    if (moment) {
+      setOpenIds([...new Set([...openIds, moment.id])])
+      open.set('years', true)
+    }
     const step = stepFromHash(hash, steps)
     if (!step) return
     setOpenIds([...new Set([...openIds, step.id])])
     const stage = stages.find(({ cards }) => cards.some((card) => card.step === step))
-    if (stage && !isOpen(stage)) setToggledStages(toggled(toggledStages, stage.id))
+    if (stage) open.set(stage.id, true)
     // Only when the address changes: after that the reader decides what is open.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hash])
@@ -98,18 +72,7 @@ function Plan({ steps, path, arrival }) {
 
   return (
     <>
-      <ArrivalPlan
-        arrival={arrival}
-        next={nextDeadline}
-        onArrivalChange={(value) => {
-          writeArrival(value)
-          setToggledStages([])
-        }}
-      />
-      <ul className="panel mt-4">
-        <LinkRow to="/timeline" picture="timeline" title={inLanguage(TIMELINE.title, language)} text={t('afterMovingFromPlan')} />
-      </ul>
-      {next ? null : <p className="mt-6 font-semibold text-done">{t('allDone')}</p>}
+      <NextTasks stages={stages} current={current} count={3} />
 
       <Timeline>
         {stages.map((stage) => {
@@ -128,8 +91,8 @@ function Plan({ steps, path, arrival }) {
               count={t('tasksDone')
                 .replace('{done}', number.format(doneCount))
                 .replace('{total}', number.format(tasks.length))}
-              open={isOpen(stage)}
-              onToggle={() => setToggledStages(toggled(toggledStages, stage.id))}
+              open={open.isOpen(stage.id)}
+              onToggle={() => open.set(stage.id, !open.isOpen(stage.id))}
             >
               {stage.cards.map(({ id, step, deadline, suggested }) =>
                 step ? (
@@ -148,11 +111,23 @@ function Plan({ steps, path, arrival }) {
             </Stage>
           )
         })}
+        <Stage
+          id="years"
+          icon={<Repeat />}
+          title={t('planLater')}
+          count={t('planLaterNote')}
+          open={open.isOpen('years')}
+          onToggle={() => open.set('years', !open.isOpen('years'))}
+        >
+          <Moments items={YEARS_AFTER} openIds={openIds} onToggle={(id) => setOpenIds(toggled(openIds, id))} />
+        </Stage>
       </Timeline>
 
       <OwnTasks />
 
-      <DeadlineNotes />
+      <Fold quiet summary={t('planAbout')} className="mt-8 border-t border-gray-300">
+        <DeadlineNotes />
+      </Fold>
       <SavedNote />
     </>
   )
@@ -163,18 +138,13 @@ function SettleIn({ path = null }) {
   const { language, country } = useLocale()
   const t = useTranslations(language)
   const arrival = useDevice(readArrival)
-  const { steps: settleIn, loading } = useSettleInSteps(language, country)
-  // The steps of a path are stored here, so they also show when Sanity cannot be reached.
-  const steps = useMemo(() => (loading ? settleIn : pathSteps(path, settleIn, language)), [path, settleIn, language, loading])
-  const { title: titles, intro } = PATHS[path] ?? LISTS[0]
-  const title = inLanguage(titles, language)
-
-  const picture = PLAN_PICTURES[path ?? 'settle-in']
+  const { steps, loading, english } = usePlanSteps(path, language, country)
+  const head = { title: (PATHS[path] ?? LISTS[0]).title, current: path ?? 'settle-in', arrival, onArrivalChange: writeArrival }
 
   if (!steps.length) {
     return (
       <>
-        <PlanTitle title={title} picture={picture} />
+        <PlanHead {...head} />
         <p className="py-12 text-gray-700" role="status">
           {loading ? t('loading') : t('noChecklist')}
         </p>
@@ -183,22 +153,10 @@ function SettleIn({ path = null }) {
   }
   return (
     <ChecklistProgressProvider steps={steps}>
-      <PlanTitle title={title} intro={intro ? inLanguage(intro, language) : ''} picture={picture}>
-        <PlanProgress steps={steps} path={path} arrival={arrival} />
-        <PathChips current={path ?? 'settle-in'} />
-        {path ? (
-          <p className="mt-3 text-sm leading-relaxed text-gray-600">
-            {t('pathShorter')}{' '}
-            <Link to="/global" className="font-semibold text-sign underline-offset-4 hover:underline">
-              {t('pathFull')}
-            </Link>
-          </p>
-        ) : null}
-        {!path && language !== 'en' && settleIn.every((step) => step.language === 'en') ? (
-          <p className="mt-2 text-sm leading-relaxed text-gray-600">{t('stepsInEnglish')}</p>
-        ) : null}
-      </PlanTitle>
-      <PermitOfPlan plan={path} />
+      <PlanHead {...head}>
+        <ListProgress />
+        {english ? <p className="mt-2 text-sm leading-relaxed text-gray-600">{t('stepsInEnglish')}</p> : null}
+      </PlanHead>
       <Plan steps={steps} path={path} arrival={arrival} />
     </ChecklistProgressProvider>
   )

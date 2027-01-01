@@ -1,9 +1,9 @@
 import { ExternalLink, FileText, House, Hourglass, Scale } from 'lucide-react'
 import { useEffect, useMemo } from 'react'
 import { useLocation } from 'react-router-dom'
+import Fold from '../components/Fold'
 import { ListProgress, SavedNote } from '../components/ListProgress'
-import PathChips from '../components/PathChips'
-import PlanTitle from '../components/PlanTitle'
+import PlanHead from '../components/PlanHead'
 import TaskRow from '../components/TaskRow'
 import { Stage, Timeline } from '../components/Timeline'
 import { ASYLUM_HELP, ASYLUM_STORAGE_KEY, asylumStages, UKRAINE_NOTE } from '../content/asylum'
@@ -12,6 +12,7 @@ import { stepFromHash } from '../content/taskNames'
 import { inLanguage } from '../content/usefulPages'
 import { ChecklistProgressProvider, useChecklistProgress } from '../contexts/ChecklistProgressContext'
 import { useLocale } from '../contexts/LocaleContext'
+import { useStages } from '../hooks/useStages'
 import { useVisitState } from '../hooks/useVisitState'
 import { useTranslations } from '../utils/translations'
 
@@ -19,10 +20,6 @@ const ICONS = { apply: <FileText />, wait: <Hourglass />, permit: <House />, ref
 
 const TITLE = LISTS.find((list) => list.id === 'asylum').title
 const TEXT = {
-  intro: {
-    en: 'The order of the procedure, the time limits, and who helps you.',
-    fa: 'ترتیب مراحل، مهلت‌ها و کسانی که به شما کمک می‌کنند.',
-  },
   helpTitle: { en: 'Free help', fa: 'کمک رایگان' },
   notAdvice: {
     en: 'This is general information, not advice about your case. If your lawyer says something else, follow your lawyer.',
@@ -50,20 +47,20 @@ function OutLink({ href, className = '', children }) {
 
 function Help({ language }) {
   return (
-    <section aria-labelledby="asylum-help" className="rounded-2xl bg-head p-4 text-white sm:p-5">
-      <h2 id="asylum-help" className="text-lg font-bold">
-        {inLanguage(TEXT.helpTitle, language)}
-      </h2>
-      <p className="mt-1 leading-relaxed">{inLanguage(TEXT.notAdvice, language)}</p>
-      <ul className="mt-3 divide-y divide-white/20">
-        {ASYLUM_HELP.map((item) => (
-          <li key={item.id} className="py-2">
-            <OutLink href={item.href}>{inLanguage(item.title, language)}</OutLink>
-            <p className="pb-1 text-sm leading-relaxed text-white/90">{inLanguage(item.text, language)}</p>
-          </li>
-        ))}
-      </ul>
-    </section>
+    <div className="panel mb-6">
+      <Fold summary={inLanguage(TEXT.helpTitle, language)} note={inLanguage(TEXT.notAdvice, language)} picture="help">
+        <ul className="divide-y divide-gray-200 pb-2">
+          {ASYLUM_HELP.map((item) => (
+            <li key={item.id} className="py-2">
+              <OutLink href={item.href} className="text-sign">
+                {inLanguage(item.title, language)}
+              </OutLink>
+              <p className="pb-1 text-sm leading-relaxed text-gray-700">{inLanguage(item.text, language)}</p>
+            </li>
+          ))}
+        </ul>
+      </Fold>
+    </div>
   )
 }
 
@@ -75,7 +72,8 @@ function Procedure({ stages, steps }) {
   const { isDone } = useChecklistProgress()
   const number = new Intl.NumberFormat(language)
   const [openIds, setOpenIds] = useVisitState('open-steps', [])
-  const [closedStages, setClosedStages] = useVisitState('closed-stages', [])
+  const now = stages.find((stage) => stage.steps.some((step) => !isDone(step.id))) ?? stages[0]
+  const open = useStages(now.id)
   const toggled = (ids, id) => (ids.includes(id) ? ids.filter((item) => item !== id) : [...ids, id])
 
   // `/asylum#step-asylum-family` opens that card. PagePlace then scrolls to it.
@@ -84,7 +82,7 @@ function Procedure({ stages, steps }) {
     if (!step) return
     setOpenIds([...new Set([...openIds, step.id])])
     const stage = stages.find((item) => item.steps.includes(step))
-    setClosedStages(closedStages.filter((id) => id !== stage.id))
+    open.set(stage.id, true)
     // Only when the address changes: after that the reader decides what is open.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hash])
@@ -102,8 +100,8 @@ function Procedure({ stages, steps }) {
             .replace('{done}', number.format(stage.steps.filter((step) => isDone(step.id)).length))
             .replace('{total}', number.format(stage.steps.length))}
           share={stage.steps.filter((step) => isDone(step.id)).length / stage.steps.length}
-          open={!closedStages.includes(stage.id)}
-          onToggle={() => setClosedStages(toggled(closedStages, stage.id))}
+          open={open.isOpen(stage.id)}
+          onToggle={() => open.set(stage.id, !open.isOpen(stage.id))}
         >
           {stage.steps.map((step) => (
             <TaskRow
@@ -126,19 +124,18 @@ function Asylum() {
 
   return (
     <ChecklistProgressProvider steps={steps} storageKey={ASYLUM_STORAGE_KEY} isPrivate>
-      <PlanTitle title={inLanguage(TITLE, language)} intro={inLanguage(TEXT.intro, language)} picture="asylum">
+      <PlanHead title={TITLE} current="asylum">
         <ListProgress />
-        <PathChips current="asylum" />
-      </PlanTitle>
+        <p className="mt-3 text-sm leading-relaxed text-gray-700">{inLanguage(TEXT.newRules, language)}</p>
+      </PlanHead>
       <Help language={language} />
-      <p className="mt-4 text-sm leading-relaxed text-gray-700">{inLanguage(TEXT.newRules, language)}</p>
-      <p className="mt-2 text-sm leading-relaxed text-gray-700">
+      <Procedure stages={stages} steps={steps} />
+      <p className="mt-6 text-sm leading-relaxed text-gray-700">
         {inLanguage(UKRAINE_NOTE.text, language)}{' '}
         <OutLink href={UKRAINE_NOTE.link.url} className="text-sign">
           {inLanguage(UKRAINE_NOTE.link.title, language)}
         </OutLink>
       </p>
-      <Procedure stages={stages} steps={steps} />
       <SavedNote />
     </ChecklistProgressProvider>
   )

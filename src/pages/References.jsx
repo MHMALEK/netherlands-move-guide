@@ -38,7 +38,7 @@ export default function WebsitesPage() {
   const named = (kind, groups) => groups.map((group) => ({ ...group, id: `${kind}-${group.id}` }))
   return (
     <>
-      <PageTitle parent={{ to: '/start', label: t('navHome') }} picture={PAGE_PICTURES.websites} title={titleIn(language)} intro={t('usefulWebIntro')} />
+      <PageTitle picture={PAGE_PICTURES.websites} title={titleIn(language)} intro={t('usefulWebIntro')} />
       <Directory
         groups={[...named('official', official), ...named('other', others)]}
         searchLabel={t('searchWebsites')}

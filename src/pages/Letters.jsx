@@ -149,7 +149,6 @@ export function LettersPage() {
   return (
     <>
       <PageTitle
-        parent={{ to: '/start', label: t('navHome') }}
         title={inLanguage(PAGE_TITLES.letters, language)}
         picture="letter"
         intro={t('lettersIntro')}

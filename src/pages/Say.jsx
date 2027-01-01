@@ -34,7 +34,6 @@ import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
 import { readVisit, writeVisit } from '../content/visitMemory'
 import { useLocale } from '../contexts/LocaleContext'
 import { useDutchVoice } from '../hooks/useDutchVoice'
-import { useTranslations } from '../utils/translations'
 
 const INPUT = 'mt-1.5 h-12 w-full rounded-xl border border-gray-400 bg-white px-4 text-base outline-none focus:border-sign focus:ring-1 focus:ring-sign'
 const LINK = 'inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-sign underline-offset-4 hover:underline'
@@ -370,12 +369,10 @@ export function SayTextPage() {
 
 export function SayPage() {
   const { language, siteLanguage, say } = useSay()
-  const t = useTranslations(siteLanguage)
   const speak = useDutchVoice()
   return (
     <>
       <PageTitle
-        parent={{ to: '/start', label: t('navHome') }}
         title={inLanguage(PAGE_TITLE, siteLanguage)}
         intro={say('intro')}
         picture={PAGE_PICTURES.say}

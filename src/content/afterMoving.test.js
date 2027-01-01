@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { AFTER_MOVING } from './afterMoving.js'
+import { AFTER_MOVING, stageNow } from './afterMoving.js'
 import { HOWTO } from './howTo.js'
 import { ARRIVAL_DEADLINES } from './personalDeadlines.js'
 import { isTopic } from './topics.js'
@@ -34,4 +34,11 @@ test('a link to another page of the site leads to something that exists', () => 
     else if (path.startsWith('/topic/')) assert.ok(isTopic(path.slice(7)), see.href)
     else assert.ok(['/help', '/stay', '/dutch'].includes(see.href), see.href)
   }
+})
+
+test('the stage that starts open follows the arrival date', () => {
+  assert.equal(stageNow('', '2027-01-01'), 'weeks')
+  assert.equal(stageNow('2027-03-01', '2027-01-01'), 'weeks')
+  assert.equal(stageNow('2026-10-01', '2027-01-01'), 'months')
+  assert.equal(stageNow('2024-01-01', '2027-01-01'), 'yearly')
 })

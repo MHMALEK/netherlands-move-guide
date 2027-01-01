@@ -6,7 +6,7 @@ import PictureLink from './PictureLink'
 export function GroupHeading({ id, picture = '', as = 'h2', className = '', children }) {
   const Heading = as
   return (
-    <Heading id={id} className={`flex items-center gap-2.5 text-lg font-bold ${className}`}>
+    <Heading id={id} className={`flex scroll-mt-20 items-center gap-2.5 text-lg font-bold ${className}`}>
       {picture ? <Pictogram name={picture} className="size-7" /> : null}
       <span className="min-w-0">{children}</span>
     </Heading>

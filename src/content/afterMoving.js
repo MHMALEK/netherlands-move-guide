@@ -8,6 +8,8 @@
  * Keep `text` to a sentence or two: what the official page explains well is linked, not repeated.
  */
 
+import { addMonths } from './personalDeadlines.js'
+
 /** The day every official page below was last compared with this text. */
 export const AFTER_MOVING_CHECKED = '2026-12-31'
 
@@ -297,3 +299,12 @@ export const AFTER_MOVING = [
     ],
   },
 ]
+
+/** The stage that starts open: by the arrival date if someone gave one, else the first. */
+export function stageNow(arrival, today) {
+  if (!arrival || today <= addMonths(arrival, 1)) return 'weeks'
+  return today <= addMonths(arrival, 12) ? 'months' : 'yearly'
+}
+
+/** What comes after the tasks of the plan: every year, when something changes, and the years later. It is the last part of the plan. */
+export const YEARS_AFTER = AFTER_MOVING.filter(({ id }) => ['yearly', 'changes', 'years'].includes(id)).flatMap(({ items }) => items)

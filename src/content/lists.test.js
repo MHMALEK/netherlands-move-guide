@@ -15,12 +15,13 @@ test('every list in the menu is a list the chooser knows', () => {
   for (const list of LISTS.filter((item) => !['settle-in', 'asylum', 'stay', ...PATH_IDS].includes(item.id))) assert.ok(STORED_LISTS[list.id].steps.length)
 })
 
-test('"My tasks" goes back to the last list, and someone new gets none', () => {
+test('"My plan" goes back to the last plan, and someone new gets none', () => {
   assert.equal(readLastList(), '')
-  writeLastList('/ind')
-  assert.equal(readLastList(), '/ind')
+  writeLastList('/work')
+  assert.equal(readLastList(), '/work')
   writeLastList('/words')
-  assert.equal(readLastList(), '/ind')
+  writeLastList('/stay')
+  assert.equal(readLastList(), '/work')
   assert.equal(isListPath('https://example.com'), false)
 })
 
@@ -29,8 +30,13 @@ test('someone whose last list was the old Persian address gets the same plan', (
   assert.equal(readLastList(), '/global')
 })
 
+test('someone whose last list is now a guide gets the plan for everyone', () => {
+  stored.set('hometo.last-list.v1', '/stay')
+  assert.equal(readLastList(), '/global')
+})
+
 test('a choice saved by the earlier version still counts', () => {
   stored.clear()
-  stored.set('hometo.choice.v1', JSON.stringify({ type: 'timeline', id: 'ind', questionId: null }))
-  assert.equal(readLastList(), '/ind')
+  stored.set('hometo.choice.v1', JSON.stringify({ type: 'timeline', id: 'study', questionId: null }))
+  assert.equal(readLastList(), '/study')
 })

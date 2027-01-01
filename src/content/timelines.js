@@ -66,45 +66,6 @@ export const TIMELINES = [
   },
 ]
 
-/** The first question on the first page. Choosing is never needed: the last one is the plan for everyone. */
-export const REASONS = [
-  { id: 'work', href: '/work', option: { en: 'Work', fa: 'کار' } },
-  { id: 'study', href: '/study', option: { en: 'Study', fa: 'تحصیل' } },
-  { id: 'partner', href: '/partner', option: { en: 'With or to my partner or family', fa: 'با همسر یا خانواده' } },
-  { id: 'asylum', href: '/asylum', option: { en: 'Asylum', fa: 'پناهندگی' } },
-  { id: 'settle-in', href: '/global', option: { en: 'Another reason, or not sure', fa: 'دلیل دیگر، یا مطمئن نیستم' } },
-]
-
-/** The other plans on the first page. `stage` opens the plan on what matters then. */
-export const START_OPTIONS = [
-  {
-    option: { en: 'I just arrived: tasks and deadlines', fa: 'تازه رسیده‌ام: کارها و مهلت‌ها' },
-    summary: { en: 'Registration, bank and insurance, with your own dates', fa: 'ثبت‌نام، بانک و بیمه، با تاریخ‌های خودتان' },
-    href: '/global',
-    stage: 'arrived',
-  },
-  {
-    option: { en: 'Visa and residence permit', fa: 'ویزا و اجازهٔ اقامت' },
-    summary: { en: 'Which one fits you, what you need, the cost and the time', fa: 'کدام به شما می‌خورد، چه لازم دارید، هزینه و زمان' },
-    href: '/permits',
-  },
-  {
-    option: { en: 'I want to stay for good', fa: 'می‌خواهم برای همیشه بمانم' },
-    summary: { en: 'Permanent residence and a Dutch passport', fa: 'اقامت دائم و پاسپورت هلندی' },
-    href: '/stay',
-  },
-  {
-    option: { en: 'Family or friends visit me', fa: 'خانواده یا دوستانم به دیدنم می‌آیند' },
-    summary: { en: 'A short stay with someone who lives here', fa: 'سفر کوتاه پیش کسی که اینجا زندگی می‌کند' },
-    href: '/family-visit',
-  },
-  {
-    option: { en: 'I bring my partner or family', fa: 'همسر یا خانواده‌ام را می‌آورم' },
-    summary: { en: 'The steps for them to live here', fa: 'قدم‌ها برای اینکه اینجا زندگی کنند' },
-    href: '/bring-family',
-  },
-]
-
 export const TIMELINE_IDS = TIMELINES.map((timeline) => timeline.id)
 
 export const QUESTIONS = {

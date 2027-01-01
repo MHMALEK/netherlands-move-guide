@@ -1,10 +1,12 @@
 import { ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { OutsideLink, PhoneButton } from '../components/Entry'
+import { LinkRow } from '../components/InfoSections'
 import PageTitle from '../components/PageTitle'
 import Pictogram from '../components/Pictogram'
 import { PAGE_PICTURES } from '../content/pictograms'
 import { urgentHelpIn } from '../content/persian'
+import { HELP_PAGES } from '../content/subjects'
 import { taskLink } from '../content/taskNames'
 import { URGENT_HELP } from '../content/urgentHelp'
 import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
@@ -31,7 +33,7 @@ function Collection({ id }) {
 
   return (
     <>
-      <PageTitle parent={{ to: '/start', label: t('navHome') }} title={title} intro={t(intro)} picture={PAGE_PICTURES[id]} urgent />
+      <PageTitle title={title} intro={t(intro)} picture={PAGE_PICTURES[id]} urgent />
       <ul className="space-y-4">
         {urgentHelpIn(items, language).map((item) => {
           const task = item.task ? taskLink(item.task, language) : null
@@ -59,6 +61,12 @@ function Collection({ id }) {
             </li>
           )
         })}
+      </ul>
+      <h2 className="mt-8 text-lg font-bold">{t('notUrgent')}</h2>
+      <ul className="panel mt-3">
+        {HELP_PAGES.map(({ href, title: name }) => (
+          <LinkRow key={href} to={href} title={inLanguage(name, language)} />
+        ))}
       </ul>
     </>
   )

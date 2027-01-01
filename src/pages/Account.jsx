@@ -162,7 +162,7 @@ function MyPlans() {
             />
           )
         })}
-        {plans.length ? null : <LinkRow to="/start#plans" picture="compass" title={text('choosePlan')} text={text('noPlans')} />}
+        {plans.length ? null : <LinkRow to="/global" picture="compass" title={text('choosePlan')} text={text('noPlans')} />}
         <LinkRow to={main} picture="calendar" title={text('arrival')} text={arrival ? formatDate(arrival, language) : text('noArrival')} />
         <LinkRow
           to={`${main}#own-tasks`}

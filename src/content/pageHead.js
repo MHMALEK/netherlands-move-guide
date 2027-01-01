@@ -214,6 +214,48 @@ export const PAGE_HEADS = {
       fa: 'سایت‌های رسمی هلند برای مهاجرت، کار، مالیات، DigiD و رفت‌وآمد، و راهنماها، انجمن‌ها و خبر به انگلیسی، هر کدام با یک توضیح کوتاه.',
     },
   },
+  '/subject/papers': {
+    title: { en: 'Residence permit, BSN, DigiD and passport in the Netherlands', fa: 'اقامت، BSN، DigiD و پاسپورت هلند: همهٔ راهنماها' },
+    description: {
+      en: 'Which visa or permit fits, registering at the municipality, BSN and DigiD, keeping and extending your permit, permanent residence and the Dutch passport.',
+      fa: 'کدام ویزا یا اقامت، ثبت‌نام در شهرداری، BSN و DigiD، تمدید و حفظ اقامت، اقامت دائم و پاسپورت هلندی.',
+    },
+  },
+  '/subject/home': {
+    title: { en: 'Finding, renting and buying a home in the Netherlands', fa: 'پیدا کردن، اجاره و خرید خانه در هلند' },
+    description: {
+      en: 'How to find a home, check a rental contract, pay a fair rent, move in and arrange energy, water and waste.',
+      fa: 'پیدا کردن خانه، قرارداد اجاره، اجارهٔ عادلانه، اسباب‌کشی و برق و گاز و آب و زباله.',
+    },
+  },
+  '/subject/work': {
+    title: { en: 'Work, tax, allowances and money in the Netherlands', fa: 'کار، مالیات، کمک‌هزینه و پول در هلند' },
+    description: {
+      en: 'Finding a job, contracts and your rights, a bank account, tax, allowances and debt in the Netherlands.',
+      fa: 'پیدا کردن کار، قرارداد و حقوق شما، حساب بانکی، مالیات، کمک‌هزینه و بدهی در هلند.',
+    },
+  },
+  '/subject/health': {
+    title: { en: 'Doctor, health insurance and care in the Netherlands', fa: 'پزشک، بیمه و درمان در هلند' },
+    description: {
+      en: 'Who to call when you are ill, finding a GP, health insurance, the dentist, medicines, pregnancy and mental health.',
+      fa: 'وقتی مریض هستید به کی زنگ بزنید، پزشک خانواده، بیمهٔ درمانی، دندان‌پزشک، دارو، بارداری و سلامت روان.',
+    },
+  },
+  '/subject/family': {
+    title: { en: 'Family, childcare and school in the Netherlands', fa: 'خانواده، مهدکودک و مدرسه در هلند' },
+    description: {
+      en: 'Bringing family, childcare, child benefit, finding a school, marriage and divorce in the Netherlands.',
+      fa: 'آوردن خانواده، مهدکودک، کمک‌هزینهٔ فرزند، مدرسه، ازدواج و طلاق در هلند.',
+    },
+  },
+  '/subject/life': {
+    title: { en: 'Learning Dutch, transport and daily life in the Netherlands', fa: 'یادگیری هلندی، رفت‌وآمد و زندگی روزمره در هلند' },
+    description: {
+      en: 'Learning Dutch and the integration exam, trains and driving, friends, customs, rules, apps and useful sites.',
+      fa: 'یادگیری هلندی و امتحان اینبورخرینگ، قطار و رانندگی، دوست، عادت‌ها، قانون‌ها، اپ‌ها و سایت‌های مفید.',
+    },
+  },
   '/articles': {
     title: { en: 'Guides to living in the Netherlands, by subject', fa: 'راهنمای زندگی در هلند، بر اساس موضوع' },
     description: {

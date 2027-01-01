@@ -33,6 +33,7 @@ import Privacy from './pages/Privacy'
 import Shared from './pages/Shared'
 import ShareForm from './pages/ShareForm'
 import Start from './pages/Start'
+import Subject from './pages/Subject'
 import Topic from './pages/Topic'
 import StoredList from './pages/StoredList'
 import { SayPage, SayTextPage } from './pages/Say'
@@ -70,6 +71,7 @@ function App() {
         <Route path="/" element={<Navigate to="/start" replace />} />
         <Route element={<Shell />}>
           <Route path="/start" element={<Start />} />
+          <Route path="/subject/:id" element={<Subject />} />
           <Route path="/topic/:slug" element={<Topic />} />
           {PATH_IDS.map((id) => (
             <Route key={id} path={`/${id}`} element={<SettleIn path={id} />} />

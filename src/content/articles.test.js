@@ -2,7 +2,6 @@ import assert from 'node:assert/strict'
 import { readdir } from 'node:fs/promises'
 import test from 'node:test'
 import { ARTICLES } from './articles/index.js'
-import { MOST_ARTICLES, SUBJECTS } from './articles/subjects.js'
 import { NATIONAL_HELP } from './freeHelp.js'
 import { GUIDE_PLANS } from './guidePlans.js'
 import { HOWTO } from './howTo.js'
@@ -28,20 +27,12 @@ const PAGES = new Set([
   ...PERMITS.map(({ id }) => permitPath(id)),
   ...['/stay', '/permits', COMPARE_PATH],
   ...['/global', '/ind', '/bring-family', '/family-visit', '/asylum'],
-  ...SUBJECTS.flatMap(({ plans = [] }) => plans.map(({ href }) => href)),
+  ...['/allowances', '/what-to-bring'],
 ])
 
 test('every article file is in the list, and has its own address', async () => {
-  const files = (await readdir(new URL('./articles/', import.meta.url))).filter((file) => !['index.js', 'subjects.js'].includes(file))
+  const files = (await readdir(new URL('./articles/', import.meta.url))).filter((file) => file !== 'index.js')
   assert.deepEqual(ARTICLES.map(({ slug }) => `${slug}.js`).sort(), files.sort())
-})
-
-test('every article is in one subject, and no subject is too long to choose from', () => {
-  assert.deepEqual(SUBJECTS.flatMap(({ articles }) => articles).sort(), ARTICLES.map(({ slug }) => slug).sort())
-  for (const { id, title, text, articles, plans = [] } of SUBJECTS) {
-    assert.ok(articles.length <= MOST_ARTICLES, `${id} has ${articles.length} articles`)
-    for (const { en, fa } of [title, text, ...plans.map((plan) => plan.title)]) assert.ok(en && isPersian(fa), id)
-  }
 })
 
 for (const article of ARTICLES) {

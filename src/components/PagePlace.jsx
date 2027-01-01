@@ -9,12 +9,17 @@ function PagePlace() {
   const { key, pathname, hash, state } = useLocation()
   const isReturn = useNavigationType() === 'POP' || state?.keepPlace === true
   const settling = useRef(false)
+  const isSheet = Boolean(state?.sheet)
+  const before = useRef(null)
 
   useEffect(() => {
     window.history.scrollRestoration = 'manual'
   }, [])
 
   useLayoutEffect(() => {
+    // A sheet opens and closes over the page, so the page stays where it is.
+    const stays = before.current?.pathname === pathname && (isSheet || before.current.isSheet)
+    before.current = { pathname, isSheet }
     const place = openingPlace({ isReturn, savedTop: readVisit(pathname, 'top'), hash })
     const started = Date.now()
     let timer = 0
@@ -47,7 +52,8 @@ function PagePlace() {
       window.clearTimeout(timer)
       rest()
     }
-    settle()
+    if (stays) rest()
+    else settle()
 
     const remember = () => {
       if (!settling.current) writeVisit(pathname, 'top', Math.round(window.scrollY))
@@ -65,7 +71,7 @@ function PagePlace() {
       window.removeEventListener('keydown', stop)
       window.removeEventListener('scroll', remember)
     }
-  }, [key, pathname, hash, isReturn])
+  }, [key, pathname, hash, isReturn, isSheet])
 
   return null
 }

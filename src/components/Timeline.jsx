@@ -51,7 +51,9 @@ export function Stage({ id, icon, title, share = 0, note = '', badge = '', count
         </button>
       </h2>
       <Reveal id={`stage-${id}`} open={open}>
-        <ul className="space-y-3 pt-3">{children}</ul>
+        <div className="pt-3">
+          <ul className="panel !px-0">{children}</ul>
+        </div>
       </Reveal>
     </li>
   )
