@@ -22,6 +22,7 @@ import { ChecklistProgressProvider, useChecklistProgress } from '../contexts/Che
 import { useLocale } from '../contexts/LocaleContext'
 import { useDevice } from '../hooks/useDevice'
 import { useSettleInSteps } from '../hooks/useSettleInSteps'
+import { useStages } from '../hooks/useStages'
 import { useVisitState } from '../hooks/useVisitState'
 import { useTranslations } from '../utils/translations'
 
@@ -63,7 +64,6 @@ function Plan({ steps, path, arrival }) {
   const number = new Intl.NumberFormat(language)
   const today = localToday()
   const [openIds, setOpenIds] = useVisitState('open-steps', [])
-  const [toggledStages, setToggledStages] = useVisitState('toggled-stages', [])
 
   const stages = planStages(steps, { arrival, today, language, hideDeadlines: PATHS[path]?.hideDeadlines })
   const current = currentStage({ arrival, stage: readStage(), today })
@@ -72,16 +72,9 @@ function Plan({ steps, path, arrival }) {
     ? stages.flatMap((stage) => stage.cards).find(({ step, deadline }) => deadline && step && !isDone(step.id))?.deadline
     : null
 
-  // What is behind someone starts closed, unless the next task is in there.
-  const past = stages.slice(
-    0,
-    Math.max(
-      0,
-      stages.findIndex(({ id }) => id === current),
-    ),
-  )
-  const startsOpen = (stage) => !past.includes(stage) || stage.cards.includes(next)
-  const isOpen = (stage) => startsOpen(stage) !== toggledStages.includes(stage.id)
+  // Only where someone is now starts open. The others show their name and how much is done.
+  const now = stages.find(({ id }) => id === current) ?? stages.find(({ cards }) => cards.includes(next)) ?? stages[0]
+  const open = useStages(now?.id)
 
   // `/global#step-digid` opens that card. PagePlace then scrolls to it.
   useEffect(() => {
@@ -89,7 +82,7 @@ function Plan({ steps, path, arrival }) {
     if (!step) return
     setOpenIds([...new Set([...openIds, step.id])])
     const stage = stages.find(({ cards }) => cards.some((card) => card.step === step))
-    if (stage && !isOpen(stage)) setToggledStages(toggled(toggledStages, stage.id))
+    if (stage) open.set(stage.id, true)
     // Only when the address changes: after that the reader decides what is open.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hash])
@@ -103,7 +96,7 @@ function Plan({ steps, path, arrival }) {
         next={nextDeadline}
         onArrivalChange={(value) => {
           writeArrival(value)
-          setToggledStages([])
+          open.reset()
         }}
       />
       <ul className="panel mt-4">
@@ -128,8 +121,8 @@ function Plan({ steps, path, arrival }) {
               count={t('tasksDone')
                 .replace('{done}', number.format(doneCount))
                 .replace('{total}', number.format(tasks.length))}
-              open={isOpen(stage)}
-              onToggle={() => setToggledStages(toggled(toggledStages, stage.id))}
+              open={open.isOpen(stage.id)}
+              onToggle={() => open.set(stage.id, !open.isOpen(stage.id))}
             >
               {stage.cards.map(({ id, step, deadline, suggested }) =>
                 step ? (

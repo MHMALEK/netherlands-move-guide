@@ -4,6 +4,7 @@ import { useLocation, useParams } from 'react-router-dom'
 import { InsideLink, OutsideLink } from '../components/Entry'
 import { LinkRow } from '../components/InfoSections'
 import LinkedText, { WordLinks } from '../components/LinkedText'
+import MoreLinks from '../components/MoreLinks'
 import PageTitle from '../components/PageTitle'
 import Pictogram from '../components/Pictogram'
 import Reveal from '../components/Reveal'
@@ -40,7 +41,7 @@ function Lines({ lines, ordered = false }) {
 function Links({ links = [], see = [] }) {
   const { language } = useLocale()
   return (
-    <div className="flex flex-wrap gap-x-6">
+    <MoreLinks lead>
       {links.map(({ url, title }) => {
         const href = typeof url === 'string' ? url : inLanguage(url, language)
         return (
@@ -54,7 +55,7 @@ function Links({ links = [], see = [] }) {
           {inLanguage(title, language)}
         </InsideLink>
       ))}
-    </div>
+    </MoreLinks>
   )
 }
 

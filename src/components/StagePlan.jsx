@@ -5,6 +5,7 @@ import { stepFromHash } from '../content/taskNames'
 import { inLanguage } from '../content/usefulPages'
 import { useChecklistProgress } from '../contexts/ChecklistProgressContext'
 import { useLocale } from '../contexts/LocaleContext'
+import { useStages } from '../hooks/useStages'
 import { useVisitState } from '../hooks/useVisitState'
 import { useTranslations } from '../utils/translations'
 import KeptDetails from './KeptDetails'
@@ -23,13 +24,12 @@ export function InfoRows({ id, title, note = '', items }) {
         {title}
       </h2>
       {note ? <p className="mt-1 text-sm leading-relaxed text-gray-700">{note}</p> : null}
-      <div className="mt-2 divide-y divide-gray-200 border-y border-gray-200">
+      <div className="panel mt-3 divide-y divide-gray-200">
         {items.map((item) => (
           <KeptDetails
             key={item.id}
             name={item.id}
             summary={inLanguage(item.title, language)}
-            summaryClass="min-h-12 cursor-pointer py-3 font-semibold leading-snug"
           >
             <div className="pb-3">
               <WordLinks texts={[inLanguage(item.text, language)]}>
@@ -62,7 +62,8 @@ export function StagePlan({ stages, icons, name = '' }) {
   const { isDone } = useChecklistProgress()
   const number = new Intl.NumberFormat(language)
   const [openIds, setOpenIds] = useVisitState(`open-steps${name}`, [])
-  const [closedStages, setClosedStages] = useVisitState(`closed-stages${name}`, [])
+  const now = stages.find((stage) => stage.steps.some((step) => !isDone(step.id))) ?? stages[0]
+  const open = useStages(now.id, `stages${name}`)
   const toggled = (ids, id) => (ids.includes(id) ? ids.filter((item) => item !== id) : [...ids, id])
 
   // `#step-stay-exam` in the address opens that card. PagePlace then scrolls to it.
@@ -71,7 +72,7 @@ export function StagePlan({ stages, icons, name = '' }) {
     if (!step) return
     setOpenIds([...new Set([...openIds, step.id])])
     const stage = stages.find((item) => item.steps.includes(step))
-    setClosedStages(closedStages.filter((id) => id !== stage.id))
+    open.set(stage.id, true)
     // Only when the address changes: after that the reader decides what is open.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hash])
@@ -89,8 +90,8 @@ export function StagePlan({ stages, icons, name = '' }) {
             note={inLanguage(stage.note, language)}
             count={t('tasksDone').replace('{done}', number.format(done)).replace('{total}', number.format(stage.steps.length))}
             share={done / stage.steps.length}
-            open={!closedStages.includes(stage.id)}
-            onToggle={() => setClosedStages(toggled(closedStages, stage.id))}
+            open={open.isOpen(stage.id)}
+            onToggle={() => open.set(stage.id, !open.isOpen(stage.id))}
           >
             {stage.steps.map((step) => (
               <TaskRow key={step.id} step={step} open={openIds.includes(step.id)} onToggle={(id) => setOpenIds(toggled(openIds, id))} />

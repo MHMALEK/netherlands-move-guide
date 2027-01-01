@@ -1,15 +1,15 @@
 import { Children } from 'react'
 import { PortableText } from '@portabletext/react'
-import { Link } from 'react-router-dom'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
-import { ChevronRight, ExternalLink } from 'lucide-react'
 import { readHowTo, readOfficialLink, readWhatToBring } from '../content/stepDetails'
 import { readLines, splitHowTo } from '../content/stepSections'
 import { lineParts, stepTexts } from '../content/stepTexts'
 import { englishProps, inLanguage, pageForStep } from '../content/usefulPages'
+import { InsideLink } from './Entry'
 import KeptDetails from './KeptDetails'
 import LinkedText, { WordLinks } from './LinkedText'
+import MainButton from './MainButton'
 
 function StepHeading({ children }) {
   return <p className="mb-1 mt-4 text-sm font-semibold text-gray-900 first:mt-0">{children}</p>
@@ -131,8 +131,11 @@ function GuideBackground({ sections }) {
   ))
 }
 
-/** What to do comes first. The background is there for whoever wants it. `deadline` is shown above it. */
-function StepDetails({ step, deadline = null }) {
+/**
+ * What to do comes first, with one button. The rest opens on a tap, and its name says what is in it.
+ * `deadline` is shown above it. `plain` leaves out the links in the words.
+ */
+function StepDetails({ step, deadline = null, plain = false }) {
   const { language } = useLocale()
   const t = useTranslations(language)
   const howTo = readHowTo(step)
@@ -144,7 +147,14 @@ function StepDetails({ step, deadline = null }) {
   const { toDo, background } =
     howTo?.kind === 'blocks' ? splitHowTo(howTo.value, { hasDeadline: Boolean(step.deadline) }) : { toDo: [], background: [] }
 
-  const texts = stepTexts({ step, howTo, whatToBring, toDo, warnings, tips, background })
+  const texts = plain ? [] : stepTexts({ step, howTo, whatToBring, toDo, warnings, tips, background })
+  const hasBackground = background.length > 0 || step.guide?.background.length > 0
+  const inMore = [
+    whatToBring && t('stepWhatToBring'),
+    warnings.length && t('stepWatchOut'),
+    tips.length && t('stepTips'),
+    hasBackground && t('stepBackground'),
+  ].filter(Boolean)
 
   return (
     <WordLinks texts={texts}>
@@ -186,51 +196,36 @@ function StepDetails({ step, deadline = null }) {
           </div>
         ) : null}
 
-        {whatToBring ? (
-          <div>
-            <FieldLabel>{t('stepWhatToBring')}</FieldLabel>
-            <p className="whitespace-pre-line text-sm leading-relaxed text-gray-700">
-              <Line text={whatToBring} />
-            </p>
-          </div>
-        ) : null}
+        {officialLink ? <MainButton href={officialLink.url}>{officialLink.title || t('stepOfficialPage')}</MainButton> : null}
 
-        {officialLink ? (
-          <a
-            href={officialLink.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-due px-4 py-2 text-sm font-semibold text-head hover:brightness-110"
-          >
-            <span>{officialLink.title || t('stepOfficialPage')}</span>
-            <ExternalLink className="size-4 shrink-0" aria-hidden />
-          </a>
-        ) : null}
+        {related ? <InsideLink to={related.href}>{inLanguage(related.title, language)}</InsideLink> : null}
 
-        <Lines label={t('stepWatchOut')} lines={warnings} />
-        <Lines label={t('stepTips')} lines={tips} />
-
-        {related ? (
-          <Link
-            to={related.href}
-            className="flex min-h-11 items-center gap-1 text-sm font-semibold text-sign underline-offset-4 hover:underline"
-          >
-            {inLanguage(related.title, language)}
-            <ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden />
-          </Link>
-        ) : null}
-
-        {background.length || step.guide?.background.length ? (
+        {inMore.length ? (
           <KeptDetails
             name={`background.${step.id ?? step.title}`}
-            summary={t('stepBackground')}
-            summaryClass="inline-block cursor-pointer py-2 text-sm font-medium text-gray-700 underline underline-offset-4"
+            summary={new Intl.ListFormat(language, { type: 'unit' }).format(inMore)}
+            quiet
+            className="border-t border-gray-200"
           >
-            <div className="mt-1">
+            <div className="space-y-4 pt-1">
+              {whatToBring ? (
+                <div>
+                  <FieldLabel>{t('stepWhatToBring')}</FieldLabel>
+                  <p className="whitespace-pre-line text-sm leading-relaxed text-gray-700">
+                    <Line text={whatToBring} />
+                  </p>
+                </div>
+              ) : null}
+              <Lines label={t('stepWatchOut')} lines={warnings} />
+              <Lines label={t('stepTips')} lines={tips} />
               {step.guide ? (
-                <GuideBackground sections={step.guide.background} />
+                <div>
+                  <GuideBackground sections={step.guide.background} />
+                </div>
               ) : (
-                <PortableText value={background} components={portableTextComponents} />
+                <div>
+                  <PortableText value={background} components={portableTextComponents} />
+                </div>
               )}
             </div>
           </KeptDetails>

@@ -1,7 +1,9 @@
-import { ArrowLeftRight, ChevronDown } from 'lucide-react'
+import { ArrowLeftRight } from 'lucide-react'
 import { Navigate, useLocation, useParams } from 'react-router-dom'
 import { InsideLink, OutsideLink } from '../components/Entry'
-import { GroupHeading, LinkRow } from '../components/InfoSections'
+import Fold from '../components/Fold'
+import { LinkRow } from '../components/InfoSections'
+import MoreLinks from '../components/MoreLinks'
 import PageTitle from '../components/PageTitle'
 import { comparePermitsHead, permitHead } from '../content/pageHead'
 import {
@@ -78,20 +80,21 @@ const TEXT = {
 }
 
 /** A closed row that opens in place. It stays open when someone comes back, and `#id` in the address opens it too. */
-function Row({ id, title, note = '', children }) {
+function Row({ id, title, note = '', picture = '', children }) {
   const { hash } = useLocation()
   const [open, setOpen] = useVisitState(`permits.${id}`, null)
   return (
-    <details id={id} open={open ?? hash === `#${id}`} onToggle={(event) => setOpen(event.currentTarget.open)} className="group scroll-mt-20">
-      <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 py-3 [&::-webkit-details-marker]:hidden">
-        <span className="min-w-0 flex-1">
-          <span className="block font-semibold leading-snug">{title}</span>
-          {note ? <span className="mt-0.5 block text-sm text-gray-600">{note}</span> : null}
-        </span>
-        <ChevronDown className="size-5 shrink-0 text-gray-500 group-open:rotate-180" aria-hidden />
-      </summary>
+    <Fold
+      id={id}
+      open={open ?? hash === `#${id}`}
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+      summary={title}
+      note={note}
+      picture={picture}
+      className="scroll-mt-20"
+    >
       <div className="pb-4">{children}</div>
-    </details>
+    </Fold>
   )
 }
 
@@ -130,23 +133,21 @@ export function PermitsPage() {
   return (
     <>
       <PageTitle parent={{ to: '/articles#residence', label: t('articles') }} title={say('title')} intro={say('intro')} picture="permit" />
-      {PERMIT_GROUPS.map((group) => (
-        <section key={group.id} aria-labelledby={group.id} className="mt-8 first-of-type:mt-0">
-          <GroupHeading id={group.id} picture={group.picture} className="scroll-mt-20">
-            {inLanguage(group.title, language)}
-          </GroupHeading>
-          {group.note ? <p className="mt-1 text-sm leading-relaxed text-gray-700">{inLanguage(group.note, language)}</p> : null}
-          <ul className="panel mt-3">
-            {group.permits.map((id) => (
-              <PermitRow key={id} id={id} />
-            ))}
-            {group.id === 'job' ? <LinkRow to={COMPARE_PATH} title={say('compare')} text={say('compareText')} /> : null}
-          </ul>
-        </section>
-      ))}
-      <div className="panel mt-8">
+      {/* The situations first: someone opens the one that is theirs and sees only those permits. */}
+      <div className="panel divide-y divide-gray-200">
+        {PERMIT_GROUPS.map((group) => (
+          <Row key={group.id} id={group.id} title={inLanguage(group.title, language)} picture={group.picture}>
+            {group.note ? <p className="text-sm leading-relaxed text-gray-700">{inLanguage(group.note, language)}</p> : null}
+            <ul className="mt-1 rounded-xl bg-sign-tint px-4">
+              {group.permits.map((id) => (
+                <PermitRow key={id} id={id} />
+              ))}
+              {group.id === 'job' ? <LinkRow to={COMPARE_PATH} title={say('compare')} text={say('compareText')} /> : null}
+            </ul>
+          </Row>
+        ))}
         <Row id="less-common" title={say('lessCommon')}>
-          <ul>
+          <ul className="rounded-xl bg-sign-tint px-4">
             {LESS_COMMON.map((id) => (
               <PermitRow key={id} id={id} />
             ))}
@@ -215,7 +216,7 @@ function Links({ id, title, children }) {
       <h2 id={id} className="text-sm font-bold">
         {title}
       </h2>
-      <div className="flex flex-wrap gap-x-6">{children}</div>
+      <MoreLinks lead>{children}</MoreLinks>
     </section>
   )
 }

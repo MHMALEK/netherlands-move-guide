@@ -1,6 +1,7 @@
 import { DoorOpen, ExternalLink, FileSignature, KeyRound, Landmark, LogOut, MessageCircleQuestion, Search } from 'lucide-react'
 import { useMemo } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import Fold from '../components/Fold'
 import { GroupHeading, LinkRow } from '../components/InfoSections'
 import { ListProgress, SavedNote } from '../components/ListProgress'
 import PageTitle from '../components/PageTitle'
@@ -41,9 +42,6 @@ const TEXT = {
   more: { en: 'Read more', fa: 'بیشتر بخوانید' },
 }
 
-const JUMP = 'inline-flex min-h-11 items-center text-sm font-semibold text-sign underline underline-offset-4'
-const ROW = 'min-h-12 cursor-pointer py-3 font-semibold leading-snug'
-
 /** The two plans. The choice is in the address, so a link or the Back button opens the right one. */
 function Choice({ chosen }) {
   const { language } = useLocale()
@@ -77,10 +75,9 @@ function Sites({ route }) {
         {inLanguage(TEXT.sites, language)}
       </GroupHeading>
       <p className="mt-1 text-sm leading-relaxed text-gray-700">{inLanguage(route === 'buy' ? TEXT.sitesBuyNote : TEXT.sitesNote, language)}</p>
-      <div className="mt-2 divide-y divide-gray-200 border-y border-gray-200">
+      <div className="panel mt-3 divide-y divide-gray-200">
         {HOUSING_SITES[route].map((group) => (
-          <details key={group.id}>
-            <summary className={ROW}>{inLanguage(group.title, language)}</summary>
+          <Fold key={group.id} summary={inLanguage(group.title, language)}>
             <ul className="pb-3">
               {group.sites.map((site) => (
                 <li key={site.name} className="py-1.5">
@@ -98,8 +95,9 @@ function Sites({ route }) {
                 </li>
               ))}
             </ul>
-          </details>
+          </Fold>
         ))}
+        <Figures route={route} />
       </div>
     </section>
   )
@@ -108,8 +106,7 @@ function Sites({ route }) {
 function Figures({ route }) {
   const { language } = useLocale()
   return (
-    <details className="border-b border-gray-200">
-      <summary className={ROW}>{inLanguage(TEXT.figures, language)}</summary>
+    <Fold summary={inLanguage(TEXT.figures, language)}>
       <dl className="pb-3">
         {HOUSING_FIGURES[route].map(({ id, name, value, url }) => (
           <div key={id} className="py-1.5">
@@ -123,7 +120,7 @@ function Figures({ route }) {
         ))}
       </dl>
       <p className="pb-3 text-sm text-gray-600">{inLanguage(TEXT.checked, language).replace('{date}', formatDate(HOUSING_CHECKED, language))}</p>
-    </details>
+    </Fold>
   )
 }
 
@@ -139,17 +136,8 @@ function Route({ id, shown }) {
           {inLanguage(HOUSING_ROUTES.find((route) => route.id === id).title, language)}: {inLanguage(TEXT.plan, language)}
         </h2>
         <ListProgress />
-        <p className="mt-1 flex flex-wrap gap-x-6">
-          <Link to={`#${id}-sites`} className={JUMP}>
-            {inLanguage(TEXT.sites, language)}
-          </Link>
-          <Link to={`#${id}-more`} className={JUMP}>
-            {inLanguage(TEXT.more, language)}
-          </Link>
-        </p>
         <StagePlan stages={stages} icons={ICONS} name={`-${id}`} />
         <Sites route={id} />
-        <Figures route={id} />
         <h2 id={`${id}-more`} className="mt-10 scroll-mt-20 text-lg font-bold">{inLanguage(TEXT.more, language)}</h2>
         <ul className="panel mt-3">
           {HOUSING_MORE[id].map(({ href, picture, title, text }) => (

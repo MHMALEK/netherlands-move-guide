@@ -23,7 +23,7 @@ function StoredList({ id }) {
         <ListProgress />
       </PlanTitle>
       <PermitOfPlan plan={id} />
-      <ul className="space-y-3">
+      <ul className="panel !px-0">
         {storedStepsIn(steps, language).map((step) => (
           <TaskRow key={step.id} step={step} open={openIds.includes(step.id)} onToggle={toggle} />
         ))}

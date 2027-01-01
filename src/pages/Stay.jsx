@@ -2,6 +2,7 @@ import { FileText, Flag, FolderCheck, Hourglass, House } from 'lucide-react'
 import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { ListProgress, SavedNote } from '../components/ListProgress'
+import MoreLinks from '../components/MoreLinks'
 import PlanTitle from '../components/PlanTitle'
 import { InfoRows, StagePlan } from '../components/StagePlan'
 import { LISTS } from '../content/lists'
@@ -88,16 +89,18 @@ function Stay() {
         note={inLanguage(TEXT.proposalsNote, language).replace('{date}', checked)}
         items={STAY_PROPOSALS}
       />
-      <div className="mt-6 flex flex-wrap gap-x-6">
-        <Link to="/articles/dutch-passport-and-nationality" className={LINK}>
-          {inLanguage(TEXT.children, language)}
-        </Link>
-        <Link to="/permits#routes" className={LINK}>
-          {inLanguage(TEXT.routes, language)}
-        </Link>
-        <Link to="/timeline" className={LINK}>
-          {inLanguage(TEXT.earlier, language)}
-        </Link>
+      <div className="mt-6">
+        <MoreLinks lead>
+          <Link to="/articles/dutch-passport-and-nationality" className={LINK}>
+            {inLanguage(TEXT.children, language)}
+          </Link>
+          <Link to="/permits#routes" className={LINK}>
+            {inLanguage(TEXT.routes, language)}
+          </Link>
+          <Link to="/timeline" className={LINK}>
+            {inLanguage(TEXT.earlier, language)}
+          </Link>
+        </MoreLinks>
       </div>
     </ChecklistProgressProvider>
   )

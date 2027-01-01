@@ -12,6 +12,7 @@ import { stepFromHash } from '../content/taskNames'
 import { inLanguage } from '../content/usefulPages'
 import { ChecklistProgressProvider, useChecklistProgress } from '../contexts/ChecklistProgressContext'
 import { useLocale } from '../contexts/LocaleContext'
+import { useStages } from '../hooks/useStages'
 import { useVisitState } from '../hooks/useVisitState'
 import { useTranslations } from '../utils/translations'
 
@@ -75,7 +76,8 @@ function Procedure({ stages, steps }) {
   const { isDone } = useChecklistProgress()
   const number = new Intl.NumberFormat(language)
   const [openIds, setOpenIds] = useVisitState('open-steps', [])
-  const [closedStages, setClosedStages] = useVisitState('closed-stages', [])
+  const now = stages.find((stage) => stage.steps.some((step) => !isDone(step.id))) ?? stages[0]
+  const open = useStages(now.id)
   const toggled = (ids, id) => (ids.includes(id) ? ids.filter((item) => item !== id) : [...ids, id])
 
   // `/asylum#step-asylum-family` opens that card. PagePlace then scrolls to it.
@@ -84,7 +86,7 @@ function Procedure({ stages, steps }) {
     if (!step) return
     setOpenIds([...new Set([...openIds, step.id])])
     const stage = stages.find((item) => item.steps.includes(step))
-    setClosedStages(closedStages.filter((id) => id !== stage.id))
+    open.set(stage.id, true)
     // Only when the address changes: after that the reader decides what is open.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hash])
@@ -102,8 +104,8 @@ function Procedure({ stages, steps }) {
             .replace('{done}', number.format(stage.steps.filter((step) => isDone(step.id)).length))
             .replace('{total}', number.format(stage.steps.length))}
           share={stage.steps.filter((step) => isDone(step.id)).length / stage.steps.length}
-          open={!closedStages.includes(stage.id)}
-          onToggle={() => setClosedStages(toggled(closedStages, stage.id))}
+          open={open.isOpen(stage.id)}
+          onToggle={() => open.set(stage.id, !open.isOpen(stage.id))}
         >
           {stage.steps.map((step) => (
             <TaskRow

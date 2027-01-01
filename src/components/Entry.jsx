@@ -1,5 +1,4 @@
 import { ChevronDown, ChevronRight, ExternalLink, Phone } from 'lucide-react'
-import { Link } from 'react-router-dom'
 import { taskLink } from '../content/taskNames'
 import { englishProps } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
@@ -7,6 +6,9 @@ import { useOpenRow } from '../hooks/useOpenRow'
 import { useTranslations } from '../utils/translations'
 import Pictogram, { LetterTile } from './Pictogram'
 import Reveal from './Reveal'
+import MainButton from './MainButton'
+import MoreLinks from './MoreLinks'
+import SheetLink from './SheetLink'
 
 const LINK = 'inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-sign underline-offset-4 hover:underline'
 
@@ -35,10 +37,10 @@ export function OutsideLink({ href, children }) {
 
 export function InsideLink({ to, children }) {
   return (
-    <Link to={to} className={LINK}>
+    <SheetLink to={to} className={LINK}>
       {children}
       <ChevronRight className="size-4 rtl:rotate-180" aria-hidden />
-    </Link>
+    </SheetLink>
   )
 }
 
@@ -74,6 +76,7 @@ export function EntryBody({ say = '', more = '', parts = [], links = [], see = n
   const { language } = useLocale()
   const t = useTranslations(language)
   const topic = task ? taskLink(task, language) : null
+  const [main, ...others] = links
   return (
     <div className="space-y-3 pb-3">
       {say ? (
@@ -87,8 +90,9 @@ export function EntryBody({ say = '', more = '', parts = [], links = [], see = n
         .map((part) => (
           <Part key={part.label} as={headings} {...part} />
         ))}
-      <div className="flex flex-wrap gap-x-6">
-        {links.map((link) => (
+      {main ? <MainButton href={main.href}>{main.title}</MainButton> : null}
+      <MoreLinks>
+        {others.map((link) => (
           <OutsideLink key={link.href + link.title} href={link.href}>
             {link.title}
           </OutsideLink>
@@ -97,7 +101,7 @@ export function EntryBody({ say = '', more = '', parts = [], links = [], see = n
         {see ? <InsideLink to={see.href}>{see.title}</InsideLink> : null}
         {topic ? <InsideLink to={topic.href}>{topic.title}</InsideLink> : null}
         {own ? <InsideLink to={own}>{t('questionPage')}</InsideLink> : null}
-      </div>
+      </MoreLinks>
     </div>
   )
 }

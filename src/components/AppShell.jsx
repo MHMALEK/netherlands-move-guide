@@ -13,6 +13,7 @@ import { useDevice } from '../hooks/useDevice'
 import { useOfflineText } from '../hooks/useOfflineText'
 import { useTranslations } from '../utils/translations'
 import AccountButton from './AccountButton'
+import AnswerSheet from './AnswerSheet'
 import LogoMark from './LogoMark'
 import Pictogram from './Pictogram'
 import OfflineNote from './OfflineNote'
@@ -215,6 +216,7 @@ function AppShell() {
         </div>
       </div>
       <TabBar pathname={pathname} tasksHref={tasksHref} />
+      <AnswerSheet />
     </div>
   )
 }

@@ -21,6 +21,14 @@ For people who have just moved, or are thinking about it. They should find one t
 
 Explain a fact in one of these and link to it from the others. Before adding a question, look whether an existing one only needs more search words in `also`.
 
+## Buttons, links and lists
+
+- **One main button per item** (`MainButton`, orange): the official page, or our short answer. At most one other link stays in sight, the rest goes under "More links" (`MoreLinks`).
+- **A short answer opens over the page**, not as a new page: links to `/how#…` and `/topic/…` go through `InsideLink` or `SheetLink` (`src/content/sheets.js` says which). Back closes it. Plans, articles and checks are pages.
+- **Plans and timelines** use `Stage` with rows (`TaskRow`, `Row`): name and deadline only, the rest on a tap. Only the stage where someone is now starts open (`useStages`).
+- **Every row that opens** has the same down arrow (`Fold`, `KeptDetails`, `Row`), every row that leads to a page the arrow to the side (`LinkRow`). Lists are white panels with lines, no loose cards.
+- What is closed is still in the HTML, for search engines.
+
 ## How a long guide looks
 
 - One question per article. The title is the question the reader has.
