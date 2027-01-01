@@ -21,9 +21,9 @@ test('an address that is not a page of ours is refused', () => {
   assert.deepEqual(checkReport(null), { error: 'kind' })
 })
 
-test('pages with their own form do not have it', () => {
-  assert.ok(canReport('/start') && canReport('/asylum') && canReport('/accounting'))
-  assert.ok(!canReport('/account') && !canReport('/shared/new'))
+test('only pages with information of their own have it', () => {
+  assert.ok(canReport('/letters/cjib') && canReport('/asylum') && canReport('/accounting'))
+  assert.ok(!canReport('/account') && !canReport('/start') && !canReport('/letters') && !canReport('/shared/new'))
 })
 
 test('every text is there in both languages', () => {

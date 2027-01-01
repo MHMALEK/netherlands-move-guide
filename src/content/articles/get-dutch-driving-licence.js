@@ -74,16 +74,21 @@ export default {
           'Age: 16 for the theory test, 16.5 for lessons, 17 for the driving test. Until you are 18 you drive only with a registered coach.',
           'DigiD, to book the theory test, fill in the health declaration and authorise your school.',
           'A valid passport, ID card or residence permit, with the same name and date of birth as at the gemeente. If they differ, CBR does not let you take the test.',
+          'Approval of your health by CBR. You fill in questions on Mijn CBR (Gezondheidsverklaring). Only then can your school book the driving test. Sometimes CBR asks for a doctor, whom you pay yourself. The approval is valid for 1 year.',
           'For the licence itself: a residence permit, if you have no EU or EFTA nationality, and at least 185 days of living in the Netherlands.',
         ],
         fa: [
           'سن: ۱۶ سال برای آیین‌نامه، ۱۶ سال و نیم برای کلاس، ۱۷ سال برای امتحان رانندگی. تا ۱۸ سالگی فقط با همراه ثبت‌شده رانندگی می‌کنید.',
           'DigiD، برای گرفتن وقت آیین‌نامه، پر کردن فرم سلامت و اجازه دادن به آموزشگاه.',
           'پاسپورت، کارت شناسایی یا کارت اقامت معتبر، با همان نام و تاریخ تولدی که شهرداری دارد. اگر فرق داشته باشد، CBR اجازهٔ امتحان نمی‌دهد.',
+          'تأیید سلامت از CBR. در Mijn CBR به چند سؤال جواب می‌دهید (Gezondheidsverklaring). فقط بعد از آن آموزشگاه می‌تواند وقت امتحان رانندگی بگیرد. گاهی CBR نظر پزشک می‌خواهد که هزینه‌اش با خودتان است. تأییدیه ۱ سال اعتبار دارد.',
           'برای خود گواهینامه: کارت اقامت، اگر تابعیت اتحادیهٔ اروپا یا EFTA ندارید، و دست‌کم ۱۸۵ روز زندگی در هلند.',
         ],
       },
-      links: [{ url: 'https://www.rdw.nl/het-rijbewijs/rijbewijs-halen/hoe-werkt-het-halen-van-een-rijbewijs', title: { en: 'RDW: conditions for a licence (in Dutch)', fa: 'RDW: شرایط گرفتن گواهینامه (به هلندی)' } }],
+      links: [
+        { url: 'https://www.rdw.nl/het-rijbewijs/rijbewijs-halen/hoe-werkt-het-halen-van-een-rijbewijs', title: { en: 'RDW: conditions for a licence (in Dutch)', fa: 'RDW: شرایط گرفتن گواهینامه (به هلندی)' } },
+        { url: `${CBR}/rijbewijs-halen/auto/gezondheidsverklaring-autorijbewijs/gezondheidsverklaring-invullen-voor-autorijbewijs`, title: { en: 'CBR: how the health declaration works (in Dutch)', fa: 'CBR: فرم سلامت چطور کار می‌کند (به هلندی)' } },
+      ],
       see: [{ href: '/articles/exchange-driving-licence', title: { en: 'Can I exchange my foreign licence instead?', fa: 'می‌توانم گواهینامهٔ خارجی‌ام را عوض کنم؟' } }],
     },
     {
@@ -91,22 +96,18 @@ export default {
       title: { en: 'The theory test', fa: 'امتحان آیین‌نامه' },
       points: {
         en: [
-          '50 questions in 30 minutes. You pass with 44 or more right. You also get 2 trial questions that do not count.',
-          'In English it costs a little extra. Choose the English car theory test when you book.',
+          '50 questions in 30 minutes, and you pass with 44 or more right. You get the result right away.',
+          'In Dutch or, for a little extra, in English. Both also exist with extra time.',
           'In Persian or another language: book the test with interpreter at CBR, then book the interpreter yourself at one of the agencies on the CBR list, at least 2 weeks before. You cannot bring your own. You get 45 minutes.',
-          'Need more time to read? There is also a test with extra time, in Dutch and in English.',
           'Learn from a recent book or app, because rules change. Do practice tests until you pass them easily. Some Dutch words are not translated in the English test, so learn that list on the CBR site.',
           'Book on Mijn CBR itself. Other sites that look like CBR charge extra.',
-          'You get the result right away. If you fail, you can book again.',
         ],
         fa: [
-          '۵۰ سؤال در ۳۰ دقیقه. با ۴۴ جواب درست یا بیشتر قبول می‌شوید. ۲ سؤال آزمایشی هم هست که حساب نمی‌شود.',
-          'به انگلیسی کمی گران‌تر است. موقع گرفتن وقت، آیین‌نامهٔ ماشین به انگلیسی را انتخاب کنید.',
+          '۵۰ سؤال در ۳۰ دقیقه، و با ۴۴ جواب درست یا بیشتر قبول می‌شوید. نتیجه را همان موقع می‌گیرید.',
+          'به هلندی، یا با کمی هزینهٔ بیشتر به انگلیسی. هر دو با وقت اضافه هم هست.',
           'به فارسی یا زبان دیگر: در CBR امتحان با مترجم را رزرو کنید و بعد خودتان دست‌کم ۲ هفته قبل، از یکی از دفترهای فهرست CBR مترجم بگیرید. مترجم خودتان را نمی‌توانید بیاورید. ۴۵ دقیقه وقت دارید.',
-          'برای خواندن وقت بیشتری لازم دارید؟ امتحان با وقت اضافه هم هست، به هلندی و انگلیسی.',
           'از کتاب یا اپ جدید بخوانید، چون قوانین عوض می‌شود. آن‌قدر آزمون تمرینی بزنید که راحت قبول شوید. بعضی کلمه‌های هلندی در امتحان انگلیسی ترجمه نمی‌شود، پس فهرستشان را از سایت CBR یاد بگیرید.',
           'فقط در خود Mijn CBR وقت بگیرید. سایت‌های دیگری که شبیه CBR هستند پول بیشتری می‌گیرند.',
-          'نتیجه را همان موقع می‌گیرید. اگر رد شدید، می‌توانید دوباره وقت بگیرید.',
         ],
       },
       links: [
@@ -114,21 +115,6 @@ export default {
         { url: `${CBR}/veelgestelde-vragen/kan-ik-het-theorie-examen-in-een-andere-taal-doen`, title: { en: 'CBR: theory test in another language', fa: 'CBR: آیین‌نامه به زبان دیگر (به انگلیسی و هلندی)' } },
         { url: `${CBR}/service/nl/reservering-examens-en-rijtesten/tolken-voor-theorie-examens-en-praktijkexamens`, title: { en: 'CBR: approved interpreter agencies', fa: 'CBR: دفترهای مترجم تأییدشده (به انگلیسی و هلندی)' } },
       ],
-    },
-    {
-      id: 'health',
-      title: { en: 'The health declaration', fa: 'فرم سلامت' },
-      text: {
-        en: [
-          'This is a list of questions on Mijn CBR (Gezondheidsverklaring). Without approval your school cannot book the driving test, so do it early. Most healthy people hear quickly that they are fit to drive.',
-          'Answer honestly, also about medicines and illness. CBR may then ask for a doctor, whom you pay yourself. The approval is valid for 1 year, so do not do it long before you need it.',
-        ],
-        fa: [
-          'این یک فهرست سؤال در Mijn CBR است (Gezondheidsverklaring). بدون تأیید آن، آموزشگاه نمی‌تواند وقت امتحان رانندگی بگیرد، پس زود انجامش دهید. بیشتر افراد سالم زود جواب می‌گیرند.',
-          'صادقانه جواب دهید، دربارهٔ دارو و بیماری هم. شاید CBR نظر پزشک بخواهد که هزینه‌اش با خودتان است. تأییدیه ۱ سال اعتبار دارد، پس خیلی زودتر از نیاز هم نگیرید.',
-        ],
-      },
-      links: [{ url: `${CBR}/rijbewijs-halen/auto/gezondheidsverklaring-autorijbewijs/gezondheidsverklaring-invullen-voor-autorijbewijs`, title: { en: 'CBR: how the declaration works (in Dutch)', fa: 'CBR: فرم سلامت چطور کار می‌کند (به هلندی)' } }],
     },
     {
       id: 'school',
