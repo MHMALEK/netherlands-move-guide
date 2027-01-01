@@ -273,7 +273,7 @@ export const AFTER_MOVING = [
           en: 'Only if DUO sends you a letter. Not for EU citizens or a temporary stay such as study.',
           fa: 'فقط اگر DUO به شما نامه بدهد. برای شهروندان اتحادیهٔ اروپا و اقامت موقت مثل تحصیل نیست.',
         },
-        see: { href: '/how#learn-dutch', title: { en: 'How to learn Dutch', fa: 'روش یاد گرفتن هلندی' } },
+        see: { href: '/dutch', title: { en: 'The plan up to the exam', fa: 'برنامه تا امتحان' } },
         link: {
           url: 'https://www.inburgeren.nl/en/integration-in-the-netherlands/',
           title: { en: 'DUO: civic integration', fa: 'DUO: دورهٔ ادغام (به انگلیسی)' },

@@ -285,6 +285,7 @@ export const ASYLUM_STAGES = [
           url: 'https://www.inburgeren.nl/en/integration-in-the-netherlands/',
           title: { en: 'DUO: civic integration', fa: 'صفحهٔ DUO: inburgering' },
         },
+        see: { href: '/dutch', title: { en: 'Plan: Dutch, up to the exam', fa: 'برنامه: هلندی، تا امتحان' } },
         checkedOn: CHECKED,
       },
       {

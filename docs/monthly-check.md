@@ -32,6 +32,7 @@ Read the official page again for everything that carries a date in its text, and
 - `src/content/stay.js`: the comment at the top says what to look up, and `STAY_PROPOSALS` holds plans that are not law.
 - `src/content/housing.js`: `HOUSING_FIGURES` holds the amounts of the year, and the sites change their names and prices.
 - `articles/cost-of-living.js`, `which-allowances.js`, `allowance-pay-back.js`, `bills-and-debts.js`: the articles with amounts (`figures`). The comment at the top says where each comes from.
+- `articles/do-i-have-to-integrate.js`, `integration-exam.js`, `integration-exam-abroad.js`: exam fees and fines (`figures`), and what changes in the integration law.
 - `src/content/articles/*`: the comment at the top of the file, if there is one, and the oldest `checked` dates first.
 - `paths.js`, `letters.js`, `howTo.js`, `freeHelp.js`, `dutchTexts.js`, `afterMoving.js`, `personalDeadlines.js`, `asylum.js`.
 
