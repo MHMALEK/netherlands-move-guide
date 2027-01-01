@@ -127,7 +127,7 @@ export function PermitsPage() {
   const say = (key) => inLanguage(TEXT[key], language)
   return (
     <>
-      <PageTitle parent={{ to: '/start', label: t('navHome') }} title={say('title')} intro={say('intro')} picture="permit" />
+      <PageTitle parent={{ to: '/articles#residence', label: t('articles') }} title={say('title')} intro={say('intro')} picture="permit" />
       {PERMIT_GROUPS.map((group) => (
         <section key={group.id} aria-labelledby={group.id} className="mt-8 first-of-type:mt-0">
           <GroupHeading id={group.id} picture={group.picture} className="scroll-mt-20">
