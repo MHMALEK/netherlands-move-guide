@@ -15,14 +15,14 @@ export default {
     en: [
       'Start months before you come. There is a serious shortage of homes, and a temporary place for the first weeks is normal.',
       'Never pay before you or someone you trust has seen the home and you have a contract.',
-      'Ask first: “Can I register at this address?” Without an address you get no BSN. A landlord who says no is a warning sign.',
+      'Ask first: “Can I register at this address?” You normally need an address to register and get your BSN. A landlord who says no is a warning sign.',
       'The deposit is at most two months of basic rent. You pay no agency fee if the landlord hired the agency.',
       'Do the free Rent Check in your first weeks. Many homes and all rooms have a maximum rent.',
     ],
     fa: [
       'چند ماه قبل از آمدن شروع کنید. کمبود خانه جدی است و گرفتن یک جای موقت برای هفته‌های اول عادی است.',
       'قبل از این که خودتان یا کسی که به او اعتماد دارید خانه را ببیند و قرارداد داشته باشید، هیچ پولی ندهید.',
-      'اول بپرسید: «می‌توانم در این آدرس ثبت‌نام کنم؟» بدون آدرس BSN نمی‌گیرید. صاحب‌خانه‌ای که می‌گوید نه، نشانهٔ خطر است.',
+      'اول بپرسید: «می‌توانم در این آدرس ثبت‌نام کنم؟» معمولاً برای ثبت‌نام و گرفتن BSN آدرس لازم دارید. صاحب‌خانه‌ای که می‌گوید نه، نشانهٔ خطر است.',
       'ودیعه حداکثر دو ماه اجارهٔ پایه است. اگر صاحب‌خانه بنگاه را گرفته، شما پولی به بنگاه نمی‌دهید.',
       'در هفته‌های اول، بررسی رایگان اجاره (Rent Check) را انجام دهید. خیلی از خانه‌ها و همهٔ اتاق‌ها سقف اجاره دارند.',
     ],
@@ -257,7 +257,10 @@ export default {
           title: { en: 'Housing permit (Dutch)', fa: 'مجوز سکونت (به هلندی)' },
         },
       ],
-      see: [{ href: '/how#register', title: { en: 'How to register', fa: 'ثبت‌نام چطور است' } }],
+      see: [
+        { href: '/how#register', title: { en: 'How to register', fa: 'ثبت‌نام چطور است' } },
+        { href: '/how#landlord-registration', title: { en: 'My landlord says I cannot register', fa: 'صاحب‌خانه نمی‌گذارد ثبت‌نام کنم' } },
+      ],
     },
     {
       id: 'benefit',
