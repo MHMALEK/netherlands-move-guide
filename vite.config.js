@@ -5,6 +5,7 @@ import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import { handleAccount } from './src/server/account.js'
 import { findAnswer } from './src/server/findAnswer.js'
+import { handlePageReport } from './src/server/pageReport.js'
 import { handleShare } from './src/server/share.js'
 
 function readBody(req) {
@@ -51,6 +52,16 @@ function localApi() {
           try {
             const raw = await readBody(req)
             const result = await handleShare({ method: req.method, body: raw ? JSON.parse(raw) : {} })
+            sendJson(res, result.status, result.body)
+          } catch {
+            sendJson(res, 400, { error: 'failed' })
+          }
+          return
+        }
+        if (url === '/api/page-report') {
+          try {
+            const raw = await readBody(req)
+            const result = await handlePageReport({ method: req.method, body: raw ? JSON.parse(raw) : {} })
             sendJson(res, result.status, result.body)
           } catch {
             sendJson(res, 400, { error: 'failed' })
@@ -123,6 +134,7 @@ function whatIsOpen(mode) {
   const signIn = env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY || env.VITE_CLERK_PUBLISHABLE_KEY
   return {
     __SHARING_OPEN__: JSON.stringify(Boolean(env.SANITY_WRITE_TOKEN)),
+    __REPORTS_OPEN__: JSON.stringify(Boolean(env.DATABASE_URL)),
     __ACCOUNTS_OPEN__: JSON.stringify(Boolean(signIn && env.DATABASE_URL)),
   }
 }

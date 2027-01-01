@@ -4,7 +4,7 @@ import test from 'node:test'
 import { posthogProviderOptions } from '../utils/analyticsOptions.js'
 import { PRIVACY, privacySections, SERVICES, SERVICES_TEXT } from './privacy.js'
 
-const all = () => privacySections({ ai: true, sharing: true })
+const all = () => privacySections({ ai: true, sharing: true, reports: true })
 
 test('everything on the privacy page is there in both languages', () => {
   for (const { title, text, points } of all()) {
@@ -16,9 +16,9 @@ test('everything on the privacy page is there in both languages', () => {
   }
 })
 
-test('AI and sharing are only named while they are on', () => {
-  const ids = privacySections({ ai: false, sharing: false }).map((section) => section.id)
-  assert.ok(!ids.includes('ai') && !ids.includes('sharing'))
+test('AI, sharing and reporting are only named while they are on', () => {
+  const ids = privacySections({ ai: false, sharing: false, reports: false }).map((section) => section.id)
+  assert.ok(!ids.includes('ai') && !ids.includes('sharing') && !ids.includes('reports'))
 })
 
 test('the page says that screens are not recorded, so they are not', () => {
@@ -37,5 +37,5 @@ test('a new table in the database also needs a line on the privacy page', () => 
   const folder = new URL('../../db/migrations/', import.meta.url)
   const sql = readdirSync(folder).map((file) => readFileSync(new URL(file, folder), 'utf8')).join('\n')
   const tables = [...sql.matchAll(/create table (?:if not exists )?(\w+)/gi)].map((match) => match[1]).sort()
-  assert.deepEqual(tables, ['saved_settings', 'saved_tasks', 'saved_ticks'])
+  assert.deepEqual(tables, ['page_reports', 'saved_settings', 'saved_tasks', 'saved_ticks'])
 })
