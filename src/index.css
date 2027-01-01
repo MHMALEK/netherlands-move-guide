@@ -385,6 +385,12 @@ input:checked + span .tick-now path {
   aside {
     display: none !important;
   }
+
+  /* On paper nothing opens, so an article is there in full. */
+  article .reveal {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
   
   .page-break {
     page-break-after: always;

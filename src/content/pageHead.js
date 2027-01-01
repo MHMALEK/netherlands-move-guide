@@ -187,10 +187,10 @@ export const PAGE_HEADS = {
     },
   },
   '/articles': {
-    title: { en: 'Articles about living in the Netherlands', fa: 'مقاله‌ها دربارهٔ زندگی در هلند' },
+    title: { en: 'Guides to living in the Netherlands, by subject', fa: 'راهنمای زندگی در هلند، بر اساس موضوع' },
     description: {
-      en: 'Residence permits, renting, work and school in the Netherlands: what to do, checked against official pages, with the best pages to read.',
-      fa: 'اجازهٔ اقامت، اجارهٔ خانه، کار و مدرسه در هلند: چه کنید، بر اساس صفحه‌های رسمی و با لینک بهترین صفحه‌ها.',
+      en: 'Residence permits, renting, work, tax, school and driving in the Netherlands: the short version first, checked against official pages, with the best pages to read.',
+      fa: 'اقامت، اجارهٔ خانه، کار، مالیات، مدرسه و رانندگی در هلند: اول خلاصه، بر اساس صفحه‌های رسمی و با لینک بهترین صفحه‌ها.',
     },
   },
   '/install': {

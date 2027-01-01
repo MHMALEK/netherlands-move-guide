@@ -23,6 +23,17 @@ export const USEFUL_PAGES = [
     },
   },
   {
+    id: 'articles',
+    href: '/articles',
+    short: { en: 'Guides', fa: 'راهنماها', fr: 'Guides' },
+    title: { en: 'Guides by subject', fa: 'راهنمای هر موضوع', fr: 'Guides par sujet' },
+    summary: {
+      en: 'Residence, home, work, tax, school, driving: the short version first',
+      fa: 'اقامت، خانه، کار، مالیات، مدرسه، رانندگی: اول خلاصه، بعد جزئیات',
+      fr: 'Séjour, logement, travail, impôts, école, conduite : l’essentiel d’abord',
+    },
+  },
+  {
     id: 'timeline',
     href: '/timeline',
     short: { en: 'After moving', fa: 'بعد از مهاجرت', fr: 'Après l’arrivée' },
@@ -141,17 +152,6 @@ export const USEFUL_PAGES = [
       en: 'The official pages in one list',
       fa: 'صفحه‌های رسمی در یک فهرست',
       fr: 'Les pages officielles en une liste',
-    },
-  },
-  {
-    id: 'articles',
-    href: '/articles',
-    short: { en: 'Articles', fa: 'مقاله‌ها', fr: 'Articles' },
-    title: { en: 'Articles', fa: 'مقاله‌ها', fr: 'Articles' },
-    summary: {
-      en: 'Renting, working, school and permits: what to do, with the best pages',
-      fa: 'اجاره، کار، مدرسه و اقامت: چه کنید، با بهترین صفحه‌ها',
-      fr: 'Logement, travail, école et permis : que faire, avec les meilleures pages',
     },
   },
 ]
