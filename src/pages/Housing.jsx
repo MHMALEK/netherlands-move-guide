@@ -168,7 +168,7 @@ function Housing() {
   return (
     <>
       <PageTitle
-        parent={{ to: '/articles', label: inLanguage(ARTICLES.title, language) }}
+        parent={{ to: '/articles#home', label: inLanguage(ARTICLES.title, language) }}
         title={inLanguage(guidePlan('housing').title, language)}
         intro={inLanguage(TEXT.intro, language)}
         picture="house"

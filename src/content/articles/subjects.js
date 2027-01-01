@@ -27,7 +27,8 @@ export const SUBJECTS = [
     picture: 'key',
     title: { en: 'Renting and buying a home', fa: 'اجاره و خرید خانه' },
     text: { en: 'Finding a place, the contract, costs and problems', fa: 'پیدا کردن خانه، قرارداد، هزینه و مشکلات' },
-    articles: ['finding-first-home-netherlands'],
+    plans: [{ href: '/housing', title: { en: 'Plan: renting or buying, step by step', fa: 'برنامه: اجاره یا خرید، قدم به قدم' } }],
+    articles: ['finding-first-home-netherlands', 'renting-rights-and-contracts', 'buying-a-home'],
   },
   {
     id: 'work',
