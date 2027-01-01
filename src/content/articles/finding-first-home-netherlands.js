@@ -5,24 +5,24 @@ const TENANTS = {
 
 export default {
   slug: 'finding-first-home-netherlands',
-  checked: '2026-12-31',
+  checked: '2027-01-01',
   title: { en: 'How do I rent my first home?', fa: 'اولین خانه‌ام را چطور اجاره کنم؟' },
   summary: {
-    en: 'Where to look, what to check before you pay, what the contract may say, and what to do when something goes wrong.',
-    fa: 'کجا بگردید، قبل از پرداخت چه چیزی را بررسی کنید، قرارداد چه می‌تواند بگوید و وقتی مشکلی پیش آمد چه کنید.',
+    en: 'Where to look, what to show a landlord, what to check before you pay, and what has to be in the contract.',
+    fa: 'کجا بگردید، چه مدارکی نشان بدهید، قبل از پرداخت چه چیزی را بررسی کنید و در قرارداد چه باید باشد.',
   },
   short: {
     en: [
       'Start months before you come. There is a serious shortage of homes, and a temporary place for the first weeks is normal.',
       'Never pay before you or someone you trust has seen the home and you have a contract.',
-      'Ask first: “Can I register at this address?” Without that you get no BSN there. The landlord must allow it.',
+      'Ask first: “Can I register at this address?” Without an address you get no BSN. A landlord who says no is a warning sign.',
       'The deposit is at most two months of basic rent. You pay no agency fee if the landlord hired the agency.',
       'Do the free Rent Check in your first weeks. Many homes and all rooms have a maximum rent.',
     ],
     fa: [
       'چند ماه قبل از آمدن شروع کنید. کمبود خانه جدی است و گرفتن یک جای موقت برای هفته‌های اول عادی است.',
       'قبل از این که خودتان یا کسی که به او اعتماد دارید خانه را ببیند و قرارداد داشته باشید، هیچ پولی ندهید.',
-      'اول بپرسید: «می‌توانم در این آدرس ثبت‌نام کنم؟» بدون آن، در آنجا BSN نمی‌گیرید. صاحب‌خانه باید اجازه بدهد.',
+      'اول بپرسید: «می‌توانم در این آدرس ثبت‌نام کنم؟» بدون آدرس BSN نمی‌گیرید. صاحب‌خانه‌ای که می‌گوید نه، نشانهٔ خطر است.',
       'ودیعه حداکثر دو ماه اجارهٔ پایه است. اگر صاحب‌خانه بنگاه را گرفته، شما پولی به بنگاه نمی‌دهید.',
       'در هفته‌های اول، بررسی رایگان اجاره (Rent Check) را انجام دهید. خیلی از خانه‌ها و همهٔ اتاق‌ها سقف اجاره دارند.',
     ],
@@ -33,7 +33,7 @@ export default {
       title: { en: 'Finding and renting a home, by RefugeeHelp', fa: 'پیدا کردن و اجارهٔ خانه، از RefugeeHelp (به فارسی)' },
     },
     { url: 'https://www.government.nl/themes/building-and-housing/housing/rented-housing/step-by-step-plan-for-tenants', title: { en: 'Step-by-step plan for tenants, by the government', fa: 'راهنمای مستأجر، از دولت (به انگلیسی)' } },
-    { url: 'https://www.juridischloket.nl/en/housing-and-neighbours/rented-home/what-can-i-do-if-my-rented-home-has-defects/', title: { en: 'Problems with a rented home, by Juridisch Loket', fa: 'مشکل در خانهٔ اجاره‌ای، از Juridisch Loket (به انگلیسی)' } },
+    { url: 'https://www.welcome-to-nl.nl/living-in-the-netherlands/housing', title: { en: 'Housing, by Welcome to NL', fa: 'مسکن، از Welcome to NL (به انگلیسی)' } },
   ],
   also: 'house apartment room rent rental landlord tenant contract deposit borg agency huur huurcontract woning kamer makelaar social housing خانه آپارتمان اتاق اجاره کرایه مستأجر صاحبخانه قرارداد ودیعه رهن بنگاه مسکن',
   sections: [
@@ -68,29 +68,69 @@ export default {
     },
     {
       id: 'search',
-      title: { en: 'How do I search?', fa: 'چطور بگردم؟' },
-      steps: {
+      title: { en: 'Where and how do I search?', fa: 'کجا و چطور بگردم؟' },
+      text: {
+        en: ['Use more than one way at the same time. Our page about renting and buying has all the sites, per kind of home.'],
+        fa: ['همزمان از چند راه بگردید. همهٔ سایت‌ها، بر اساس نوع خانه، در صفحهٔ اجاره و خرید خانهٔ ما هست.'],
+      },
+      points: {
         en: [
           'Ask your employer or school first. Some offer a place for the first months, or know a landlord they trust.',
-          'Search on more than one site, such as Pararius, Kamernet and HousingAnywhere. Turn on alerts and answer the same day. No site checks everything, so stay careful.',
+          'Rental sites: turn on alerts and answer the same day, with a short message about who you are. On some sites you pay to answer. Look how to stop the subscription before you start it.',
+          'Call letting agents in the town itself. Some homes never reach the big sites.',
+          'Social housing: sign up on the site that your gemeente uses, also if you do not need it yet. Waiting time often counts.',
+          'People you know: tell colleagues, classmates and sports clubs that you are looking. Many rooms are found like this.',
+          'Facebook groups: possible, but nobody checks the adverts. Be extra careful there.',
           'Look outside the big cities too, along a train line.',
-          'Prepare what landlords ask: a short message about who you are, your work contract or proof of income, and a copy of your ID with the BSN covered.',
-          'Sign up for social housing on the site that your gemeente uses. In some places you also need a housing permit (huisvestingsvergunning): ask the gemeente.',
-          'Go and look. From abroad, ask for a live video tour in which you see the person and the whole home, or send someone you trust.',
         ],
         fa: [
           'اول از کارفرما یا دانشگاه بپرسید. بعضی‌ها برای ماه‌های اول جا می‌دهند یا صاحب‌خانهٔ قابل اعتمادی می‌شناسند.',
-          'در چند سایت بگردید، مثل Pararius، Kamernet و HousingAnywhere. خبررسانی را روشن کنید و همان روز جواب بدهید. هیچ سایتی همه چیز را بررسی نمی‌کند، پس مراقب باشید.',
+          'سایت‌های اجاره: خبررسانی را روشن کنید و همان روز با یک پیام کوتاه دربارهٔ خودتان جواب بدهید. در بعضی سایت‌ها برای جواب دادن پول می‌گیرند. قبل از خرید اشتراک ببینید چطور لغو می‌شود.',
+          'به بنگاه‌های خود شهر زنگ بزنید. بعضی خانه‌ها هیچ‌وقت به سایت‌های بزرگ نمی‌رسند.',
+          'خانهٔ اجتماعی: در سایتی که شهرداری شما استفاده می‌کند اسم بنویسید، حتی اگر هنوز لازم ندارید. مدت انتظار اغلب حساب می‌شود.',
+          'آشناها: به همکارها، هم‌کلاسی‌ها و باشگاه ورزشی بگویید دنبال خانه هستید. خیلی از اتاق‌ها همین‌طور پیدا می‌شود.',
+          'گروه‌های فیس‌بوک: می‌شود، ولی هیچ‌کس آگهی‌ها را بررسی نمی‌کند. آنجا خیلی مراقب باشید.',
           'بیرون از شهرهای بزرگ را هم ببینید، در مسیر قطار.',
-          'چیزهایی را که صاحب‌خانه‌ها می‌خواهند آماده کنید: یک پیام کوتاه دربارهٔ خودتان، قرارداد کار یا مدرک درآمد، و کپی کارت شناسایی که BSN روی آن پوشانده شده است.',
-          'در سایتی که شهرداری شما استفاده می‌کند برای خانهٔ اجتماعی اسم بنویسید. در بعضی جاها اجازهٔ سکونت (huisvestingsvergunning) هم لازم است: از شهرداری بپرسید.',
-          'بروید و ببینید. از خارج، یک بازدید تصویری زنده بخواهید که در آن خود شخص و همهٔ خانه را ببینید، یا کسی را بفرستید که به او اعتماد دارید.',
         ],
       },
       links: [
         { url: 'https://www.workinnl.nl/en/living-in-nl/housing/default.aspx', title: { en: 'Housing, by Work in NL', fa: 'مسکن، از Work in NL (به انگلیسی)' } },
         { url: 'https://www.studyinnl.org/life-in-nl/finding-a-place-to-live', title: { en: 'Rooms for students', fa: 'اتاق برای دانشجوها (به انگلیسی)' } },
       ],
+      see: [{ href: '/housing', title: { en: 'All sites, and the plan step by step', fa: 'همهٔ سایت‌ها، و برنامهٔ قدم به قدم' } }],
+    },
+    {
+      id: 'viewing',
+      title: { en: 'The viewing, and the papers they ask for', fa: 'بازدید خانه و مدارکی که می‌خواهند' },
+      steps: {
+        en: [
+          'To ask for a viewing, give only your name, e-mail address and phone number. More is not needed yet.',
+          'Go and look. From abroad, ask for a live video tour in which you see the person and the whole home, or send someone you trust.',
+          'Ask: can I register here, what is in the rent, how long is the contract, who lives here too, and when do I get the keys?',
+          'Look for mould, try the heating and the hot water, and ask for the energy label.',
+          'When you are likely to get the home, they may ask for proof of income and a letter from your last landlord. They may look at your ID, but normally not copy it, and they may not ask for your BSN.',
+          'Refused because of your origin, religion or skin colour? That is discrimination. You can report it to the gemeente.',
+        ],
+        fa: [
+          'برای گرفتن وقت بازدید فقط نام، ایمیل و شماره تلفن بدهید. هنوز چیز بیشتری لازم نیست.',
+          'بروید و ببینید. از خارج، یک بازدید تصویری زنده بخواهید که در آن خود شخص و همهٔ خانه را ببینید، یا کسی را بفرستید که به او اعتماد دارید.',
+          'بپرسید: می‌توانم اینجا ثبت‌نام کنم؟ اجاره شامل چه چیزهایی است؟ قرارداد چند وقت است؟ چه کس دیگری اینجا زندگی می‌کند؟ کلید را کی می‌گیرم؟',
+          'دنبال کپک بگردید، گرمایش و آب گرم را امتحان کنید و برچسب انرژی را بخواهید.',
+          'وقتی احتمال دارد خانه را بگیرید، می‌توانند مدرک درآمد و نامهٔ صاحب‌خانهٔ قبلی بخواهند. می‌توانند کارت شناسایی را ببینند، ولی معمولاً نباید کپی بگیرند، و نباید BSN بخواهند.',
+          'به خاطر ملیت، دین یا رنگ پوست رد شدید؟ این تبعیض است. می‌توانید به شهرداری گزارش بدهید.',
+        ],
+      },
+      links: [
+        {
+          url: 'https://autoriteitpersoonsgegevens.nl/themas/identificatie/paspoort-en-identiteitskaart/identiteitsbewijs-bij-koop-huur-of-verkoop',
+          title: { en: 'Who may see your ID (Dutch)', fa: 'چه کسی می‌تواند کارت شناسایی را ببیند (به هلندی)' },
+        },
+        {
+          url: 'https://www.autoriteitpersoonsgegevens.nl/en/themes/finances/income-and-credit-worthiness/requesting-data-about-your-income',
+          title: { en: 'Who may ask about your income', fa: 'چه کسی می‌تواند دربارهٔ درآمد بپرسد (به انگلیسی)' },
+        },
+      ],
+      see: [{ href: '/help#tenant-reports', title: { en: 'Report a bad landlord to the gemeente', fa: 'گزارش صاحب‌خانهٔ بد به شهرداری' } }],
     },
     {
       id: 'scams',
@@ -105,7 +145,7 @@ export default {
           'The “landlord” is abroad and cannot show it, or wants to send the keys after you pay.',
           'You must pay today to be first, or pay to a foreign bank account.',
           'You may not register at the address.',
-          'They ask for your BSN or a full copy of your passport before there is a contract. A landlord normally does not need your BSN.',
+          'They ask for your BSN or a full copy of your passport before there is a contract.',
           'The photos are also in other adverts. Search the internet with the photo to find out.',
         ],
         fa: [
@@ -113,7 +153,7 @@ export default {
           '«صاحب‌خانه» خارج از کشور است و نمی‌تواند خانه را نشان دهد، یا می‌خواهد بعد از پرداخت کلید را بفرستد.',
           'باید همین امروز پول بدهید تا نفر اول باشید، یا به حساب بانکی خارجی بپردازید.',
           'اجازه ندارید در آن آدرس ثبت‌نام کنید.',
-          'قبل از قرارداد BSN یا کپی کامل پاسپورت می‌خواهند. صاحب‌خانه معمولاً به BSN شما نیازی ندارد.',
+          'قبل از قرارداد BSN یا کپی کامل پاسپورت می‌خواهند.',
           'عکس‌ها در آگهی‌های دیگر هم هست. با خود عکس در اینترنت بگردید تا معلوم شود.',
         ],
       },
@@ -135,11 +175,11 @@ export default {
       text: {
         en: [
           'The landlord must give you a written contract, and written information about your rights. Ask for a version you can read. The Dutch text usually counts, so have someone check it before you sign.',
-          'New contracts since 1 July 2024 are normally permanent: they have no end date. A temporary contract is only allowed in some cases, for example for students from another municipality, or when the owner is abroad for a while and comes back.',
+          'New contracts since 1 July 2024 are normally permanent: they have no end date. A temporary contract is only allowed in some cases, for example for students from another municipality.',
         ],
         fa: [
           'صاحب‌خانه باید قرارداد کتبی و اطلاعات کتبی دربارهٔ حقوقتان به شما بدهد. نسخه‌ای بخواهید که بتوانید بخوانید. معمولاً متن هلندی معتبر است، پس قبل از امضا بدهید کسی آن را ببیند.',
-          'قراردادهای تازه از ۱ ژوئیهٔ ۲۰۲۴ معمولاً دائمی هستند: تاریخ پایان ندارند. قرارداد موقت فقط در بعضی موارد مجاز است، مثلاً برای دانشجویانی که از شهرداری دیگری می‌آیند، یا وقتی صاحب‌خانه مدتی در خارج است و برمی‌گردد.',
+          'قراردادهای تازه از ۱ ژوئیهٔ ۲۰۲۴ معمولاً دائمی هستند: تاریخ پایان ندارند. قرارداد موقت فقط در بعضی موارد مجاز است، مثلاً برای دانشجویانی که از شهرداری دیگری می‌آیند.',
         ],
       },
       points: {
@@ -167,7 +207,10 @@ export default {
           title: { en: 'When a temporary contract is allowed (Dutch)', fa: 'قرارداد موقت کی مجاز است (به هلندی)' },
         },
       ],
-      see: [{ href: '/help#legal-desk', title: { en: 'Free legal help', fa: 'کمک حقوقی رایگان' } }],
+      see: [
+        { href: '/articles/renting-rights-and-contracts', title: { en: 'All kinds of contracts, and your rights', fa: 'همهٔ انواع قرارداد، و حقوق شما' } },
+        { href: '/help#legal-desk', title: { en: 'Free legal help', fa: 'کمک حقوقی رایگان' } },
+      ],
     },
     {
       id: 'pay',
@@ -188,30 +231,33 @@ export default {
       see: [{ href: '/tips#key-day', title: { en: 'The day you get the keys', fa: 'روزی که کلید می‌گیرید' } }],
     },
     {
-      id: 'rent-check',
-      title: { en: 'Is my rent too high?', fa: 'اجاره‌ام زیادی بالاست؟' },
-      steps: {
+      id: 'register',
+      title: { en: 'Registering at the address, and the housing permit', fa: 'ثبت‌نام در آدرس و مجوز سکونت' },
+      points: {
         en: [
-          'Do the free Rent Check of the rent tribunal (Huurcommissie). You fill in the rooms, the energy label and the value of the home, and see the maximum rent.',
-          'Is your basic rent higher? Ask the landlord in writing to lower it.',
-          'No agreement? Start a case at the Huurcommissie. There is a small fee, which you get back if you win.',
-          'Watch the time. If your contract says private sector, go within 6 months after it starts. In social and mid-price housing you can do it at any time.',
+          'You have to register at the gemeente where you really live, if you stay longer than 4 months. It is free.',
+          'The gemeente looks at where you live, not at what the landlord thinks of it. So you may register, also if the landlord does not want it. The gemeente can ask for your contract.',
+          'Does the gemeente say no? Ask for the decision in writing, and object.',
+          'For cheaper homes, about half of the gemeenten ask for a housing permit (huisvestingsvergunning). Ask before you sign. Without it you can get a fine.',
         ],
         fa: [
-          'بررسی رایگان اجاره (Rent Check) را در سایت کمیسیون اجاره (Huurcommissie) انجام دهید. اتاق‌ها، برچسب انرژی و ارزش خانه را وارد می‌کنید و سقف اجاره را می‌بینید.',
-          'اجارهٔ پایهٔ شما بالاتر است؟ کتبی از صاحب‌خانه بخواهید کمش کند.',
-          'به توافق نرسیدید؟ در Huurcommissie پرونده باز کنید. هزینهٔ کمی دارد که اگر حق با شما باشد پس می‌گیرید.',
-          'حواستان به زمان باشد. اگر در قرارداد نوشته بخش آزاد، تا ۶ ماه بعد از شروع آن اقدام کنید. در خانهٔ اجتماعی و میان‌قیمت هر وقت بخواهید می‌شود.',
+          'اگر بیشتر از ۴ ماه می‌مانید، باید در شهرداری همان جایی که واقعاً زندگی می‌کنید ثبت‌نام کنید. رایگان است.',
+          'برای شهرداری مهم است که کجا زندگی می‌کنید، نه این که نظر صاحب‌خانه چیست. پس حتی اگر صاحب‌خانه نخواهد، می‌توانید ثبت‌نام کنید. شهرداری شاید قراردادتان را بخواهد.',
+          'شهرداری قبول نمی‌کند؟ تصمیم را کتبی بخواهید و اعتراض کنید.',
+          'برای خانه‌های ارزان‌تر، حدود نصف شهرداری‌ها مجوز سکونت (huisvestingsvergunning) می‌خواهند. قبل از امضا بپرسید. بدون آن شاید جریمه شوید.',
         ],
       },
       links: [
-        { url: 'https://www.huurcommissie.nl/support/rent-check', title: { en: 'Rent Check', fa: 'بررسی اجاره (به انگلیسی)' } },
         {
-          url: 'https://www.juridischloket.nl/en/housing-and-neighbours/rented-home/can-i-apply-for-a-rent-reduction/',
-          title: { en: 'Asking for a lower rent', fa: 'درخواست کم کردن اجاره (به انگلیسی)' },
+          url: 'https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/privacy-en-persoonsgegevens/wanneer-in-brp-inschrijven',
+          title: { en: 'When you have to register (Dutch)', fa: 'کی باید ثبت‌نام کنید (به هلندی)' },
+        },
+        {
+          url: 'https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/huurwoning-zoeken/heb-ik-een-huisvestingsvergunning-nodig-om-een-huurwoning-te-krijgen',
+          title: { en: 'Housing permit (Dutch)', fa: 'مجوز سکونت (به هلندی)' },
         },
       ],
-      see: [{ href: '/help#tenant-reports', title: { en: 'Report a bad landlord to the gemeente', fa: 'گزارش صاحب‌خانهٔ بد به شهرداری' } }],
+      see: [{ href: '/how#register', title: { en: 'How to register', fa: 'ثبت‌نام چطور است' } }],
     },
     {
       id: 'benefit',
@@ -235,60 +281,6 @@ export default {
         },
       ],
       see: [{ href: '/how#benefits', title: { en: 'How to apply for benefits', fa: 'درخواست کمک‌هزینه چطور است' } }],
-    },
-    {
-      id: 'repairs',
-      title: { en: 'Something is broken', fa: 'چیزی خراب است' },
-      text: {
-        en: [
-          'The landlord has to repair serious problems such as mould, leaks or broken heating. Small things, such as a light bulb, are for you.',
-          'Write to the landlord with photos and set a date: at least 6 weeks if it is not urgent. Keep paying the full rent. If you stop, you may lose your home.',
-          'Nothing happens? In social and mid-price housing the Huurcommissie can lower your rent for a time. In the private sector a judge decides.',
-          'The landlord may only come in with your permission, except in an emergency.',
-        ],
-        fa: [
-          'صاحب‌خانه باید مشکل‌های جدی مثل کپک، نشتی یا خرابی گرمایش را درست کند. چیزهای کوچک، مثل لامپ، با شماست.',
-          'با عکس به صاحب‌خانه بنویسید و تاریخ تعیین کنید: اگر فوری نیست، دست‌کم ۶ هفته. اجاره را کامل بپردازید. اگر نپردازید، ممکن است خانه را از دست بدهید.',
-          'خبری نشد؟ در خانهٔ اجتماعی و میان‌قیمت، Huurcommissie می‌تواند مدتی اجاره را کم کند. در بخش آزاد قاضی تصمیم می‌گیرد.',
-          'صاحب‌خانه فقط با اجازهٔ شما می‌تواند وارد شود، مگر در شرایط اضطراری.',
-        ],
-      },
-      links: [
-        {
-          url: 'https://www.juridischloket.nl/en/housing-and-neighbours/rented-home/what-can-i-do-if-my-rented-home-has-defects/',
-          title: { en: 'When a rented home has defects', fa: 'وقتی خانهٔ اجاره‌ای ایراد دارد (به انگلیسی)' },
-        },
-      ],
-    },
-    {
-      id: 'end',
-      title: { en: 'How does the contract end?', fa: 'قرارداد چطور تمام می‌شود؟' },
-      text: {
-        en: [
-          'You want to leave: send a registered letter (aangetekende brief). You need no reason. The notice period is as long as the time between two payments, so usually one month, and never more than 3 months.',
-          'Your landlord wants you to leave: that is much harder. The landlord needs a reason from the law, must write to you 3 to 6 months before, and if you do not agree, only a judge can end the contract. You may stay until then. Never sign that you agree without advice.',
-          'After you leave you get the deposit back within 14 days, or within 30 days if costs are taken off. Only unpaid rent, service costs, damage and an agreed energy charge may be taken off.',
-        ],
-        fa: [
-          'شما می‌خواهید بروید: یک نامهٔ سفارشی (aangetekende brief) بفرستید. دلیل لازم نیست. مهلت خبر دادن به اندازهٔ فاصلهٔ دو پرداخت است، یعنی معمولاً یک ماه، و هیچ‌وقت بیشتر از ۳ ماه نیست.',
-          'صاحب‌خانه می‌خواهد شما بروید: این خیلی سخت‌تر است. باید دلیلی داشته باشد که در قانون هست، ۳ تا ۶ ماه قبل به شما بنویسد، و اگر قبول نکنید فقط قاضی می‌تواند قرارداد را تمام کند. تا آن وقت می‌توانید بمانید. هیچ‌وقت بدون مشورت امضا نکنید که موافق هستید.',
-          'بعد از رفتن، ودیعه را تا ۱۴ روز پس می‌گیرید، یا اگر هزینه‌ای کم شود تا ۳۰ روز. فقط اجارهٔ عقب‌افتاده، هزینهٔ خدمات، خسارت و هزینهٔ انرژیِ توافق‌شده را می‌شود کم کرد.',
-        ],
-      },
-      links: [
-        {
-          url: 'https://www.juridischloket.nl/wonen-en-buren/huurwoning/huur-opzeggen/',
-          title: { en: 'Ending your contract, with a sample letter (Dutch)', fa: 'تمام کردن قرارداد، با نمونهٔ نامه (به هلندی)' },
-        },
-        {
-          url: 'https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/woning-huren/verhuurder-zegt-huur-op-woning',
-          title: { en: 'When the landlord ends it (Dutch)', fa: 'وقتی صاحب‌خانه قرارداد را تمام می‌کند (به هلندی)' },
-        },
-      ],
-      see: [
-        { href: '/how#deposit-back', title: { en: 'How to get your deposit back', fa: 'چطور ودیعه را پس بگیرم' } },
-        { href: '/how#move-house', title: { en: 'What to arrange when you move', fa: 'کارهای لازم موقع اسباب‌کشی' } },
-      ],
     },
   ],
 }

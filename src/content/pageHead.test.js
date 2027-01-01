@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { GUIDE_PLANS } from './guidePlans.js'
 import { LISTS } from './lists.js'
 import { headFor, isIndexed, PAGE_HEADS, pageAddresses, shorten, topicHead } from './pageHead.js'
 import { USEFUL_PAGES } from './usefulPages.js'
 
 test('every plan and useful page has its own title and description in both languages', () => {
-  for (const { href } of [...LISTS, ...USEFUL_PAGES]) {
+  for (const { href } of [...LISTS, ...GUIDE_PLANS, ...USEFUL_PAGES]) {
     assert.ok(PAGE_HEADS[href], href)
     for (const language of ['en', 'fa']) {
       assert.ok(PAGE_HEADS[href].title[language], `${href} title ${language}`)

@@ -17,7 +17,7 @@ test('every useful page has a title and a summary in each language', () => {
 
 test('links from a step open an entry that exists', () => {
   const entry = (title) => pageForStep(title).href.split('#')[1]
-  assert.ok(SCAMS.some((item) => item.id === entry('Find long-term housing')))
+  assert.ok(SCAMS.some((item) => item.id === entry('Temporary accommodation')))
   assert.ok(URGENT_HELP.some((item) => item.id === entry('GP registration')))
   assert.equal(pageForStep('Dutch apps').href, '/apps')
   assert.equal(pageForStep('Flight'), null)

@@ -359,7 +359,7 @@ export const HOWTO = [
       ],
     },
     link: TENANTS,
-    see: { href: '/scams#rental-fraud', title: { en: 'How rental fraud goes', fa: 'کلاهبرداری اجاره چطور است' } },
+    see: { href: '/housing', title: { en: 'All the sites, and the plan step by step', fa: 'همهٔ سایت‌ها و برنامهٔ قدم به قدم' } },
     also: 'house apartment room flat housing rental landlord agency huis huren kamer woning خونه آپارتمان اتاق اجاره کرایه مسکن',
   },
   {
