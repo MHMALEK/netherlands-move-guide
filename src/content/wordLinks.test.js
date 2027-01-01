@@ -41,15 +41,20 @@ test('only the first mention links, also across texts', () => {
   assert.deepEqual(parts.map((list) => list.filter(({ entry }) => entry).map(({ text }) => text)), [['municipality'], ['BSN']])
 })
 
+test('one paragraph has two links at most, and a word left out links later', () => {
+  const parts = linkWords(['You need a BSN, DigiD and a bank account.', 'Open a bank account.'])
+  assert.deepEqual(parts.map((list) => list.filter(({ entry }) => entry).map(({ text }) => text)), [['BSN', 'DigiD'], ['bank account']])
+})
+
 test('the longest phrase wins, and endings belong to the word', () => {
   assert.deepEqual(found('Pay the security deposit.'), [['security deposit', '/words#borg']])
-  assert.deepEqual(found('GPs and dentists'), [['GPs', '/words#huisarts'], ['dentists', '/how#dentist']])
+  assert.deepEqual(found('GPs and dentists'), [['GPs', '/words#huisarts'], ['dentists', '/how/dentist']])
   assert.deepEqual(found('شهرداری‌ها و پزشک خانواده‌تان', 'fa'), [['شهرداری‌ها', '/words#gemeente'], ['پزشک خانواده‌تان', '/words#huisarts']])
 })
 
 test('Persian is found with and without vowel marks and half spaces', () => {
-  for (const text of ['بیمهٔ درمانی', 'بیمه درمانی']) assert.deepEqual(found(text, 'fa'), [[text, '/how#health-insurance']])
-  for (const text of ['دندان‌پزشک', 'دندانپزشک', 'دندان پزشک']) assert.deepEqual(found(text, 'fa'), [[text, '/how#dentist']])
+  for (const text of ['بیمهٔ درمانی', 'بیمه درمانی']) assert.deepEqual(found(text, 'fa'), [[text, '/how/health-insurance']])
+  for (const text of ['دندان‌پزشک', 'دندانپزشک', 'دندان پزشک']) assert.deepEqual(found(text, 'fa'), [[text, '/how/dentist']])
 })
 
 test('no links inside other words or addresses', () => {
@@ -58,7 +63,7 @@ test('no links inside other words or addresses', () => {
 
 test('a word offers its question, in the language of the page', () => {
   const [{ entry }] = linkWords(['BSN'], 'fa')[0]
-  assert.equal(entry.ask.href, '/how#bsn')
+  assert.equal(entry.ask.href, '/how/bsn')
   assert.match(entry.ask.title, /[\u0600-\u06ff]/)
   assert.match(entry.text, /[\u0600-\u06ff]/)
 })

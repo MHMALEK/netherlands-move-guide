@@ -7,6 +7,8 @@ import { useChecklistProgress } from '../contexts/ChecklistProgressContext'
 import { useLocale } from '../contexts/LocaleContext'
 import { useVisitState } from '../hooks/useVisitState'
 import { useTranslations } from '../utils/translations'
+import KeptDetails from './KeptDetails'
+import LinkedText, { WordLinks } from './LinkedText'
 import TaskRow from './TaskRow'
 import { Stage, Timeline } from './Timeline'
 
@@ -23,16 +25,24 @@ export function InfoRows({ id, title, note = '', items }) {
       {note ? <p className="mt-1 text-sm leading-relaxed text-gray-700">{note}</p> : null}
       <div className="mt-2 divide-y divide-gray-200 border-y border-gray-200">
         {items.map((item) => (
-          <details key={item.id}>
-            <summary className="min-h-12 cursor-pointer py-3 font-semibold leading-snug">{inLanguage(item.title, language)}</summary>
+          <KeptDetails
+            key={item.id}
+            name={item.id}
+            summary={inLanguage(item.title, language)}
+            summaryClass="min-h-12 cursor-pointer py-3 font-semibold leading-snug"
+          >
             <div className="pb-3">
-              <p className="leading-relaxed text-gray-700">{inLanguage(item.text, language)}</p>
+              <WordLinks texts={[inLanguage(item.text, language)]}>
+                <p className="leading-relaxed text-gray-700">
+                  <LinkedText>{inLanguage(item.text, language)}</LinkedText>
+                </p>
+              </WordLinks>
               <a href={item.link.url} target="_blank" rel="noopener noreferrer" className={LINK}>
                 {inLanguage(item.link.title, language)}
                 <ExternalLink className="size-4 shrink-0" aria-hidden />
               </a>
             </div>
-          </details>
+          </KeptDetails>
         ))}
       </div>
     </section>

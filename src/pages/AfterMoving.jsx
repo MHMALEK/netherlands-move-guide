@@ -2,6 +2,7 @@ import { CalendarDays, ChevronRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { OutsideLink } from '../components/Entry'
 import { LinkRow } from '../components/InfoSections'
+import LinkedText, { WordLinks } from '../components/LinkedText'
 import PageTitle from '../components/PageTitle'
 import { AFTER_MOVING, AFTER_MOVING_CHECKED } from '../content/afterMoving'
 import { ARRIVAL_DEADLINES, datesForArrival, formatDate, localToday, readArrival } from '../content/personalDeadlines'
@@ -34,16 +35,21 @@ function Moment({ item, deadline }) {
     <li id={item.id} className="panel scroll-mt-20 pb-2 pt-4">
       <When item={item} deadline={deadline} />
       <h3 className="mt-2 font-semibold leading-snug">{inLanguage(item.title, language)}</h3>
-      <p className="mt-1 leading-relaxed text-gray-700">{inLanguage(item.text, language)}</p>
+      <p className="mt-1 leading-relaxed text-gray-700">
+        <LinkedText>{inLanguage(item.text, language)}</LinkedText>
+      </p>
       {item.who ? (
         <p className="mt-2 text-sm leading-relaxed text-gray-600">
-          <span className="font-semibold">{t('afterMovingWho')}</span> {inLanguage(item.who, language)}
+          <span className="font-semibold">{t('afterMovingWho')}</span> <LinkedText>{inLanguage(item.who, language)}</LinkedText>
         </p>
       ) : null}
       <div className="mt-1 flex flex-wrap gap-x-6">
         <OutsideLink href={item.link.url}>{inLanguage(item.link.title, language)}</OutsideLink>
         {item.see ? (
-          <Link to={item.see.href} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-sign underline-offset-4 hover:underline">
+          <Link
+            to={item.see.href}
+            className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-sign underline-offset-4 hover:underline"
+          >
             {inLanguage(item.see.title, language)}
             <ChevronRight className="size-4 rtl:rotate-180" aria-hidden />
           </Link>
@@ -60,6 +66,9 @@ function AfterMoving() {
   const arrival = useDevice(readArrival)
   const deadlines = arrival ? datesForArrival(arrival, localToday()) : ARRIVAL_DEADLINES
   const { title } = USEFUL_PAGES.find((page) => page.id === 'timeline')
+  const texts = AFTER_MOVING.flatMap(({ items }) => items).flatMap(({ text, who }) =>
+    [text, who].filter(Boolean).map((line) => inLanguage(line, language)),
+  )
   return (
     <>
       <PageTitle
@@ -68,25 +77,29 @@ function AfterMoving() {
         intro={t('afterMovingIntro')}
         picture={PAGE_PICTURES.timeline}
       />
-      <ol>
-        {AFTER_MOVING.map((stage) => (
-          <li key={stage.id} className="relative pb-8 ps-8 last:pb-0 sm:ps-10">
-            <span aria-hidden className="absolute bottom-0 start-[0.4375rem] top-3 w-0.5 bg-line" />
-            <span aria-hidden className="absolute start-0 top-1.5 size-4 rounded-full border-[3px] border-sign bg-white" />
-            <h2 className="text-lg font-bold leading-7">{inLanguage(stage.title, language)}</h2>
-            <ul className="mt-3 space-y-3">
-              {stage.items.map((item) => (
-                <Moment key={item.id} item={item} deadline={deadlines.find(({ id }) => id === item.deadline)} />
-              ))}
-            </ul>
-          </li>
-        ))}
-      </ol>
+      <WordLinks texts={texts}>
+        <ol>
+          {AFTER_MOVING.map((stage) => (
+            <li key={stage.id} className="relative pb-8 ps-8 last:pb-0 sm:ps-10">
+              <span aria-hidden className="absolute bottom-0 start-[0.4375rem] top-3 w-0.5 bg-line" />
+              <span aria-hidden className="absolute start-0 top-1.5 size-4 rounded-full border-[3px] border-sign bg-white" />
+              <h2 className="text-lg font-bold leading-7">{inLanguage(stage.title, language)}</h2>
+              <ul className="mt-3 space-y-3">
+                {stage.items.map((item) => (
+                  <Moment key={item.id} item={item} deadline={deadlines.find(({ id }) => id === item.deadline)} />
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </WordLinks>
       <ul className="panel mt-8">
         <LinkRow to="/global" picture="compass" title={t('afterMovingPlan')} text={t('afterMovingPlanText')} />
         <LinkRow to="/asylum" picture="asylum" title={t('afterMovingAsylum')} text={t('afterMovingAsylumText')} />
       </ul>
-      <p className="mt-8 text-sm leading-relaxed text-gray-600">{t('howChecked').replace('{date}', formatDate(AFTER_MOVING_CHECKED, language))}</p>
+      <p className="mt-8 text-sm leading-relaxed text-gray-600">
+        {t('howChecked').replace('{date}', formatDate(AFTER_MOVING_CHECKED, language))}
+      </p>
     </>
   )
 }

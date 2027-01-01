@@ -2,6 +2,7 @@ import { CalendarClock, ChevronRight, CircleCheck, ExternalLink, MailOpen, Shiel
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { ExternalRow } from '../components/Directory'
 import { GroupHeading, LinkRow } from '../components/InfoSections'
+import LinkedText, { WordLinks } from '../components/LinkedText'
 import PageTitle from '../components/PageTitle'
 import { ANY_LETTER, findSender, LETTER_HELP, letterPath, LETTERS_CHECKED, SENDER_GROUPS, SENDERS } from '../content/letters'
 import { DUTCH_LABELS, dutchPath, findDutchText } from '../content/dutchTexts'
@@ -60,7 +61,9 @@ function Steps({ steps, ordered = true }) {
   return (
     <List className={`space-y-1.5 ps-5 leading-relaxed text-gray-800 ${ordered ? 'list-decimal rtl:list-[persian]' : 'list-disc'}`}>
       {steps.map((step) => (
-        <li key={step}>{step}</li>
+        <li key={step}>
+          <LinkedText>{step}</LinkedText>
+        </li>
       ))}
     </List>
   )
@@ -80,12 +83,18 @@ function Letter({ letter }) {
       <p className="mt-0.5 text-sm text-gray-600">
         {t('onTheLetter')} <span className="font-semibold text-gray-800">{letter.dutch}</span>
       </p>
-      <p className="mt-3 leading-relaxed text-gray-800">{letter.meaning}</p>
-      {letter.deadline ? (
-        <p className={`mt-3 rounded-e-lg border-s-4 px-3 py-2.5 font-medium leading-relaxed text-gray-950 ${look.box}`}>{letter.deadline}</p>
-      ) : null}
-      <h3 className="mb-1.5 mt-4 font-bold">{t('whatToDo')}</h3>
-      <Steps steps={letter.steps} />
+      <WordLinks texts={[letter.meaning, letter.deadline, ...letter.steps].filter(Boolean)}>
+        <p className="mt-3 leading-relaxed text-gray-800">
+          <LinkedText>{letter.meaning}</LinkedText>
+        </p>
+        {letter.deadline ? (
+          <p className={`mt-3 rounded-e-lg border-s-4 px-3 py-2.5 font-medium leading-relaxed text-gray-950 ${look.box}`}>
+            <LinkedText>{letter.deadline}</LinkedText>
+          </p>
+        ) : null}
+        <h3 className="mb-1.5 mt-4 font-bold">{t('whatToDo')}</h3>
+        <Steps steps={letter.steps} />
+      </WordLinks>
       <div className="mt-3">
         <OfficialLink link={letter.link} />
         {letter.more ? <OfficialLink link={letter.more} /> : null}
@@ -128,9 +137,7 @@ function Help({ word = null }) {
         <LinkRow to={word ? `/words#${word}` : '/words'} title={inLanguage(PAGE_TITLES.words, language)} text={t('letterWordsText')} />
         <LinkRow to="/scams#fake-government" title={t('fakeMessages')} text={t('fakeMessagesText')} />
       </ul>
-      <p className="mt-6 text-sm leading-relaxed text-gray-600">
-        {t('lettersChecked').replace('{date}', checkedOn(language))}
-      </p>
+      <p className="mt-6 text-sm leading-relaxed text-gray-600">{t('lettersChecked').replace('{date}', checkedOn(language))}</p>
     </>
   )
 }
@@ -153,24 +160,16 @@ export function LettersPage() {
             {group.title}
           </GroupHeading>
           <ul className="panel mt-3">
-            {senders.filter((sender) => sender.group === group.id).map((sender) => (
-              <LinkRow
-                key={sender.id}
-                to={letterPath(sender.id)}
-                title={sender.dutch}
-                text={about(sender, language)}
-              />
-            ))}
+            {senders
+              .filter((sender) => sender.group === group.id)
+              .map((sender) => (
+                <LinkRow key={sender.id} to={letterPath(sender.id)} title={sender.dutch} text={about(sender, language)} />
+              ))}
           </ul>
         </section>
       ))}
       <ul className="panel mt-8">
-        <LinkRow
-          to={letterPath(ANY)}
-          picture="question"
-          title={t('otherSender')}
-          text={t('otherSenderText')}
-        />
+        <LinkRow to={letterPath(ANY)} picture="question" title={t('otherSender')} text={t('otherSenderText')} />
       </ul>
     </>
   )
@@ -182,24 +181,28 @@ function AnyLetter({ parent }) {
   return (
     <>
       <PageTitle parent={parent} title={t('anyLetter')} picture="question" intro={t('anyLetterIntro')} />
-      <dl className="panel">
-        {letter.look.map(({ dutch, meaning }) => (
-          <div key={dutch} className="border-b border-gray-200 py-3 last:border-b-0">
-            <dt lang="nl" className="font-semibold">
-              {dutch}
-            </dt>
-            <dd className="mt-0.5 leading-relaxed text-gray-700">{meaning}</dd>
+      <WordLinks texts={[...letter.look.map(({ meaning }) => meaning), ...letter.steps]}>
+        <dl className="panel">
+          {letter.look.map(({ dutch, meaning }) => (
+            <div key={dutch} className="border-b border-gray-200 py-3 last:border-b-0">
+              <dt lang="nl" className="font-semibold">
+                {dutch}
+              </dt>
+              <dd className="mt-0.5 leading-relaxed text-gray-700">
+                <LinkedText>{meaning}</LinkedText>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <Section id="always" title={t('everyLetter')}>
+          <div className="panel py-5">
+            <Steps steps={letter.steps} ordered={false} />
+            <div className="mt-3">
+              <OfficialLink link={letter.link} />
+            </div>
           </div>
-        ))}
-      </dl>
-      <Section id="always" title={t('everyLetter')}>
-        <div className="panel py-5">
-          <Steps steps={letter.steps} ordered={false} />
-          <div className="mt-3">
-            <OfficialLink link={letter.link} />
-          </div>
-        </div>
-      </Section>
+        </Section>
+      </WordLinks>
       <Help />
     </>
   )
@@ -247,7 +250,9 @@ export function LetterPage() {
         <div className="panel flex gap-3 py-5">
           <ShieldCheck className="mt-0.5 size-6 shrink-0 text-sign" aria-hidden />
           <div className="min-w-0">
-            <Steps steps={sender.real.checks} ordered={false} />
+            <WordLinks texts={sender.real.checks}>
+              <Steps steps={sender.real.checks} ordered={false} />
+            </WordLinks>
             <div className="mt-3">
               <OfficialLink link={sender.real.link} />
               {sender.real.more ? <OfficialLink link={sender.real.more} /> : null}

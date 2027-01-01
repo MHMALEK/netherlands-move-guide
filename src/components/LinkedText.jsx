@@ -1,67 +1,69 @@
-import { ChevronRight, X } from 'lucide-react'
-import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { X } from 'lucide-react'
+import { createContext, useContext, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { cardPlace } from '../content/cardPlace'
 import { englishProps } from '../content/usefulPages'
 import { linkWords } from '../content/wordLinks'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
-import { EntryBody, InsideLink } from './Entry'
+import { InsideLink } from './Entry'
 
-const NONE = { partsOf: new Map(), open: null }
-const WordLinksContext = createContext(NONE)
+const WordLinksContext = createContext({ partsOf: new Map(), open: null })
 
-/** The explanation of one word or question. It lies over the page, so closing it is back at the same line. */
-function WordCard({ ref, entry, onOpen }) {
+/** A few lines beside the word that was tapped. The rest is on the page it links to, and Back returns to this line. */
+function WordCard({ entry, word, onClose }) {
   const { language } = useLocale()
   const t = useTranslations(language)
-  const isWord = entry?.href.startsWith('/words')
+  const card = useRef(null)
+  const title = useId()
+
+  useLayoutEffect(() => {
+    const dialog = card.current
+    const place = ({ left, top }) => {
+      dialog.style.left = `${left + window.scrollX}px`
+      dialog.style.top = `${top + window.scrollY}px`
+    }
+    // Opening moves focus into the card, and the browser scrolls to it. So it must be near the word before it has a size.
+    place({ left: 0, top: word.top })
+    dialog.showModal()
+    const { clientWidth: width, clientHeight: height } = document.documentElement
+    place(cardPlace(word, { width: dialog.offsetWidth, height: dialog.offsetHeight }, { width, height }))
+    // After the text turns or the window changes size, the word is somewhere else.
+    const close = () => dialog.close()
+    window.addEventListener('resize', close)
+    return () => window.removeEventListener('resize', close)
+  }, [word])
 
   return (
     <dialog
-      ref={ref}
-      aria-labelledby="word-card-title"
+      ref={card}
+      aria-labelledby={title}
+      onClose={onClose}
       onClick={(event) => {
-        if (event.target === event.currentTarget) event.currentTarget.close()
+        if (event.target === event.currentTarget || event.target.closest('a')) event.currentTarget.close()
       }}
-      className="word-card no-print mx-0 mb-0 mt-auto max-h-[85dvh] w-full max-w-none overflow-y-auto overscroll-contain rounded-t-2xl bg-white p-0 text-gray-950 backdrop:bg-gray-950/50 sm:m-auto sm:max-w-lg sm:rounded-2xl"
+      className="word-card no-print absolute right-auto m-0 max-h-[70dvh] w-80 max-w-[calc(100vw-2rem)] overflow-y-auto overscroll-contain rounded-xl border border-gray-300 bg-white p-0 text-start text-base font-normal text-gray-950 shadow-xl backdrop:bg-gray-950/15"
     >
-      {entry ? (
-        <div className="safe-x">
-          <div {...englishProps(entry.language === 'en', language)} className="px-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-5">
-            <div className="sticky top-0 flex items-start gap-3 bg-white pt-3">
-              <h2 id="word-card-title" className="min-w-0 flex-1 py-2 text-lg font-bold leading-snug">
-                {entry.title}
-              </h2>
-              <button
-                type="button"
-                onClick={() => ref.current.close()}
-                aria-label={t('cardClose')}
-                className="-me-2 inline-flex size-11 shrink-0 touch-manipulation items-center justify-center rounded-full text-gray-600 hover:bg-gray-100"
-              >
-                <X className="size-5" aria-hidden />
-              </button>
-            </div>
-            <p className="mb-3 leading-relaxed text-gray-800">{entry.text}</p>
-            <EntryBody {...entry} />
-            <div className="border-t border-gray-200 pt-2">
-              {entry.ask ? (
-                <button
-                  type="button"
-                  onClick={() => onOpen(entry.ask)}
-                  className="group flex min-h-12 w-full touch-manipulation items-center gap-2 py-2 text-start"
-                >
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm text-gray-600">{t('wordAsk')}</span>
-                    <span className="block font-semibold group-hover:text-sign">{entry.ask.title}</span>
-                  </span>
-                  <ChevronRight className="size-5 shrink-0 text-gray-500 rtl:rotate-180" aria-hidden />
-                </button>
-              ) : null}
-              <InsideLink to={entry.href}>{t(isWord ? 'wordAllWords' : 'wordAllHow')}</InsideLink>
-            </div>
-          </div>
+      <div {...englishProps(entry.language === 'en', language)} className="px-4 pb-1">
+        <div className="flex items-start gap-2 pt-1">
+          <h2 id={title} className="min-w-0 flex-1 pt-2.5 font-bold leading-snug">
+            {entry.title}
+          </h2>
+          <button
+            type="button"
+            onClick={() => card.current.close()}
+            aria-label={t('cardClose')}
+            className="-me-3 inline-flex size-11 shrink-0 touch-manipulation items-center justify-center rounded-full text-gray-600 hover:bg-gray-100"
+          >
+            <X className="size-5" aria-hidden />
+          </button>
         </div>
-      ) : null}
+        <p className="mt-1 text-[0.9375rem] leading-relaxed text-gray-800">{entry.text}</p>
+        <div className="mt-2 flex flex-col items-start border-t border-gray-200 pt-1">
+          <InsideLink to={entry.href}>{t(entry.href.startsWith('/words') ? 'wordFull' : 'wordSteps')}</InsideLink>
+          {entry.ask ? <InsideLink to={entry.ask.href}>{entry.ask.title}</InsideLink> : null}
+        </div>
+      </div>
     </dialog>
   )
 }
@@ -72,9 +74,7 @@ function WordCard({ ref, entry, onOpen }) {
  */
 export function WordLinks({ texts, children }) {
   const { language } = useLocale()
-  const { key } = useLocation()
-  const [entry, setEntry] = useState(null)
-  const card = useRef(null)
+  const [shown, setShown] = useState(null)
   const all = JSON.stringify(texts)
 
   const value = useMemo(() => {
@@ -85,25 +85,13 @@ export function WordLinks({ texts, children }) {
     list.forEach((text, index) => {
       if (!partsOf.has(text)) partsOf.set(text, parts[index])
     })
-    return {
-      partsOf,
-      open: (next) => {
-        setEntry(next)
-        if (!card.current.open) card.current.showModal()
-        card.current.scrollTop = 0
-      },
-    }
+    return { partsOf, open: setShown }
   }, [all, language])
-
-  // A link in the card opens its page.
-  useEffect(() => {
-    card.current?.close()
-  }, [key])
 
   return (
     <WordLinksContext.Provider value={value}>
       {children}
-      <WordCard ref={card} entry={entry} onOpen={value.open} />
+      {shown ? <WordCard {...shown} onClose={() => setShown(null)} /> : null}
     </WordLinksContext.Provider>
   )
 }
@@ -124,7 +112,8 @@ function LinkedText({ children }) {
         onClick={(event) => {
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
           event.preventDefault()
-          open(entry)
+          const { left, right, top, bottom } = event.currentTarget.getBoundingClientRect()
+          open({ entry, word: { left, right, top, bottom } })
         }}
         className="word-link font-medium text-sign underline decoration-dotted decoration-from-font underline-offset-4 hover:decoration-solid"
       >
