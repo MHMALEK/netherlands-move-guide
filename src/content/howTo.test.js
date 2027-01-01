@@ -83,6 +83,23 @@ test('usual ways to ask lead to the right question first', () => {
     'تمدید اقامت': 'extend-permit',
     'کار پیدا کنم': 'find-job',
     'پول پیش خانه': 'deposit-back',
+    'sim card': 'phone-number',
+    'Dutch phone number': 'phone-number',
+    'no BSN yet': 'before-bsn',
+    'landlord does not allow registration': 'landlord-registration',
+    'send money to Iran': 'send-money',
+    'bring my cat': 'bring-pet',
+    'bring medicine': 'bring-medicines',
+    'wifi at home': 'internet-energy',
+    'I lost my job permit': 'permit-job-lost',
+    'divorce': 'permit-separated',
+    'travel to Germany': 'travel-europe',
+    'سیم کارت': 'phone-number',
+    'شماره تلفن هلندی': 'phone-number',
+    'پول به ایران بفرستم': 'send-money',
+    'گربه‌ام را بیاورم': 'bring-pet',
+    'طلاق': 'permit-separated',
+    'سفر به آلمان': 'travel-europe',
   }
   for (const [query, id] of Object.entries(asked)) {
     const entries = HOWTO.map((item) => ({ type: 'howto', ...howToEntry(item, PERSIAN.test(query) ? 'fa' : 'en') }))
