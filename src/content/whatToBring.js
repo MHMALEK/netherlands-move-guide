@@ -18,6 +18,18 @@ export const BRING_PATH = '/what-to-bring'
 
 export const BRING_TITLE = { en: 'Which documents do I bring?', fa: 'کدام مدارک را ببرم؟' }
 
+/** The words people type when they look for this page. The search does not know endings such as «مدارکی», so they are here. */
+export const BRING_ALSO = `
+  document documents paper papers paperwork checklist list bring take carry show required requirements needed necessary original copy
+  appointment visit gemeente municipality town city hall register registration bsn rni ind immigration biometrics fingerprints photo residence card permit
+  embassy mvv visa bank account gp huisarts doctor hospital school job work first day passport id birth marriage certificate driving licence license
+  documenten papieren meenemen meebrengen nodig afspraak
+  مدارک مدارکی مدارکم مدرک مدرکی مدرکها ورقه کاغذ فهرست لیست ببرم ببریم ببرید بردن بیارم بیاورم آوردن همراه همراهم خودم خودمون داشته باشم
+  لازم لازمه لازمست نیاز نیازه مورد می‌خواهند میخواهند میخوان می‌خواهد میخواد اصل کپی قرار قرارم نوبت وقت ملاقات روز اول
+  شهرداری گمینته ثبت‌نام ثبت نام اداره مهاجرت آی‌ان‌دی انگشت نگاری عکس کارت اقامت سفارت ویزا بانک حساب افتتاح باز پزشک دکتر بیمارستان مدرسه کار
+  پاسپورت گذرنامه شناسنامه سند تولد ازدواج گواهینامه
+`
+
 export const BRING_TEXT = {
   intro: {
     en: 'Choose your appointment and answer a few short questions. You get a list for your situation.',
