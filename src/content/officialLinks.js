@@ -3,7 +3,7 @@ export const OFFICIAL_LINKS = [
   {
     id: 'government-nl',
     category: 'guides',
-    href: 'https://www.government.nl/topics',
+    href: 'https://www.government.nl/themes',
     labelKey: 'officialLabelGovernment',
     title: {
       en: 'Government.nl topics',
@@ -19,7 +19,7 @@ export const OFFICIAL_LINKS = [
   {
     id: 'working-nl',
     category: 'guides',
-    href: 'https://www.government.nl/topics/working-in-the-netherlands',
+    href: 'https://www.workinnl.nl/en',
     labelKey: 'officialLabelGovernment',
     title: {
       en: 'Working in the Netherlands',
@@ -51,7 +51,7 @@ export const OFFICIAL_LINKS = [
   {
     id: 'municipalities',
     category: 'guides',
-    href: 'https://www.government.nl/topics/municipalities',
+    href: 'https://www.government.nl/themes/government-and-democracy/municipalities',
     labelKey: 'officialLabelGovernment',
     title: {
       en: 'Municipalities (gemeente)',
@@ -67,7 +67,7 @@ export const OFFICIAL_LINKS = [
   {
     id: 'health-insurance',
     category: 'guides',
-    href: 'https://www.government.nl/topics/health-insurance',
+    href: 'https://www.government.nl/themes/family-health-and-care/health-insurance',
     labelKey: 'officialLabelGovernment',
     title: {
       en: 'Health insurance (government guide)',
@@ -83,7 +83,7 @@ export const OFFICIAL_LINKS = [
   {
     id: 'studying-nl',
     category: 'guides',
-    href: 'https://www.government.nl/topics/studying-in-the-netherlands',
+    href: 'https://www.studyinnl.org/',
     labelKey: 'officialLabelGovernment',
     title: {
       en: 'Studying in the Netherlands',
@@ -211,7 +211,7 @@ export const OFFICIAL_LINKS = [
   {
     id: 'rdw',
     category: 'digitalTransport',
-    href: 'https://www.rdw.nl/english',
+    href: 'https://www.rdw.nl/en',
     labelKey: 'officialLabelAgency',
     title: {
       en: 'RDW (vehicles and driving)',

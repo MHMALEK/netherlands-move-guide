@@ -40,8 +40,8 @@ export const URGENT_HELP = [
     meaning:
       'The police page says to check the municipality’s lost and found, and to contact the embassy of the country that issued the passport for an emergency document.',
     officialLink: {
-      url: 'https://www.politie.nl/en/information/i-lost-my-passport.-what-should-i-do.html',
-      title: 'I lost my passport',
+      url: 'https://www.politie.nl/en/information/ive-lost-my-official-government-document-passport-drivers-license-id-card-residence-permit.-what-should-i-do.html',
+      title: 'I lost my official document (police)',
     },
   },
 ]
