@@ -5,6 +5,7 @@ import { StaticRouter } from 'react-router-dom/server'
 import App from './App.jsx'
 import { DUTCH_TEXTS, dutchPath } from './content/dutchTexts.js'
 import { ARTICLES } from './content/articles/index.js'
+import { GUIDE_STEPS, guidePath } from './content/guideSteps.js'
 import { HOWTO, howToPath } from './content/howTo.js'
 import { SENDERS } from './content/letters.js'
 import { isIndexed, PAGE_HEADS, pageAddresses, SITE } from './content/pageHead.js'
@@ -51,6 +52,7 @@ export async function load() {
 export function pathnames() {
   return [
     ...Object.keys(PAGE_HEADS),
+    ...GUIDE_STEPS.map(({ slug }) => guidePath(slug)),
     ...stored.get('steps.en.null').steps.map(taskSlug).filter(isTopic).map((slug) => `/topic/${slug}`),
     ...HOWTO.map(({ id }) => howToPath(id)),
     ...DUTCH_TEXTS.map(({ id }) => dutchPath(id)),

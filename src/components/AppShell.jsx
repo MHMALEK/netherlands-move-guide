@@ -1,15 +1,15 @@
 import { Link, Outlet, useLocation } from 'react-router-dom'
-import { BookOpen, CircleUserRound, House, Phone, Route } from 'lucide-react'
+import { CircleUserRound, House, ListChecks, MessageCircleQuestion, Phone } from 'lucide-react'
 import { useEffect } from 'react'
 import { ACCOUNT_TEXT, ACCOUNTS_OPEN } from '../content/accounts'
-import { isOwnPlan, readLastList, writeLastList } from '../content/lists'
+import { GUIDE_PATH } from '../content/guideSteps'
+import { isOwnPlan, writeLastList } from '../content/lists'
 import { canReport, REPORTS_OPEN } from '../content/pageReport'
 import { otherLanguage, writeLanguage } from '../content/siteLanguage'
 import { keepSearchOnLoad } from '../content/visitMemory'
 import { GUIDES_PATH, HELP_PAGES, placeOfPage, SUBJECTS, subjectPath } from '../content/subjects'
 import { inLanguage } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
-import { useDevice } from '../hooks/useDevice'
 import { useOfflineText } from '../hooks/useOfflineText'
 import { useTranslations } from '../utils/translations'
 import AccountButton from './AccountButton'
@@ -26,10 +26,10 @@ const ACCOUNT_PAGES = ['/account', '/sign-in', '/sign-up']
 const URGENT_PAGES = ['/urgent-help', ...HELP_PAGES.map(({ href }) => href)]
 const NO_PLACE = [...ACCOUNT_PAGES, '/install', '/privacy']
 
-/** Which place of the menu a page belongs to: everything to read or use is under the guides. */
+/** Which place of the menu a page belongs to: everything to look up is under the questions. Urgent help is in the header. */
 function placeOf(pathname) {
   if (pathname === '/start') return 'home'
-  if (isOwnPlan(pathname) || pathname === '/timeline') return 'plan'
+  if (pathname.startsWith(GUIDE_PATH) || isOwnPlan(pathname) || pathname === '/timeline') return 'plan'
   if (URGENT_PAGES.includes(pathname)) return 'urgent'
   return NO_PLACE.includes(pathname) ? '' : 'guides'
 }
@@ -84,18 +84,17 @@ function SideLink({ to, active, strong = false, icon: Icon = null, picture = '',
   )
 }
 
-function useMenu(planHref) {
+function useMenu() {
   const { language } = useLocale()
   const t = useTranslations(language)
   return [
     { id: 'home', to: '/start', label: t('navHome'), icon: House },
-    { id: 'plan', to: planHref, label: t('navPlan'), icon: Route },
-    { id: 'guides', to: GUIDES_PATH, label: t('navGuides'), icon: BookOpen },
-    { id: 'urgent', to: '/urgent-help', label: t('navUrgent'), icon: Phone },
+    { id: 'plan', to: GUIDE_PATH, label: t('navPlan'), icon: ListChecks },
+    { id: 'guides', to: GUIDES_PATH, label: t('navGuides'), icon: MessageCircleQuestion },
   ]
 }
 
-function SideBar({ pathname, planHref }) {
+function SideBar({ pathname }) {
   const { language } = useLocale()
   const current = placeOf(pathname)
   const subject = placeOfPage(pathname)?.subject.id
@@ -104,7 +103,7 @@ function SideBar({ pathname, planHref }) {
     <div className="no-print sticky top-[calc(3.5rem+env(safe-area-inset-top))] hidden h-[calc(100dvh-3.5rem-env(safe-area-inset-top))] w-72 shrink-0 flex-col overflow-y-auto border-e border-gray-200 bg-white px-3 py-4 lg:flex">
       <nav aria-label="hometo.nl">
         <ul className="space-y-1">
-          {useMenu(planHref).map(({ id, to, label, icon }) => (
+          {useMenu().map(({ id, to, label, icon }) => (
             <li key={id}>
               <SideLink to={to} active={id === 'guides' ? pathname === to : id === current} strong icon={icon}>
                 {label}
@@ -135,9 +134,9 @@ function SideBar({ pathname, planHref }) {
   )
 }
 
-function TabBar({ pathname, planHref }) {
+function TabBar({ pathname }) {
   const current = placeOf(pathname)
-  const tabs = useMenu(planHref)
+  const tabs = useMenu()
   return (
     <nav
       aria-label="hometo.nl"
@@ -147,11 +146,11 @@ function TabBar({ pathname, planHref }) {
         {/* The mark behind the picture of this tab. It slides to the next one. */}
         <li
           aria-hidden
-          hidden={!current}
+          hidden={!tabs.some(({ id }) => id === current)}
           className="absolute top-1.5 flex justify-center transition-[inset-inline-start] duration-200 ease-out"
           style={{ width: `${100 / tabs.length}%`, insetInlineStart: `${(tabs.findIndex(({ id }) => id === current) * 100) / tabs.length}%` }}
         >
-          <span className={`h-8 w-16 rounded-full ${current === 'urgent' ? 'bg-red-100' : 'bg-sign-tint'}`} />
+          <span className="h-8 w-16 rounded-full bg-sign-tint" />
         </li>
         {tabs.map(({ id, to, label, icon }) => {
           const Picture = icon
@@ -163,7 +162,7 @@ function TabBar({ pathname, planHref }) {
                 state={{ keepPlace: pathname !== to }}
                 aria-current={current === id ? 'page' : undefined}
                 className={`relative flex h-16 touch-manipulation flex-col items-center justify-center gap-1 text-xs font-medium ${
-                  current !== id ? 'text-gray-600' : id === 'urgent' ? 'text-red-700' : 'text-sign'
+                  current === id ? 'text-sign' : 'text-gray-600'
                 }`}
               >
                 <Picture className="size-6" strokeWidth={current === id ? 2.25 : 1.75} aria-hidden />
@@ -180,9 +179,8 @@ function TabBar({ pathname, planHref }) {
 /** Stays in place while the page inside it changes. */
 function AppShell() {
   const { language } = useLocale()
+  const t = useTranslations(language)
   const { pathname } = useLocation()
-  const lastList = useDevice(readLastList)
-  const planHref = isOwnPlan(pathname) ? pathname : lastList || '/global'
 
   useOfflineText(language)
 
@@ -196,23 +194,32 @@ function AppShell() {
         <div className="mx-auto flex h-14 max-w-2xl items-center gap-1 px-4 sm:gap-2 sm:px-6 lg:max-w-none">
           <Wordmark />
           <span className="flex-1" />
-          <SiteSearch />
+          {/* Home and the questions have their own search field. */}
+          {pathname === '/start' || pathname === GUIDES_PATH ? null : <SiteSearch />}
+          <Link
+            to="/urgent-help"
+            aria-current={placeOf(pathname) === 'urgent' ? 'page' : undefined}
+            className="inline-flex min-h-11 touch-manipulation items-center gap-1.5 whitespace-nowrap rounded-lg px-2 text-sm font-semibold hover:underline focus-visible:outline-white"
+          >
+            <Phone className="size-[1.125rem]" aria-hidden />
+            <span className="max-[359px]:sr-only">{t('navUrgent')}</span>
+          </Link>
           <LanguageLink />
           <AccountButton />
         </div>
       </header>
       <OfflineNote />
       <div className="safe-x flex flex-1">
-        <SideBar pathname={pathname} planHref={planHref} />
+        <SideBar pathname={pathname} />
         <div className="flex min-w-0 flex-1 flex-col overflow-x-clip">
           <main className="mx-auto w-full max-w-2xl flex-1 px-4 pb-12 sm:px-6">
             <Outlet key={pathname} />
           </main>
           {REPORTS_OPEN && canReport(pathname) ? <PageReport key={pathname} /> : null}
-          <SiteFooter planHref={planHref} />
+          <SiteFooter />
         </div>
       </div>
-      <TabBar pathname={pathname} planHref={planHref} />
+      <TabBar pathname={pathname} />
       <AnswerSheet />
     </div>
   )

@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom'
+import { ACCOUNT_TEXT, ACCOUNTS_OPEN } from '../content/accounts'
+import { GUIDE_PATH } from '../content/guideSteps'
 import { PRIVACY } from '../content/privacy'
 import { SHARING, SHARING_OPEN } from '../content/sharing'
 import { GUIDES_PATH } from '../content/subjects'
@@ -8,16 +10,17 @@ import LogoMark from './LogoMark'
 import { useTranslations } from '../utils/translations'
 
 /** The end of every page. The padding keeps it clear of the bottom menu on a phone. */
-function SiteFooter({ planHref }) {
+function SiteFooter() {
   const { language } = useLocale()
   const t = useTranslations(language)
   const links = [
     { to: '/start', label: t('navHome') },
-    { to: planHref, label: t('navPlan') },
+    { to: GUIDE_PATH, label: t('navPlan') },
     { to: GUIDES_PATH, label: t('navGuides') },
     { to: '/urgent-help', label: t('navUrgent') },
     { to: '/help', label: t('helpTitle') },
     ...(SHARING_OPEN ? [{ to: '/shared', label: inLanguage(SHARING.title, language) }] : []),
+    ...(ACCOUNTS_OPEN ? [{ to: '/account', label: inLanguage(ACCOUNT_TEXT.title, language) }] : []),
     { to: '/install', label: t('installLink') },
     { to: '/privacy', label: inLanguage(PRIVACY.title, language) },
   ]

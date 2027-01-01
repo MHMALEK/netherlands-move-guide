@@ -22,6 +22,7 @@ import { ExplorePage, HowToPage, QuestionPage, ScamsPage, TipsPage, WordsPage } 
 import WebsitesPage from './pages/References'
 import Help from './pages/Help'
 import SignInPage from './pages/SignIn'
+import { StepPage, StepsPage } from './pages/Steps'
 import SettleIn from './pages/SettleIn'
 import Asylum from './pages/Asylum'
 import Dutch from './pages/Dutch'
@@ -71,6 +72,8 @@ function App() {
         <Route path="/" element={<Navigate to="/start" replace />} />
         <Route element={<Shell />}>
           <Route path="/start" element={<Start />} />
+          <Route path="/steps" element={<StepsPage />} />
+          <Route path="/steps/:slug" element={<StepPage />} />
           <Route path="/subject/:id" element={<Subject />} />
           <Route path="/topic/:slug" element={<Topic />} />
           {PATH_IDS.map((id) => (

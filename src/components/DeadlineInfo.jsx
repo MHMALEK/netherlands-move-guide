@@ -10,8 +10,32 @@ import { useTranslations } from '../utils/translations'
 
 const LINK = 'inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-sign underline-offset-4 hover:underline'
 
+/** Puts a last day in the calendar of the phone, with a reminder to start in time. Only for a deadline with a date. */
+export function CalendarButton({ deadline: stored }) {
+  const { language } = useLocale()
+  const t = useTranslations(language)
+  const deadline = deadlineIn(stored, language)
+  return (
+    <button
+      type="button"
+      className={LINK}
+      onClick={() => {
+        trackEvent('deadline_calendar_downloaded', { deadline_id: deadline.id })
+        downloadCalendarFile({ ...deadline, title: deadlineName(stored, language) }, localToday(), {
+          start: t('calendarStart'),
+          due: t('calendarDue'),
+          check: t('calendarCheck'),
+        })
+      }}
+    >
+      <CalendarPlus className="size-4" aria-hidden />
+      {t('datesAddToCalendar')}
+    </button>
+  )
+}
+
 /** The rule behind a last day: who it is for, the exception, and the official page. */
-function DeadlineInfo({ deadline: stored, done = false }) {
+function DeadlineInfo({ deadline: stored, done = false, calendar = true }) {
   const { language } = useLocale()
   const deadline = deadlineIn(stored, language)
   const t = useTranslations(language)
@@ -46,22 +70,8 @@ function DeadlineInfo({ deadline: stored, done = false }) {
           {deadline.officialLink.title}
           <ExternalLink className="size-4" aria-hidden />
         </a>
-        {dueDate && !done && daysLeft >= 0 ? (
-          <button
-            type="button"
-            className={LINK}
-            onClick={() => {
-              trackEvent('deadline_calendar_downloaded', { deadline_id: deadline.id })
-              downloadCalendarFile({ ...deadline, title: deadlineName(stored, language) }, localToday(), {
-                start: t('calendarStart'),
-                due: t('calendarDue'),
-                check: t('calendarCheck'),
-              })
-            }}
-          >
-            <CalendarPlus className="size-4" aria-hidden />
-            {t('datesAddToCalendar')}
-          </button>
+        {calendar && dueDate && !done && daysLeft >= 0 ? (
+          <CalendarButton deadline={stored} />
         ) : null}
       </div>
     </div>

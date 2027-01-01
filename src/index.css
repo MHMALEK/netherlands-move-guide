@@ -23,23 +23,29 @@
   --due-dark: #a63f06;
   --due-tint: #ffeadb;
   --done: #177a45;
-  --paper: #e9eef6;
+  --paper: #ffffff;
   --line: #b9c6da;
 }
 
 @layer components {
-  /* A white surface on the tinted page. Rows inside it are split by lines. */
+  /* A list or a block on the white page. Rows inside it are split by lines. */
   .panel {
-    @apply rounded-2xl border border-gray-300/80 bg-white px-4 shadow-[0_1px_3px_rgba(16,24,40,0.08)] sm:px-5;
+    @apply rounded-xl border border-gray-300 bg-white px-4 sm:px-5;
   }
 
-  /* White from edge to edge, while its text stays in the column. */
+  /* From edge to edge, while its text stays in the column. */
   .page-band {
     @apply relative isolate;
   }
   .page-band::before {
     content: '';
-    @apply absolute inset-y-0 -inset-x-[100vw] -z-10 border-b border-gray-300 bg-white;
+    @apply absolute inset-y-0 -inset-x-[100vw] -z-10 bg-white;
+  }
+  .page-band-dark::before {
+    @apply bg-head;
+  }
+  .page-band-tint::before {
+    @apply bg-sign-tint;
   }
 }
 
@@ -152,7 +158,7 @@ html[lang='fa'] :is(.leading-tight, .leading-snug) {
 .pic-line.pic-w { stroke: var(--pic-w); }
 .pic-line.pic-o { stroke: var(--pic-o); }
 
-/* Motion. It shows what changed after a tap; only the street on Home moves by itself, once per visit. */
+/* Motion. It shows what changed after a tap. Nothing moves by itself. */
 
 /* Opens to the height of what is inside. See Reveal.jsx. */
 .reveal {
@@ -204,25 +210,6 @@ input:checked + span .tick-now path {
 }
 .strike[data-done='true'] {
   background-size: 100% 1.5px;
-}
-
-/* The street on Home: the houses come up, and the last one finds its place between them. */
-@keyframes house-rise {
-  from { transform: translateY(100%); }
-  to { transform: none; }
-}
-@keyframes house-land {
-  0% { transform: translateY(-110%); }
-  70% { transform: translateY(0); }
-  84% { transform: translateY(-5%); }
-  100% { transform: none; }
-}
-.street-play .street-house {
-  animation: house-rise 520ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-  animation-delay: calc(var(--n) * 55ms);
-}
-.street-play .street-home {
-  animation: house-land 620ms 620ms cubic-bezier(0.4, 0, 0.6, 1) backwards;
 }
 
 /* From a choice to its page: the picture that was tapped becomes the picture of the page. See PictureLink.jsx. */
