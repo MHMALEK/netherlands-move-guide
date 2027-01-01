@@ -100,6 +100,22 @@ test('usual ways to ask lead to the right question first', () => {
     'گربه‌ام را بیاورم': 'bring-pet',
     'طلاق': 'permit-separated',
     'سفر به آلمان': 'travel-europe',
+    'I have a fever': 'ill-now',
+    'my child has a fever': 'ill-now',
+    'sore throat': 'ill-now',
+    'chest pain': 'ill-now',
+    'I am throwing up': 'ill-now',
+    'broken arm': 'ill-now',
+    'تب دارم': 'ill-now',
+    'بچه‌ام تب دارد': 'ill-now',
+    'تب و سرفه دارم': 'ill-now',
+    'سرم درد می‌کند': 'ill-now',
+    'دلم درد می‌کنه': 'ill-now',
+    'سرما خوردم': 'ill-now',
+    'گلودرد': 'ill-now',
+    'دستم شکسته': 'ill-now',
+    'حالم بد است': 'ill-now',
+    'نمی‌توانم نفس بکشم': 'ill-now',
   }
   for (const [query, id] of Object.entries(asked)) {
     const entries = HOWTO.map((item) => ({ type: 'howto', ...howToEntry(item, PERSIAN.test(query) ? 'fa' : 'en') }))

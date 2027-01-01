@@ -160,7 +160,7 @@ const storedEntries = (language) => [
     id: `help-${item.id}`,
     title: inLanguage(item.name, language),
     text: inLanguage(item.what, language),
-    also: `${item.name.en} ${item.dutchName}`,
+    also: `${item.name.en} ${item.dutchName} ${item.also ?? ''}`,
     href: `/help#${item.id}`,
   })),
   ...HELP_CITIES.map((city) => ({

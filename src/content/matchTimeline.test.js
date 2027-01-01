@@ -88,3 +88,8 @@ test('the same questions in Persian open the same timelines', () => {
   assert.equal(matchTimeline('خانواده').questionId, 'family-visit-or-live')
   assert.equal(matchTimeline('از کجا دوچرخه بخرم').type, 'none')
 })
+
+test('someone ill or unsafe in the family is not a plan to visit or move', () => {
+  for (const query of ['my child has a fever', 'my husband hits me', 'بچه‌ام تب دارد', 'شوهرم کتکم می‌زند']) assert.deepEqual(plansFor(query), [], query)
+  assert.ok(plansFor('my mother wants to come').length)
+})

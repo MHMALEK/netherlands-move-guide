@@ -19,6 +19,8 @@ const FA = {
   settle: ['مهاجرت', 'به هلند بیا', 'به هلند می', 'به هلند نقل', 'به هلند برو', 'هلند بیام', 'رسیده ام', 'رسیدهام', 'رسیدم', 'شهرداری', 'ثبت نام', 'ثبتنام', 'جا افتادن', 'شروع زندگی'],
   family: ['خانواده', 'پدر', 'مادر', 'مامان', 'بابا', 'همسر', 'شوهر', 'زنم', 'خانمم', 'پارتنر', 'نامزد', 'بچه', 'فرزند', 'پسرم', 'دخترم', 'خواهر', 'برادر', 'دوست'],
 }
+/** Someone in the family is ill or unsafe: that is not about a visit or a permit. */
+const HURT = /\b(ill|sick|fever|pain|cough|vomit\w*|diarrh\w*|headache|hurts?|hits?|hitting|beats?|beating|threat\w*|violen\w*|abus\w*|afraid)\b|(^|\s)(تب|درد)(\s|$)|مریض|بیمار(?!ستان)|سرفه|سردرد|اسهال|استفراغ|کتک|خشونت|تهدید/
 
 function hits(text, phrases) {
   return phrases.some((phrase) => text.includes(phrase))
@@ -46,7 +48,7 @@ export function matchTimeline(raw) {
   if (visit && bring) return clarify('family-visit-or-live')
   if (visit) return chosen('family-visit')
   if (bring) return chosen('bring-family')
-  if (familyWord && !ind && !settle) return clarify('family-visit-or-live')
+  if (familyWord && !ind && !settle && !HURT.test(text)) return clarify('family-visit-or-live')
   if (ind && settle) return clarify('settle-or-ind')
   if (familyWord && ind) return chosen('bring-family')
   if (ind) return chosen('ind')

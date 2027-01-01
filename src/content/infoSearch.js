@@ -24,7 +24,7 @@ const FILLER = new Set(
     to for of in on at with from and or if get find need want have has there this that about please help
     netherlands holland nl here new now go make take use dont not cannot cant near nearby
     چطور چطوری چگونه چجوری چه جوری چی چیست کجا کی کدام آیا از به در با برای را رو که و یا یک یه من ما این آن
-    می‌توانم میتونم می‌شود میشه باید می‌خواهم میخوام لازم دارم دارد است هست هستم کنم بکنم کنیم کردن کرد بگیرم گرفتن پیدا هلند لطفا نزدیک نزدیکم
+    می‌توانم میتونم نمی‌توانم نمیتونم می‌شود میشه باید می‌خواهم میخوام لازم دارم دارد است هست هستم کنم بکنم کنیم کردن کرد بگیرم گرفتن پیدا هلند لطفا نزدیک نزدیکم
   `).split(/\s+/),
 )
 
@@ -40,15 +40,22 @@ export function searchWords(query) {
   return [...new Set(words.length ? words : all)]
 }
 
-/** The word itself, or without an ending: "doctors", «دکترم», «خانه‌ام». */
+const ENDINGS = ['هایم', 'های', 'هام', 'ها', 'ام', 'ای', 'م']
+
+/** The word itself, or without an ending: "doctors", «دکترم», «خانه‌ام». «بچه‌ام» is «بچه» with «ام», not «بچ» with «هام». */
 function forms(word) {
-  const stem = /[a-z]/.test(word) ? word.replace(/(?<=[a-z]{3})(?<!s)s$/, '') : word.replace(/(?<=..)(هایم|های|هام|ها|ام|ای|م)$/, '')
-  return stem.length >= 3 ? [word, stem] : [word]
+  if (/[a-z]/.test(word)) {
+    const stem = word.replace(/(?<=[a-z]{3})(?<!s)s$/, '')
+    return stem === word ? [word] : [word, stem]
+  }
+  const stem = ENDINGS.filter((ending) => word.endsWith(ending)).map((ending) => word.slice(0, -ending.length)).find(({ length }) => length >= 3)
+  return stem ? [word, stem] : [word]
 }
 
 /** Three letters or fewer are in many words: "ind" is in "find". They count at the start of a word only. */
 const isIn = (text, form) => (form.length > 3 ? text.includes(form) : ` ${text}`.includes(` ${form}`))
 const has = (text, word) => forms(word).some((form) => isIn(text, form))
+const isWordIn = (text, word) => ` ${text} `.includes(` ${word} `)
 const spaced = (text) => wordsOf(withoutWhatToDo(plain(text))).join(' ')
 
 /** Whether a text has every word of a question that matters. */
@@ -67,11 +74,13 @@ export function searchInfo(entries, query, types, most = MAX_PER_TYPE) {
   const words = searchWords(query)
   if (!words.length) return []
 
-  const looked = entries.map((entry) => {
-    const title = spaced(entry.title)
-    const text = spaced(`${entry.text ?? ''} ${entry.also ?? ''}`)
-    const inTitle = words.filter((word) => has(title, word))
-    return { entry, title, inTitle, matched: words.filter((word) => inTitle.includes(word) || has(text, word)) }
+  const texts = entries.map((entry) => ({ entry, title: spaced(entry.title), text: spaced(`${entry.text ?? ''} ${entry.also ?? ''}`) }))
+  // Two letters begin many words: «تب» (fever) begins «تبدیل» (exchange). Once an entry has the word itself, only that counts.
+  const whole = new Set(words.filter((word) => word.length <= 2 && texts.some(({ title, text }) => isWordIn(title, word) || isWordIn(text, word))))
+  const matches = (text, word) => (whole.has(word) ? isWordIn(text, word) : has(text, word))
+  const looked = texts.map(({ entry, title, text }) => {
+    const inTitle = words.filter((word) => matches(title, word))
+    return { entry, title, inTitle, matched: words.filter((word) => inTitle.includes(word) || matches(text, word)) }
   })
 
   // A word that few entries have says more than one that is everywhere.
@@ -88,7 +97,7 @@ export function searchInfo(entries, query, types, most = MAX_PER_TYPE) {
     .map(({ entry, title, inTitle, matched }) => ({
       entry,
       titled: inTitle.length > 0,
-      rank: sum(matched) + sum(inTitle) + words.filter((word) => ` ${title} `.includes(` ${word} `)).length / 2 + (title.startsWith(words[0]) ? 0.5 : 0),
+      rank: sum(matched) + sum(inTitle) + words.filter((word) => isWordIn(title, word)).length / 2 + (title.startsWith(words[0]) ? 0.5 : 0),
     }))
     .sort((a, b) => b.rank - a.rank)
 

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { CATALOGUE, findAnswer, readAnswer, serviceFor } from './findAnswer.js'
+import { CATALOGUE, findAnswer, readAnswer, serviceFor, SYSTEM } from './findAnswer.js'
 
 const env = { OPENAI_API_KEY: 'test' }
 const answering = (content) => async () => ({ ok: true, json: async () => ({ choices: [{ message: { content } }] }) })
@@ -60,4 +60,10 @@ test('only the gateway is told about a second model', async () => {
 test('the newer tools and permits can be found too', () => {
   const hrefs = CATALOGUE.map(({ href }) => href)
   for (const href of ['/allowances', '/what-to-bring', '/permits', '/permits/partner']) assert.ok(hrefs.includes(href), href)
+})
+
+test('the pages that the instructions name exist', () => {
+  const named = [...SYSTEM.split('\n\n')[0].matchAll(/"([a-z-]+#[a-z-]+)"/g)].map(([, id]) => id)
+  assert.equal(named.length, 3)
+  for (const id of named) assert.equal(readAnswer(JSON.stringify({ ids: [id] })).length, 1, id)
 })
