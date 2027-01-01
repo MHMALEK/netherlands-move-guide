@@ -1,6 +1,6 @@
 import { ExternalLink } from 'lucide-react'
 import PageTitle from '../components/PageTitle'
-import { PRIVACY, PRIVACY_CHANGED, privacySections, SERVICES, SERVICES_TEXT } from '../content/privacy'
+import { CONTACT, PRIVACY, PRIVACY_CHANGED, privacySections, SERVICES, SERVICES_TEXT } from '../content/privacy'
 import { inLanguage } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
 import { useTranslations } from '../utils/translations'
@@ -55,6 +55,11 @@ function Privacy() {
             </li>
           ))}
         </ul>
+      </Section>
+      <Section id="contact" title={say(CONTACT.title)} text={say(CONTACT.text).replace('{name}', CONTACT.name)}>
+        <a href={`mailto:${CONTACT.email}`} dir="ltr" className="inline-flex min-h-11 items-center font-semibold text-sign underline">
+          {CONTACT.email}
+        </a>
       </Section>
       <p className="mt-6 text-sm text-gray-600">{say(PRIVACY.changed).replace('{date}', date)}</p>
     </>
