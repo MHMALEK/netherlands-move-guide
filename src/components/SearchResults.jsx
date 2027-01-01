@@ -10,14 +10,16 @@ import AskAi from './AskAi'
 import { ExternalRow } from './Directory'
 import { GroupHeading, LinkRow } from './InfoSections'
 
-/** The plan that fits a sentence such as "my parents want to visit", besides the plans that have its words. */
+/** The plan that fits a sentence such as "my parents want to visit", followed by the plans and checks that have all its words. */
 function withPlans(groups, entries, query) {
   const plans = plansFor(query).map((id) => entries.find((entry) => entry.id === `plans-${id}`)).filter(Boolean)
   if (!plans.length) return groups
   const others = groups.filter((group) => group.type !== 'plans')
+  const named = groups.find((group) => group.type === 'plans' && !group.partial)?.items ?? []
+  const items = [...new Set([...plans, ...named])]
   const at = others.findIndex((group) => TYPES.indexOf(group.type) > TYPES.indexOf('plans'))
   const before = at < 0 ? others.length : at
-  return [...others.slice(0, before), { type: 'plans', items: plans, total: plans.length }, ...others.slice(before)]
+  return [...others.slice(0, before), { type: 'plans', items, total: items.length }, ...others.slice(before)]
 }
 
 /** Few at first, so that the best ones are seen. The rest is one tap away. */

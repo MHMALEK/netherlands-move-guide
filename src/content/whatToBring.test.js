@@ -3,7 +3,8 @@ import test from 'node:test'
 import { ARTICLES } from './articles/index.js'
 import { DUTCH_TEXTS } from './dutchTexts.js'
 import { HOWTO } from './howTo.js'
-import { BRING_QUESTIONS, BRING_TEXT, BRING_TITLE, documentsFor, nextQuestion, questionsFor } from './whatToBring.js'
+import { searchInfo } from './infoSearch.js'
+import { BRING_ALSO, BRING_QUESTIONS, BRING_TEXT, BRING_TITLE, documentsFor, nextQuestion, questionsFor } from './whatToBring.js'
 
 /** Every way through the questions. */
 function everyPath(answers = {}) {
@@ -80,4 +81,21 @@ test('a lost residence card needs the police report, and a first one nothing old
 
 test('without a BSN nobody is asked to bring one', () => {
   for (const answers of PATHS.filter(({ bsn, childBsn }) => bsn === 'no' || childBsn === 'no')) assert.ok(!bring(answers).includes('bsn'))
+})
+
+test('the search finds it the way people ask, also among the questions and articles', () => {
+  for (const language of ['en', 'fa']) {
+    const entries = [
+      ...HOWTO.map((item) => ({ type: 'howto', id: item.id, title: item.question?.[language] ?? item.title[language], text: '', also: item.also })),
+      { type: 'plans', id: 'bring', title: BRING_TITLE[language], text: '', also: `${BRING_TITLE.en} ${BRING_ALSO}` },
+    ]
+    const asked = {
+      en: ['what documents do I bring', 'which papers should I take', 'documents needed for gemeente', 'what to bring to IND appointment', 'paperwork for bsn', 'required documents embassy'],
+      fa: ['چه مدارکی ببرم', 'چه مدرکی باید ببرم', 'چی باید ببرم', 'چی با خودم ببرم', 'چه مدارکی لازمه', 'چه مدارکی لازم است', 'مدارک لازم برای شهرداری', 'برای ثبت نام چه مدارکی می‌خواهند', 'مدارک مورد نیاز سفارت', 'برای بانک چی ببرم', 'چه مدارکی با خودم بیارم'],
+    }
+    for (const query of asked[language]) {
+      const group = searchInfo(entries, query, ['howto', 'plans']).find(({ type }) => type === 'plans')
+      assert.ok(group && !group.partial, query)
+    }
+  }
 })

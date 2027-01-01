@@ -26,7 +26,7 @@ import { topicPath } from '../content/topics'
 import { URGENT_HELP } from '../content/urgentHelp'
 import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
 import { WEB_LINKS } from '../content/webLinks'
-import { BRING_PATH, BRING_TITLE } from '../content/whatToBring'
+import { BRING_ALSO, BRING_PATH, BRING_TITLE } from '../content/whatToBring'
 import { WORDS } from '../content/words'
 import { useLocale } from '../contexts/LocaleContext'
 import { fetchSharedPosts, fetchUsefulApps } from '../services/api'
@@ -89,7 +89,7 @@ const storedEntries = (language) => [
     id: 'plans-bring',
     title: inLanguage(BRING_TITLE, language),
     text: inLanguage(PAGE_HEADS[BRING_PATH].description, language),
-    also: `${BRING_TITLE.en} documents papers checklist what to bring appointment gemeente town hall bsn ind biometrics embassy mvv bank passport birth certificate documenten meenemen afspraak مدارک مدرک لازم چه ببرم قرار نوبت وقت شهرداری سفارت اداره مهاجرت پاسپورت سند تولد شناسنامه`,
+    also: `${BRING_TITLE.en} ${BRING_ALSO}`,
     href: BRING_PATH,
   },
   {
