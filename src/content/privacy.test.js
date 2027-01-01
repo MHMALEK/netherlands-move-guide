@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import test from 'node:test'
 import { posthogProviderOptions } from '../utils/analyticsOptions.js'
-import { PRIVACY, privacySections, SERVICES, SERVICES_TEXT } from './privacy.js'
+import { CONTACT, PRIVACY, privacySections, SERVICES, SERVICES_TEXT } from './privacy.js'
 
 const all = () => privacySections({ ai: true, sharing: true, reports: true })
 
@@ -11,7 +11,7 @@ test('everything on the privacy page is there in both languages', () => {
     for (const words of [title, text, points].filter(Boolean)) assert.ok(words.en.length && words.fa.length)
     assert.equal(points.en.length, points.fa.length, title.en)
   }
-  for (const words of [...Object.values(PRIVACY), ...Object.values(SERVICES_TEXT), ...SERVICES.map((service) => service.text)]) {
+  for (const words of [...Object.values(PRIVACY), ...Object.values(SERVICES_TEXT), CONTACT.title, CONTACT.text, ...SERVICES.map((service) => service.text)]) {
     assert.ok(words.en && words.fa)
   }
 })
