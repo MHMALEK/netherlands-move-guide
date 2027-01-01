@@ -1,9 +1,11 @@
 /**
  * The guide at `/steps`: nine steps that almost everyone who moves here has to do, one on a screen.
- * It says what is due, why, and what to bring. Everything longer is behind `action`, `also` and `stuck`.
+ * It says what is due, why, and what to bring. Everything longer is behind `action`, `also` and `help`.
  *
  * `tasks` are slugs from taskNames.js: a step and its task on the full plan share one tick, the first task decides.
  * `deadline` is an id from personalDeadlines.js, the dates are counted there. `when` is for a step without one.
+ * `window` is a name from suggestedTimes.js: the date we suggest, never called late. The steps stand in the order of these dates.
+ * `help` are at most 3 pages that someone may need for this step: a question, an app, an article (helpLinks.js).
  * Ten steps is one too many. A task that is not for everyone goes in `ONLY_FOR_SOME`.
  */
 export const GUIDE_PATH = '/steps'
@@ -28,6 +30,7 @@ export const GUIDE_STEPS = [
     short: { en: 'Documents', fa: 'جمع کردن مدارک' },
     title: { en: 'Collect your documents', fa: 'مدارکتان را جمع کنید' },
     when: { en: 'Before the trip', fa: 'قبل از سفر' },
+    window: 'weekBefore',
     why: { en: 'The town hall, the bank and a landlord all ask for these.', fa: 'شهرداری، بانک و صاحب‌خانه همین‌ها را می‌خواهند.' },
     label: PREPARE,
     items: {
@@ -35,7 +38,7 @@ export const GUIDE_STEPS = [
       fa: ['پاسپورت و مدرک اقامت', 'سند تولد، و سند ازدواج اگر دارید', 'قرارداد کار یا گواهی دانشگاه'],
     },
     action: { to: '/what-to-bring', title: { en: 'Make my own list', fa: 'فهرست کامل من' } },
-    stuck: '/how/legalise',
+    help: ['/how/legalise', '/how/bring-medicines', '/how/bring-things'],
   },
   {
     slug: 'first-stay',
@@ -44,6 +47,7 @@ export const GUIDE_STEPS = [
     short: { en: 'A place for the first weeks', fa: 'جای موقت' },
     title: { en: 'Arrange a place for the first weeks', fa: 'برای هفته‌های اول جا بگیرید' },
     when: { en: 'Before the trip', fa: 'قبل از سفر' },
+    window: 'beforeTravel',
     why: { en: 'You register from there, and look for a home from there.', fa: 'از همان‌جا ثبت‌نام می‌کنید و دنبال خانه می‌گردید.' },
     label: { en: 'Ask this first', fa: 'این‌ها را بپرسید' },
     items: {
@@ -51,7 +55,7 @@ export const GUIDE_STEPS = [
       fa: ['با این آدرس می‌شود در شهرداری ثبت‌نام کرد؟', 'تا کِی می‌توانم بمانم؟', 'هزینهٔ کل و ودیعه چقدر است؟'],
     },
     action: { to: '/topic/first-stay', title: { en: 'Where to look', fa: 'کجا دنبال جا بگردم' } },
-    stuck: '/how/no-address',
+    help: ['/how/no-address', '/articles/finding-first-home-netherlands', '/scams'],
   },
   {
     slug: 'municipality',
@@ -68,7 +72,7 @@ export const GUIDE_STEPS = [
     },
     action: { to: '/how/register', title: { en: 'How to get an appointment', fa: 'چطور وقت بگیرم' } },
     also: { to: '/say/municipality', title: { en: 'Ready email and sentences in Dutch', fa: 'ایمیل و جملهٔ آماده به هلندی' } },
-    stuck: '/how/landlord-registration',
+    help: ['/how/landlord-registration', '/apps/official#gemeente', '/articles/who-is-who'],
   },
   {
     slug: 'sim',
@@ -77,6 +81,7 @@ export const GUIDE_STEPS = [
     short: { en: 'Phone number', fa: 'شمارهٔ موبایل' },
     title: { en: 'Get a Dutch phone number', fa: 'شمارهٔ هلندی بگیرید' },
     when: { en: 'First week', fa: 'هفتهٔ اول' },
+    window: 'firstWeek',
     why: { en: 'The town hall, your employer and the doctor reach you more easily.', fa: 'شهرداری، کارفرما و پزشک راحت‌تر به شما زنگ می‌زنند.' },
     label: REMEMBER,
     items: {
@@ -84,7 +89,7 @@ export const GUIDE_STEPS = [
       fa: ['سیم‌کارت اعتباری (prepaid) قرارداد نمی‌خواهد', 'سیم‌کارت قبلی را فعلاً نگه دارید'],
     },
     action: { to: '/how/phone-number', title: { en: 'How to get one', fa: 'چطور بگیرم' } },
-    stuck: '/how/before-bsn',
+    help: ['/how/before-bsn', '/apps/safety-language#google-translate', '/apps/energy-internet'],
   },
   {
     slug: 'bank',
@@ -93,6 +98,7 @@ export const GUIDE_STEPS = [
     short: { en: 'Bank account', fa: 'حساب بانکی' },
     title: { en: 'Open a bank account', fa: 'حساب بانکی باز کنید' },
     when: { en: 'First month', fa: 'ماه اول' },
+    window: 'twoWeeks',
     why: { en: 'For your salary, the rent and daily shopping.', fa: 'برای حقوق، اجاره و خرید روزمره لازم است.' },
     label: PREPARE,
     items: {
@@ -100,7 +106,7 @@ export const GUIDE_STEPS = [
       fa: ['پاسپورت', 'کارت اقامت یا نامهٔ IND', 'مدرک آدرس'],
     },
     action: { to: '/apps/money', title: { en: 'See the banks and their apps', fa: 'دیدن بانک‌ها و اپ‌هایشان' } },
-    stuck: '/how/bank-account',
+    help: ['/how/bank-account', '/apps/money#tikkie', '/how/send-money'],
   },
   {
     slug: 'digid',
@@ -109,6 +115,7 @@ export const GUIDE_STEPS = [
     short: { en: 'DigiD', fa: 'DigiD' },
     title: { en: 'Get a DigiD', fa: 'DigiD بگیرید' },
     when: { en: 'First month, after your BSN', fa: 'ماه اول، بعد از BSN' },
+    window: 'firstMonth',
     why: { en: 'It is your login for the government, tax and health insurance.', fa: 'با آن وارد سایت‌های دولت، مالیات و بیمه می‌شوید.' },
     label: PREPARE,
     items: {
@@ -116,7 +123,25 @@ export const GUIDE_STEPS = [
       fa: ['شمارهٔ BSN', 'آدرس ثبت‌شده، چون کد با پست می‌آید', 'شمارهٔ موبایل'],
     },
     action: { href: 'https://www.digid.nl/en/apply-and-activate/apply-digid', title: { en: 'Apply on digid.nl', fa: 'درخواست در digid.nl' } },
-    stuck: '/how/digid',
+    help: ['/how/digid', '/apps/official#digid', '/apps/official#mijnoverheid'],
+  },
+  {
+    slug: 'doctor',
+    stage: 'month',
+    tasks: ['doctor'],
+    short: { en: 'Family doctor', fa: 'پزشک خانواده' },
+    title: { en: 'Find a family doctor', fa: 'پزشک خانواده پیدا کنید' },
+    when: { en: 'First month, before you are ill', fa: 'ماه اول، قبل از اینکه مریض شوید' },
+    window: 'firstMonth',
+    why: { en: 'You also see this doctor first when you need a specialist.', fa: 'برای رفتن پیش متخصص هم اول او را می‌بینید.' },
+    label: PREPARE,
+    items: {
+      en: ['ID', 'Your BSN', 'Health insurance details, if you have them already'],
+      fa: ['کارت شناسایی', 'شمارهٔ BSN', 'اطلاعات بیمهٔ درمانی، اگر دارید'],
+    },
+    action: { to: '/how/find-gp', title: { en: 'How to find one near me', fa: 'چطور نزدیک خودم پیدا کنم' } },
+    also: { to: '/say/gp-register', title: { en: 'Ready email and sentences in Dutch', fa: 'ایمیل و جملهٔ آماده به هلندی' } },
+    help: ['/how/ill-now', '/apps/health#thuisarts', '/articles/gp-not-taken-seriously'],
   },
   {
     slug: 'health-insurance',
@@ -132,24 +157,7 @@ export const GUIDE_STEPS = [
       fa: ['شمارهٔ BSN لازم دارید', 'فقط برای تحصیل آمده‌اید؟ اول ببینید لازم است یا نه'],
     },
     action: { to: '/articles/health-insurance-explained', title: { en: 'How to choose one', fa: 'چطور انتخاب کنم' } },
-    stuck: '/how/health-insurance',
-  },
-  {
-    slug: 'doctor',
-    stage: 'later',
-    tasks: ['doctor'],
-    short: { en: 'Family doctor', fa: 'پزشک خانواده' },
-    title: { en: 'Find a family doctor', fa: 'پزشک خانواده پیدا کنید' },
-    when: { en: 'Before you are ill', fa: 'قبل از اینکه مریض شوید' },
-    why: { en: 'You also see this doctor first when you need a specialist.', fa: 'برای رفتن پیش متخصص هم اول او را می‌بینید.' },
-    label: PREPARE,
-    items: {
-      en: ['ID', 'Your BSN', 'Health insurance details'],
-      fa: ['کارت شناسایی', 'شمارهٔ BSN', 'اطلاعات بیمهٔ درمانی'],
-    },
-    action: { to: '/how/find-gp', title: { en: 'How to find one near me', fa: 'چطور نزدیک خودم پیدا کنم' } },
-    also: { to: '/say/gp-register', title: { en: 'Ready email and sentences in Dutch', fa: 'ایمیل و جملهٔ آماده به هلندی' } },
-    stuck: '/how/ill-now',
+    help: ['/how/health-insurance', '/apps/health#independer', '/allowances'],
   },
   {
     slug: 'housing',
@@ -165,7 +173,7 @@ export const GUIDE_STEPS = [
       fa: ['تا خانه را ندیده‌اید پول ندهید', 'بپرسید می‌شود آنجا ثبت‌نام کرد یا نه', 'آدرس تازه را تا ۵ روز به شهرداری خبر بدهید'],
     },
     action: { to: '/apps/home', title: { en: 'Websites with homes for rent', fa: 'سایت‌های اجاره' } },
-    stuck: '/articles/finding-first-home-netherlands',
+    help: ['/articles/renting-rights-and-contracts', '/how/rent-too-high', '/scams'],
   },
 ]
 
@@ -222,7 +230,6 @@ export const GUIDE_TEXT = {
   undo: { en: 'Not done yet', fa: 'هنوز انجام نداده‌ام' },
   next: { en: 'Next step', fa: 'قدم بعد' },
   previous: { en: 'Previous step', fa: 'قدم قبل' },
-  stuck: { en: 'I am stuck', fa: 'گیر کرده‌ام' },
   until: { en: 'By {date}', fa: 'تا {date}' },
   rule: { en: 'Who is this deadline for?', fa: 'این مهلت برای چه کسی است؟' },
   student: { en: 'Different for students', fa: 'برای دانشجو فرق دارد' },
@@ -231,10 +238,16 @@ export const GUIDE_TEXT = {
   full: { en: 'The full plan for my reason', fa: 'برنامهٔ کامل برای دلیل آمدن من' },
   finished: { en: 'All 9 steps are done', fa: 'هر ۹ قدم تمام شد' },
   after: { en: 'What comes in the next years', fa: 'کارهای سال‌های بعد' },
-  homeNew: { en: 'New in the Netherlands?', fa: 'تازه به هلند می‌آیید؟' },
-  homeNewText: { en: '9 steps, one at a time, each with what to bring and by when.', fa: '۹ قدم، یکی یکی. هر کدام تا کِی، و چه چیزی ببرید.' },
-  start: { en: 'Start with step 1', fa: 'شروع از قدم ۱' },
-  arrived: { en: 'I am already here', fa: 'رسیده‌ام، برو قدم ۳' },
+  homeNew: { en: 'When do you move to the Netherlands?', fa: 'کِی به هلند می‌آیید؟' },
+  homeNewText: { en: 'Choose the day, and each of the 9 steps gets its own date. Already here? Choose the day you arrived.', fa: 'روزش را انتخاب کنید تا هر ۹ قدم تاریخ خودش را بگیرد. رسیده‌اید؟ روز رسیدنتان را بزنید.' },
+  makePlan: { en: 'Make my plan', fa: 'برنامه‌ام را بساز' },
+  noDate: { en: 'I have no date yet', fa: 'هنوز تاریخ ندارم' },
+  viewAs: { en: 'Show as', fa: 'نمایش' },
+  asList: { en: 'List', fa: 'لیست' },
+  asSteps: { en: 'One by one', fa: 'یکی یکی' },
+  suggested: { en: 'Best by {date}', fa: 'پیشنهاد: تا {date}' },
+  doNow: { en: 'Not done yet? Do it now', fa: 'اگر انجام نداده‌اید، الان وقتش است' },
+  help: { en: 'You may need this', fa: 'شاید لازمتان شود' },
   yourNext: { en: 'Your next step', fa: 'قدم بعدی شما' },
   go: { en: 'Go to step {number}', fa: 'ادامه از قدم {number}' },
 }

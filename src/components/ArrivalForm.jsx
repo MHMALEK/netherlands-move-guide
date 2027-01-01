@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { arrivalMonths, daysInMonth } from '../content/arrivalMonths'
 import { localToday } from '../content/personalDeadlines'
 import { useLocale } from '../contexts/LocaleContext'
@@ -19,13 +19,16 @@ function monthLabel(month, language) {
 /**
  * Two lists instead of the browser's own date field, which is an empty box on iPhone.
  * Month and year are one list, so nobody saves January of the wrong year.
+ * With `button` it is the main thing on the page: its words on an orange button, and `children` next to it.
  */
-function ArrivalForm({ arrival, onSave, onRemove }) {
+function ArrivalForm({ arrival, onSave, onRemove, button = '', children = null }) {
   const { language } = useLocale()
   const t = useTranslations(language)
   const today = localToday()
   const [month, setMonth] = useState((arrival || today).slice(0, 7))
   const [day, setDay] = useState(arrival.slice(8))
+
+  const daySelect = useRef(null)
 
   const chooseMonth = (value) => {
     setMonth(value)
@@ -37,14 +40,15 @@ function ArrivalForm({ arrival, onSave, onRemove }) {
       onSubmit={(event) => {
         event.preventDefault()
         if (day) onSave(`${month}-${day}`)
+        else daySelect.current?.focus()
       }}
     >
       <fieldset>
-        <legend className="text-sm font-semibold text-gray-900">{t('datesArrivalLabel')}</legend>
+        <legend className={button ? 'sr-only' : 'text-sm font-semibold text-gray-900'}>{t('datesArrivalLabel')}</legend>
         <div className="mt-2 flex max-w-md gap-3">
           <label className="w-24 shrink-0 text-sm text-gray-700">
             {t('datesDay')}
-            <select id="arrival-day" value={day} onChange={(event) => setDay(event.target.value)} className={SELECT}>
+            <select ref={daySelect} id="arrival-day" value={day} onChange={(event) => setDay(event.target.value)} className={SELECT}>
               <option value="" disabled>
                 –
               </option>
@@ -73,16 +77,21 @@ function ArrivalForm({ arrival, onSave, onRemove }) {
       <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1">
         <button
           type="submit"
-          disabled={!day}
-          className="min-h-12 rounded-xl bg-sign px-5 text-sm font-semibold text-white disabled:bg-gray-200 disabled:text-gray-600"
+          disabled={!day && !button}
+          className={
+            button
+              ? 'press min-h-[3.25rem] rounded-xl bg-due px-6 text-lg font-bold text-head hover:brightness-105'
+              : 'min-h-12 rounded-xl bg-sign px-5 text-sm font-semibold text-white disabled:bg-gray-200 disabled:text-gray-600'
+          }
         >
-          {t('datesSave')}
+          {button || t('datesSave')}
         </button>
         {arrival ? (
           <button type="button" onClick={onRemove} className="min-h-11 text-sm font-medium text-gray-700 underline underline-offset-2">
             {t('datesRemove')}
           </button>
         ) : null}
+        {children}
       </div>
     </form>
   )

@@ -615,7 +615,7 @@ export const translations = {
     continueBarAria: 'Jump to the next incomplete step on the timeline',
     allChecklistDoneHint: 'You have done every step in this guide.',
     heroNextTask: 'Next on your list',
-    datesArrived: 'You arrived on {date}',
+    datesArrived: 'Arrival: {date}',
     datesChange: 'Change',
     datesArrivalLabel: 'When do you arrive, or when did you?',
     datesDay: 'Day',

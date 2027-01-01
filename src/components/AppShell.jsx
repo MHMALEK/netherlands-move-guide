@@ -202,7 +202,7 @@ function AppShell() {
             className="inline-flex min-h-11 touch-manipulation items-center gap-1.5 whitespace-nowrap rounded-lg px-2 text-sm font-semibold hover:underline focus-visible:outline-white"
           >
             <Phone className="size-[1.125rem]" aria-hidden />
-            {t('navUrgent')}
+            <span className="max-[359px]:sr-only">{t('navUrgent')}</span>
           </Link>
           <LanguageLink />
           <AccountButton />

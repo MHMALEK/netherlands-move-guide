@@ -4,6 +4,7 @@ import { currentGuideStep, GUIDE_STEPS, GUIDE_TEXT, guideTicks } from '../conten
 import { readLastList, readStage } from '../content/lists'
 import { PATHS } from '../content/paths'
 import { ARRIVAL_DEADLINES, datesForArrival, formatDate, localToday, readArrival } from '../content/personalDeadlines'
+import { suggestedTime } from '../content/suggestedTimes'
 import { taskSlug } from '../content/taskNames'
 import { inLanguage } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
@@ -32,9 +33,19 @@ export function useGuide() {
   const today = localToday()
   const dates = arrival ? datesForArrival(arrival, today) : ARRIVAL_DEADLINES
 
+  const arrived = arrival ? arrival <= today : stage === 'arrived'
+
+  /** A date we suggest is never late: once it has passed, it says to do the step now. */
+  const suggestedText = (step, done) => {
+    const date = done ? '' : suggestedTime(step, arrival, language)?.date
+    if (!date) return inLanguage(step.when, language)
+    if (date < today) return inLanguage(step.stage === 'before' && !arrived ? step.when : GUIDE_TEXT.doNow, language)
+    return inLanguage(GUIDE_TEXT.suggested, language).replace('{date}', formatDate(date, language))
+  }
+
   const steps = GUIDE_STEPS.map((step) => {
     const done = ticks.includes(guideTicks(step, taskIds)[0])
-    if (!step.deadline) return { ...step, done, due: inLanguage(step.when, language) }
+    if (!step.deadline) return { ...step, done, due: suggestedText(step, done) }
     if (hidden.includes(step.deadline)) return { ...step, done, due: inLanguage(GUIDE_TEXT.student, language) }
     const deadline = dates.find(({ id }) => id === step.deadline)
     const { dueDate, daysLeft, when } = deadline
@@ -43,7 +54,6 @@ export function useGuide() {
     return { ...step, done, deadline, late, due: dueDate && !done ? `${date} (${timeLeftText(daysLeft, t, language)})` : date }
   })
 
-  const arrived = arrival ? arrival <= today : stage === 'arrived'
   const setDone = (step, done) => {
     const ids = guideTicks(step, taskIds)
     const before = readDeviceTicks(TICKS)

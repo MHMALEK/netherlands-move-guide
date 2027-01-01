@@ -4,10 +4,13 @@ import { APP_GROUPS } from './appGuide.js'
 import { ARTICLES } from './articles/index.js'
 import { DUTCH_TEXTS, dutchPath } from './dutchTexts.js'
 import { currentGuideStep, FULL_PLANS, GUIDE_STAGES, GUIDE_STEPS, guideTicks, ONLY_FOR_SOME, stepAfter } from './guideSteps.js'
+import { helpLink } from './helpLinks.js'
+import { HOME_APPS, HOME_ARTICLES } from './homeHelp.js'
 import { HOME_QUESTIONS } from './homeQuestions.js'
 import { LISTS } from './lists.js'
-import { ARRIVAL_DEADLINES } from './personalDeadlines.js'
+import { ARRIVAL_DEADLINES, datesForArrival } from './personalDeadlines.js'
 import { sheetFor } from './sheets.js'
+import { suggestedTime } from './suggestedTimes.js'
 import { TASK_NAMES } from './taskNames.js'
 
 const isPersian = (text) => /[\u0600-\u06ff]/.test(text)
@@ -39,9 +42,25 @@ test('every link and task of the guide exists', () => {
     for (const slug of step.tasks) assert.ok(tasks.includes(slug), slug)
     if (step.action.to) assert.ok(exists(step.action.to), step.action.to)
     else assert.match(step.action.href, /^https:/)
-    for (const to of [step.stuck, step.also?.to].filter(Boolean)) assert.ok(exists(to), to)
+    if (step.also) assert.ok(exists(step.also.to), step.also.to)
   }
   for (const { to } of [...ONLY_FOR_SOME, ...FULL_PLANS, ...HOME_QUESTIONS]) assert.ok(exists(to), to)
+})
+
+test('every page under a step and on Home has a title in both languages', () => {
+  for (const { slug, help } of GUIDE_STEPS) assert.ok(help.length && help.length <= 3, slug)
+  for (const to of [...GUIDE_STEPS.flatMap(({ help }) => help), ...HOME_APPS, ...HOME_ARTICLES]) {
+    for (const language of ['en', 'fa']) assert.ok(helpLink(to, language)?.title, to)
+  }
+  assert.equal(HOME_APPS.length, 6)
+  assert.equal(HOME_ARTICLES.length, 4)
+})
+
+test('with an arrival date the steps stand in the order of their dates', () => {
+  const due = datesForArrival('2027-03-10', '2027-01-01')
+  const dates = GUIDE_STEPS.map((step) => due.find(({ id }) => id === step.deadline)?.dueDate ?? suggestedTime(step, '2027-03-10')?.date).filter(Boolean)
+  assert.equal(dates.length, 8)
+  assert.deepEqual(dates, [...dates].sort())
 })
 
 test('someone who is here starts with the municipality, and keeps what is still open', () => {

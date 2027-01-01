@@ -8,12 +8,12 @@ For people who have just moved, or are thinking about it. They should find one t
 
 | Place | What is there, and nothing else |
 | --- | --- |
-| Home | search, the next step with its deadline, four questions |
-| Step by step (`/steps`) | the nine steps of `src/content/guideSteps.js`, one on a screen. What is not for everyone is behind a closed line, and so are the full plans per reason for coming (`/global`, `/work`, …) |
+| Home | search, the day of arrival or the next step with its date, four questions, six apps and four articles |
+| Step by step (`/steps`) | the nine steps of `src/content/guideSteps.js`, as a list to tick or one on a screen. What is not for everyone is behind a closed line, and so are the full plans per reason for coming (`/global`, `/work`, …) |
 | Questions (`/how`) | everything to look up: the search, the six subjects, the tools, all questions behind one line |
 | Urgent help, in the header | phone numbers, free help, scams |
 
-What belongs on Home or in the menu tells someone what to do now. Articles are support: they are found with the search, under a subject, or from the step that needs them. Apps too: the bank apps are in the step for the bank.
+What belongs on Home or in the menu tells someone what to do now. Apps and articles are support, so on Home they come last (`homeHelp.js`), and each step has at most three that fit it (`help`).
 
 On a phone the account is in the footer, on a wide screen in the header. Home, the menu and the footer stay as they are: if something must be added there, something else leaves.
 
@@ -21,7 +21,7 @@ On a phone the account is in the footer, on a wide screen in the header. Home, t
 
 - A step says until when, why in one sentence, at most 3 things to bring, and one main button. A longer explanation goes in the question or article behind that button.
 - There are nine. A new one replaces another one. A task for some people goes in `ONLY_FOR_SOME`.
-- A step shares its tick with the task on the full plan. Its deadline comes from `personalDeadlines.js`, never written in the step.
+- A step shares its tick with the task on the full plan. Its deadline comes from `personalDeadlines.js`, never written in the step. A step without one has a date we suggest (`window`), worded and coloured differently and never late. The steps stand in the order of these dates.
 
 ## Where something new goes
 

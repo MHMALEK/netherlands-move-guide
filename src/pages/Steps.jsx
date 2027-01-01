@@ -3,11 +3,13 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import ArrivalLine from '../components/ArrivalLine'
 import DeadlineInfo, { CalendarButton } from '../components/DeadlineInfo'
 import Fold from '../components/Fold'
+import HelpRows from '../components/HelpRows'
 import { LinkRow } from '../components/InfoSections'
 import { SavedNote } from '../components/ListProgress'
 import PageTitle from '../components/PageTitle'
 import SheetLink from '../components/SheetLink'
 import StepHouses from '../components/StepHouses'
+import TaskCheckbox from '../components/TaskCheckbox'
 import { FULL_PLANS, findGuideStep, GUIDE_PATH, GUIDE_STAGES, GUIDE_TEXT, guidePath, ONLY_FOR_SOME, stepAfter } from '../content/guideSteps'
 import { inLanguage } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
@@ -17,9 +19,32 @@ import NotFound from './NotFound'
 const MAIN = 'press flex min-h-14 w-full touch-manipulation items-center justify-center gap-2 rounded-xl bg-due px-5 py-3 text-center text-lg font-bold text-head hover:brightness-105'
 const SECOND = 'press flex min-h-14 w-full touch-manipulation items-center justify-center rounded-xl border-2 border-head bg-white px-5 py-3 text-center text-lg font-bold text-head hover:bg-sign-tint'
 const QUIET = 'inline-flex min-h-12 touch-manipulation items-center font-semibold text-sign underline-offset-4 hover:underline'
-const dueColour = ({ late }) => (late ? 'text-red-700' : 'text-due-dark')
+const dueColour = ({ late, deadline }) => (late ? 'text-red-700' : deadline ? 'text-due-dark' : 'text-gray-600')
 
-function StageSteps({ stage, steps, current }) {
+/** The same nine steps as a list to tick, or one on a screen. */
+function ViewSwitch({ steps, current, list = false }) {
+  const { language } = useLocale()
+  const views = [
+    { to: GUIDE_PATH, title: GUIDE_TEXT.asList, here: list },
+    { to: guidePath(steps[Math.max(current, 0)].slug), title: GUIDE_TEXT.asSteps, here: !list },
+  ]
+  return (
+    <nav aria-label={inLanguage(GUIDE_TEXT.viewAs, language)} className="no-print inline-flex rounded-xl bg-sign-tint p-1">
+      {views.map(({ to, title, here }) => (
+        <Link
+          key={to}
+          to={to}
+          aria-current={here ? 'page' : undefined}
+          className={`inline-flex min-h-11 touch-manipulation items-center whitespace-nowrap rounded-lg px-4 font-semibold ${here ? 'bg-head text-white' : 'text-sign hover:underline'}`}
+        >
+          {inLanguage(title, language)}
+        </Link>
+      ))}
+    </nav>
+  )
+}
+
+function StageSteps({ stage, steps, current, setDone }) {
   const { language } = useLocale()
   return (
     <section aria-labelledby={`stage-${stage.id}`} className="border-t border-gray-300 py-4 first:border-t-0 first:pt-0 sm:flex sm:gap-6">
@@ -32,21 +57,13 @@ function StageSteps({ stage, steps, current }) {
           .map((step) => {
             const isCurrent = step === steps[current]
             return (
-              <li key={step.slug}>
-                <Link to={guidePath(step.slug)} aria-current={isCurrent ? 'step' : undefined} className="group flex min-h-12 touch-manipulation items-center gap-3.5 py-2">
-                  <span
-                    aria-hidden
-                    className={`flex size-7 shrink-0 items-center justify-center rounded-full ${step.done ? 'bg-done text-white' : isCurrent ? 'bg-due' : 'border-2 border-gray-400'}`}
-                  >
-                    {step.done ? <Check className="size-4" strokeWidth={3} /> : null}
-                  </span>
-                  <span className="min-w-0">
-                    <span className={`block leading-snug group-hover:text-sign ${step.done ? 'text-gray-600' : isCurrent ? 'text-lg font-bold text-head' : 'text-[1.0625rem]'}`}>
-                      {inLanguage(step.short, language)}
-                      {step.done ? <span className="sr-only">. {inLanguage(GUIDE_TEXT.isDone, language)}</span> : null}
-                    </span>
-                    {step.deadline && !step.done ? <span className={`ph-no-capture block text-sm font-medium ${dueColour(step)}`}>{step.due}</span> : null}
-                  </span>
+              <li key={step.slug} className={`-mx-2 flex items-center gap-1 rounded-xl px-2 ${isCurrent ? 'bg-sign-tint' : ''}`}>
+                <span className="-ms-3">
+                  <TaskCheckbox checked={step.done} onChange={(event) => setDone(step, event.target.checked)} label={inLanguage(step.title, language)} />
+                </span>
+                <Link to={guidePath(step.slug)} aria-current={isCurrent ? 'step' : undefined} className="group flex min-h-14 min-w-0 flex-1 touch-manipulation flex-col justify-center py-2">
+                  <span className={`block leading-snug group-hover:text-sign ${step.done ? 'text-gray-600' : isCurrent ? 'text-lg font-bold text-head' : 'text-[1.0625rem]'}`}>{inLanguage(step.short, language)}</span>
+                  {step.done || step.due === inLanguage(stage.title, language) ? null : <span className={`ph-no-capture block text-sm font-medium ${dueColour(step)}`}>{step.due}</span>}
                 </Link>
               </li>
             )
@@ -71,17 +88,18 @@ const Links = ({ items }) => {
   )
 }
 
-/** All nine steps on one screen, and what is only for some people under them. */
+/** All nine steps as a list with their dates, and what is only for some people under them. */
 export function StepsPage() {
   const { language } = useLocale()
   const say = (text) => inLanguage(text, language)
-  const { steps, current, arrival } = useGuide()
+  const { steps, current, arrival, setDone } = useGuide()
   return (
     <>
       <PageTitle title={say(GUIDE_TEXT.title)}>
-        <div className="mt-2">
+        <div className="mb-3 mt-2">
           <ArrivalLine arrival={arrival} />
         </div>
+        <ViewSwitch list steps={steps} current={current} />
       </PageTitle>
       {current < 0 ? (
         <ul className="panel mb-6">
@@ -89,7 +107,7 @@ export function StepsPage() {
         </ul>
       ) : null}
       {GUIDE_STAGES.map((stage) => (
-        <StageSteps key={stage.id} stage={stage} steps={steps} current={current} />
+        <StageSteps key={stage.id} stage={stage} steps={steps} current={current} setDone={setDone} />
       ))}
       <div className="mt-4 border-t border-gray-300">
         <Fold summary={say(GUIDE_TEXT.some)}>
@@ -106,7 +124,7 @@ export function StepsPage() {
   )
 }
 
-/** One step, one screen: until when, why, what to bring, and the one thing to do. */
+/** One step, one screen: until when, why, what to bring, the one thing to do, and under it what may help. */
 export function StepPage() {
   const { slug } = useParams()
   const navigate = useNavigate()
@@ -118,7 +136,7 @@ export function StepPage() {
 
   const index = steps.findIndex((item) => item.slug === slug)
   const step = steps[index]
-  const { title, why, label, items, action, also, stuck, deadline, done, late, due } = step
+  const { title, why, label, items, action, also, help, deadline, done, late, due } = step
   const before = steps[index - 1]
   const after = steps[index + 1]
   const next = stepAfter(index, steps.map((item) => item.done))
@@ -130,13 +148,15 @@ export function StepPage() {
   return (
     <>
       <PageTitle
-        parent={{ to: GUIDE_PATH, label: say(GUIDE_TEXT.all) }}
         title={say(title)}
         head={{ title: say(title), description: `${say(why)} ${say(label)}: ${say(items).join(language === 'fa' ? '، ' : ', ')}.` }}
         lead={
           <>
-            <p className="absolute end-0 top-3 flex min-h-11 items-center text-[0.9375rem] text-gray-600">{say(GUIDE_TEXT.count).replace('{number}', number(index + 1))}</p>
-            <StepHouses steps={steps} current={index} className="mb-6 mt-2 max-w-md" />
+            <div className="-mt-3 flex items-center justify-between gap-3">
+              <ViewSwitch steps={steps} current={index} />
+              <p className="whitespace-nowrap text-[0.9375rem] text-gray-600">{say(GUIDE_TEXT.count).replace('{number}', number(index + 1))}</p>
+            </div>
+            <StepHouses steps={steps} current={index} className="my-5 max-w-md" />
             <div className="flex flex-wrap items-center gap-x-4">
               <p className={`ph-no-capture font-bold ${dueColour(step)}`}>{due}</p>
               {deadline?.dueDate && !done && !late ? <CalendarButton deadline={deadline} /> : null}
@@ -205,9 +225,6 @@ export function StepPage() {
               {say(GUIDE_TEXT.previous)}
             </Link>
           ) : null}
-          <SheetLink to={stuck} className={QUIET}>
-            {say(GUIDE_TEXT.stuck)}
-          </SheetLink>
           {after ? (
             <Link to={guidePath(after.slug)} className={QUIET}>
               {say(GUIDE_TEXT.next)}
@@ -215,6 +232,13 @@ export function StepPage() {
           ) : null}
         </div>
       </div>
+
+      <section aria-labelledby="step-help" className="no-print mt-6 max-w-md border-t border-gray-300 pt-5">
+        <h2 id="step-help" className="font-semibold text-gray-600">
+          {say(GUIDE_TEXT.help)}
+        </h2>
+        <HelpRows hrefs={help} kinds />
+      </section>
     </>
   )
 }

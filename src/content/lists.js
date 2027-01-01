@@ -86,8 +86,3 @@ export const STAGE_KEY = 'hometo.stage.v1'
 
 /** 'before' or 'arrived', once chosen on the first page. A real arrival date replaces it. */
 export const readStage = () => readDevice(STAGE_KEY) ?? ''
-
-export function writeStage(stage) {
-  writeDevice(STAGE_KEY, stage)
-  noteChanges([{ kind: 'setting', name: 'stage', value: stage }])
-}
