@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { APP_GUIDE, APP_GROUPS } from './appGuide.js'
+import { ARTICLES } from './articles/index.js'
 import { NATIONAL_HELP } from './freeHelp.js'
 import { HOWTO, HOWTO_CHECKED, HOWTO_GROUPS, howToEntry, howToGroupsIn } from './howTo.js'
 import { searchInfo } from './infoSearch.js'
@@ -54,6 +55,7 @@ test('a link to another page of the site leads to something that exists', () => 
     const [path, id] = see.href.split('#')
     if (id) assert.ok(targets[path]?.includes(id), see.href)
     else if (path.startsWith('/apps/')) assert.ok(ids(APP_GROUPS).includes(path.slice(6)), see.href)
+    else if (path.startsWith('/articles/')) assert.ok(ARTICLES.some(({ slug }) => slug === path.slice(10)), see.href)
     else assert.ok(['/urgent-help', '/bring-family', '/stay'].includes(path), see.href)
   }
   assert.ok(APP_GUIDE.length)
@@ -81,6 +83,23 @@ test('usual ways to ask lead to the right question first', () => {
     'تمدید اقامت': 'extend-permit',
     'کار پیدا کنم': 'find-job',
     'پول پیش خانه': 'deposit-back',
+    'sim card': 'phone-number',
+    'Dutch phone number': 'phone-number',
+    'no BSN yet': 'before-bsn',
+    'landlord does not allow registration': 'landlord-registration',
+    'send money to Iran': 'send-money',
+    'bring my cat': 'bring-pet',
+    'bring medicine': 'bring-medicines',
+    'wifi at home': 'internet-energy',
+    'I lost my job permit': 'permit-job-lost',
+    'divorce': 'permit-separated',
+    'travel to Germany': 'travel-europe',
+    'سیم کارت': 'phone-number',
+    'شماره تلفن هلندی': 'phone-number',
+    'پول به ایران بفرستم': 'send-money',
+    'گربه‌ام را بیاورم': 'bring-pet',
+    'طلاق': 'permit-separated',
+    'سفر به آلمان': 'travel-europe',
   }
   for (const [query, id] of Object.entries(asked)) {
     const entries = HOWTO.map((item) => ({ type: 'howto', ...howToEntry(item, PERSIAN.test(query) ? 'fa' : 'en') }))

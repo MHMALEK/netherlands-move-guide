@@ -137,6 +137,104 @@ export const HOWTO = [
     also: 'bank banking iban debit card salary account ing rabobank revolut rekening openen افتتاح حساب کارت بانکی',
   },
   {
+    id: 'phone-number',
+    group: 'start',
+    question: { en: 'How do I get a Dutch phone number?', fa: 'چطور شمارهٔ موبایل هلندی بگیرم؟' },
+    answer: {
+      en: 'Start with a prepaid SIM card. It has no contract, so you can have a number in your first days. You can keep that number when you take a contract later.',
+      fa: 'با سیم‌کارت اعتباری (prepaid) شروع کنید. قرارداد ندارد و همان روزهای اول شماره دارید. بعداً که قرارداد بستید، همین شماره را نگه می‌دارید.',
+    },
+    steps: {
+      en: [
+        'Buy a prepaid SIM card or eSIM online or in a phone shop. Use it now and then: a provider can stop a number that is not used for a few months.',
+        'Want a contract (abonnement)? Ask first what the provider needs. Usually that is your ID, a residence permit, a bank account and a Dutch address.',
+        'A contract usually lasts 1 or 2 years. After that you can stop with at most 1 month of notice.',
+        'Changing to another Dutch provider? Ask the new one to bring your number. That is free, also with prepaid.',
+        'Keep your old foreign SIM card working until your bank and other accounts at home know your new number. They may send codes to the old one.',
+      ],
+      fa: [
+        'سیم‌کارت اعتباری یا eSIM را آنلاین یا از فروشگاه موبایل بخرید. گاهی از آن استفاده کنید، چون شماره‌ای که چند ماه استفاده نشود ممکن است قطع شود.',
+        'قرارداد (abonnement) می‌خواهید؟ اول بپرسید شرکت چه می‌خواهد. معمولاً مدرک شناسایی، کارت اقامت، حساب بانکی و آدرس هلند لازم است.',
+        'قرارداد معمولاً ۱ یا ۲ ساله است. بعد از آن می‌توانید با حداکثر ۱ ماه اطلاع قبلی تمامش کنید.',
+        'به شرکت هلندی دیگری می‌روید؟ از شرکت تازه بخواهید شماره‌تان را منتقل کند. این کار رایگان است، برای اعتباری هم.',
+        'سیم‌کارت قبلی کشورتان را فعال نگه دارید تا بانک و حساب‌های دیگرتان شمارهٔ تازه را داشته باشند. شاید کدها هنوز به شمارهٔ قبلی بیایند.',
+      ],
+    },
+    link: {
+      url: 'https://www.thehagueinternationalcentre.nl/living-in-the-hague-region/daily-life/being-connected/getting-a-phone',
+      title: { en: 'Getting a phone, by The Hague International Centre', fa: 'گرفتن شمارهٔ تلفن، از مرکز بین‌المللی لاهه (به انگلیسی)' },
+    },
+    more: {
+      url: 'https://consument.acm.nl/vergelijken-en-overstappen/telecom/telefoonnummer-meenemen',
+      title: { en: 'Keeping your number (in Dutch)', fa: 'نگه داشتن شماره (به هلندی)' },
+    },
+    also: 'sim card simcard simkaart esim prepaid mobile phone number telefoonnummer abonnement kpn odido vodafone lebara lycamobile سیم کارت سیمکارت خط موبایل شماره تلفن هلند',
+  },
+  {
+    id: 'before-bsn',
+    group: 'start',
+    question: { en: 'What can I do before I have a BSN?', fa: 'قبل از گرفتن BSN چه کارهایی می‌شود کرد؟' },
+    answer: {
+      en: 'You can arrange a phone number, and with some banks an account. For work and most government matters you need the BSN, so book your registration early.',
+      fa: 'می‌توانید شمارهٔ موبایل بگیرید و در بعضی بانک‌ها حساب باز کنید. برای کار و بیشتر کارهای دولتی BSN لازم است، پس زود وقت ثبت‌نام بگیرید.',
+    },
+    steps: {
+      en: [
+        'Make the appointment at your gemeente first. Keep the confirmation, it shows that you asked.',
+        'Ask banks whether you can open an account now and give your BSN later. Some allow this, with a last date.',
+        'Starting a job? Tell your employer if the gemeente is late. The employer does not have to take the high anonymous tax rate when the delay is not your fault and that can be proved.',
+        'Staying shorter than 4 months? You get a BSN at an RNI desk. Without a European passport, check first which desk can help you: Utrecht and Leiden, for example, send you to Breda or Venlo.',
+      ],
+      fa: [
+        'اول از شهرداری (gemeente) وقت بگیرید. تأیید وقت را نگه دارید؛ نشان می‌دهد که درخواست داده‌اید.',
+        'از بانک‌ها بپرسید می‌شود الان حساب باز کرد و BSN را بعداً داد؟ بعضی بانک‌ها تا تاریخ مشخصی مهلت می‌دهند.',
+        'کار را شروع می‌کنید؟ اگر شهرداری دیر کرده به کارفرما بگویید. اگر تأخیر تقصیر شما نباشد و بشود آن را ثابت کرد، کارفرما مجبور نیست مالیات بالای «ناشناس» کم کند.',
+        'کمتر از ۴ ماه می‌مانید؟ BSN را از دفتر RNI می‌گیرید. اگر پاسپورت اروپایی ندارید، اول ببینید کدام دفتر کار شما را انجام می‌دهد. مثلاً اوترخت و لیدن شما را به بردا یا ونلو می‌فرستند.',
+      ],
+    },
+    link: {
+      url: 'https://www.workinnl.nl/en/registering/bsn-en/default.aspx',
+      title: { en: 'WorkinNL about the BSN', fa: 'سایت WorkinNL دربارهٔ BSN (به انگلیسی)' },
+    },
+    see: { href: '/how#bank-account', title: { en: 'How do I open a bank account?', fa: 'چطور حساب بانکی باز کنم؟' } },
+    also: 'without bsn no bsn yet waiting first days anonymous rate anoniementarief rni بدون بی اس ان منتظر روزهای اول',
+  },
+  {
+    id: 'bring-things',
+    group: 'start',
+    question: { en: 'What may I bring when I move?', fa: 'موقع مهاجرت چه چیزهایی می‌توانم بیاورم؟' },
+    answer: {
+      en: 'From another EU country you can bring your own things. From outside the EU you can bring used household goods without import tax, if you meet the rules of Customs (Douane).',
+      fa: 'از کشور دیگر اتحادیهٔ اروپا می‌توانید وسایل خودتان را بیاورید. از بیرون اتحادیه، وسایل استفاده‌شدهٔ خانه با شرایط گمرک (Douane) مالیات واردات ندارد.',
+    },
+    steps: {
+      en: [
+        'Bring the originals of your important papers in your hand luggage: birth and marriage certificates, diplomas, driving licence. Ask first which ones must be legalised.',
+        'Sending a full household from outside the EU? You need a signed list of everything, and the removal company applies for the exemption.',
+        'The main rules: you lived outside the EU for at least 12 months, you owned and used the things for at least 6 months, and you bring them within 12 months after moving.',
+        'From outside the EU, do not bring meat, milk or cheese. Chocolate, biscuits and sweets are fine.',
+        'There are other rules for alcohol, tobacco, cars, medicines and pets.',
+      ],
+      fa: [
+        'اصل مدارک مهم را در کیف دستی بیاورید: شناسنامه یا گواهی تولد، سند ازدواج، مدرک تحصیلی و گواهینامه. اول بپرسید کدام‌ها باید تأیید رسمی شوند.',
+        'کل وسایل خانه را از بیرون اتحادیهٔ اروپا می‌فرستید؟ فهرست امضاشدهٔ همهٔ وسایل لازم است و شرکت حمل‌ونقل درخواست معافیت می‌دهد.',
+        'شرط‌های اصلی: دست‌کم ۱۲ ماه بیرون اتحادیه زندگی کرده باشید، وسایل دست‌کم ۶ ماه مال شما و در استفادهٔ شما بوده باشد و تا ۱۲ ماه بعد از آمدن آن‌ها را بیاورید.',
+        'از بیرون اتحادیه گوشت، شیر و پنیر نیاورید. شکلات، بیسکویت و شیرینی اشکالی ندارد.',
+        'الکل، دخانیات، ماشین، دارو و حیوان خانگی قانون‌های جدا دارند.',
+      ],
+    },
+    link: {
+      url: 'https://www.douane.nl/en/themes/moving-personal-things-to-and-from-the-netherlands/moving-things-from-a-non-eu-country/moving-to-the-netherlands/',
+      title: { en: 'Dutch Customs about moving here', fa: 'گمرک هلند دربارهٔ آوردن وسایل (به انگلیسی)' },
+    },
+    more: {
+      url: 'https://www.douane.nl/onderwerpen/reizen-en-vakantie/dit-mag-u-niet-zomaar-meenemen/dierlijke-producten-en-levensmiddelen/',
+      title: { en: 'Which food you may bring (in Dutch)', fa: 'چه خوراکی‌هایی مجاز است (به هلندی)' },
+    },
+    see: { href: '/how#legalise', title: { en: 'Papers from another country', fa: 'مدارک کشورهای دیگر' } },
+    also: 'pack packing luggage suitcase customs douane household goods moving company food import verhuizen inboedel چمدان بار گمرک وسایل اثاث خوراکی مواد غذایی آوردن',
+  },
+  {
     id: 'learn-dutch',
     group: 'start',
     question: { en: 'How do I learn Dutch?', fa: 'چطور هلندی یاد بگیرم؟' },
@@ -222,6 +320,37 @@ export const HOWTO = [
     },
     see: { href: '/urgent-help', title: { en: 'Urgent help', fa: 'کمک فوری' } },
     also: 'sick doctor emergency ambulance night weekend hospital pain huisartsenpost spoed ziek دکتر بیمار اورژانس آمبولانس بیمارستان درد شب خودکشی بحران suicide crisis',
+  },
+  {
+    id: 'bring-medicines',
+    group: 'health',
+    question: { en: 'Can I bring my medicines?', fa: 'می‌توانم داروهایم را با خودم بیاورم؟' },
+    answer: {
+      en: 'Yes, most medicines for your own use. For some you need an official certificate, such as strong painkillers, sleeping pills and ADHD medicine.',
+      fa: 'بله، بیشتر داروها را برای مصرف خودتان می‌توانید بیاورید. بعضی‌ها گواهی رسمی می‌خواهند، مثل مسکن قوی، قرص خواب و داروی ADHD.',
+    },
+    steps: {
+      en: [
+        'Ask your doctor or pharmacy at home whether your medicine needs a certificate. Look at the name of the active ingredient, not only the brand.',
+        'Needs one? Arrange it before you travel. Sometimes it also has to be legalised.',
+        'Keep medicines in the original package and in your hand luggage, with a list from your pharmacy or doctor.',
+        'Do not have medicines sent by post from outside the EU. Customs can take them.',
+        'Find a GP (huisarts) soon after you arrive, so your treatment can go on here.',
+      ],
+      fa: [
+        'از پزشک یا داروخانهٔ کشورتان بپرسید داروی شما گواهی می‌خواهد یا نه. نام مادهٔ مؤثر را ببینید، نه فقط نام تجاری.',
+        'گواهی لازم است؟ قبل از سفر بگیرید. گاهی باید تأیید رسمی هم بشود.',
+        'دارو را در بستهٔ اصلی و در کیف دستی بگذارید، همراه فهرستی از داروخانه یا پزشک.',
+        'از بیرون اتحادیهٔ اروپا دارو با پست نفرستید. گمرک می‌تواند آن را بگیرد.',
+        'زود بعد از ورود پزشک خانواده (huisarts) پیدا کنید تا درمان اینجا ادامه پیدا کند.',
+      ],
+    },
+    link: {
+      url: 'https://www.netherlandsworldwide.nl/travel-netherlands/taking-medication-netherlands',
+      title: { en: 'Taking medication into the Netherlands', fa: 'آوردن دارو به هلند (به انگلیسی)' },
+    },
+    see: { href: '/how#find-gp', title: { en: 'How do I find a GP?', fa: 'چطور پزشک خانواده پیدا کنم؟' } },
+    also: 'medicine medication drugs pills prescription pharmacy opium act customs medicijnen دارو قرص نسخه داروخانه',
   },
   {
     id: 'specialist',
@@ -363,6 +492,68 @@ export const HOWTO = [
     also: 'house apartment room flat housing rental landlord agency huis huren kamer woning خونه آپارتمان اتاق اجاره کرایه مسکن',
   },
   {
+    id: 'no-address',
+    group: 'home',
+    question: { en: 'Can I register without a fixed address?', fa: 'بدون آدرس ثابت می‌توانم ثبت‌نام کنم؟' },
+    answer: {
+      en: 'Yes, sometimes, with a postal address (briefadres). It is only for people who really have no home address, and only for a limited time.',
+      fa: 'گاهی بله، با آدرس پستی (briefadres). فقط برای کسی است که واقعاً خانه ندارد و فقط برای مدت محدود.',
+    },
+    steps: {
+      en: [
+        'Do you live somewhere, even for a short time or in one room? Then you register at that address, not at a postal address.',
+        'No home? Ask someone you know who is registered in the Netherlands whether you can use their address. A PO box is not allowed.',
+        'Go to the gemeente of that address with your ID, a letter that says why you need it, their signed permission and a copy of their ID.',
+        'Nobody can help you? Tell the gemeente of the place where you are, and ask what it can do.',
+      ],
+      fa: [
+        'جایی زندگی می‌کنید، حتی کوتاه یا در یک اتاق؟ پس همان‌جا ثبت‌نام می‌کنید، نه با آدرس پستی.',
+        'خانه ندارید؟ از آشنایی که در هلند ثبت‌نام است بپرسید می‌شود از آدرسش استفاده کنید. صندوق پستی قبول نیست.',
+        'به شهرداری همان آدرس بروید، با مدرک شناسایی، نامه‌ای با دلیلتان، اجازهٔ امضاشدهٔ او و کپی مدرک شناسایی‌اش.',
+        'کسی نیست که کمک کند؟ به شهرداری جایی که هستید بگویید و بپرسید چه کاری می‌تواند بکند.',
+      ],
+    },
+    link: {
+      url: 'https://www.government.nl/documents/question-and-answer/correspondence-address',
+      title: { en: 'A correspondence address', fa: 'آدرس پستی (به انگلیسی)' },
+    },
+    see: { href: '/how#register', title: { en: 'How do I register with the municipality?', fa: 'چطور در شهرداری ثبت‌نام کنم؟' } },
+    also: 'homeless hotel airbnb friend postal address briefadres correspondence address no home بی خانه هتل خانه دوست آدرس پستی',
+  },
+  {
+    id: 'landlord-registration',
+    group: 'home',
+    question: { en: 'My landlord says I cannot register. What do I do?', fa: 'صاحب‌خانه نمی‌گذارد ثبت‌نام کنم. چه کار کنم؟' },
+    answer: {
+      en: 'You must register where you really live, and a landlord cannot forbid it. Go to the gemeente and say what is going on.',
+      fa: 'باید همان‌جایی که واقعاً زندگی می‌کنید ثبت‌نام کنید و صاحب‌خانه نمی‌تواند آن را ممنوع کند. به شهرداری بروید و ماجرا را بگویید.',
+    },
+    steps: {
+      en: [
+        'Not signed yet? Look for another home. “You cannot register here” often means that something is wrong with the rental.',
+        'Already living there? Take your rental contract and your ID to the gemeente.',
+        'The gemeente may ask for more proof, such as a form signed by the landlord. No form? Say that the landlord refuses, and ask how else you can show that you live there.',
+        'Do you not agree with the decision of the gemeente? You can object within 6 weeks. The Legal Desk (Juridisch Loket) helps for free.',
+      ],
+      fa: [
+        'هنوز امضا نکرده‌اید؟ دنبال خانهٔ دیگری بگردید. «اینجا نمی‌شود ثبت‌نام کرد» خیلی وقت‌ها یعنی یک جای کار اجاره ایراد دارد.',
+        'آنجا زندگی می‌کنید؟ قرارداد اجاره و مدرک شناسایی را به شهرداری ببرید.',
+        'شاید شهرداری مدرک بیشتری بخواهد، مثل فرم امضاشدهٔ صاحب‌خانه. فرم ندارید؟ بگویید صاحب‌خانه امضا نمی‌کند و بپرسید چطور دیگر می‌توانید نشان دهید آنجا زندگی می‌کنید.',
+        'تصمیم شهرداری را قبول ندارید؟ تا ۶ هفته می‌توانید اعتراض کنید. Juridisch Loket رایگان کمک می‌کند.',
+      ],
+    },
+    link: {
+      url: 'https://www.juridischloket.nl/wonen-en-buren/wonen/brp/',
+      title: { en: 'Legal Desk: registering at your address (in Dutch)', fa: 'Juridisch Loket دربارهٔ ثبت‌نام در آدرس (به هلندی)' },
+    },
+    more: {
+      url: 'https://zoek.officielebekendmakingen.nl/ah-tk-20192020-368.html',
+      title: { en: 'The government: where you live decides (in Dutch)', fa: 'پاسخ دولت: محل واقعی زندگی مهم است (به هلندی)' },
+    },
+    see: { href: '/scams#rental-fraud', title: { en: 'How rental fraud goes', fa: 'کلاهبرداری اجاره چطور است' } },
+    also: 'landlord refuses registration not allowed no registration possible inschrijven niet mogelijk verhuurder صاحبخانه اجازه نمی دهد آدرس ثبت',
+  },
+  {
     id: 'home-defects',
     group: 'home',
     question: { en: 'My landlord does not repair something. What do I do?', fa: 'صاحب‌خانه چیزی را تعمیر نمی‌کند. چه کار کنم؟' },
@@ -474,6 +665,37 @@ export const HOWTO = [
     also: 'change address new home end contract cancel lease verhuizen adreswijziging huur opzeggen نقل مکان تغییر آدرس فسخ قرارداد',
   },
   {
+    id: 'internet-energy',
+    group: 'home',
+    question: { en: 'How do I get internet and energy at home?', fa: 'اینترنت و برق و گاز خانه را چطور بگیرم؟' },
+    answer: {
+      en: 'Ask your landlord what is already in the rent. What is not, you arrange yourself with a company you choose.',
+      fa: 'از صاحب‌خانه بپرسید چه چیزهایی در اجاره هست. بقیه را خودتان با شرکتی که انتخاب می‌کنید قرارداد می‌بندید.',
+    },
+    steps: {
+      en: [
+        'Energy: compare suppliers and take a contract from the day you get the keys.',
+        'Take a photo of the meters on that day, and pass the numbers on within 5 working days if your meter does not send them itself.',
+        'Changed your mind? You can stop a new energy contract within 14 days. A contract by phone only counts after you agree in writing.',
+        'Internet: check online what is possible at your address. Ask how long it takes, it may not work on the first day.',
+        'An internet contract usually lasts 1 or 2 years. Staying shorter? Look for one that you can stop every month.',
+      ],
+      fa: [
+        'برق و گاز: شرکت‌ها را مقایسه کنید و از روز تحویل کلید قرارداد ببندید.',
+        'همان روز از کنتورها عکس بگیرید. اگر کنتور خودش عددها را نمی‌فرستد، تا ۵ روز کاری آن‌ها را به شرکت بدهید.',
+        'پشیمان شدید؟ قرارداد تازهٔ برق و گاز را تا ۱۴ روز می‌توانید لغو کنید. قرارداد تلفنی فقط وقتی معتبر است که کتبی قبول کنید.',
+        'اینترنت: آنلاین ببینید در آدرس شما چه چیزی ممکن است. بپرسید چقدر طول می‌کشد؛ شاید روز اول وصل نباشد.',
+        'قرارداد اینترنت معمولاً ۱ یا ۲ ساله است. کمتر می‌مانید؟ قراردادی بگیرید که هر ماه بشود تمامش کرد.',
+      ],
+    },
+    link: {
+      url: 'https://consument.acm.nl/elektriciteit-en-gas/overstappen-vergelijken-en-verhuizen/energiecontract-bij-verhuizen',
+      title: { en: 'Energy when you move, by the consumer authority (in Dutch)', fa: 'قرارداد انرژی هنگام اسباب‌کشی (به هلندی)' },
+    },
+    see: { href: '/apps/energy-internet', title: { en: 'Energy, internet and phone', fa: 'انرژی، اینترنت و تلفن' } },
+    also: 'wifi internet electricity gas power utilities energie stroom meter provider contract ziggo kpn وای فای برق گاز آب کنتور قبض',
+  },
+  {
     id: 'find-job',
     group: 'money',
     question: { en: 'How do I find a job?', fa: 'چطور کار پیدا کنم؟' },
@@ -561,6 +783,97 @@ export const HOWTO = [
       title: { en: 'The M form', fa: 'فرم M (به انگلیسی)' },
     },
     also: 'taxes income tax refund belasting aangifte belastingaangifte m-form مالیات برگشت مالیات',
+  },
+  {
+    id: 'send-money',
+    group: 'money',
+    question: { en: 'How do I send money to or from abroad?', fa: 'چطور به خارج پول بفرستم یا از خارج بگیرم؟' },
+    answer: {
+      en: 'Use a bank or a money transfer company that has a licence. For Iran there are sanctions, so ask your bank before you do anything.',
+      fa: 'از بانک یا شرکت انتقال پولی استفاده کنید که مجوز دارد. برای ایران تحریم وجود دارد، پس قبل از هر کاری از بانکتان بپرسید.',
+    },
+    steps: {
+      en: [
+        'Look up the company in the public register of the Dutch central bank (DNB). Money transfers without a licence are forbidden.',
+        'Compare what arrives in the end: the fee and the exchange rate together.',
+        'Keep proof of where the money comes from and what it is for. Your bank may ask.',
+        'Iran: EU sanctions limit payments. Larger personal transfers must be reported to the Dutch Ministry of Finance first, and the largest need its permission. Usually the bank does this.',
+        'Ask your bank in writing whether it handles payments with Iran. Do not go around the rules through somebody else.',
+      ],
+      fa: [
+        'نام شرکت را در فهرست عمومی بانک مرکزی هلند (DNB) پیدا کنید. انتقال پول بدون مجوز ممنوع است.',
+        'ببینید در آخر چقدر می‌رسد: کارمزد و نرخ ارز را با هم حساب کنید.',
+        'مدرکی نگه دارید که نشان دهد پول از کجا آمده و برای چیست. شاید بانک بپرسد.',
+        'ایران: تحریم‌های اتحادیهٔ اروپا پرداخت‌ها را محدود می‌کند. انتقال شخصی با مبلغ بالا باید اول به وزارت دارایی هلند گزارش شود و مبلغ‌های خیلی بالا اجازه می‌خواهد. معمولاً بانک این کار را می‌کند.',
+        'کتبی از بانکتان بپرسید که پرداخت مربوط به ایران را انجام می‌دهد یا نه. از راه شخص دیگری قانون را دور نزنید.',
+      ],
+    },
+    link: {
+      url: 'https://www.dnb.nl/en/public-register/register-of-payment-service-providers/',
+      title: { en: 'Companies with a licence (DNB)', fa: 'شرکت‌های دارای مجوز، سایت DNB (به انگلیسی)' },
+    },
+    more: {
+      url: 'https://www.rijksoverheid.nl/documenten/vraag-en-antwoord/internationale-sancties/wanneer-moeten-banken-betalingen-aan-en-uit-iran-melden',
+      title: { en: 'Payments to and from Iran (in Dutch)', fa: 'پرداخت به ایران و از ایران (به هلندی)' },
+    },
+    also: 'money transfer remittance send money home family iran sanctions exchange wise western union geld overmaken buitenland حواله انتقال پول ایران صرافی تحریم ارز فرستادن پول',
+  },
+  {
+    id: 'permit-job-lost',
+    group: 'money',
+    question: { en: 'What happens to my permit if I lose my job?', fa: 'اگر کارم را از دست بدهم، اقامتم چه می‌شود؟' },
+    answer: {
+      en: 'With a permit for work you do not have to leave at once. You usually get up to 3 months to find a new job.',
+      fa: 'با اقامت کاری لازم نیست فوراً هلند را ترک کنید. معمولاً تا ۳ ماه وقت دارید کار تازه پیدا کنید.',
+    },
+    steps: {
+      en: [
+        'The time starts on the day your contract ends, and is never longer than your permit is valid.',
+        'Have you had the permit for 2 years or longer, and did you lose your job on or after 22 May 2026? Then it is up to 6 months.',
+        'Tell the IND within 4 weeks. Found a job? Ask the new employer what it has to arrange with the IND before you start.',
+        'Do not sign a dismissal agreement before you have had advice. The Legal Desk (Juridisch Loket) is free.',
+        'Is your permit for something else, such as living with a partner? Then other rules apply. Ask the IND.',
+      ],
+      fa: [
+        'این مدت از روز پایان قرارداد شروع می‌شود و هیچ‌وقت از اعتبار کارت اقامت بیشتر نیست.',
+        '۲ سال یا بیشتر این اقامت را داشته‌اید و از ۲۲ مهٔ ۲۰۲۶ به بعد بیکار شده‌اید؟ پس تا ۶ ماه وقت دارید.',
+        'تا ۴ هفته به IND خبر بدهید. کار پیدا کردید؟ از کارفرمای تازه بپرسید قبل از شروع چه کاری را باید با IND انجام دهد.',
+        'قبل از مشورت، توافق‌نامهٔ پایان کار را امضا نکنید. Juridisch Loket رایگان است.',
+        'اقامت شما برای چیز دیگری است، مثل زندگی با همسر؟ پس قانون دیگری دارد. از IND بپرسید.',
+      ],
+    },
+    link: {
+      url: 'https://ind.nl/en/residence-permits/work/highly-skilled-migrant',
+      title: { en: 'IND: highly skilled migrant', fa: 'صفحهٔ IND برای نیروی متخصص (به انگلیسی)' },
+    },
+    more: {
+      url: 'https://ind.nl/en/residence-permits/work/single-permit-gvva',
+      title: { en: 'IND: single permit (GVVA)', fa: 'صفحهٔ IND برای مجوز کار و اقامت، GVVA (به انگلیسی)' },
+    },
+    also: 'fired dismissed unemployed laid off redundancy search period zoekperiode ontslag kennismigrant اخراج بیکار بیکاری از دست دادن کار',
+  },
+  {
+    id: 'diploma',
+    group: 'money',
+    question: { en: 'How do I use my foreign diploma?', fa: 'مدرک تحصیلی خارجی‌ام را چطور استفاده کنم؟' },
+    answer: {
+      en: 'Check first whether your profession is regulated. If it is not, an evaluation helps but usually is not required.',
+      fa: 'اول ببینید شغل شما نیاز به مجوز دارد یا نه. اگر ندارد، ارزیابی مدرک کمک می‌کند ولی معمولاً اجباری نیست.',
+    },
+    steps: {
+      en: [
+        'Regulated, such as a doctor or teacher? Contact the authority for that profession.',
+        'Not regulated? You can ask for a credential evaluation at mijnidw.nl. It is not free.',
+        'Allow at least 10 working weeks.',
+      ],
+      fa: [
+        'شغلتان مجوز می‌خواهد، مثل پزشک یا معلم؟ با مرجع همان شغل تماس بگیرید.',
+        'مجوز نمی‌خواهد؟ می‌توانید در mijnidw.nl درخواست ارزیابی مدرک بدهید. رایگان نیست.',
+        'دست‌کم ۱۰ هفتهٔ کاری وقت در نظر بگیرید.',
+      ],
+    },
+    link: { url: 'https://www.idw.nl/en/to-work', title: { en: 'Working with a foreign diploma', fa: 'کار با مدرک خارجی (به انگلیسی)' } },
+    also: 'degree credential evaluation recognition university certificate idw nuffic diplomawaardering دانشنامه لیسانس دانشگاه ارزیابی معادل سازی',
   },
   {
     id: 'cannot-pay',
@@ -758,6 +1071,40 @@ export const HOWTO = [
     also: 'family reunification wife husband partner parents children visa mvv gezinshereniging همسر زن شوهر پدر مادر بچه پیوستن الحاق',
   },
   {
+    id: 'bring-pet',
+    group: 'family',
+    question: { en: 'How do I bring my dog or cat?', fa: 'چطور سگ یا گربه‌ام را بیاورم؟' },
+    answer: {
+      en: 'Your pet needs a chip, a rabies vaccination and papers. From some countries it also needs a blood test, and that takes months, so start early.',
+      fa: 'حیوان شما میکروچیپ، واکسن هاری و مدارک لازم دارد. از بعضی کشورها آزمایش خون هم لازم است و چند ماه طول می‌کشد، پس زود شروع کنید.',
+    },
+    steps: {
+      en: [
+        'Look up your country on the page of the food and animal authority (NVWA). Is the risk of rabies there high or low?',
+        'First the chip, then the rabies vaccination. Travel at the earliest 21 days after the first vaccination.',
+        'High risk? At least 30 days after the vaccination a vet takes blood for the test. After that you wait at least 90 days.',
+        'From outside the EU you need a health certificate from an official vet. It is valid for 10 days until you arrive.',
+        'When you arrive from outside the EU, report your pet to Customs.',
+      ],
+      fa: [
+        'کشورتان را در صفحهٔ سازمان غذا و حیوانات (NVWA) پیدا کنید. خطر هاری آنجا بالاست یا پایین؟',
+        'اول میکروچیپ، بعد واکسن هاری. سفر زودتر از ۲۱ روز بعد از اولین واکسن ممکن نیست.',
+        'خطر بالاست؟ دست‌کم ۳۰ روز بعد از واکسن، دامپزشک برای آزمایش خون می‌گیرد. بعد از آن دست‌کم ۹۰ روز صبر می‌کنید.',
+        'از بیرون اتحادیهٔ اروپا گواهی سلامت از دامپزشک رسمی لازم است. این گواهی تا رسیدن شما ۱۰ روز اعتبار دارد.',
+        'وقتی از بیرون اتحادیه می‌رسید، حیوان را به گمرک اعلام کنید.',
+      ],
+    },
+    link: {
+      url: 'https://english.nvwa.nl/topics/animal-health/travelling-to-the-netherlands-with-your-dog-or-cat/travelling-from-third-countries-to-the-netherlands',
+      title: { en: 'Coming from outside the EU with a dog or cat', fa: 'آوردن سگ یا گربه از بیرون اتحادیهٔ اروپا (به انگلیسی)' },
+    },
+    more: {
+      url: 'https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en',
+      title: { en: 'The EU rules and papers', fa: 'قانون‌ها و مدارک اتحادیهٔ اروپا (به انگلیسی)' },
+    },
+    also: 'pet dog cat animal rabies vaccine chip hond kat huisdier حیوان خانگی سگ گربه هاری دامپزشک',
+  },
+  {
     id: 'public-transport',
     group: 'travel',
     task: 'transport',
@@ -796,13 +1143,13 @@ export const HOWTO = [
       en: [
         'Check at the RDW whether your licence can be exchanged. That depends on the country, or on having the Expat Scheme (30% facility).',
         'You apply for the exchange at your gemeente, with a passport photo, your licence and usually a health certificate from the CBR.',
-        'Cannot be exchanged, as with an Iranian licence? Then you take the Dutch theory and practical tests at the CBR.',
+        'Cannot be exchanged, as with an Iranian licence without that scheme? Then you take the Dutch theory and practical tests at the CBR.',
         'Start early. You may not drive while the exchange is still running after the 185 days.',
       ],
       fa: [
         'در سایت RDW ببینید گواهینامهٔ شما قابل تبدیل است یا نه. به کشور بستگی دارد، یا به داشتن تخفیف مالیاتی ۳۰٪ (Expat Scheme).',
         'درخواست تبدیل را در شهرداری می‌دهید، با عکس، گواهینامه و معمولاً گواهی سلامت از CBR.',
-        'قابل تبدیل نیست، مثل گواهینامهٔ ایران؟ باید امتحان آیین‌نامه و رانندگی هلند را در CBR بدهید.',
+        'قابل تبدیل نیست، مثل گواهینامهٔ ایران بدون این تخفیف؟ باید امتحان آیین‌نامه و رانندگی هلند را در CBR بدهید.',
         'زود شروع کنید. بعد از ۱۸۵ روز، تا تمام شدن تبدیل نمی‌توانید رانندگی کنید.',
       ],
     },
@@ -814,7 +1161,37 @@ export const HOWTO = [
       url: 'https://www.rdw.nl/en/driving-licence/foreign-driving-licence/driving-with-a-foreign-driving-licence',
       title: { en: 'Driving with a foreign licence', fa: 'رانندگی با گواهینامهٔ خارجی (به انگلیسی)' },
     },
+    see: { href: '/articles/exchange-driving-licence', title: { en: 'Everything about foreign licences', fa: 'همه چیز دربارهٔ گواهینامهٔ خارجی' } },
     also: 'driver license car driving test exchange convert rijbewijs cbr rdw گواهی نامه ماشین رانندگی تبدیل',
+  },
+  {
+    id: 'travel-europe',
+    group: 'travel',
+    question: { en: 'Can I travel in Europe with my residence permit?', fa: 'با کارت اقامت هلند می‌توانم در اروپا سفر کنم؟' },
+    answer: {
+      en: 'Yes. With a valid Dutch permit and a valid passport you need no visa for other Schengen countries, for up to 90 days in every 180 days.',
+      fa: 'بله. با کارت اقامت معتبر هلند و پاسپورت معتبر، برای کشورهای دیگر شنگن ویزا نمی‌خواهید؛ تا ۹۰ روز در هر ۱۸۰ روز.',
+    },
+    steps: {
+      en: [
+        'Take both with you: your passport and your residence card. The card alone is not a travel document.',
+        'Check that both are still valid on the day you come back.',
+        'Going to a country outside Schengen, such as the United Kingdom? Ask its embassy whether you need a visa.',
+        'Do you have an asylum permit? Do not travel to the country of your nationality. The IND can take your permit away.',
+      ],
+      fa: [
+        'هر دو را همراه داشته باشید: پاسپورت و کارت اقامت. کارت به‌تنهایی مدرک سفر نیست.',
+        'ببینید هر دو تا روز برگشت معتبر باشند.',
+        'به کشوری بیرون شنگن می‌روید، مثل بریتانیا؟ از سفارتش بپرسید ویزا لازم دارید یا نه.',
+        'اقامت پناهندگی دارید؟ به کشوری که تابعیتش را دارید سفر نکنید. IND می‌تواند اقامتتان را پس بگیرد.',
+      ],
+    },
+    link: {
+      url: 'https://ind.nl/en/travelling-within-the-schengen-area-with-a-residence-permit-or-visa',
+      title: { en: 'Travelling within the Schengen Area', fa: 'سفر در منطقهٔ شنگن (به انگلیسی)' },
+    },
+    see: { href: '/how#permit-late', title: { en: 'My new permit is late', fa: 'کارت اقامت تازه‌ام دیر شده' } },
+    also: 'schengen trip holiday visa abroad 90 days germany belgium reizen شنگن مسافرت سفر ویزا تعطیلات آلمان',
   },
   {
     id: 'extend-permit',
@@ -843,6 +1220,75 @@ export const HOWTO = [
       title: { en: 'Extending a temporary permit', fa: 'تمدید اقامت موقت (به انگلیسی)' },
     },
     also: 'renew renewal visa expire expired ind verblijfsvergunning verlengen تمدید ویزا اقامت کارت منقضی',
+  },
+  {
+    id: 'permit-late',
+    group: 'papers',
+    question: { en: 'My new permit is late. May I stay and travel?', fa: 'کارت اقامت تازه‌ام دیر شده. می‌توانم بمانم و سفر بروم؟' },
+    answer: {
+      en: 'If you applied in time, you may usually wait here. Ask the IND for a sticker in your passport that proves it. Travelling abroad needs extra care.',
+      fa: 'اگر به‌موقع درخواست داده‌اید، معمولاً می‌توانید همین‌جا منتظر بمانید. از IND برچسبی برای پاسپورت بگیرید که این را ثابت کند. برای سفر خارج باید بیشتر دقت کنید.',
+    },
+    steps: {
+      en: [
+        'Keep the letter that says the IND received your application.',
+        'Has your card expired, or does it expire within 4 weeks? Make an appointment for a residence endorsement sticker (verblijfsaantekening). It is free.',
+        'Work: show the sticker to your employer, and check on the IND page of your own permit whether you may go on working.',
+        'Travel: without a valid card you may need a return visa (terugkeervisum) to come back. It is not for a holiday in another Schengen country.',
+        'Does it take longer than the date in the letter? Call the IND.',
+      ],
+      fa: [
+        'نامه‌ای را که می‌گوید IND درخواست شما را گرفته نگه دارید.',
+        'کارت شما تمام شده یا تا ۴ هفتهٔ دیگر تمام می‌شود؟ برای برچسب اقامت در پاسپورت (verblijfsaantekening) وقت بگیرید. رایگان است.',
+        'کار: برچسب را به کارفرما نشان دهید و در صفحهٔ IND برای نوع اقامت خودتان ببینید اجازهٔ ادامهٔ کار دارید یا نه.',
+        'سفر: بدون کارت معتبر شاید برای برگشتن ویزای بازگشت (terugkeervisum) لازم باشد. این ویزا برای تعطیلات در کشور دیگر شنگن نیست.',
+        'از تاریخی که در نامه نوشته‌اند گذشته؟ به IND زنگ بزنید.',
+      ],
+    },
+    link: {
+      url: 'https://ind.nl/en/appointment-for-residence-endorsement-sticker',
+      title: { en: 'The sticker that proves you may wait', fa: 'برچسب اجازهٔ ماندن تا تصمیم (به انگلیسی)' },
+    },
+    more: {
+      url: 'https://ind.nl/en/make-an-appointment-for-a-return-visa',
+      title: { en: 'Return visa', fa: 'ویزای بازگشت (به انگلیسی)' },
+    },
+    see: { href: '/how#extend-permit', title: { en: 'How do I extend my residence permit?', fa: 'چطور کارت اقامتم را تمدید کنم؟' } },
+    also: 'waiting delay expired card sticker residence endorsement return visa still waiting ind terugkeervisum منتظر تأخیر برچسب اقامت ویزای بازگشت',
+  },
+  {
+    id: 'permit-separated',
+    group: 'papers',
+    question: { en: 'What happens to my permit if we separate?', fa: 'اگر از همسرم جدا شوم، اقامتم چه می‌شود؟' },
+    answer: {
+      en: 'If your permit is for living with your partner, it can end. Sometimes there is another way to stay, so get free legal advice first.',
+      fa: 'اگر اقامت شما برای زندگی با همسر است، ممکن است تمام شود. گاهی راه دیگری برای ماندن هست، پس اول مشاورهٔ حقوقی رایگان بگیرید.',
+    },
+    steps: {
+      en: [
+        'Call the Legal Desk (Juridisch Loket) before you report it. You do have to tell the IND within 4 weeks that you no longer live together.',
+        'Had this permit for 5 years or longer? You can ask for your own permit. Usually you must have passed the civic integration exam.',
+        'Shorter? See whether another permit fits, for example for work, study or your Dutch child.',
+        'Is there violence at home? Then there are special rules for staying. In danger now? Call 112.',
+        'Is your ex-partner from an EU country, or is one of you Turkish? Then other rules apply. They are on the page below.',
+      ],
+      fa: [
+        'قبل از خبر دادن، به Juridisch Loket زنگ بزنید. ولی باید تا ۴ هفته به IND بگویید که دیگر با هم زندگی نمی‌کنید.',
+        '۵ سال یا بیشتر این اقامت را داشته‌اید؟ می‌توانید اقامت مستقل بخواهید. معمولاً باید امتحان ادغام (inburgering) را قبول شده باشید.',
+        'کمتر بوده؟ ببینید اقامت دیگری به شما می‌خورد یا نه، مثلاً برای کار، تحصیل یا فرزند هلندی‌تان.',
+        'در خانه خشونت هست؟ برای ماندن قانون‌های ویژه‌ای وجود دارد. الان در خطر هستید؟ به ۱۱۲ زنگ بزنید.',
+        'همسر سابقتان از کشوری در اتحادیهٔ اروپاست یا یکی از شما تابعیت ترکیه دارد؟ قانون دیگری دارید که در صفحهٔ زیر آمده است.',
+      ],
+    },
+    link: {
+      url: 'https://www.juridischloket.nl/en/family-and-relationships/foreign-partner-or-family/what-consequences-does-a-divorce-have-for-my-residence-permit/',
+      title: { en: 'Legal Desk: divorce and your permit', fa: 'Juridisch Loket دربارهٔ طلاق و اقامت (به انگلیسی)' },
+    },
+    more: {
+      url: 'https://ind.nl/en/replace-extend-renew-and-change/change/residence-permit-humanitarian-non-temporary',
+      title: { en: 'IND: your own permit', fa: 'صفحهٔ IND برای اقامت مستقل (به انگلیسی)' },
+    },
+    also: 'divorce divorced break up breakup relationship ended partner husband wife violence scheiding echtscheiding طلاق جدایی جدا شدن همسر خشونت',
   },
   {
     id: 'lost-permit',
@@ -903,29 +1349,6 @@ export const HOWTO = [
       title: { en: 'Documents from Iran', fa: 'مدارک ایران (به انگلیسی)' },
     },
     also: 'legalisation legalization apostille sworn translator birth certificate marriage certificate vertaling سند ازدواج شناسنامه مترجم رسمی مهر سفارت',
-  },
-  {
-    id: 'diploma',
-    group: 'papers',
-    question: { en: 'How do I use my foreign diploma?', fa: 'مدرک تحصیلی خارجی‌ام را چطور استفاده کنم؟' },
-    answer: {
-      en: 'Check first whether your profession is regulated. If it is not, an evaluation helps but usually is not required.',
-      fa: 'اول ببینید شغل شما نیاز به مجوز دارد یا نه. اگر ندارد، ارزیابی مدرک کمک می‌کند ولی معمولاً اجباری نیست.',
-    },
-    steps: {
-      en: [
-        'Regulated, such as a doctor or teacher? Contact the authority for that profession.',
-        'Not regulated? You can ask for a credential evaluation at mijnidw.nl. It is not free.',
-        'Allow at least 10 working weeks.',
-      ],
-      fa: [
-        'شغلتان مجوز می‌خواهد، مثل پزشک یا معلم؟ با مرجع همان شغل تماس بگیرید.',
-        'مجوز نمی‌خواهد؟ می‌توانید در mijnidw.nl درخواست ارزیابی مدرک بدهید. رایگان نیست.',
-        'دست‌کم ۱۰ هفتهٔ کاری وقت در نظر بگیرید.',
-      ],
-    },
-    link: { url: 'https://www.idw.nl/en/to-work', title: { en: 'Working with a foreign diploma', fa: 'کار با مدرک خارجی (به انگلیسی)' } },
-    also: 'degree credential evaluation recognition university certificate idw nuffic diplomawaardering دانشنامه لیسانس دانشگاه ارزیابی معادل سازی',
   },
   {
     id: 'permanent-residence',

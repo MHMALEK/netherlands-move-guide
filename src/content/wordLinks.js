@@ -94,6 +94,12 @@ export const QUESTION_PHRASES = {
     fa: ['ارزیابی مدرک', 'تأیید مدرک تحصیلی', 'مدرک خارجی'],
   },
   'become-dutch': { en: ['naturalisation', 'Dutch citizenship', 'Dutch nationality', 'Dutch citizen'], fa: ['تابعیت هلند', 'تابعیت هلندی', 'شهروند هلند'] },
+  'phone-number': { en: ['SIM card', 'prepaid SIM', 'Dutch phone number'], fa: ['سیم‌کارت', 'شمارهٔ هلندی'] },
+  'no-address': { en: ['briefadres', 'correspondence address'], fa: ['آدرس پستی'] },
+  'send-money': { en: ['send money abroad', 'money transfer'], fa: ['انتقال پول', 'حوالهٔ پول'] },
+  'bring-pet': { en: ['your pet', 'pets'], fa: ['حیوان خانگی'] },
+  'travel-europe': { en: ['Schengen area'], fa: ['منطقهٔ شنگن'] },
+  'permit-late': { en: ['return visa', 'residence endorsement'], fa: ['ویزای بازگشت'] },
   'leave-nl': { en: ['deregister', 'leave the Netherlands'], fa: ['ترک هلند'] },
 }
 
