@@ -16,13 +16,17 @@
  * Plain text only, and no amounts of money: they change, and the official page has them.
  */
 import startBusiness from './start-business.js'
+import contracts from './work-contracts.js'
+import diploma from './foreign-diploma.js'
 import driving from './driving.js'
 import exchangeLicence from './exchange-driving-licence.js'
 import dutchLicence from './get-dutch-driving-licence.js'
 import family from './family-and-marriage.js'
 import rules from './dutch-rules.js'
 import culture from './culture-and-daily-life.js'
+import findJob from './find-a-job.js'
 import home from './finding-first-home-netherlands.js'
+import losingJob from './losing-your-job.js'
 import buying from './buying-a-home.js'
 import rentingRights from './renting-rights-and-contracts.js'
 import permits from './understanding-dutch-immigration-process.js'
@@ -31,4 +35,24 @@ import taxes from './taxes.js'
 import whoIsWho from './who-is-who.js'
 import work from './working-netherlands-complete-guide.js'
 
-export const ARTICLES = [permits, home, rentingRights, buying, work, taxes, startBusiness, exchangeLicence, dutchLicence, driving, family, rules, whoIsWho, culture, school]
+export const ARTICLES = [
+  permits,
+  home,
+  rentingRights,
+  buying,
+  findJob,
+  diploma,
+  contracts,
+  work,
+  losingJob,
+  startBusiness,
+  taxes,
+  exchangeLicence,
+  dutchLicence,
+  driving,
+  family,
+  rules,
+  whoIsWho,
+  culture,
+  school,
+]
