@@ -9,6 +9,7 @@ import { ACCOUNT_TEXT, ACCOUNTS_OPEN } from '../content/accounts'
 import { clearDevice } from '../content/accountSync'
 import { ASYLUM_STORAGE_KEY } from '../content/asylum'
 import { readDeviceTicks } from '../content/deviceTicks'
+import { GUIDE_PLANS } from '../content/guidePlans'
 import { DATED_PATHS, LISTS, readLastList, STORED_LISTS } from '../content/lists'
 import { readOwnTasks } from '../content/ownTasks'
 import { formatDate, readArrival } from '../content/personalDeadlines'
@@ -25,7 +26,7 @@ import { useOnline } from '../utils/webApp'
 
 const STORAGE_KEYS = { 'settle-in': 'hometo.checklist.v1.global', asylum: ASYLUM_STORAGE_KEY, stay: STAY_STORAGE_KEY }
 /** The plans by reason for coming share the ticks of the plan for everyone, so they are one row. */
-const PLANS = LISTS.map((list) => ({ ...list, storageKey: STORAGE_KEYS[list.id] ?? STORED_LISTS[list.id]?.storageKey })).filter(
+const PLANS = [...LISTS, ...GUIDE_PLANS].map((list) => ({ ...list, storageKey: list.storageKey ?? STORAGE_KEYS[list.id] ?? STORED_LISTS[list.id]?.storageKey })).filter(
   ({ storageKey }) => storageKey,
 )
 

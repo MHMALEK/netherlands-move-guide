@@ -125,6 +125,8 @@ export const PLAN_PICTURES = {
   arrived: 'arrived',
   ind: 'permit',
   stay: 'passport',
+  housing: 'house',
+  job: 'work',
   'family-visit': 'visit',
   'bring-family': 'family',
 }

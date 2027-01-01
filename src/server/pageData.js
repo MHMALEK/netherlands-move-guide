@@ -7,15 +7,15 @@ import { ASYLUM_STEPS, asylumStages } from '../content/asylum.js'
 import { DUTCH_CHECKED } from '../content/dutchTexts.js'
 import { EARLY, EARLY_CHECKED } from '../content/early.js'
 import { HELP_CHECKED } from '../content/freeHelp.js'
+import { GUIDE_PLANS } from '../content/guidePlans.js'
 import { findQuestion, HOWTO, HOWTO_CHECKED } from '../content/howTo.js'
 import { findSender, LETTERS_CHECKED } from '../content/letters.js'
 import { STORED_LISTS } from '../content/lists.js'
 import { SITE } from '../content/pageHead.js'
-import { PATHS, pathSteps } from '../content/paths.js'
+import { PATHS, pathSteps, stepIn } from '../content/paths.js'
 import { senderIn, storedStepsIn, wordsIn } from '../content/persian.js'
 import { PERSIAN_BASE } from '../content/siteLanguage.js'
 import { readOfficialLink } from '../content/stepDetails.js'
-import { JOB_CHECKED, jobStages } from '../content/job.js'
 import { STAY_CHECKED, stayStages } from '../content/stay.js'
 import { taskName, taskSlug } from '../content/taskNames.js'
 import { inLanguage } from '../content/usefulPages.js'
@@ -34,7 +34,8 @@ const checkedOn = (pathname, article) => {
   if (pathname === '/timeline') return AFTER_MOVING_CHECKED
   if (pathname === '/tips') return EARLY_CHECKED
   if (pathname === '/stay') return STAY_CHECKED
-  if (pathname === '/job') return JOB_CHECKED
+  const plan = GUIDE_PLANS.find(({ href }) => href === pathname)
+  if (plan) return plan.checked
   return pathname === '/help' ? HELP_CHECKED : undefined
 }
 
@@ -54,7 +55,8 @@ function planSteps(pathname, language, settleIn) {
   if (PATHS[id]) return pathSteps(id, settleIn, language)
   if (id === 'asylum') return asylumStages(language).flatMap((stage) => stage.steps ?? ASYLUM_STEPS)
   if (id === 'stay') return stayStages(language).flatMap((stage) => stage.steps)
-  if (id === 'job') return jobStages(language).flatMap((stage) => stage.steps)
+  const plan = GUIDE_PLANS.find((item) => item.id === id)
+  if (plan) return plan.steps.map((step) => stepIn(step, language))
   return STORED_LISTS[id] ? storedStepsIn(STORED_LISTS[id].steps, language) : null
 }
 

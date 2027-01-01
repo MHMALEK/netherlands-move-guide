@@ -23,6 +23,7 @@ import SettleIn from './pages/SettleIn'
 import Asylum from './pages/Asylum'
 import Job from './pages/Job'
 import Stay from './pages/Stay'
+import Housing from './pages/Housing'
 import AfterMoving from './pages/AfterMoving'
 import Privacy from './pages/Privacy'
 import Shared from './pages/Shared'
@@ -72,6 +73,7 @@ function App() {
           <Route path="/asylum" element={<Asylum />} />
           <Route path="/stay" element={<Stay />} />
           <Route path="/job" element={<Job />} />
+          <Route path="/housing" element={<Housing />} />
           <Route path="/family-visit" element={<StoredList id="family-visit" />} />
           <Route path="/bring-family" element={<StoredList id="bring-family" />} />
           <Route path="/ind" element={<StoredList id="ind" />} />
