@@ -12,9 +12,11 @@ export const REPORT_KINDS = ['facts', 'link', 'language', 'other']
 export const DETAILS_MAX = 1000
 const PAGE_MAX = 200
 
-/** Pages with a form of their own, where this one would be in the way. */
+/** Pages with a form of their own, and everything under them. */
 const WITHOUT = ['/account', '/sign-in', '/sign-up', '/shared']
-export const canReport = (pathname) => !WITHOUT.some((page) => pathname === page || pathname.startsWith(`${page}/`))
+/** Pages that only lead to other pages, or say nothing about the Netherlands. */
+const WITHOUT_ITSELF = ['/start', '/articles', '/letters', '/say', '/apps', '/install', '/privacy']
+export const canReport = (pathname) => !WITHOUT_ITSELF.includes(pathname) && !WITHOUT.some((page) => pathname === page || pathname.startsWith(`${page}/`))
 
 // Tabs and line ends stay, other control characters go.
 // eslint-disable-next-line no-control-regex
