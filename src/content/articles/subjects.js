@@ -1,0 +1,69 @@
+/**
+ * The subjects on /articles, in the order the site shows them. Every article is in exactly one.
+ * This list keeps the site calm while it grows: new articles and plan pages go here, not on Home.
+ * The rules for new guides are in docs/guides.md.
+ *
+ * A subject: { id, picture, title, text, plans, articles }.
+ *   `text`      a few words about what is inside, so someone can choose without opening it.
+ *   `plans`     pages with steps to tick about this subject, `{ href, title }`. They come first.
+ *   `articles`  slugs, the question most people have first.
+ */
+export const MOST_ARTICLES = 6
+
+export const SUBJECTS = [
+  {
+    id: 'residence',
+    picture: 'permit',
+    title: { en: 'Visa, residence and passport', fa: 'ویزا، اقامت و پاسپورت' },
+    text: { en: 'Which permit, how to get it and how to stay', fa: 'کدام اقامت، چطور می‌گیرید و چطور می‌مانید' },
+    plans: [
+      { href: '/ind', title: { en: 'Plan: your residence permit', fa: 'برنامه: گرفتن اقامت' } },
+      { href: '/stay', title: { en: 'Plan: permanent residence and Dutch passport', fa: 'برنامه: اقامت دائم و پاسپورت هلندی' } },
+    ],
+    articles: ['understanding-dutch-immigration-process'],
+  },
+  {
+    id: 'home',
+    picture: 'key',
+    title: { en: 'Renting and buying a home', fa: 'اجاره و خرید خانه' },
+    text: { en: 'Finding a place, the contract, costs and problems', fa: 'پیدا کردن خانه، قرارداد، هزینه و مشکلات' },
+    articles: ['finding-first-home-netherlands'],
+  },
+  {
+    id: 'work',
+    picture: 'work',
+    title: { en: 'Work and business', fa: 'کار و کسب‌وکار' },
+    text: { en: 'A job, your contract and rights, your own company', fa: 'پیدا کردن کار، قرارداد و حقوق شما، شرکت خودتان' },
+    articles: ['working-netherlands-complete-guide', 'start-business'],
+  },
+  {
+    id: 'money',
+    picture: 'tax',
+    title: { en: 'Tax and money', fa: 'مالیات و پول' },
+    text: { en: 'What you pay and what you can get back', fa: 'چه می‌پردازید و چه پس می‌گیرید' },
+    articles: ['taxes'],
+  },
+  {
+    id: 'family',
+    picture: 'family',
+    title: { en: 'Family and school', fa: 'خانواده و مدرسه' },
+    text: { en: 'Marriage, divorce, children and education', fa: 'ازدواج، طلاق، بچه‌ها و تحصیل' },
+    articles: ['family-and-marriage', 'dutch-education-system-explained'],
+  },
+  {
+    id: 'getting-around',
+    picture: 'taxi',
+    title: { en: 'Driving', fa: 'گواهینامه و رانندگی' },
+    text: { en: 'Your licence, lessons, rules and accidents', fa: 'گواهینامه، آموزش، قوانین و تصادف' },
+    articles: ['exchange-driving-licence', 'get-dutch-driving-licence', 'driving'],
+  },
+  {
+    id: 'daily-life',
+    picture: 'canal_houses',
+    title: { en: 'Laws and daily life', fa: 'قانون و زندگی روزمره' },
+    text: { en: 'Rules, organisations and how people do things', fa: 'قانون‌ها، سازمان‌ها و عادت‌های مردم' },
+    articles: ['dutch-rules', 'who-is-who', 'culture-and-daily-life'],
+  },
+]
+
+export const subjectOf = (slug) => SUBJECTS.find(({ articles }) => articles.includes(slug))

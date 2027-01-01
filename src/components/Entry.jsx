@@ -1,9 +1,9 @@
 import { ChevronDown, ChevronRight, ExternalLink, Phone } from 'lucide-react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { taskLink } from '../content/taskNames'
 import { englishProps } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
-import { useVisitState } from '../hooks/useVisitState'
+import { useOpenRow } from '../hooks/useOpenRow'
 import { useTranslations } from '../utils/translations'
 import Pictogram, { LetterTile } from './Pictogram'
 import Reveal from './Reveal'
@@ -105,10 +105,7 @@ export function EntryBody({ say = '', more = '', parts = [], links = [], see = n
 /** A row with the short answer, that opens in place for the rest. `#id` in the address opens it too. */
 function Entry({ id, title, language: textLanguage = 'en', text, picture = '', letter = '', ...rest }) {
   const { language } = useLocale()
-  const { hash, key } = useLocation()
-  // `true` is open. A key is the visit in which it was closed, so a later link to it opens it again.
-  const [state, setState] = useVisitState(`entry.${id}`, null)
-  const open = state === true || (hash === `#${id}` && state !== key)
+  const [open, toggle] = useOpenRow(id)
 
   return (
     <li id={id} {...englishProps(textLanguage === 'en', language)} className="scroll-mt-20 border-b border-gray-200 last:border-b-0">
@@ -116,7 +113,7 @@ function Entry({ id, title, language: textLanguage = 'en', text, picture = '', l
         <button
           type="button"
           aria-expanded={open}
-          onClick={() => setState(open ? key : true)}
+          onClick={toggle}
           className="group flex min-h-14 w-full touch-manipulation items-start gap-3 py-3.5 text-start"
         >
           {picture ? <Pictogram name={picture} className="mt-0.5 size-10" /> : null}
