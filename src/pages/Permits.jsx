@@ -197,7 +197,7 @@ function Facts({ facts }) {
   return (
     <dl className="grid grid-cols-2 gap-3">
       {['fee', 'decision', 'valid', 'work'].map((key) => (
-        <div key={key} className="rounded-2xl bg-sign-tint p-3 sm:p-4">
+        <div key={key} className="rounded-2xl border border-line bg-white p-3 sm:p-4">
           <dt className="text-sm text-gray-700">{inLanguage(TEXT[key], language)}</dt>
           <dd className="mt-0.5 font-semibold leading-snug [overflow-wrap:anywhere]">{inLanguage(facts[key], language)}</dd>
         </div>

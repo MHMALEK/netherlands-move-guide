@@ -268,7 +268,7 @@ export const appGroupHead = (group, language) => ({
 })
 
 export const permitHead = (permit, language) => ({
-  title: language === 'fa' ? `${permit.title.fa}: شرط‌ها، هزینه و زمان اقامت هلند` : `${permit.title.en}: conditions, cost and time in the Netherlands`,
+  title: language === 'fa' ? `${(permit.search ?? permit.title).fa}: شرط‌ها، هزینه و زمان اقامت هلند` : `${(permit.search ?? permit.title).en}: conditions, cost and time in the Netherlands`,
   description: inLanguage(permit.fits, language),
 })
 

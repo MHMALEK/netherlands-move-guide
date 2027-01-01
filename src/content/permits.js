@@ -3,6 +3,7 @@
  * For someone who is still thinking about moving as much as for someone who is here. General information: IND decides.
  *
  * All text is `{ en, fa }`. Each permit has its own page at `/permits/<id>`: `facts` and `needs` are open, `more` is closed.
+ * `search` is what people type for it, for the title in search engines, when the title on the page would not be clear there.
  * Check again:
  * - each 1 January: FEES and INCOME. IND publishes them on the two pages below before it updates the page of each permit.
  * - each 1 July: the amounts of INCOME that follow the minimum wage (`partner`, `gvva`, `freelance`, `researcher`).
@@ -573,6 +574,7 @@ export const PERMITS = [
     id: 'partner',
     dutch: 'verblijf bij partner',
     title: { en: 'To my husband, wife or partner', fa: 'پیش همسر یا شریک زندگی' },
+    search: { en: 'Partner visa', fa: 'ویزای همسر' },
     fits: {
       en: 'Your partner is Dutch, or lives there with a residence permit.',
       fa: 'همسر یا شریک شما هلندی است یا با اجازهٔ اقامت آنجا زندگی می‌کند.',
@@ -661,6 +663,7 @@ export const PERMITS = [
     id: 'child',
     dutch: 'verblijf bij ouder',
     title: { en: 'Child under 18 with a parent', fa: 'بچهٔ زیر ۱۸ سال پیش پدر یا مادر' },
+    search: { en: 'Residence permit for a child', fa: 'اقامت برای بچه' },
     fits: {
       en: 'Your child comes to live with you in the Netherlands, or is born there.',
       fa: 'بچه‌تان برای زندگی پیش شما به هلند می‌آید، یا آنجا به دنیا آمده است.',
@@ -1453,7 +1456,7 @@ export const COMPARE_PATH = permitPath('compare')
 export const COMPARED = [
   {
     id: 'highly-skilled-migrant',
-    short: { en: 'Highly skilled migrant', fa: 'نیروی متخصص' },
+    short: { en: 'Highly skilled migrant', fa: 'هایلی اسکیلد (نیروی متخصص)' },
     best: {
       en: 'Fastest and simplest, if your employer is recognised by IND. No diploma needed, and a lower salary limit under 30 or after graduating.',
       fa: 'سریع‌ترین و ساده‌ترین، اگر IND کارفرما را تأیید کرده باشد. مدرک لازم نیست، و حد حقوق زیر ۳۰ سال یا بعد از فارغ‌التحصیلی پایین‌تر است.',
@@ -1556,7 +1559,7 @@ export const COMPARE_ROWS = [
     cells: [
       { en: 'Allowed.', fa: 'مجاز است.' },
       { en: 'Allowed.', fa: 'مجاز است.' },
-      { en: 'Not with this permit.', fa: 'با این اقامت نه.' },
+      { en: 'Normally not. You may only do the work in your document.', fa: 'معمولاً نه. فقط کاری مجاز است که در مدرک شما نوشته شده.' },
     ],
   },
   {
