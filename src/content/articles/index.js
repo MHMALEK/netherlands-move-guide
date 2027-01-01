@@ -36,6 +36,12 @@ import school from './dutch-education-system-explained.js'
 import taxes from './taxes.js'
 import whoIsWho from './who-is-who.js'
 import work from './working-netherlands-complete-guide.js'
+import healthInsurance from './health-insurance-explained.js'
+import gp from './gp-not-taken-seriously.js'
+import urgentCare from './urgent-medical-help.js'
+import dentist from './dentist-medicines-glasses.js'
+import pregnancy from './pregnancy-and-birth.js'
+import mentalHealth from './mental-health.js'
 
 export const ARTICLES = [
   permits,
@@ -50,6 +56,12 @@ export const ARTICLES = [
   work,
   losingJob,
   startBusiness,
+  healthInsurance,
+  gp,
+  urgentCare,
+  dentist,
+  pregnancy,
+  mentalHealth,
   taxes,
   exchangeLicence,
   dutchLicence,

@@ -290,6 +290,7 @@ export const HOWTO = [
       url: 'https://www.thuisarts.nl/dutch-healthcare/choosing-gp',
       title: { en: 'Choosing a GP', fa: 'انتخاب پزشک خانواده (به انگلیسی)' },
     },
+    see: { href: '/articles/gp-not-taken-seriously', title: { en: 'The GP sends me home. What can I do?', fa: 'پزشک خانواده جدی‌ام نمی‌گیرد. چه کار کنم؟' } },
     also: 'huisarts family doctor general practitioner physician practice pharmacy apotheek دکتر طبیب مطب داروخانه پزشک عمومی',
   },
   {
@@ -376,6 +377,7 @@ export const HOWTO = [
       url: 'https://www.thuisarts.nl/dutch-healthcare/what-questions-can-i-see-my-gp',
       title: { en: 'When to see the GP', fa: 'کی پیش پزشک خانواده برویم (به انگلیسی)' },
     },
+    see: { href: '/articles/gp-not-taken-seriously', title: { en: 'No referral, or a long waiting list?', fa: 'معرفی‌نامه نمی‌دهند یا نوبت طولانی است؟' } },
     also: 'referral verwijzing gynaecologist dermatologist psychologist mental health ziekenhuis دکتر متخصص زنان پوست روانشناس معرفی نامه',
   },
   {
@@ -404,6 +406,7 @@ export const HOWTO = [
       url: 'https://www.workinnl.nl/en/living-in-nl/care/dentist/default.aspx',
       title: { en: 'The dentist', fa: 'دندان‌پزشک (به انگلیسی)' },
     },
+    see: { href: '/articles/dentist-medicines-glasses', title: { en: 'Who pays the dentist, medicines and glasses?', fa: 'پول دندان، دارو و عینک با کیست؟' } },
     also: 'tooth teeth toothache tandarts دندان درد دندون',
   },
   {
@@ -433,6 +436,7 @@ export const HOWTO = [
       url: 'https://www.government.nl/documents/question-and-answer/health-insurance/when-do-i-need-to-take-out-health-insurance-if-i-come-to-live-in-the-netherlands',
       title: { en: 'When to take out health insurance', fa: 'چه وقت بیمهٔ درمانی بگیریم (به انگلیسی)' },
     },
+    see: { href: '/articles/health-insurance-explained', title: { en: 'How to choose, and what you still pay yourself', fa: 'چطور انتخاب کنید و چه چیزی باز هم با خودتان است' } },
     also: 'insurance insurer zorgverzekering medical cover بیمه درمان',
   },
   {
@@ -459,7 +463,7 @@ export const HOWTO = [
       url: 'https://www.thuisarts.nl/zwanger/ik-ben-zwanger-belangrijke-adviezen',
       title: { en: 'Pregnant: important advice (Dutch)', fa: 'توصیه‌های مهم دورهٔ بارداری (به هلندی)' },
     },
-    see: { href: '/how#register-birth', title: { en: 'Register a birth', fa: 'ثبت تولد نوزاد' } },
+    see: { href: '/articles/pregnancy-and-birth', title: { en: 'Care, costs, the birth and the weeks after', fa: 'مراقبت، هزینه، زایمان و هفته‌های بعد' } },
     also: 'pregnancy baby midwife birth zwanger verloskundige kraamzorg حامله بارداری حاملگی زایمان نوزاد ماما',
   },
   {
