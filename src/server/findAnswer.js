@@ -1,5 +1,6 @@
 import { APP_GUIDE, appPath } from '../content/appGuide.js'
 import { DUTCH_TEXTS, dutchPath } from '../content/dutchTexts.js'
+import { EARLY } from '../content/early.js'
 import { NATIONAL_HELP } from '../content/freeHelp.js'
 import { ARTICLES } from '../content/articles/index.js'
 import { GUIDE_PLANS } from '../content/guidePlans.js'
@@ -36,6 +37,7 @@ export const CATALOGUE = [
   ),
   ...DUTCH_TEXTS.map((item) => ({ id: `say/${item.id}`, href: dutchPath(item.id), about: `Ready Dutch email and phone sentences: ${item.title.en}` })),
   ...on('/words', WORDS, (item) => `${item.term}: ${item.meaning}`),
+  ...on('/tips', EARLY, (item) => item.title.en),
   ...on('/tips', TIPS, (item) => item.term),
   ...on('/scams', SCAMS, (item) => `Scam: ${item.term}`),
   ...on('/help', NATIONAL_HELP, (item) => `Free help: ${item.name.en}`),

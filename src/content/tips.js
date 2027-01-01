@@ -1,4 +1,4 @@
-/** Things people only find out after a while. Each one was read on its official page on 2026-12-29. */
+/** Things people only find out after a while. The ten to know first are in early.js, on the same page. Each one was read on its official page on 2026-12-29. */
 export const TIP_GROUPS = [
   { id: 'letters', title: 'Letters and official matters' },
   { id: 'health', title: 'Health' },
@@ -10,18 +10,6 @@ export const TIP_GROUPS = [
 ]
 
 export const TIPS = [
-  {
-    id: 'open-letters',
-    group: 'letters',
-    term: 'Open every letter the day it arrives',
-    meaning: 'Official letters often have a last day to act, and it does not move when you are late.',
-    more: 'Look for three things: who sent it, the date (dagtekening), and an amount or a last day. For objecting to a decision you usually have 6 weeks.',
-    officialLink: {
-      url: 'https://www.government.nl/themes/government-and-democracy/objections-complaints-and-appeals/objecting-to-a-decision-made-by-a-public-authority',
-      title: 'Objecting to a decision',
-    },
-    see: { href: '/words#dagtekening', title: 'Words on letters' },
-  },
   {
     id: 'free-help-letters',
     group: 'letters',
@@ -62,15 +50,6 @@ export const TIPS = [
     },
   },
   {
-    id: 'huisarts-first',
-    group: 'health',
-    term: 'Ill? Call your huisarts, not the hospital',
-    meaning: 'The family doctor is the first stop for almost everything. A hospital sees you after a referral.',
-    more: 'In the evening, at night and at the weekend you call the huisartsenpost. Only a life-threatening situation is 112.',
-    officialLink: { url: 'https://www.thuisarts.nl/dutch-healthcare', title: 'Dutch healthcare in English' },
-    task: 'doctor',
-  },
-  {
     id: 'health-bill',
     group: 'health',
     term: 'Insured, and still a bill',
@@ -95,17 +74,6 @@ export const TIPS = [
     see: { href: '/words#betalingsregeling', title: 'What to ask for' },
   },
   {
-    id: 'benefits-change',
-    group: 'money',
-    term: 'Benefits can be asked back',
-    meaning: 'Toeslagen are paid in advance, on an estimate of your income. Report every change within 4 weeks.',
-    more: 'A raise, a new partner or someone moving in can change what you get. If you got too much, you pay it back later.',
-    officialLink: {
-      url: 'https://www.belastingdienst.nl/wps/wcm/connect/bldcontenten/belastingdienst/individuals/benefits/how_do_benefits_work/how_do_benefits_work',
-      title: 'How benefits work',
-    },
-  },
-  {
     id: 'undo-debit',
     group: 'money',
     term: 'You can undo a direct debit',
@@ -115,18 +83,6 @@ export const TIPS = [
       url: 'https://consument.acm.nl/rekeningen-en-incassoprocedures/automatisch-incasso-terugboeken',
       title: 'Taking back a direct debit (Dutch)',
     },
-  },
-  {
-    id: 'before-you-sign',
-    group: 'home',
-    term: 'Ask three things before you sign for a home',
-    meaning: 'Can I register here? What is in the rent? How do I end the contract?',
-    more: 'If you stay longer than 4 months you must register at your home address. Without that you get no BSN as a resident, so do not take a home where the landlord says no.',
-    officialLink: {
-      url: 'https://www.government.nl/themes/building-and-housing/housing/rented-housing/step-by-step-plan-for-tenants',
-      title: 'Step-by-step plan for tenants',
-    },
-    task: 'housing',
   },
   {
     id: 'rent-too-high',

@@ -5,6 +5,7 @@ import Entry, { EntryBody, PhoneButton } from '../components/Entry'
 import { LinkRow } from '../components/InfoSections'
 import PageTitle from '../components/PageTitle'
 import { entriesIn, inGroups, scamEntry, tipEntry, wordEntry } from '../content/entries'
+import { EARLY_CHECKED, earlyGroupsIn } from '../content/early'
 import { exploreGroupsIn } from '../content/explore'
 import { findQuestion, HOWTO_CHECKED, howToEntry, howToGroupsIn, howToPath } from '../content/howTo'
 import { questionHead } from '../content/pageHead'
@@ -109,6 +110,20 @@ export function TipsPage() {
         intro={t('tipsIntro')}
         picture={PAGE_PICTURES.tips}
       />
+      {earlyGroupsIn(language).map((group) => (
+        <section key={group.id} aria-labelledby={group.id} className="mt-8 first-of-type:mt-0">
+          <h2 id={group.id} className="text-lg font-bold">
+            {group.title}
+          </h2>
+          <ul className="panel mt-3">{group.items.map(showEntry)}</ul>
+        </section>
+      ))}
+      <ul className="panel mt-4">
+        <LinkRow to="/asylum" picture="asylum" title={t('afterMovingAsylum')} text={t('afterMovingAsylumText')} />
+      </ul>
+      <p className="mt-4 text-sm leading-relaxed text-gray-600">{t('howChecked').replace('{date}', formatDate(EARLY_CHECKED, language))}</p>
+      <h2 className="mt-12 text-xl font-bold">{t('moreTips')}</h2>
+      <p className="mb-4 mt-1 leading-relaxed text-gray-600">{t('moreTipsText')}</p>
       <Directory groups={groups} searchLabel={t('searchTips')} noResults={t('noResults')} renderItem={showEntry} />
     </>
   )

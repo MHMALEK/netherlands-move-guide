@@ -131,10 +131,10 @@ export const PAGE_HEADS = {
     },
   },
   '/tips': {
-    title: { en: 'Living in the Netherlands: good to know', fa: 'زندگی در هلند: چیزهایی که خوب است بدانید' },
+    title: { en: 'Moving to the Netherlands: 10 things to know early', fa: 'مهاجرت به هلند: ۱۰ چیزی که زود باید بدانید' },
     description: {
-      en: 'Things newcomers in the Netherlands often find out too late, about letters, health, money, home, travel and shops. Each with its official page.',
-      fa: 'چیزهایی که تازه‌واردها در هلند معمولاً دیر می‌فهمند: نامه‌ها، سلامت، پول، خانه، رفت‌وآمد و خرید. هر کدام با صفحهٔ رسمی.',
+      en: 'A short read for newcomers and for people thinking about moving: permit, home, BSN, health insurance, doctor, letters. What goes wrong, what to do, and the official page.',
+      fa: 'کوتاه، برای تازه‌واردها و کسانی که به مهاجرت فکر می‌کنند: اقامت، خانه، BSN، بیمه، پزشک و نامه‌ها. چرا مهم است، چه کار کنید، و صفحهٔ رسمی.',
     },
   },
   '/explore': {
