@@ -44,3 +44,20 @@ test('on Vercel the deployment signs in to the gateway by itself', () => {
   assert.match(serviceFor({}, 'token').base, /ai-gateway\.vercel\.sh/)
   assert.equal(serviceFor({}), null)
 })
+
+test('only the gateway is told about a second model', async () => {
+  const sent = []
+  const fetcher = async (url, init) => {
+    sent.push(JSON.parse(init.body))
+    return answering('{"ids":[]}')()
+  }
+  await findAnswer('doctor', { env: {}, deploymentToken: 'token', fetcher })
+  await findAnswer('doctor', { env, fetcher })
+  assert.equal(sent[0].providerOptions.gateway.models.length, 1)
+  assert.equal(sent[1].providerOptions, undefined)
+})
+
+test('the newer tools and permits can be found too', () => {
+  const hrefs = CATALOGUE.map(({ href }) => href)
+  for (const href of ['/allowances', '/what-to-bring', '/permits', '/permits/partner']) assert.ok(hrefs.includes(href), href)
+})
