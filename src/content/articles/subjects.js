@@ -50,9 +50,9 @@ export const SUBJECTS = [
   {
     id: 'money',
     picture: 'tax',
-    title: { en: 'Tax and money', fa: 'مالیات و پول' },
-    text: { en: 'What you pay and what you can get back', fa: 'چه می‌پردازید و چه پس می‌گیرید' },
-    articles: ['taxes'],
+    title: { en: 'Money, allowances and tax', fa: 'پول، کمک‌هزینه و مالیات' },
+    text: { en: 'Cost of living, allowances, bills and debts, your tax return', fa: 'هزینهٔ زندگی، کمک‌هزینه‌ها، قبض و بدهی، اظهارنامه' },
+    articles: ['cost-of-living', 'which-allowances', 'allowance-pay-back', 'bills-and-debts', 'taxes'],
   },
   {
     id: 'family',

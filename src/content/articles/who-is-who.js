@@ -45,7 +45,7 @@ export default {
         { url: 'https://www.svb.nl/en/', title: { en: 'SVB in English', fa: 'SVB (به انگلیسی)' } },
       ],
       see: [
-        { href: '/how#benefits', title: { en: 'Which allowances can I get?', fa: 'چه کمک‌هزینه‌ای می‌گیرم؟' } },
+        { href: '/articles/which-allowances', title: { en: 'Which allowances can I get?', fa: 'چه کمک‌هزینه‌ای می‌گیرم؟' } },
         { href: '/articles/taxes', title: { en: 'Tax in plain words', fa: 'مالیات به زبان ساده' } },
       ],
     },

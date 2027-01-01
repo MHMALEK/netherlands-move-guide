@@ -178,7 +178,7 @@ export default {
         { url: 'https://www.juridischloket.nl/schulden-en-incasso/incasso-en-betalingsachterstand/zorgpremie-achterstand/', title: { en: 'Behind with your insurance (in Dutch)', fa: 'عقب‌افتادن پول بیمه (به هلندی)' } },
       ],
       see: [
-        { href: '/how#benefits', title: { en: 'How to ask for benefits', fa: 'روش گرفتن کمک‌هزینه' } },
+        { href: '/articles/which-allowances#health', title: { en: 'Zorgtoeslag: up to which income?', fa: 'zorgtoeslag: تا چه درآمدی؟' } },
         { href: '/how#cannot-pay', title: { en: 'I cannot pay my bills', fa: 'نمی‌توانم قبض‌هایم را بدهم' } },
       ],
     },

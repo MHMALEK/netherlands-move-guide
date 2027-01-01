@@ -215,7 +215,7 @@ export const JOB_STAGES = [
           url: 'https://www.belastingdienst.nl/wps/wcm/connect/bldcontenten/belastingdienst/individuals/benefits/how_do_benefits_work/i_want_to_submit_a_change/what_changes_do_i_have_to_submit',
           title: { en: 'Dienst Toeslagen: changes to report', fa: 'Dienst Toeslagen: چه تغییرهایی را خبر بدهید (به انگلیسی)' },
         },
-        see: { href: '/how#benefits', title: { en: 'Which allowances can I get?', fa: 'چه کمک‌هزینه‌هایی می‌توانم بگیرم؟' } },
+        see: { href: '/articles/which-allowances', title: { en: 'Which allowances can I get?', fa: 'چه کمک‌هزینه‌هایی می‌توانم بگیرم؟' } },
       },
     ],
   },
