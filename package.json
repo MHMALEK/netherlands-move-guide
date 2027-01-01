@@ -8,7 +8,8 @@
     "build": "node scripts/migrate.mjs && vite build && vite build --ssr src/entry-server.jsx --outDir dist-server && node scripts/prerender.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
-    "check:persian": "node scripts/check-persian.mjs"
+    "check:persian": "node scripts/check-persian.mjs",
+    "check:sources": "node scripts/check-sources.mjs"
   },
   "dependencies": {
     "@clerk/backend": "^3.24.0",

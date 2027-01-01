@@ -3,9 +3,10 @@
  * a new service, a new thing we save, other statistics (`utils/analytics.js`, `utils/visitToCount.js`),
  * another table (`db/migrations`). Promise nothing that the code does not do.
  */
+import { REPORTS_OPEN } from './pageReport.js'
 import { SHARING_OPEN } from './sharing.js'
 
-export const PRIVACY_CHANGED = '2026-12-31'
+export const PRIVACY_CHANGED = '2027-01-01'
 
 export const PRIVACY = {
   title: { en: 'Privacy', fa: 'حریم خصوصی' },
@@ -142,8 +143,28 @@ const SHARED_TEXTS = {
   },
 }
 
-export const privacySections = ({ ai = false, sharing = SHARING_OPEN } = {}) => [
+const PAGE_REPORTS = {
+  id: 'reports',
+  title: { en: 'Telling us that something is wrong', fa: 'خبر دادن از یک اشتباه' },
+  points: {
+    en: [
+      'When you use “Is something wrong on this page?”, we save the page, its language, what you chose, what you wrote and the time. We do not save who you are, also when you are signed in.',
+      'This is in our database at Neon. We read it to correct the site, and it never shows on the site.',
+      'We remove these messages after a year. We cannot find yours earlier, because we do not know which one is yours.',
+      'Nothing about it goes to the services that count visits.',
+    ],
+    fa: [
+      'وقتی از «چیزی در این صفحه اشتباه است؟» استفاده می‌کنید، صفحه، زبان آن، گزینه‌ای که انتخاب کرده‌اید، متنتان و زمان را ذخیره می‌کنیم. ذخیره نمی‌کنیم شما که هستید، حتی اگر وارد حساب شده باشید.',
+      'این در پایگاه دادهٔ ما نزد Neon است. آن را می‌خوانیم تا سایت را درست کنیم و هیچ‌وقت در سایت نشان داده نمی‌شود.',
+      'این پیام‌ها را بعد از یک سال پاک می‌کنیم. زودتر نمی‌توانیم پیام شما را پیدا کنیم، چون نمی‌دانیم کدام مال شماست.',
+      'هیچ چیزی از آن به سرویس‌های شمارش بازدید فرستاده نمی‌شود.',
+    ],
+  },
+}
+
+export const privacySections = ({ ai = false, sharing = SHARING_OPEN, reports = REPORTS_OPEN } = {}) => [
   ...SECTIONS,
+  ...(reports ? [PAGE_REPORTS] : []),
   ...(ai ? [ASKING_AI] : []),
   ...(sharing ? [SHARED_TEXTS] : []),
 ]
@@ -166,7 +187,7 @@ export const SERVICES = [
   {
     name: 'Neon',
     url: 'https://neon.com/privacy-policy',
-    text: { en: 'The database with what is in your account', fa: 'پایگاه دادهٔ چیزهایی که در حسابتان است' },
+    text: { en: 'The database with what is in your account and what people say is wrong on a page', fa: 'پایگاه دادهٔ چیزهایی که در حسابتان است و اشتباه‌هایی که خبر داده می‌شود' },
   },
   { name: 'PostHog', url: 'https://posthog.com/privacy', text: { en: 'Statistics about how the site is used', fa: 'آمار استفاده از سایت' } },
   { name: 'Sanity', url: 'https://www.sanity.io/legal/privacy', text: { en: 'Keeps the texts of the guides', fa: 'متن راهنماها در آن است' } },
