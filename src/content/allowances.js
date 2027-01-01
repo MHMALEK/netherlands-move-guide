@@ -31,12 +31,6 @@ export const ALLOWANCES_TEXT = {
     en: 'A few short questions, about one minute. Not in the Netherlands yet? Answer for when you live here.',
     fa: 'چند سؤال کوتاه، حدود یک دقیقه. هنوز در هلند نیستید؟ برای وقتی جواب بدهید که اینجا زندگی می‌کنید.',
   },
-  private: {
-    en: 'Your answers stay in this browser tab. We do not get them.',
-    fa: 'جواب‌های شما در همین برگهٔ مرورگر می‌ماند و به ما نمی‌رسد.',
-  },
-  question: { en: 'Question {number}', fa: 'سؤال {number}' },
-  back: { en: 'Previous question', fa: 'سؤال قبلی' },
   resultTitle: { en: 'Your answer', fa: 'جواب شما' },
   nothing: { en: 'With these answers you can probably not get an allowance now.', fa: 'با این جواب‌ها احتمالاً الان کمک‌هزینه‌ای به شما نمی‌رسد.' },
   likely: { en: 'You can probably get this', fa: 'احتمالاً به شما می‌رسد' },
@@ -51,9 +45,6 @@ export const ALLOWANCES_TEXT = {
   payBackText: { en: 'Report a change within 4 weeks', fa: 'هر تغییر را تا ۴ هفته خبر بدهید' },
   help: { en: 'Free help with this', fa: 'کمک رایگان برای این کار' },
   helpText: { en: 'Someone who looks at your situation', fa: 'کسی که وضعیت شما را نگاه کند' },
-  answers: { en: 'Your answers', fa: 'جواب‌هایی که دادید' },
-  change: { en: 'Change', fa: 'تغییر' },
-  again: { en: 'Start again', fa: 'از اول' },
   estimate: {
     en: 'This is an indication with the rules of 2027, not a decision. Dienst Toeslagen and, for kinderbijslag, the SVB decide.',
     fa: 'این یک برآورد با قانون‌های ۲۰۲۷ است، نه تصمیم رسمی. تصمیم با Dienst Toeslagen و برای kinderbijslag با SVB است.',

@@ -24,6 +24,8 @@ const TENANTS = {
   title: { en: 'Step-by-step plan for tenants', fa: 'راهنمای مستأجر، قدم به قدم (به انگلیسی)' },
 }
 
+const BRING = { href: '/what-to-bring', title: { en: 'Which documents do I bring? Make your own list', fa: 'کدام مدارک را ببرم؟ فهرست خودتان را بسازید' } }
+
 export const HOWTO = [
   {
     id: 'register',
@@ -52,6 +54,7 @@ export const HOWTO = [
       url: 'https://www.government.nl/faq/when-should-i-register-with-the-personal-records-database-as-a-resident',
       title: { en: 'Registering as a resident', fa: 'ثبت‌نام به عنوان ساکن (به انگلیسی)' },
     },
+    see: BRING,
     also: 'registration address town hall city hall gemeente brp inschrijven ثبت نام آدرس اسم نویسی گمینته',
   },
   {
@@ -1050,6 +1053,7 @@ export const HOWTO = [
       url: 'https://www.government.nl/themes/family-health-and-care/registering-a-birth-and-name-of-child/rules-for-registering-a-birth',
       title: { en: 'Rules for registering a birth', fa: 'قانون‌های ثبت تولد (به انگلیسی)' },
     },
+    see: BRING,
     also: 'baby newborn birth certificate geboorteaangifte geboorteakte شناسنامه نوزاد بچه تولد',
   },
   {
@@ -1358,6 +1362,7 @@ export const HOWTO = [
       url: 'https://www.netherlandsworldwide.nl/legalisation/foreign-documents/iran',
       title: { en: 'Documents from Iran', fa: 'مدارک ایران (به انگلیسی)' },
     },
+    see: BRING,
     also: 'legalisation legalization apostille sworn translator birth certificate marriage certificate vertaling سند ازدواج شناسنامه مترجم رسمی مهر سفارت',
   },
   {

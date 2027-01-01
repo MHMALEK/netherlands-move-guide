@@ -81,6 +81,13 @@ export const PAGE_HEADS = {
       fa: 'چند سؤال کوتاه دربارهٔ اقامت، خانه، بچه و درآمد. ببینید zorgtoeslag، huurtoeslag، kinderbijslag، kindgebonden budget یا kinderopvangtoeslag به شما می‌رسد یا نه، و چرا.',
     },
   },
+  '/what-to-bring': {
+    title: { en: 'Which documents do I bring? Gemeente, IND, embassy, bank and GP', fa: 'کدام مدارک را ببرم؟ شهرداری، IND، سفارت، بانک و پزشک' },
+    description: {
+      en: 'Choose your appointment in the Netherlands and answer a few questions. Get your own list of documents for the gemeente (BSN), the IND, the embassy (MVV), a bank, a GP, a school or your first day at work.',
+      fa: 'قرارتان در هلند را انتخاب کنید و به چند سؤال جواب بدهید. فهرست مدارک خودتان را برای شهرداری (BSN)، IND، سفارت (MVV)، بانک، پزشک، مدرسه یا اولین روز کار بگیرید.',
+    },
+  },
   '/housing': {
     title: { en: 'Renting or buying a home in the Netherlands: steps and sites', fa: 'اجاره و خرید خانه در هلند: قدم‌ها و سایت‌ها' },
     description: {
