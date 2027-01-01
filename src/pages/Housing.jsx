@@ -41,6 +41,7 @@ const TEXT = {
   more: { en: 'Read more', fa: 'بیشتر بخوانید' },
 }
 
+const JUMP = 'inline-flex min-h-11 items-center text-sm font-semibold text-sign underline underline-offset-4'
 const ROW = 'min-h-12 cursor-pointer py-3 font-semibold leading-snug'
 
 /** The two plans. The choice is in the address, so a link or the Back button opens the right one. */
@@ -138,10 +139,18 @@ function Route({ id, shown }) {
           {inLanguage(HOUSING_ROUTES.find((route) => route.id === id).title, language)}: {inLanguage(TEXT.plan, language)}
         </h2>
         <ListProgress />
+        <p className="mt-1 flex flex-wrap gap-x-6">
+          <Link to={`#${id}-sites`} className={JUMP}>
+            {inLanguage(TEXT.sites, language)}
+          </Link>
+          <Link to={`#${id}-more`} className={JUMP}>
+            {inLanguage(TEXT.more, language)}
+          </Link>
+        </p>
         <StagePlan stages={stages} icons={ICONS} name={`-${id}`} />
         <Sites route={id} />
         <Figures route={id} />
-        <h2 className="mt-10 text-lg font-bold">{inLanguage(TEXT.more, language)}</h2>
+        <h2 id={`${id}-more`} className="mt-10 scroll-mt-20 text-lg font-bold">{inLanguage(TEXT.more, language)}</h2>
         <ul className="panel mt-3">
           {HOUSING_MORE[id].map(({ href, picture, title, text }) => (
             <LinkRow key={href} to={href} picture={picture} title={inLanguage(title, language)} text={inLanguage(text, language)} />

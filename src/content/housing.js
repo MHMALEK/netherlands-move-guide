@@ -91,7 +91,6 @@ export const HOUSING_ROUTES = [
             id: 'rent-view',
             title: { en: 'See the home before you pay', fa: 'قبل از پرداخت خانه را ببینید' },
             summary: { en: 'Ask about registering, what is in the rent, and the length of the contract.', fa: 'دربارهٔ ثبت‌نام، آنچه در اجاره هست و مدت قرارداد بپرسید.' },
-            rule: { en: 'No viewing, no payment', fa: 'تا ندیده‌اید، پول ندهید' },
             howTo: {
               en: 'Abroad? Ask for a live video tour, or send someone you trust.\n\nVery cheap, a landlord abroad, or pressure to pay today: stop, it is probably a scam.',
               fa: 'خارج از هلند هستید؟ بازدید تصویری زنده بخواهید یا کسی را بفرستید که به او اعتماد دارید.\n\nخیلی ارزان است، صاحب‌خانه خارج است یا فشار می‌آورند همین امروز پول بدهید؟ دست نگه دارید؛ احتمالاً کلاهبرداری است.',
@@ -120,8 +119,7 @@ export const HOUSING_ROUTES = [
           {
             id: 'rent-pay',
             title: { en: 'Pay the deposit and the first month', fa: 'ودیعه و ماه اول را بپردازید' },
-            summary: { en: 'Not a fee for an agency that the landlord hired.', fa: 'نه هزینهٔ بنگاهی که صاحب‌خانه گرفته است.' },
-            rule: { en: 'At most two months of basic rent as a deposit', fa: 'ودیعه حداکثر دو ماه اجارهٔ پایه' },
+            summary: { en: 'The deposit is at most two months of basic rent. You do not pay an agency that the landlord hired.', fa: 'ودیعه حداکثر دو ماه اجارهٔ پایه است. پول بنگاهی را که صاحب‌خانه گرفته شما نمی‌دهید.' },
             howTo: {
               en: 'Pay by bank transfer, after you have the contract. “Contract costs” and “key money” are not allowed.',
               fa: 'بعد از گرفتن قرارداد، با انتقال بانکی بپردازید. «هزینهٔ قرارداد» و «سرقفلی» مجاز نیست.',
