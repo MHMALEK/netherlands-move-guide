@@ -51,6 +51,8 @@ function Group({ id, title, list, children }) {
 }
 
 const FIRST = USEFUL_PAGES.find((page) => page.id === 'tips')
+/** The page with what comes when is reached from My plan. */
+const NOT_A_TILE = ['tips', 'timeline']
 
 /** Everything the site has, as one set of choices. Each one opens its own page. */
 function Options() {
@@ -80,11 +82,10 @@ function Options() {
         ))}
       </Group>
       <Group id="more-plans" title={inLanguage(MORE_PLANS, language)} list="panel">
-        <LinkRow to={DATED_PATHS.includes(lastList) ? lastList : '/global'} picture="calendar" title={t('optionsDates')} />
         {START_OPTIONS.map((option) => (
           <LinkRow
             key={option.option.en}
-            to={option.href}
+            to={option.stage && DATED_PATHS.includes(lastList) ? lastList : option.href}
             picture={PLAN_PICTURES[option.stage ?? option.href.slice(1)]}
             title={inLanguage(option.option, language)}
             text={inLanguage(option.summary, language)}
@@ -93,7 +94,7 @@ function Options() {
         ))}
       </Group>
       <Group id="information" title={t('optionsLookUp')} list="grid grid-cols-2 gap-3">
-        {USEFUL_PAGES.filter((page) => page !== FIRST).map((page) => (
+        {USEFUL_PAGES.filter((page) => !NOT_A_TILE.includes(page.id)).map((page) => (
           <Page
             key={page.id}
             to={page.href}

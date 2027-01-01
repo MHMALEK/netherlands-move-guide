@@ -78,8 +78,8 @@ export const REASONS = [
 /** The other plans on the first page. `stage` opens the plan on what matters then. */
 export const START_OPTIONS = [
   {
-    option: { en: 'I just arrived', fa: 'تازه رسیده‌ام' },
-    summary: { en: 'Registration, bank, insurance, and your deadlines', fa: 'ثبت‌نام، بانک، بیمه و مهلت‌های شما' },
+    option: { en: 'I just arrived: tasks and deadlines', fa: 'تازه رسیده‌ام: کارها و مهلت‌ها' },
+    summary: { en: 'Registration, bank and insurance, with your own dates', fa: 'ثبت‌نام، بانک و بیمه، با تاریخ‌های خودتان' },
     href: '/global',
     stage: 'arrived',
   },
