@@ -1,5 +1,5 @@
-import { useId } from 'react'
-import { searchInfo } from '../content/infoSearch'
+import { useId, useState } from 'react'
+import { firstGroups, repeatsLast, searchInfo } from '../content/infoSearch'
 import { plansFor } from '../content/matchTimeline'
 import { RESULT_PICTURES } from '../content/pictograms'
 import { useLocale } from '../contexts/LocaleContext'
@@ -20,14 +20,54 @@ function withPlans(groups, entries, query) {
   return [...others.slice(0, before), { type: 'plans', items: plans, total: plans.length }, ...others.slice(before)]
 }
 
+/** Few at first, so that the best ones are seen. The rest is one tap away. */
+const FIRST_GROUPS = 5
+const FIRST_ITEMS = 3
+
+const MORE = 'min-h-11 touch-manipulation text-sm font-semibold text-sign underline-offset-4 hover:underline'
+
+function Found({ id, group }) {
+  const { language } = useLocale()
+  const t = useTranslations(language)
+  const [all, setAll] = useState(false)
+  const found = repeatsLast(group.items)
+  const items = all ? found : found.slice(0, FIRST_ITEMS)
+  const more = group.items.length - items.length
+  return (
+    <section aria-labelledby={id} className="mt-8">
+      <GroupHeading id={id} picture={RESULT_PICTURES[group.type]}>
+        {t(`found_${group.type}`)}
+      </GroupHeading>
+      <ul className="panel mt-3">
+        {items.map((item) =>
+          item.external ? (
+            <ExternalRow key={item.id} href={item.href} title={item.title} text={item.text} />
+          ) : (
+            <LinkRow key={item.id} to={item.href} title={item.title} text={item.text} />
+          ),
+        )}
+      </ul>
+      {more ? (
+        <button type="button" onClick={() => setAll(true)} className={`${MORE} mt-1 px-4`}>
+          {t('foundMore').replace('{count}', more.toLocaleString(language))}
+        </button>
+      ) : null}
+    </section>
+  )
+}
+
 /** What a search over the whole site finds, on Home and in the panel of the header. */
 function SearchResults({ query }) {
   const { language } = useLocale()
   const t = useTranslations(language)
   const id = useId()
   const entries = useSearchEntries()
-  const found = searchInfo(entries, query, TYPES)
+  const found = searchInfo(entries, query, TYPES, Infinity)
   const groups = withPlans(found, entries, query)
+  const { first, rest } = firstGroups(groups, FIRST_GROUPS)
+  // A new question starts with the best ones again.
+  const [wideFor, setWideFor] = useState('')
+  const wide = wideFor === query
   return (
     <>
       <PersianOffer query={query} />
@@ -39,22 +79,18 @@ function SearchResults({ query }) {
         </p>
       )}
       {found[0]?.partial ? <p className="pt-6 text-gray-700">{t('foundClosest')}</p> : null}
-      {groups.map((group) => (
-        <section key={group.type} aria-labelledby={`${id}-${group.type}`} className="mt-8">
-          <GroupHeading id={`${id}-${group.type}`} picture={RESULT_PICTURES[group.type]}>
-            {t(`found_${group.type}`)}
-          </GroupHeading>
-          <ul className="panel mt-3">
-            {group.items.map((item) =>
-              item.external ? (
-                <ExternalRow key={item.id} href={item.href} title={item.title} text={item.text} />
-              ) : (
-                <LinkRow key={item.id} to={item.href} title={item.title} text={item.text} />
-              ),
-            )}
-          </ul>
-        </section>
+      {(wide ? groups : first).map((group) => (
+        <Found key={`${query} ${group.type}`} id={`${id}-${group.type}`} group={group} />
       ))}
+      {rest.length && !wide ? (
+        <button
+          type="button"
+          onClick={() => setWideFor(query)}
+          className="press mt-8 min-h-12 w-full py-2.5 touch-manipulation rounded-xl border border-gray-300 bg-white px-4 font-semibold text-sign hover:border-sign"
+        >
+          {t('foundAlsoIn').replace('{places}', rest.map(({ type }) => t(`found_${type}`)).join(language === 'fa' ? '، ' : ', '))}
+        </button>
+      ) : null}
       <AskAi key={query} query={query} entries={entries} />
     </>
   )

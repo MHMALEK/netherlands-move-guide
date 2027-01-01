@@ -124,7 +124,7 @@ export function TipsPage() {
       <p className="mt-4 text-sm leading-relaxed text-gray-600">{t('howChecked').replace('{date}', formatDate(EARLY_CHECKED, language))}</p>
       <h2 className="mt-12 text-xl font-bold">{t('moreTips')}</h2>
       <p className="mb-4 mt-1 leading-relaxed text-gray-600">{t('moreTipsText')}</p>
-      <Directory groups={groups} searchLabel={t('searchTips')} noResults={t('noResults')} renderItem={showEntry} />
+      <Directory groups={groups} searchLabel={t('searchTips')} noResults={t('noResults')} renderItem={showQuestion} />
     </>
   )
 }

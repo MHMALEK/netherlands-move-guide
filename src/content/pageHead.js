@@ -187,17 +187,10 @@ export const PAGE_HEADS = {
     },
   },
   '/websites': {
-    title: { en: 'Useful websites for expats in the Netherlands', fa: 'وب‌سایت‌های مفید برای مهاجران در هلند' },
+    title: { en: 'Official and useful websites for expats in the Netherlands', fa: 'سایت‌های رسمی و مفید برای مهاجران در هلند' },
     description: {
-      en: 'Guides, communities, news in English and welcome centres for newcomers in the Netherlands.',
-      fa: 'راهنماها، انجمن‌ها، خبر به انگلیسی و مراکز خوش‌آمدگویی برای تازه‌واردها در هلند.',
-    },
-  },
-  '/government': {
-    title: { en: 'Official Dutch government websites in one list', fa: 'سایت‌های رسمی دولت هلند در یک فهرست' },
-    description: {
-      en: 'The official pages for immigration, work, tax, DigiD and transport in the Netherlands, each with a short explanation.',
-      fa: 'صفحه‌های رسمی هلند برای مهاجرت، کار، مالیات، DigiD و رفت‌وآمد، هر کدام با یک توضیح کوتاه.',
+      en: 'The official Dutch government sites for immigration, work, tax, DigiD and transport, and guides, communities and news in English, each with a short explanation.',
+      fa: 'سایت‌های رسمی هلند برای مهاجرت، کار، مالیات، DigiD و رفت‌وآمد، و راهنماها، انجمن‌ها و خبر به انگلیسی، هر کدام با یک توضیح کوتاه.',
     },
   },
   '/articles': {

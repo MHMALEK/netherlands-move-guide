@@ -124,6 +124,7 @@ export const PLAN_PICTURES = {
   asylum: 'asylum',
   arrived: 'arrived',
   ind: 'permit',
+  permits: 'permit',
   stay: 'passport',
   housing: 'house',
   job: 'work',

@@ -136,22 +136,11 @@ export const USEFUL_PAGES = [
     id: 'websites',
     href: '/websites',
     short: { en: 'Websites', fa: 'سایت‌ها', fr: 'Sites' },
-    title: { en: 'Websites', fa: 'وب‌سایت‌ها', fr: 'Sites web' },
+    title: { en: 'Official and useful sites', fa: 'سایت‌های رسمی و مفید', fr: 'Sites officiels et utiles' },
     summary: {
-      en: 'Useful sites for daily life',
-      fa: 'سایت‌های مفید برای زندگی روزمره',
-      fr: 'Sites utiles au quotidien',
-    },
-  },
-  {
-    id: 'government',
-    href: '/government',
-    short: { en: 'Government', fa: 'دولتی', fr: 'Officiel' },
-    title: { en: 'Government pages', fa: 'صفحه‌های دولتی', fr: 'Pages officielles' },
-    summary: {
-      en: 'The official pages in one list',
-      fa: 'صفحه‌های رسمی در یک فهرست',
-      fr: 'Les pages officielles en une liste',
+      en: 'The government sites, and guides, communities and news in English',
+      fa: 'سایت‌های دولت، و راهنماها، انجمن‌ها و خبر به انگلیسی',
+      fr: 'Les sites publics, et des guides, communautés et actualités en anglais',
     },
   },
 ]

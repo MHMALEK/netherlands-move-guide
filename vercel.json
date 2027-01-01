@@ -5,6 +5,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/government",
+      "destination": "/websites",
+      "permanent": true
+    },
+    {
+      "source": "/fa/government",
+      "destination": "/fa/websites",
+      "permanent": true
+    },
+    {
       "source": "/ir",
       "destination": "/fa/global",
       "permanent": true

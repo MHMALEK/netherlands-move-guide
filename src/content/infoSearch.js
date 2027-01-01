@@ -59,10 +59,10 @@ export function hasWords(text, query) {
 }
 
 /**
- * Results per type, best match first. Types with nothing are left out.
+ * Results per type, best match first, with the `rank` of the best one and whether its title has a word of the question (`titled`). Types with nothing are left out.
  * When no entry has every word, the entries with the most telling words are given, marked `partial`.
  */
-export function searchInfo(entries, query, types) {
+export function searchInfo(entries, query, types, most = MAX_PER_TYPE) {
   if (plain(query).trim().length < 2) return []
   const words = searchWords(query)
   if (!words.length) return []
@@ -87,14 +87,38 @@ export function searchInfo(entries, query, types) {
   const found = kept
     .map(({ entry, title, inTitle, matched }) => ({
       entry,
+      titled: inTitle.length > 0,
       rank: sum(matched) + sum(inTitle) + words.filter((word) => ` ${title} `.includes(` ${word} `)).length / 2 + (title.startsWith(words[0]) ? 0.5 : 0),
     }))
     .sort((a, b) => b.rank - a.rank)
 
   return types
     .map((type) => {
-      const all = found.filter(({ entry }) => entry.type === type).map(({ entry }) => entry)
-      return { type, items: all.slice(0, MAX_PER_TYPE), total: all.length, partial }
+      const all = found.filter(({ entry }) => entry.type === type)
+      return { type, items: all.slice(0, most).map(({ entry }) => entry), total: all.length, rank: all[0]?.rank ?? 0, titled: all[0]?.titled ?? false, partial }
     })
     .filter((group) => group.total > 0)
+}
+
+/** With the word in its title, what answers a question directly goes before the rest, when both match about as well. */
+const HEAD_START = { howto: 2, plans: 2, articles: 2, tasks: -1, government: -1, websites: -2, explore: -2, shared: -2 }
+
+/**
+ * The groups to show at first and the ones behind "more", both in their own order. Urgent help, and the plan for a
+ * sentence, are always among the first. The others are chosen by their best match.
+ */
+export function firstGroups(groups, most) {
+  const scoreOf = ({ type, rank, titled }) => {
+    if (type === 'urgent' || rank === undefined) return Infinity
+    const start = HEAD_START[type] ?? 0
+    return rank + (titled ? start : Math.min(start, 0))
+  }
+  const chosen = new Set([...groups].sort((a, b) => (scoreOf(a) === scoreOf(b) ? 0 : scoreOf(b) - scoreOf(a))).slice(0, most))
+  return { first: groups.filter((group) => chosen.has(group)), rest: groups.filter((group) => !chosen.has(group)) }
+}
+
+/** Several plans can have the same step. The first of each title comes before the repeats. */
+export function repeatsLast(items) {
+  const isFirst = (item, index) => items.findIndex(({ title }) => title === item.title) === index
+  return [...items.filter(isFirst), ...items.filter((item, index) => !isFirst(item, index))]
 }
