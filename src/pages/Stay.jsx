@@ -1,6 +1,8 @@
 import { ExternalLink, FileText, Flag, FolderCheck, Hourglass, House } from 'lucide-react'
 import { useEffect, useMemo } from 'react'
 import { Link, useLocation } from 'react-router-dom'
+import KeptDetails from '../components/KeptDetails'
+import LinkedText, { WordLinks } from '../components/LinkedText'
 import { ListProgress, SavedNote } from '../components/ListProgress'
 import PlanTitle from '../components/PlanTitle'
 import TaskRow from '../components/TaskRow'
@@ -76,16 +78,24 @@ function Rows({ id, title, note = '', items, language }) {
       {note ? <p className="mt-1 text-sm leading-relaxed text-gray-700">{note}</p> : null}
       <div className="mt-2 divide-y divide-gray-200 border-y border-gray-200">
         {items.map((item) => (
-          <details key={item.id}>
-            <summary className="min-h-12 cursor-pointer py-3 font-semibold leading-snug">{inLanguage(item.title, language)}</summary>
+          <KeptDetails
+            key={item.id}
+            name={item.id}
+            summary={inLanguage(item.title, language)}
+            summaryClass="min-h-12 cursor-pointer py-3 font-semibold leading-snug"
+          >
             <div className="pb-3">
-              <p className="leading-relaxed text-gray-700">{inLanguage(item.text, language)}</p>
+              <WordLinks texts={[inLanguage(item.text, language)]}>
+                <p className="leading-relaxed text-gray-700">
+                  <LinkedText>{inLanguage(item.text, language)}</LinkedText>
+                </p>
+              </WordLinks>
               <a href={item.link.url} target="_blank" rel="noopener noreferrer" className={LINK}>
                 {inLanguage(item.link.title, language)}
                 <ExternalLink className="size-4 shrink-0" aria-hidden />
               </a>
             </div>
-          </details>
+          </KeptDetails>
         ))}
       </div>
     </section>

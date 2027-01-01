@@ -5,7 +5,7 @@
  * lead to a question. Keep phrases telling: "work" or "school" alone is in every text and leads nowhere useful.
  */
 import { wordEntry } from './entries.js'
-import { HOWTO, howToEntry } from './howTo.js'
+import { HOWTO, howToEntry, howToPath } from './howTo.js'
 import { wordsIn } from './persian.js'
 import { WORDS } from './words.js'
 
@@ -15,7 +15,7 @@ export const WORD_PHRASES = {
   bezwaar: { en: ['objection', 'object to a decision', 'object to the decision'], fa: ['اعتراض به تصمیم', 'نامهٔ اعتراض'] },
   aanmaning: { ask: 'cannot-pay' },
   betalingsregeling: { en: ['payment arrangement', 'payment plan'], fa: ['قسط‌بندی', 'پرداخت قسطی'], ask: 'cannot-pay' },
-  incassobureau: { en: ['debt collector', 'debt collection agency'], fa: ['شرکت وصول طلب'], ask: 'cannot-pay' },
+  incassobureau: { en: ['debt collector', 'collection agency', 'debt collection agency'], fa: ['شرکت وصول طلب', 'شرکت وصول بدهی'], ask: 'cannot-pay' },
   boete: { en: ['traffic fine'], fa: ['جریمه'] },
   'automatische-incasso': { en: ['direct debit'], fa: ['برداشت خودکار'] },
   bsn: { en: ['citizen service number'], fa: ['شمارهٔ شهروندی', 'شمارهٔ خدمات شهروندی'], ask: 'bsn' },
@@ -112,7 +112,7 @@ const END = "(?:s|\\u200c?(?:های|هایی|ها|ی|ام|تان|شان|مان))
 const keyOf = (phrase) => phrase.replace(/[\u064b-\u065f\s\u200c]/g, '').toLowerCase()
 
 function build(language) {
-  const questions = new Map(HOWTO.map((item) => [item.id, { ...howToEntry(item, language), href: `/how#${item.id}` }]))
+  const questions = new Map(HOWTO.map((item) => [item.id, { ...howToEntry(item, language), href: howToPath(item.id) }]))
   const phrases = []
   const add = (entry, list = []) => list.forEach((phrase) => phrases.push({ phrase, entry }))
   // A Dutch or English word can stand in a Persian text too.
@@ -133,6 +133,9 @@ function build(language) {
 
 const built = {}
 
+/** More links than this in one paragraph make it hard to read. A word left out here links at its next mention. */
+const MOST = 2
+
 /**
  * Each text in parts: `{ text }` or `{ text, entry }`. Only the first mention of an entry has it, over all the texts
  * together, so that a page does not fill with links. Call it after the Persian texts have loaded.
@@ -143,9 +146,12 @@ export function linkWords(texts, language = 'en') {
   return texts.map((text) => {
     const parts = []
     let from = 0
+    let links = 0
     for (const match of text.matchAll(find)) {
       const { entry } = phrases[match.findIndex((group, index) => index > 0 && group !== undefined) - 1]
+      if (links === MOST) break
       if (seen.has(entry.href)) continue
+      links += 1
       seen.add(entry.href)
       if (match.index > from) parts.push({ text: text.slice(from, match.index) })
       parts.push({ text: match[0], entry })
