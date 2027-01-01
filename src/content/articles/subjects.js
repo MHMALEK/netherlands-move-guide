@@ -17,6 +17,7 @@ export const SUBJECTS = [
     title: { en: 'Visa, residence and passport', fa: 'ویزا، اقامت و پاسپورت' },
     text: { en: 'Which permit, how to get it and how to stay', fa: 'کدام اقامت، چطور می‌گیرید و چطور می‌مانید' },
     plans: [
+      { href: '/what-to-bring', title: { en: 'Check: which documents do I bring?', fa: 'بررسی: کدام مدارک را ببرم؟' } },
       { href: '/permits', title: { en: 'All visas and permits: which one fits you?', fa: 'همهٔ ویزاها و اقامت‌ها: کدام به شما می‌خورد؟' } },
       { href: '/permits/compare', title: { en: 'Highly skilled, Blue Card or ordinary permit?', fa: 'هایلی اسکیلد، بلوکارت یا اقامت معمولی؟' } },
       { href: '/ind', title: { en: 'Plan: your residence permit', fa: 'برنامه: گرفتن اقامت' } },

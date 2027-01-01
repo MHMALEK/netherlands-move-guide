@@ -31,7 +31,7 @@ test('nothing about the asylum page goes to the statistics', () => {
   assert.equal(sent({ event: '$pageview', properties: { $current_url: 'https://www.hometo.nl/fa/asylum' } }), null)
   assert.ok(sent({ event: '$pageview', properties: { $current_url: 'https://www.hometo.nl/work' } }))
   assert.equal(sent({ event: '$autocapture', properties: { $current_url: 'https://www.hometo.nl/say/doctor' } }), null)
-  for (const address of ['https://www.hometo.nl/allowances', 'https://www.hometo.nl/fa/allowances']) {
+  for (const address of ['https://www.hometo.nl/allowances', 'https://www.hometo.nl/fa/allowances', 'https://www.hometo.nl/what-to-bring', 'https://www.hometo.nl/fa/what-to-bring']) {
     assert.equal(sent({ event: '$autocapture', properties: { $current_url: address } }), null)
     assert.ok(sent({ event: '$pageview', properties: { $current_url: address } }))
   }

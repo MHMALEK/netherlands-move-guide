@@ -26,6 +26,7 @@ import { topicPath } from '../content/topics'
 import { URGENT_HELP } from '../content/urgentHelp'
 import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
 import { WEB_LINKS } from '../content/webLinks'
+import { BRING_PATH, BRING_TITLE } from '../content/whatToBring'
 import { WORDS } from '../content/words'
 import { useLocale } from '../contexts/LocaleContext'
 import { fetchSharedPosts, fetchUsefulApps } from '../services/api'
@@ -82,6 +83,14 @@ const storedEntries = (language) => [
     text: inLanguage(PAGE_HEADS[ALLOWANCES_PATH].description, language),
     also: `${ALLOWANCES_TITLE.en} toeslag toeslagen allowance benefit benefits subsidy check calculator low income zorgtoeslag huurtoeslag kinderbijslag kindgebonden budget kinderopvangtoeslag کمک هزینه کمک هزینه‌ها یارانه کمک دولتی درآمد کم محاسبه`,
     href: ALLOWANCES_PATH,
+  },
+  {
+    type: 'plans',
+    id: 'plans-bring',
+    title: inLanguage(BRING_TITLE, language),
+    text: inLanguage(PAGE_HEADS[BRING_PATH].description, language),
+    also: `${BRING_TITLE.en} documents papers checklist what to bring appointment gemeente town hall bsn ind biometrics embassy mvv bank passport birth certificate documenten meenemen afspraak مدارک مدرک لازم چه ببرم قرار نوبت وقت شهرداری سفارت اداره مهاجرت پاسپورت سند تولد شناسنامه`,
+    href: BRING_PATH,
   },
   {
     type: 'plans',

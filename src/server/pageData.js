@@ -21,6 +21,7 @@ import { readOfficialLink } from '../content/stepDetails.js'
 import { STAY_CHECKED, stayStages } from '../content/stay.js'
 import { taskName, taskSlug } from '../content/taskNames.js'
 import { inLanguage } from '../content/usefulPages.js'
+import { BRING_CHECKED, BRING_PATH } from '../content/whatToBring.js'
 import { WORDS } from '../content/words.js'
 import { getTranslation } from '../utils/translations.js'
 
@@ -37,6 +38,7 @@ const checkedOn = (pathname, article) => {
   if (pathname === '/tips') return EARLY_CHECKED
   if (pathname === '/stay') return STAY_CHECKED
   if (pathname === ALLOWANCES_PATH) return ALLOWANCES_CHECKED
+  if (pathname === BRING_PATH) return BRING_CHECKED
   if (/^\/permits(\/|$)/.test(pathname)) return PERMITS_CHECKED
   const plan = GUIDE_PLANS.find(({ href }) => href === pathname)
   if (plan) return plan.checked

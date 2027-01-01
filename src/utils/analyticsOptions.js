@@ -1,9 +1,9 @@
 /** Someone's asylum procedure is nobody else's business, so nothing about that page is sent. */
 const withoutAsylum = (event) => (event && JSON.stringify(event.properties ?? {}).includes('/asylum') ? null : event)
 
-/** What someone fills in for a Dutch text or the allowance check stays with them. Only that a page was opened is counted. */
+/** What someone fills in for a Dutch text or answers in a check stays with them. Only that a page was opened is counted. */
 const withoutAnswers = (event) => {
-  const onPage = /\/(?:say|allowances)(\/|$|[?#])/.test(event?.properties?.$current_url ?? '')
+  const onPage = /\/(?:say|allowances|what-to-bring)(\/|$|[?#])/.test(event?.properties?.$current_url ?? '')
   return onPage && !['$pageview', '$pageleave'].includes(event.event) ? null : event
 }
 
