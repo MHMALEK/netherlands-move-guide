@@ -13,7 +13,7 @@ export const STAY_STORAGE_KEY = 'hometo.checklist.v1.stay'
 export const STAY_CHECKED = '2026-12-31'
 const CHECKED = STAY_CHECKED
 
-const PERMANENT = 'https://ind.nl/en/extend-renew-and-change/permanent-residency/permanent-residence-permit'
+const PERMANENT = 'https://ind.nl/en/replace-extend-renew-and-change/permanent-residency/permanent-residence-permit'
 const EU_LONG_TERM = 'https://ind.nl/en/residence-permits/long-term-eu-residency/apply-for-a-residence-permit-for-long-term-eu-residents'
 const NATURALISATION = 'https://ind.nl/en/dutch-citizenship/becoming-a-dutch-national-through-naturalisation'
 const PURPOSES = 'https://ind.nl/en/temporary-and-non-temporary-purposes-of-residence'

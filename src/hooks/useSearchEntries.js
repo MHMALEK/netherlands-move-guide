@@ -9,8 +9,10 @@ import { HOWTO, howToEntry } from '../content/howTo'
 import { letterPath, SENDERS } from '../content/letters'
 import { LISTS, STORED_LISTS } from '../content/lists'
 import { OFFICIAL_LINKS } from '../content/officialLinks'
+import { comparePermitsHead, PAGE_HEADS } from '../content/pageHead'
 import { PATH_IDS, PATHS } from '../content/paths'
 import { SCAMS } from '../content/scams'
+import { COMPARE_PATH, permitPath, PERMITS } from '../content/permits'
 import { appGroupsIn, scamsIn, senderIn, storedStepsIn, tipsIn, urgentHelpIn, wordsIn } from '../content/persian'
 import { STAY_STEPS } from '../content/stay'
 import { taskName, taskSlug } from '../content/taskNames'
@@ -69,6 +71,30 @@ const storedEntries = (language) => [
     also: `${TIMELINE.title.en} timeline deadlines dates years permanent residence تایم لاین خط زمانی مهلت تاریخ اقامت دائم`,
     href: TIMELINE.href,
   },
+  {
+    type: 'plans',
+    id: 'plans-permits',
+    title: inLanguage(PAGE_HEADS['/permits'].title, language),
+    text: inLanguage(PAGE_HEADS['/permits'].description, language),
+    also: `${PAGE_HEADS['/permits'].title.en} visa types residence permit ویزا انواع ویزا اقامت`,
+    href: '/permits',
+  },
+  {
+    type: 'plans',
+    id: 'plans-permits-compare',
+    title: comparePermitsHead(language).title,
+    text: comparePermitsHead(language).description,
+    also: `${comparePermitsHead('en').title} ${comparePermitsHead('fa').title} compare difference kennismigrant GVVA مقایسه مزایا فرق هایلی اسکیل بلو کارت`,
+    href: COMPARE_PATH,
+  },
+  ...PERMITS.map((permit) => ({
+    type: 'plans',
+    id: `plans-permit-${permit.id}`,
+    title: inLanguage(permit.title, language),
+    text: inLanguage(permit.fits, language),
+    also: `${permit.title.en} ${permit.dutch} ${permit.also} visa permit ویزا اقامت`,
+    href: permitPath(permit.id),
+  })),
   ...SENDERS.map((sender) => senderIn(sender, language)).flatMap((sender) =>
     sender.letters.map((letter) => ({
       type: 'letters',

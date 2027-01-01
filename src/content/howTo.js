@@ -850,6 +850,7 @@ export const HOWTO = [
       url: 'https://ind.nl/en/residence-permits/work/single-permit-gvva',
       title: { en: 'IND: single permit (GVVA)', fa: 'صفحهٔ IND برای مجوز کار و اقامت، GVVA (به انگلیسی)' },
     },
+    see: { href: '/permits', title: { en: 'Which other permit could fit me?', fa: 'کدام اقامت دیگر به من می‌خورد؟' } },
     also: 'fired dismissed unemployed laid off redundancy search period zoekperiode ontslag kennismigrant اخراج بیکار بیکاری از دست دادن کار',
   },
   {
@@ -1253,7 +1254,7 @@ export const HOWTO = [
       url: 'https://ind.nl/en/make-an-appointment-for-a-return-visa',
       title: { en: 'Return visa', fa: 'ویزای بازگشت (به انگلیسی)' },
     },
-    see: { href: '/how#extend-permit', title: { en: 'How do I extend my residence permit?', fa: 'چطور کارت اقامتم را تمدید کنم؟' } },
+    see: { href: '/articles/problems-with-your-permit', title: { en: 'Something goes wrong with my permit', fa: 'برای اقامتم مشکلی پیش آمده' } },
     also: 'waiting delay expired card sticker residence endorsement return visa still waiting ind terugkeervisum منتظر تأخیر برچسب اقامت ویزای بازگشت',
   },
   {
@@ -1288,6 +1289,7 @@ export const HOWTO = [
       url: 'https://ind.nl/en/replace-extend-renew-and-change/change/residence-permit-humanitarian-non-temporary',
       title: { en: 'IND: your own permit', fa: 'صفحهٔ IND برای اقامت مستقل (به انگلیسی)' },
     },
+    see: { href: '/permits', title: { en: 'Which other permit could fit me?', fa: 'کدام اقامت دیگر به من می‌خورد؟' } },
     also: 'divorce divorced break up breakup relationship ended partner husband wife violence scheiding echtscheiding طلاق جدایی جدا شدن همسر خشونت',
   },
   {
@@ -1371,7 +1373,7 @@ export const HOWTO = [
       ],
     },
     link: {
-      url: 'https://ind.nl/en/extend-renew-and-change/permanent-residency/permanent-residence-permit',
+      url: 'https://ind.nl/en/replace-extend-renew-and-change/permanent-residency/permanent-residence-permit',
       title: { en: 'Permanent residence permit', fa: 'اقامت دائم (به انگلیسی)' },
     },
     see: { href: '/stay', title: { en: 'The whole plan, step by step', fa: 'برنامهٔ کامل، قدم به قدم' } },

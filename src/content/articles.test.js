@@ -5,6 +5,7 @@ import { ARTICLES } from './articles/index.js'
 import { NATIONAL_HELP } from './freeHelp.js'
 import { HOWTO } from './howTo.js'
 import { PATH_IDS } from './paths.js'
+import { COMPARE_PATH, permitPath, PERMITS } from './permits.js'
 import { SCAMS } from './scams.js'
 import { TIPS } from './tips.js'
 import { USEFUL_PAGES } from './usefulPages.js'
@@ -16,6 +17,8 @@ const PAGES = new Set([
   ...USEFUL_PAGES.map(({ href }) => href),
   ...PATH_IDS.map((id) => `/${id}`),
   ...ARTICLES.map(({ slug }) => `/articles/${slug}`),
+  ...PERMITS.map(({ id }) => permitPath(id)),
+  ...['/stay', '/permits', COMPARE_PATH],
   ...['/global', '/ind', '/bring-family', '/family-visit', '/asylum'],
 ])
 

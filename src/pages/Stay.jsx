@@ -33,6 +33,8 @@ const TEXT = {
     en: 'You may read about these in the news. They did not apply on {date}. IND’s page always shows today’s rules.',
     fa: 'شاید در خبرها دربارهٔ این‌ها بخوانید. در {date} هیچ‌کدام اجرا نمی‌شد. صفحهٔ IND همیشه قانون امروز را نشان می‌دهد.',
   },
+  children: { en: 'Is my child Dutch?', fa: 'بچهٔ من هلندی است؟' },
+  routes: { en: 'How long it takes from the start', fa: 'از اول چقدر طول می‌کشد' },
   earlier: { en: 'Just moved? See what comes first', fa: 'تازه آمده‌اید؟ ببینید اول چه چیزی مهم است' },
 }
 
@@ -86,9 +88,17 @@ function Stay() {
         note={inLanguage(TEXT.proposalsNote, language).replace('{date}', checked)}
         items={STAY_PROPOSALS}
       />
-      <Link to="/timeline" className={`mt-6 ${LINK}`}>
-        {inLanguage(TEXT.earlier, language)}
-      </Link>
+      <div className="mt-6 flex flex-wrap gap-x-6">
+        <Link to="/articles/dutch-passport-and-nationality" className={LINK}>
+          {inLanguage(TEXT.children, language)}
+        </Link>
+        <Link to="/permits#routes" className={LINK}>
+          {inLanguage(TEXT.routes, language)}
+        </Link>
+        <Link to="/timeline" className={LINK}>
+          {inLanguage(TEXT.earlier, language)}
+        </Link>
+      </div>
     </ChecklistProgressProvider>
   )
 }

@@ -9,6 +9,7 @@ import { HOWTO, howToPath } from './content/howTo.js'
 import { SENDERS } from './content/letters.js'
 import { isIndexed, PAGE_HEADS, pageAddresses, SITE } from './content/pageHead.js'
 import { appGroupsIn, loadPersian } from './content/persian.js'
+import { COMPARE_PATH, permitPath, PERMITS } from './content/permits.js'
 import { SHARING_OPEN } from './content/sharing.js'
 import { PERSIAN_BASE } from './content/siteLanguage.js'
 import { taskSlug } from './content/taskNames.js'
@@ -53,6 +54,8 @@ export function pathnames() {
     ...stored.get('steps.en.null').steps.map(taskSlug).filter(isTopic).map((slug) => `/topic/${slug}`),
     ...HOWTO.map(({ id }) => howToPath(id)),
     ...DUTCH_TEXTS.map(({ id }) => dutchPath(id)),
+    COMPARE_PATH,
+    ...PERMITS.map(({ id }) => permitPath(id)),
     ...SENDERS.map(({ id }) => `/letters/${id}`),
     ...appGroupsIn(stored.get('apps.en'), 'en').map(({ id }) => `/apps/${id}`),
     ...ARTICLES.map(({ slug }) => `/articles/${slug}`),

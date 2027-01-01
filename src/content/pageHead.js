@@ -53,6 +53,13 @@ export const PAGE_HEADS = {
       fa: 'کی می‌توانید اقامت دائم یا پاسپورت هلندی بگیرید، چطور سال‌هایتان حفظ می‌شود، امتحان، هزینه‌ها و اینکه تابعیت فعلی شما چه می‌شود.',
     },
   },
+  '/permits': {
+    title: { en: 'Visas and residence permits for the Netherlands: which one fits you?', fa: 'انواع ویزا و اقامت هلند: کدام به شما می‌خورد؟' },
+    description: {
+      en: 'Work, study, partner, own business or a visit: what each Dutch visa or residence permit asks, costs and gives you, how long it takes, and the years to a passport.',
+      fa: 'کار، تحصیل، همسر، کسب‌وکار یا سفر: هر ویزا یا اقامت هلند چه می‌خواهد، چقدر هزینه دارد، چقدر طول می‌کشد، چه حقی می‌دهد و چند سال تا پاسپورت مانده است.',
+    },
+  },
   '/asylum': {
     title: { en: 'Asylum in the Netherlands: the procedure step by step', fa: 'پناهندگی در هلند: مراحل به ترتیب' },
     description: {
@@ -253,6 +260,22 @@ export const appGroupHead = (group, language) => ({
   description: group.intro,
 })
 
+export const permitHead = (permit, language) => ({
+  title: language === 'fa' ? `${permit.title.fa}: شرط‌ها، هزینه و زمان اقامت هلند` : `${permit.title.en}: conditions, cost and time in the Netherlands`,
+  description: inLanguage(permit.fits, language),
+})
+
+export const comparePermitsHead = (language) =>
+  language === 'fa'
+    ? {
+        title: 'فرق هایلی اسکیلد، بلوکارت و اقامت کاری معمولی در هلند',
+        description: 'مقایسهٔ سه اقامت کاری هلند: حقوق لازم، مدرک، زمان جواب، عوض کردن یا از دست دادن کار، خانواده و راه اقامت دائم.',
+      }
+    : {
+        title: 'Highly skilled migrant or EU Blue Card in the Netherlands? Compared',
+        description: 'Three Dutch work permits next to each other: salary, diploma, waiting time, changing or losing your job, family, and permanent residence.',
+      }
+
 /** The address of the page in both languages. `pathname` is the one the router gives, without /fa. */
 export function pageAddresses(pathname, language) {
   const en = `${SITE}${pathname}`
@@ -260,7 +283,7 @@ export function pageAddresses(pathname, language) {
   return { en, fa, canonical: language === 'fa' ? fa : en }
 }
 
-const INDEXED_UNDER = /^\/(topic|how|letters|say|apps|articles)\/[^/]+$/
+const INDEXED_UNDER = /^\/(topic|how|letters|say|apps|articles|permits)\/[^/]+$/
 
 /** Old addresses, the form and pages that do not exist stay out of search engines. */
 export const isIndexed = (pathname) => pathname === '/shared' || Boolean(PAGE_HEADS[pathname]) || INDEXED_UNDER.test(pathname)
