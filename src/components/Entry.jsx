@@ -102,8 +102,11 @@ export function EntryBody({ say = '', more = '', parts = [], links = [], see = n
   )
 }
 
-/** A row with the short answer, that opens in place for the rest. `#id` in the address opens it too. */
-function Entry({ id, title, language: textLanguage = 'en', text, picture = '', letter = '', ...rest }) {
+/**
+ * A row with the short answer, that opens in place for the rest. `#id` in the address opens it too.
+ * `folded` keeps the short answer for after the tap, so that a long list stays easy to scan.
+ */
+function Entry({ id, title, language: textLanguage = 'en', text, picture = '', letter = '', folded = false, ...rest }) {
   const { language } = useLocale()
   const [open, toggle] = useOpenRow(id)
 
@@ -120,12 +123,13 @@ function Entry({ id, title, language: textLanguage = 'en', text, picture = '', l
           {letter ? <LetterTile letter={letter} className="mt-0.5 size-10" /> : null}
           <span className="min-w-0 flex-1">
             <span className="block font-semibold leading-snug group-hover:text-sign">{title}</span>
-            <span className="mt-0.5 block text-[0.9375rem] font-normal leading-relaxed text-gray-700">{text}</span>
+            {folded ? null : <span className="mt-0.5 block text-[0.9375rem] font-normal leading-relaxed text-gray-700">{text}</span>}
           </span>
           <ChevronDown className={`mt-0.5 size-5 shrink-0 text-gray-500 turn ${open ? 'rotate-180' : ''}`} aria-hidden />
         </button>
       </h3>
       <Reveal open={open}>
+        {folded ? <p className="pb-3 leading-relaxed text-gray-800">{text}</p> : null}
         <EntryBody {...rest} />
       </Reveal>
     </li>
