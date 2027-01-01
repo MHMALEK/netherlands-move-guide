@@ -25,6 +25,7 @@ import dutchLicence from './get-dutch-driving-licence.js'
 import family from './family-and-marriage.js'
 import rules from './dutch-rules.js'
 import culture from './culture-and-daily-life.js'
+import makeFriends from './make-friends.js'
 import findJob from './find-a-job.js'
 import home from './finding-first-home-netherlands.js'
 import nationality from './dutch-passport-and-nationality.js'
@@ -90,5 +91,6 @@ export const ARTICLES = [
   rules,
   whoIsWho,
   culture,
+  makeFriends,
   school, childcare, newToDutch, secondary,
 ]
