@@ -1,13 +1,15 @@
-import { ExternalLink, Phone } from 'lucide-react'
+import { ChevronDown, ExternalLink, Phone } from 'lucide-react'
 import { useId, useState } from 'react'
 import { Link, useLocation, useNavigationType } from 'react-router-dom'
 import { GroupHeading } from '../components/InfoSections'
 import PageTitle from '../components/PageTitle'
+import Reveal from '../components/Reveal'
 import { HELP_CHECKED, HELP_CITIES, HELP_NEEDS, helpByNeed, NATIONAL_HELP } from '../content/freeHelp'
 import { formatDate } from '../content/personalDeadlines'
 import { SUBJECT_PICTURES } from '../content/pictograms'
 import { inLanguage } from '../content/usefulPages'
 import { useLocale } from '../contexts/LocaleContext'
+import { useOpenRow } from '../hooks/useOpenRow'
 import { useVisitState } from '../hooks/useVisitState'
 import { useTranslations } from '../utils/translations'
 
@@ -31,27 +33,60 @@ function OfficialLink({ link }) {
 }
 
 /** One organisation: what it does, for whom, what it costs, and how to reach it. */
-function HelpEntry({ item, heading = 'h3' }) {
-  const Heading = heading
-  const { language } = useLocale()
-  const t = useTranslations(language)
-  const name = item.name ? inLanguage(item.name, language) : item.dutchName
+function HelpEntry({ item }) {
   return (
     <>
-      <Heading className="text-lg font-bold leading-snug">
-        {name === item.dutchName ? (
-          <bdi dir="ltr">{name}</bdi>
-        ) : (
-          <>
-            {name}
-            <span className="block text-sm font-medium text-gray-600">
-              <bdi dir="ltr" lang="nl">
-                {item.dutchName}
-              </bdi>
-            </span>
-          </>
-        )}
-      </Heading>
+      <h3 className="text-lg font-bold leading-snug">
+        <HelpName item={item} />
+      </h3>
+      <HelpDetails item={item} />
+    </>
+  )
+}
+
+function HelpName({ item }) {
+  const { language } = useLocale()
+  const name = item.name ? inLanguage(item.name, language) : item.dutchName
+  if (name === item.dutchName) return <bdi dir="ltr">{name}</bdi>
+  return (
+    <>
+      {name}
+      <span className="block text-sm font-medium text-gray-600">
+        <bdi dir="ltr" lang="nl">
+          {item.dutchName}
+        </bdi>
+      </span>
+    </>
+  )
+}
+
+/** One organisation in the long list: its name, and the rest on a tap. `#id` in the address opens it too. */
+function HelpRow({ item }) {
+  const [open, toggle] = useOpenRow(item.id)
+  return (
+    <li id={item.id} className="scroll-mt-20 border-b border-gray-200 last:border-b-0">
+      <h4>
+        <button type="button" aria-expanded={open} onClick={toggle} className="group flex min-h-14 w-full touch-manipulation items-start gap-3 py-3.5 text-start">
+          <span className="min-w-0 flex-1 font-semibold leading-snug group-hover:text-sign">
+            <HelpName item={item} />
+          </span>
+          <ChevronDown className={`mt-0.5 size-5 shrink-0 text-gray-500 turn ${open ? 'rotate-180' : ''}`} aria-hidden />
+        </button>
+      </h4>
+      <Reveal open={open}>
+        <div className="pb-4">
+          <HelpDetails item={item} />
+        </div>
+      </Reveal>
+    </li>
+  )
+}
+
+function HelpDetails({ item }) {
+  const { language } = useLocale()
+  const t = useTranslations(language)
+  return (
+    <>
       <p className="mt-1.5 leading-relaxed text-gray-700">{inLanguage(item.what, language)}</p>
       <dl className="mt-2 space-y-1 text-sm leading-relaxed text-gray-700">
         <div>
@@ -180,11 +215,9 @@ function NationalHelp() {
           <GroupHeading as="h3" id={`need-${need.id}`} picture={SUBJECT_PICTURES[need.id]}>
             {inLanguage(need.name, language)}
           </GroupHeading>
-          <ul className="mt-3 space-y-4">
+          <ul className="panel mt-3">
             {need.items.map((item) => (
-              <li key={item.id} id={item.id} className="panel scroll-mt-20 py-5">
-                <HelpEntry item={item} heading="h4" />
-              </li>
+              <HelpRow key={item.id} item={item} />
             ))}
           </ul>
         </section>

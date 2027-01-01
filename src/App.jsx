@@ -17,7 +17,7 @@ import Install from './pages/Install'
 import { LetterPage, LettersPage } from './pages/Letters'
 import PostDetail from './pages/PostDetail'
 import { ExplorePage, HowToPage, QuestionPage, ScamsPage, TipsPage, WordsPage } from './pages/Guides'
-import { GovernmentPage, WebsitesPage } from './pages/References'
+import WebsitesPage from './pages/References'
 import Help from './pages/Help'
 import SignInPage from './pages/SignIn'
 import SettleIn from './pages/SettleIn'
@@ -104,7 +104,7 @@ function App() {
           <Route path="/apps" element={<AppsPage />} />
           <Route path="/apps/:groupId" element={<AppGroupPage />} />
           <Route path="/websites" element={<WebsitesPage />} />
-          <Route path="/government" element={<GovernmentPage />} />
+          <Route path="/government" element={<Navigate to="/websites" replace />} />
           <Route path="/articles/:slug" element={<Blog />} />
           <Route path="/articles" element={<Blog />} />
           <Route path="/:locale" element={<LocaleHome />} />
