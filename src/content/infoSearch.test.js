@@ -74,3 +74,13 @@ test('the same step of another plan comes after the other results', () => {
   const items = [{ id: 1, title: 'Visa' }, { id: 2, title: 'Visa' }, { id: 3, title: 'Card' }]
   assert.deepEqual(repeatsLast(items).map(({ id }) => id), [1, 3, 2])
 })
+
+test('a word of two letters does not find the words that only begin with it, unless nothing else has it', () => {
+  const entries = [
+    { type: 'howto', id: 'ill', title: 'مریض شده‌ام', also: 'تب سرفه' },
+    { type: 'howto', id: 'licence', title: 'تبدیل گواهینامه' },
+  ]
+  const found = (query) => searchInfo(entries, query, ['howto']).flatMap(({ items }) => items.map(({ id }) => id))
+  assert.deepEqual(found('تب دارم'), ['ill'])
+  assert.deepEqual(found('گو'), ['licence'])
+})

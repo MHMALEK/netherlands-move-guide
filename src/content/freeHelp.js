@@ -192,6 +192,7 @@ export const NATIONAL_HELP = [
     needs: ['safety'],
     name: { en: 'Violence at home', fa: 'خشونت در خانه' },
     dutchName: 'Veilig Thuis',
+    also: 'domestic violence abuse hit hits hitting beat beats threatens threatened afraid unsafe husband wife partner parents huiselijk geweld کتک می‌زند میزنه کتکم خشونت خانگی تهدید می‌ترسم شوهرم همسرم آزار',
     what: {
       en: 'Advice and help with violence at home or child abuse, day and night. You can also call about someone else. If you speak little Dutch, have someone with you who can help. In danger right now? Call 112.',
       fa: 'مشاوره و کمک دربارهٔ خشونت در خانه یا کودک‌آزاری، شبانه‌روز. برای فرد دیگری هم می‌توانید زنگ بزنید. اگر هلندی کم می‌دانید، کسی کنارتان باشد که کمک کند. اگر همین حالا در خطرید، با 112 تماس بگیرید.',

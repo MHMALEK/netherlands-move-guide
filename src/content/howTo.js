@@ -323,7 +323,7 @@ export const HOWTO = [
       title: { en: 'In case of emergency', fa: 'در موقعیت اضطراری (به انگلیسی)' },
     },
     see: { href: '/urgent-help', title: { en: 'Urgent help', fa: 'کمک فوری' } },
-    also: 'sick doctor emergency ambulance night weekend hospital pain huisartsenpost spoed ziek دکتر بیمار اورژانس آمبولانس بیمارستان درد شب خودکشی بحران suicide crisis',
+    also: 'sick doctor emergency ambulance night weekend hospital pain huisartsenpost spoed ziek دکتر بیمار اورژانس آمبولانس بیمارستان درد شب خودکشی بحران suicide crisis fever temperature cough flu cold sore throat headache stomach ache stomachache chest vomiting throwing up diarrhoea diarrhea dizzy faint bleeding blood wound injured hurt broken arm leg burn rash allergy allergic infection breathe breathing unwell koorts تب سرفه آنفولانزا سرما خوردم سرماخوردگی گلودرد گلو سردرد سر دل درد دلدرد شکم معده سینه قلب استفراغ تهوع اسهال سرگیجه غش خونریزی خون زخم زخمی شکسته شکستگی دست پا سوختگی سوخته حساسیت آلرژی عفونت نفس تنگی ناخوش حالم بد بچه کودک پسر دختر child baby kid son daughter',
   },
   {
     id: 'bring-medicines',
@@ -410,7 +410,7 @@ export const HOWTO = [
       title: { en: 'The dentist', fa: 'دندان‌پزشک (به انگلیسی)' },
     },
     see: { href: '/articles/dentist-medicines-glasses', title: { en: 'Who pays the dentist, medicines and glasses?', fa: 'پول دندان، دارو و عینک با کیست؟' } },
-    also: 'tooth teeth toothache tandarts دندان درد دندون',
+    also: 'tooth teeth toothache hurts tandarts دندان درد دندون',
   },
   {
     id: 'health-insurance',
