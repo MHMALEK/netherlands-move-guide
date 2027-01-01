@@ -579,7 +579,7 @@ export const PERMITS = [
       en: 'Your partner is Dutch, or lives there with a residence permit.',
       fa: 'همسر یا شریک شما هلندی است یا با اجازهٔ اقامت آنجا زندگی می‌کند.',
     },
-    also: 'partner spouse marriage family reunification gezinshereniging ازدواج همسر نامزد پیوند خانواده ویزای همسر',
+    also: 'partner spouse marriage family reunification gezinshereniging ازدواج همسر پارتنر شریک زندگی نامزد پیوند خانواده ویزای همسر',
     facts: {
       fee: { en: en(FEES.family), fa: fa(FEES.family) },
       decision: { en: 'Up to 90 days', fa: 'تا ۹۰ روز' },

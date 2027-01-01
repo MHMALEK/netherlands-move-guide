@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { plain, searchInfo, searchWords } from './infoSearch.js'
+import { firstGroups, plain, repeatsLast, searchInfo, searchWords } from './infoSearch.js'
 
 const entries = [
   { type: 'apps', id: 'a', title: 'Banking apps', text: 'ING, Rabobank' },
@@ -54,4 +54,23 @@ test('without an entry that has every word, the closest ones come, and say so', 
 
 test('a short word counts only at the start of a word', () => {
   assert.deepEqual(searchInfo([{ type: 'words', id: 'x', title: 'Find a home' }], 'ind', types), [])
+})
+
+test('the best groups come first, the others wait, and both keep their order', () => {
+  const group = (type, rank) => ({ type, rank })
+  const groups = [group('urgent', 1), group('howto', 2), group('plans', undefined), group('words', 9), group('apps', 5)]
+  const { first, rest } = firstGroups(groups, 3)
+  assert.deepEqual(first.map(({ type }) => type), ['urgent', 'plans', 'words'])
+  assert.deepEqual(rest.map(({ type }) => type), ['howto', 'apps'])
+  assert.deepEqual(firstGroups(groups, 9).rest, [])
+})
+
+test('a guide goes before a place to see that matches as well', () => {
+  const groups = [{ type: 'articles', rank: 4, titled: true }, { type: 'explore', rank: 5, titled: true }]
+  assert.deepEqual(firstGroups(groups, 1).first.map(({ type }) => type), ['articles'])
+})
+
+test('the same step of another plan comes after the other results', () => {
+  const items = [{ id: 1, title: 'Visa' }, { id: 2, title: 'Visa' }, { id: 3, title: 'Card' }]
+  assert.deepEqual(repeatsLast(items).map(({ id }) => id), [1, 3, 2])
 })

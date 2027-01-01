@@ -7,7 +7,7 @@ For people who have just moved, or are thinking about it. They should find one t
 - **Home, the bottom menu and the footer stay as they are.** A new guide gets no entry there. If something really belongs on Home, something else leaves.
 - **Articles** go in a subject in `src/content/articles/subjects.js`, at most 6 per subject.
 - **A plan page** (steps to tick, `StagePlan`) is listed under `plans` of its subject. At most one new one per subject, and only if no existing plan fits. It is not added to `LISTS`, `START_OPTIONS` or `USEFUL_PAGES`. Its storage key goes in `tickLists.js`, so that ticks are saved in accounts.
-- Everything new can be found with the search (`src/hooks/useSearchEntries.js`).
+- Everything new can be found with the search (`src/hooks/useSearchEntries.js`). It shows the best 3 of at most 5 kinds first, so a title needs the word people type, and `also` the other words for it.
 
 ## One fact, one place
 

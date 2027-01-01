@@ -11,7 +11,7 @@ import { useTranslations } from '../utils/translations'
 const OFFICIAL_TOPICS = ['guides', 'immigration', 'moneyWork', 'digitalTransport']
 const WEB_TOPICS = ['community', 'guides', 'news']
 
-const titleOf = (id, language) => inLanguage(USEFUL_PAGES.find((page) => page.id === id).title, language)
+const titleIn = (language) => inLanguage(USEFUL_PAGES.find((page) => page.id === 'websites').title, language)
 
 function linkGroups(links, topics, topicTitle, language) {
   return topics.map((id) => ({
@@ -28,35 +28,24 @@ function linkGroups(links, topics, topicTitle, language) {
   }))
 }
 
-export function WebsitesPage() {
+/** Every site in one list: the official ones first, then what other newcomers use. */
+export default function WebsitesPage() {
   const { language } = useLocale()
   const t = useTranslations(language)
+  const official = linkGroups(OFFICIAL_LINKS, OFFICIAL_TOPICS, (id) => t(`officialFilter_${id}`), language)
+  const others = linkGroups(WEB_LINKS, WEB_TOPICS, (id) => t(`usefulWebFilter_${id}`), language)
+  // Both lists have a topic called "guides".
+  const named = (kind, groups) => groups.map((group) => ({ ...group, id: `${kind}-${group.id}` }))
   return (
     <>
-      <PageTitle parent={{ to: '/start', label: t('navHome') }} picture={PAGE_PICTURES.websites} title={titleOf('websites', language)} intro={t('usefulWebIntro')} />
+      <PageTitle parent={{ to: '/start', label: t('navHome') }} picture={PAGE_PICTURES.websites} title={titleIn(language)} intro={t('usefulWebIntro')} />
       <Directory
-        groups={linkGroups(WEB_LINKS, WEB_TOPICS, (id) => t(`usefulWebFilter_${id}`), language)}
+        groups={[...named('official', official), ...named('other', others)]}
         searchLabel={t('searchWebsites')}
         noResults={t('noResults')}
         onOpen={(item, group) => trackEvent('useful_web_link_click', { link_id: item.id, category: group.id })}
       />
       <p className="mt-8 text-sm leading-relaxed text-gray-600">{t('usefulWebDisclaimer')}</p>
-    </>
-  )
-}
-
-export function GovernmentPage() {
-  const { language } = useLocale()
-  const t = useTranslations(language)
-  return (
-    <>
-      <PageTitle parent={{ to: '/start', label: t('navHome') }} picture={PAGE_PICTURES.government} title={titleOf('government', language)} intro={t('officialSourcesIntro')} />
-      <Directory
-        groups={linkGroups(OFFICIAL_LINKS, OFFICIAL_TOPICS, (id) => t(`officialFilter_${id}`), language)}
-        searchLabel={t('searchGovernment')}
-        noResults={t('noResults')}
-      />
-      <p className="mt-8 text-sm leading-relaxed text-gray-600">{t('officialSourcesDisclaimer')}</p>
     </>
   )
 }

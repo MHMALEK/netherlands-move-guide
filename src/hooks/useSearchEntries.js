@@ -34,7 +34,7 @@ import { useSettleInSteps } from './useSettleInSteps'
 import { useStored } from './useStored'
 
 /** The order of the results. Someone who needs help now finds that first. */
-export const TYPES = ['urgent', 'howto', 'plans', 'tasks', 'letters', 'say', 'words', 'tips', 'scams', 'help', 'apps', 'government', 'articles', 'shared', 'explore', 'websites']
+export const TYPES = ['urgent', 'howto', 'plans', 'articles', 'tasks', 'letters', 'say', 'words', 'tips', 'scams', 'help', 'apps', 'government', 'shared', 'explore', 'websites']
 
 const ASYLUM_LIST = { ...LISTS.find((list) => list.id === 'asylum'), steps: ASYLUM_STEPS }
 const STAY_LIST = { ...LISTS.find((list) => list.id === 'stay'), steps: STAY_STEPS }
@@ -52,6 +52,7 @@ const links = (type, items, language) =>
     external: true,
   }))
 
+const LETTERS = USEFUL_PAGES.find((page) => page.id === 'letters')
 const TIMELINE = USEFUL_PAGES.find((page) => page.id === 'timeline')
 
 const storedEntries = (language) => [
@@ -78,7 +79,7 @@ const storedEntries = (language) => [
     id: 'plans-permits',
     title: inLanguage(PAGE_HEADS['/permits'].title, language),
     text: inLanguage(PAGE_HEADS['/permits'].description, language),
-    also: `${PAGE_HEADS['/permits'].title.en} visa types residence permit ویزا انواع ویزا اقامت`,
+    also: `${PAGE_HEADS['/permits'].title.en} visa types residence permit move moving come immigrate ویزا انواع ویزا اقامت مهاجرت بیام بیایم اومدن آمدن`,
     href: '/permits',
   },
   {
@@ -97,6 +98,14 @@ const storedEntries = (language) => [
     also: `${permit.title.en} ${permit.dutch} ${permit.also} visa permit ویزا اقامت`,
     href: permitPath(permit.id),
   })),
+  {
+    type: 'letters',
+    id: 'letters-all',
+    title: inLanguage(LETTERS.title, language),
+    text: inLanguage(LETTERS.summary, language),
+    also: `${LETTERS.title.en} letter post mail envelope brief نامه پست پاکت`,
+    href: LETTERS.href,
+  },
   ...SENDERS.map((sender) => senderIn(sender, language)).flatMap((sender) =>
     sender.letters.map((letter) => ({
       type: 'letters',

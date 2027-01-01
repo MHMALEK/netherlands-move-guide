@@ -84,9 +84,9 @@ export const START_OPTIONS = [
     stage: 'arrived',
   },
   {
-    option: { en: 'Residence permit', fa: 'اجازهٔ اقامت' },
-    summary: { en: 'The order of the steps at IND', fa: 'مراحل کار در IND به ترتیب' },
-    href: '/ind',
+    option: { en: 'Visa and residence permit', fa: 'ویزا و اجازهٔ اقامت' },
+    summary: { en: 'Which one fits you, what you need, the cost and the time', fa: 'کدام به شما می‌خورد، چه لازم دارید، هزینه و زمان' },
+    href: '/permits',
   },
   {
     option: { en: 'I want to stay for good', fa: 'می‌خواهم برای همیشه بمانم' },

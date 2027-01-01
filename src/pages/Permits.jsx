@@ -42,6 +42,8 @@ const TEXT = {
   routesMoreText: { en: 'Permanent residence and Dutch passport', fa: 'اقامت دائم و پاسپورت هلندی' },
   how: { en: 'How does applying go?', fa: 'درخواست دادن چطور پیش می‌رود؟' },
   howText: { en: 'Entry visa, papers, waiting, your card', fa: 'ویزای ورود، مدارک، انتظار و کارت' },
+  ind: { en: 'Applying at IND, step by step', fa: 'درخواست از IND، قدم به قدم' },
+  indText: { en: 'Five steps to tick off', fa: 'پنج قدم که تیک می‌زنید' },
   problems: { en: 'Something goes wrong', fa: 'مشکلی پیش آمده' },
   problemsText: {
     en: 'Refused, waiting too long, lost your job, relationship ended',
@@ -183,6 +185,7 @@ export function PermitsPage() {
         </h2>
         <ul className="panel mt-3">
           <LinkRow to="/articles/understanding-dutch-immigration-process" picture="permit" title={say('how')} text={say('howText')} />
+          <LinkRow to="/ind" picture="calendar" title={say('ind')} text={say('indText')} />
           <LinkRow to="/articles/problems-with-your-permit" picture="help" title={say('problems')} text={say('problemsText')} />
           <LinkRow to="/stay" picture="passport" title={say('routesMore')} text={say('routesMoreText')} />
         </ul>
