@@ -5,6 +5,7 @@ import { LinkRow } from '../components/InfoSections'
 import LinkedText, { WordLinks } from '../components/LinkedText'
 import PageTitle from '../components/PageTitle'
 import { AFTER_MOVING, AFTER_MOVING_CHECKED } from '../content/afterMoving'
+import { DATED_PATHS, readLastList } from '../content/lists'
 import { ARRIVAL_DEADLINES, datesForArrival, formatDate, localToday, readArrival } from '../content/personalDeadlines'
 import { PAGE_PICTURES } from '../content/pictograms'
 import { inLanguage, USEFUL_PAGES } from '../content/usefulPages'
@@ -64,6 +65,7 @@ function AfterMoving() {
   const { language } = useLocale()
   const t = useTranslations(language)
   const arrival = useDevice(readArrival)
+  const lastList = useDevice(readLastList)
   const deadlines = arrival ? datesForArrival(arrival, localToday()) : ARRIVAL_DEADLINES
   const { title } = USEFUL_PAGES.find((page) => page.id === 'timeline')
   const texts = AFTER_MOVING.flatMap(({ items }) => items).flatMap(({ text, who }) =>
@@ -72,7 +74,7 @@ function AfterMoving() {
   return (
     <>
       <PageTitle
-        parent={{ to: '/start', label: t('navHome') }}
+        parent={{ to: DATED_PATHS.includes(lastList) ? lastList : '/global', label: t('navPlan') }}
         title={inLanguage(title, language)}
         intro={t('afterMovingIntro')}
         picture={PAGE_PICTURES.timeline}

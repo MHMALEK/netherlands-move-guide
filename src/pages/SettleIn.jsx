@@ -106,6 +106,9 @@ function Plan({ steps, path, arrival }) {
           setToggledStages([])
         }}
       />
+      <ul className="panel mt-4">
+        <LinkRow to="/timeline" picture="timeline" title={inLanguage(TIMELINE.title, language)} text={t('afterMovingFromPlan')} />
+      </ul>
       {next ? null : <p className="mt-6 font-semibold text-done">{t('allDone')}</p>}
 
       <Timeline>
@@ -148,10 +151,6 @@ function Plan({ steps, path, arrival }) {
       </Timeline>
 
       <OwnTasks />
-
-      <ul className="panel mt-8">
-        <LinkRow to="/timeline" picture="timeline" title={inLanguage(TIMELINE.title, language)} text={t('afterMovingFromPlan')} />
-      </ul>
 
       <DeadlineNotes />
       <SavedNote />
