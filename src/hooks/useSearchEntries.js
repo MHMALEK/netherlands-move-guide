@@ -3,6 +3,7 @@ import { appPath } from '../content/appGuide'
 import { ASYLUM_STEPS } from '../content/asylum'
 import { DUTCH_TEXTS, dutchPath } from '../content/dutchTexts'
 import { appEntry, entriesIn, scamEntry, tipEntry, wordEntry } from '../content/entries'
+import { EARLY } from '../content/early'
 import { EXPLORE, exploreIn } from '../content/explore'
 import { HELP_CITIES, NATIONAL_HELP } from '../content/freeHelp'
 import { HOWTO, howToEntry } from '../content/howTo'
@@ -88,6 +89,14 @@ const storedEntries = (language) => [
     href: dutchPath(item.id),
   })),
   ...collection('words', '/words', entriesIn(wordsIn(WORDS, language), wordEntry, language)),
+  ...EARLY.map((item) => ({
+    type: 'tips',
+    id: `tips-${item.id}`,
+    title: inLanguage(item.title, language),
+    text: inLanguage(item.text, language),
+    also: `${item.title.en} ${inLanguage(item.todo, language)} ${item.also}`,
+    href: `/tips#${item.id}`,
+  })),
   ...collection('tips', '/tips', entriesIn(tipsIn(TIPS, language), tipEntry, language)),
   ...collection('scams', '/scams', entriesIn(scamsIn(SCAMS, language), scamEntry, language)),
   // Each one leads straight to the page about it.

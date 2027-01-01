@@ -5,6 +5,7 @@
 import { AFTER_MOVING, AFTER_MOVING_CHECKED } from '../content/afterMoving.js'
 import { ASYLUM_STEPS, asylumStages } from '../content/asylum.js'
 import { DUTCH_CHECKED } from '../content/dutchTexts.js'
+import { EARLY, EARLY_CHECKED } from '../content/early.js'
 import { HELP_CHECKED } from '../content/freeHelp.js'
 import { findQuestion, HOWTO, HOWTO_CHECKED } from '../content/howTo.js'
 import { findSender, LETTERS_CHECKED } from '../content/letters.js'
@@ -30,6 +31,7 @@ const checkedOn = (pathname, article) => {
   if (pathname.startsWith('/letters')) return LETTERS_CHECKED
   if (/^\/say(\/|$)/.test(pathname)) return DUTCH_CHECKED
   if (pathname === '/timeline') return AFTER_MOVING_CHECKED
+  if (pathname === '/tips') return EARLY_CHECKED
   if (pathname === '/stay') return STAY_CHECKED
   return pathname === '/help' ? HELP_CHECKED : undefined
 }
@@ -65,6 +67,9 @@ function mainEntity({ pathname, language, url, settleIn, article }) {
   if (pathname === '/timeline') {
     const moments = AFTER_MOVING.flatMap((stage) => stage.items)
     return listOf(moments.map((item) => ({ name: inLanguage(item.title, language), description: inLanguage(item.text, language), url: `${url}#${item.id}` })))
+  }
+  if (pathname === '/tips') {
+    return listOf(EARLY.map((item) => ({ name: inLanguage(item.title, language), description: inLanguage(item.text, language), url: `${url}#${item.id}` })))
   }
   if (pathname === '/words') {
     return {

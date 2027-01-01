@@ -30,7 +30,7 @@ function Reason({ to, picture, title }) {
 
 function Page({ to, picture, title, urgent }) {
   return (
-    <li>
+    <li className="last:odd:col-span-2">
       <PictureLink to={to} className={`${CARD} min-h-[4.5rem] items-center gap-3 p-3 text-[0.9375rem]`}>
         <Pictogram name={picture} urgent={urgent} />
         <span className="min-w-0 [overflow-wrap:anywhere]">{title}</span>
@@ -49,6 +49,8 @@ function Group({ id, title, list, children }) {
     </section>
   )
 }
+
+const FIRST = USEFUL_PAGES.find((page) => page.id === 'tips')
 
 /** Everything the site has, as one set of choices. Each one opens its own page. */
 function Options() {
@@ -69,6 +71,9 @@ function Options() {
           <ChevronRight className="size-5 shrink-0 text-sign rtl:rotate-180" aria-hidden />
         </PictureLink>
       ) : null}
+      <ul className="panel mb-8">
+        <LinkRow to={FIRST.href} picture={PAGE_PICTURES.tips} title={inLanguage(FIRST.title, language)} text={inLanguage(FIRST.summary, language)} />
+      </ul>
       <Group id="plans" title={inLanguage(WHY, language)} list="grid grid-cols-2 gap-3 sm:grid-cols-6">
         {REASONS.map((reason) => (
           <Reason key={reason.id} to={reason.href} picture={PLAN_PICTURES[reason.id]} title={inLanguage(reason.option, language)} />
@@ -88,7 +93,7 @@ function Options() {
         ))}
       </Group>
       <Group id="information" title={t('optionsLookUp')} list="grid grid-cols-2 gap-3">
-        {USEFUL_PAGES.map((page) => (
+        {USEFUL_PAGES.filter((page) => page !== FIRST).map((page) => (
           <Page
             key={page.id}
             to={page.href}
