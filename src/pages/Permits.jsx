@@ -70,7 +70,7 @@ const TEXT = {
   choose: { en: 'In short', fa: 'خلاصه' },
   differences: { en: 'The differences', fa: 'فرق‌ها' },
   allThree: { en: 'All three', fa: 'هر سه' },
-  workRights: { en: 'Your rights at work', fa: 'حقوق شما در محل کار' },
+  workRights: { en: 'Before you sign a work contract', fa: 'قبل از امضای قرارداد کار' },
   feesPage: { en: 'IND: all fees', fa: 'IND: همهٔ هزینه‌ها (به انگلیسی)' },
   incomePage: { en: 'IND: salary and income limits', fa: 'IND: حد حقوق و درآمد (به انگلیسی)' },
 }
@@ -341,6 +341,9 @@ export function ComparePermitsPage() {
         ))}
         <OutsideLink href={INCOME_PAGE}>{say('incomePage')}</OutsideLink>
         <OutsideLink href={FEES_PAGE}>{say('feesPage')}</OutsideLink>
+      </Links>
+      <Links id="see" title={say('see')}>
+        <InsideLink to="/articles/work-contracts">{say('workRights')}</InsideLink>
       </Links>
       <p className="mt-6 text-sm leading-relaxed text-gray-700">{say('notAdvice')}</p>
       <Checked />

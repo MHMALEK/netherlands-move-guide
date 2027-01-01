@@ -721,6 +721,7 @@ export const HOWTO = [
       url: 'https://www.workinnl.nl/en/employment/finding-work/default.aspx',
       title: { en: 'Finding work', fa: 'پیدا کردن کار (به انگلیسی)' },
     },
+    see: { href: '/articles/find-a-job', title: { en: 'Sites, CV, interview and fake offers', fa: 'سایت‌ها، رزومه، مصاحبه و آگهی جعلی' } },
     also: 'work vacancy employment unemployed cv uwv uitzendbureau baan vacature شغل استخدام بیکار کاریابی',
   },
   {
@@ -850,7 +851,7 @@ export const HOWTO = [
       url: 'https://ind.nl/en/residence-permits/work/single-permit-gvva',
       title: { en: 'IND: single permit (GVVA)', fa: 'صفحهٔ IND برای مجوز کار و اقامت، GVVA (به انگلیسی)' },
     },
-    see: { href: '/permits', title: { en: 'Which other permit could fit me?', fa: 'کدام اقامت دیگر به من می‌خورد؟' } },
+    see: { href: '/articles/losing-your-job', title: { en: 'Ill, dismissed or without work', fa: 'بیمار، اخراج‌شده یا بیکار' } },
     also: 'fired dismissed unemployed laid off redundancy search period zoekperiode ontslag kennismigrant اخراج بیکار بیکاری از دست دادن کار',
   },
   {
@@ -865,15 +866,16 @@ export const HOWTO = [
       en: [
         'Regulated, such as a doctor or teacher? Contact the authority for that profession.',
         'Not regulated? You can ask for a credential evaluation at mijnidw.nl. It is not free.',
-        'Allow at least 10 working weeks.',
+        'Allow about 14 working weeks. Do you have to do the integration course? Ask DUO for the letter that makes it free.',
       ],
       fa: [
         'شغلتان مجوز می‌خواهد، مثل پزشک یا معلم؟ با مرجع همان شغل تماس بگیرید.',
         'مجوز نمی‌خواهد؟ می‌توانید در mijnidw.nl درخواست ارزیابی مدرک بدهید. رایگان نیست.',
-        'دست‌کم ۱۰ هفتهٔ کاری وقت در نظر بگیرید.',
+        'حدود ۱۴ هفتهٔ کاری وقت در نظر بگیرید. باید دورهٔ ادغام (inburgering) را بگذرانید؟ از DUO نامه‌ای بخواهید که آن را رایگان می‌کند.',
       ],
     },
     link: { url: 'https://www.idw.nl/en/to-work', title: { en: 'Working with a foreign diploma', fa: 'کار با مدرک خارجی (به انگلیسی)' } },
+    see: { href: '/articles/foreign-diploma', title: { en: 'Everything about foreign diplomas', fa: 'همه چیز دربارهٔ مدرک خارجی' } },
     also: 'degree credential evaluation recognition university certificate idw nuffic diplomawaardering دانشنامه لیسانس دانشگاه ارزیابی معادل سازی',
   },
   {
@@ -929,6 +931,7 @@ export const HOWTO = [
       url: 'https://business.gov.nl/starting-your-business/registering-your-business/registration-at-the-netherlands-chamber-of-commerce-kvk/',
       title: { en: 'Registering with KVK', fa: 'ثبت‌نام در KVK (به انگلیسی)' },
     },
+    see: { href: '/articles/start-business', title: { en: 'Freelancing or your own company', fa: 'فریلنسری یا شرکت خودتان' } },
     also: 'freelance freelancer self-employed zzp company entrepreneur kvk eenmanszaak bedrijf شرکت فریلنس خوداشتغالی اتاق بازرگانی',
   },
   {

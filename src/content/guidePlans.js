@@ -4,6 +4,7 @@
  * `also` has other words people search for, `steps` the steps in both languages, `storageKey` where the ticks are kept.
  */
 import { HOUSING_CHECKED, HOUSING_STEPS, HOUSING_STORAGE_KEY } from './housing.js'
+import { JOB_CHECKED, JOB_STEPS, JOB_STORAGE_KEY, JOB_TITLE } from './job.js'
 
 export const GUIDE_PLANS = [
   {
@@ -18,6 +19,19 @@ export const GUIDE_PLANS = [
     steps: HOUSING_STEPS,
     storageKey: HOUSING_STORAGE_KEY,
     checked: HOUSING_CHECKED,
+  },
+  {
+    id: 'job',
+    href: '/job',
+    title: JOB_TITLE,
+    summary: {
+      en: 'From looking for work to the last day: what to do, when, and the time limits.',
+      fa: 'از جست‌وجوی کار تا روز آخر: چه کاری، چه وقت و با چه مهلتی.',
+    },
+    also: 'job work contract payslip probation dismissal unemployment employer employee werk baan arbeidscontract loon ontslag شغل استخدام قرارداد کار حقوق اخراج بیکاری کارفرما کارمند',
+    steps: JOB_STEPS,
+    storageKey: JOB_STORAGE_KEY,
+    checked: JOB_CHECKED,
   },
 ]
 

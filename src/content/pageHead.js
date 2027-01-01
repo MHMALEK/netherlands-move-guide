@@ -60,6 +60,13 @@ export const PAGE_HEADS = {
       fa: 'کار، تحصیل، همسر، کسب‌وکار یا سفر: هر ویزا یا اقامت هلند چه می‌خواهد، چقدر هزینه دارد، چقدر طول می‌کشد، چه حقی می‌دهد و چند سال تا پاسپورت مانده است.',
     },
   },
+  '/job': {
+    title: { en: 'A job in the Netherlands, from search to the last day', fa: 'کار در هلند، از جست‌وجو تا روز آخر' },
+    description: {
+      en: 'What to do before you sign a contract, in the first month, every year and when your job ends, with the time limits and the official pages.',
+      fa: 'قبل از امضای قرارداد، در ماه اول، هر سال و وقتی کار تمام می‌شود چه کنید، با مهلت‌ها و صفحه‌های رسمی.',
+    },
+  },
   '/housing': {
     title: { en: 'Renting or buying a home in the Netherlands: steps and sites', fa: 'اجاره و خرید خانه در هلند: قدم‌ها و سایت‌ها' },
     description: {

@@ -37,7 +37,8 @@ export const SUBJECTS = [
     picture: 'work',
     title: { en: 'Work and business', fa: 'کار و کسب‌وکار' },
     text: { en: 'A job, your contract and rights, your own company', fa: 'پیدا کردن کار، قرارداد و حقوق شما، شرکت خودتان' },
-    articles: ['working-netherlands-complete-guide', 'start-business'],
+    plans: [{ href: '/job', title: { en: 'Plan: a job, from search to the last day', fa: 'برنامه: کار، از جست‌وجو تا روز آخر' } }],
+    articles: ['find-a-job', 'work-contracts', 'working-netherlands-complete-guide', 'losing-your-job', 'foreign-diploma', 'start-business'],
   },
   {
     id: 'money',
