@@ -20,6 +20,7 @@ import { useTranslations } from '../utils/translations'
 
 const withPictures = (groups) => groups.map((group) => ({ ...group, picture: SUBJECT_PICTURES[group.id] }))
 const showEntry = (item) => <Entry key={item.id} {...item} />
+const showQuestion = (item) => <Entry key={item.id} {...item} folded />
 
 function useHome(id) {
   const { language } = useLocale()
@@ -34,7 +35,7 @@ export function HowToPage() {
   return (
     <>
       <PageTitle parent={parent} title={title} intro={t('howIntro')} picture={PAGE_PICTURES.how} />
-      <Directory groups={groups} searchLabel={t('searchHow')} noResults={t('noResults')} renderItem={showEntry} />
+      <Directory groups={groups} searchLabel={t('searchHow')} noResults={t('noResults')} renderItem={showQuestion} />
       <p className="mt-8 text-sm leading-relaxed text-gray-600">{t('howChecked').replace('{date}', formatDate(HOWTO_CHECKED, language))}</p>
     </>
   )
