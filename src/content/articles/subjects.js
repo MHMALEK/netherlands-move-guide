@@ -41,6 +41,13 @@ export const SUBJECTS = [
     articles: ['find-a-job', 'work-contracts', 'working-netherlands-complete-guide', 'losing-your-job', 'foreign-diploma', 'start-business'],
   },
   {
+    id: 'health',
+    picture: 'health',
+    title: { en: 'Health care and insurance', fa: 'درمان و بیمه' },
+    text: { en: 'Insurance, the GP, emergencies, dentist, pregnancy, mental health', fa: 'بیمه، پزشک خانواده، اورژانس، دندان، بارداری، سلامت روان' },
+    articles: ['health-insurance-explained', 'gp-not-taken-seriously', 'urgent-medical-help', 'dentist-medicines-glasses', 'pregnancy-and-birth', 'mental-health'],
+  },
+  {
     id: 'money',
     picture: 'tax',
     title: { en: 'Tax and money', fa: 'مالیات و پول' },

@@ -24,6 +24,17 @@ export const URGENT_HELP = [
     },
   },
   {
+    id: 'suicide-prevention',
+    term: 'Thinking about suicide: 113',
+    phones: ['113'],
+    meaning:
+      'Call 113 or chat at 113.nl: free, anonymous, day and night. You can also ask for advice when you worry about someone else. Immediate danger is 112.',
+    officialLink: {
+      url: 'https://www.113.nl/english',
+      title: '113: call or chat',
+    },
+  },
+  {
     id: 'lost-passport',
     term: 'Lost passport',
     meaning:

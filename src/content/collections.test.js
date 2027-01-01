@@ -36,8 +36,8 @@ test('every scam says how to notice it and what to do', () => {
   assert.deepEqual(ids(AFTER_A_SCAM), ['bank', 'helpdesk', 'police'])
 })
 
-test('urgent help is the police numbers, the after-hours doctor, and a lost passport', () => {
-  assert.deepEqual(ids(URGENT_HELP), ['police', 'after-hours-doctor', 'lost-passport'])
+test('urgent help is the police numbers, the after-hours doctor, 113, and a lost passport', () => {
+  assert.deepEqual(ids(URGENT_HELP), ['police', 'after-hours-doctor', 'suicide-prevention', 'lost-passport'])
   const text = JSON.stringify(URGENT_HELP)
   assert.equal(text.includes('112'), true)
   assert.equal(text.includes('0900-8844'), true)
