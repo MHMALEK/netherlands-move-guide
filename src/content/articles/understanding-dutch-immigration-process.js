@@ -2,8 +2,8 @@ export default {
   slug: 'understanding-dutch-immigration-process',
   checked: '2026-12-31',
   title: {
-    en: 'Which residence permit do I need, and how does it go?',
-    fa: 'کدام اجازهٔ اقامت را لازم دارم و کارش چطور پیش می‌رود؟',
+    en: 'How does applying for a residence permit go?',
+    fa: 'درخواست اجازهٔ اقامت چطور پیش می‌رود؟',
   },
   summary: {
     en: 'From choosing the right permit to your card, your first weeks, changes and staying for good.',
@@ -58,43 +58,18 @@ export default {
       id: 'reason',
       title: { en: 'Which permit fits my reason?', fa: 'کدام اجازه به دلیل من می‌خورد؟' },
       text: {
-        en: ['There is no general permit to come and look around. Each permit has its own conditions. These are the most common ones.'],
-        fa: ['اجازه‌ای کلی برای «بیایم و ببینم چه می‌شود» وجود ندارد. هر اجازه شرط‌های خودش را دارد. این‌ها رایج‌ترین‌ها هستند.'],
-      },
-      points: {
         en: [
-          'Highly skilled migrant (kennismigrant): you have a job offer with a salary above a set limit, from an employer that the IND recognises. Only that employer can apply.',
-          'Other paid work (GVVA, one permit for living and working): the employer normally has to look for someone in the Netherlands and the EU first.',
-          'Study: you are admitted to full-time higher education. Only the school can apply. You must earn at least half of the study credits each year.',
-          'Orientation year: you finished a study or research here, or at some universities abroad, less than 3 years ago. You get one year to look for work, and you apply yourself.',
-          'Partner: you are normally both 21 or older, and you are going to live together. Your partner here needs enough steady income. Many people must first pass a basic Dutch exam at an embassy.',
-          'Asylum: you are in danger in your own country. This is a different procedure, which you start in the Netherlands.',
+          'There is no general permit to come and look around. You come for work, study, a partner or family, your own business, or asylum, and each permit has its own conditions.',
+          'Our page with all permits starts from your situation. For each one it says what you need, what it costs, how long it takes and what work you may do.',
         ],
         fa: [
-          'نیروی متخصص (kennismigrant): از کارفرمایی که IND قبولش دارد پیشنهاد کار دارید و حقوقتان از حد مشخصی بالاتر است. فقط همان کارفرما می‌تواند درخواست بدهد.',
-          'کارهای دیگر با حقوق (GVVA، یک اجازه برای زندگی و کار): کارفرما معمولاً باید اول در هلند و اتحادیهٔ اروپا دنبال نیرو بگردد.',
-          'تحصیل: در یک رشتهٔ تمام‌وقت آموزش عالی پذیرفته شده‌اید. فقط دانشگاه می‌تواند درخواست بدهد. هر سال باید دست‌کم نیمی از واحدها را بگیرید.',
-          'سال جست‌وجوی کار (orientation year): کمتر از ۳ سال پیش اینجا، یا در بعضی دانشگاه‌های خارج، درس یا پژوهشی را تمام کرده‌اید. یک سال وقت دارید کار پیدا کنید و خودتان درخواست می‌دهید.',
-          'همسر یا شریک زندگی: معمولاً هر دو باید ۲۱ سال یا بیشتر داشته باشید و قرار است با هم زندگی کنید. طرف شما در هلند باید درآمد کافی و پایدار داشته باشد. خیلی‌ها باید قبلش در سفارت یک امتحان سادهٔ هلندی بدهند.',
-          'پناهندگی: در کشور خودتان در خطر هستید. این روند جداست و در هلند شروع می‌شود.',
+          'اجازه‌ای کلی برای «بیایم و ببینم چه می‌شود» وجود ندارد. برای کار، تحصیل، همسر یا خانواده، کسب‌وکار خودتان یا پناهندگی می‌آیید و هر اجازه شرط‌های خودش را دارد.',
+          'صفحهٔ ویزاها و اقامت‌های ما از وضعیت شما شروع می‌کند. برای هر کدام می‌گوید چه لازم دارید، چقدر هزینه دارد، چقدر طول می‌کشد و چه کاری مجاز است.',
         ],
       },
-      links: [
-        { url: 'https://ind.nl/en/residence-permits/work/highly-skilled-migrant', title: { en: 'Highly skilled migrant', fa: 'نیروی متخصص (به انگلیسی)' } },
-        { url: 'https://ind.nl/en/public-register-recognised-sponsors', title: { en: 'Is the employer recognised?', fa: 'آیا IND کارفرما را قبول دارد؟ (به انگلیسی)' } },
-        { url: 'https://ind.nl/en/residence-permits/work/single-permit-gvva', title: { en: 'Other paid work (GVVA)', fa: 'کارهای دیگر، GVVA (به انگلیسی)' } },
-        {
-          url: 'https://ind.nl/en/residence-permits/study/student-residence-permit-for-university-or-higher-professional-education',
-          title: { en: 'Study', fa: 'تحصیل (به انگلیسی)' },
-        },
-        { url: 'https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year', title: { en: 'Orientation year', fa: 'سال جست‌وجوی کار (به انگلیسی)' } },
-        {
-          url: 'https://ind.nl/en/residence-permits/family-and-partner/residence-permit-for-partner/check-the-requirements',
-          title: { en: 'Partner: the conditions', fa: 'همسر: شرط‌ها (به انگلیسی)' },
-        },
-      ],
       see: [
-        { href: '/bring-family', title: { en: 'Steps to bring your family', fa: 'قدم‌های آوردن خانواده' } },
+        { href: '/permits', title: { en: 'All visas and permits', fa: 'همهٔ ویزاها و اقامت‌ها' } },
+        { href: '/permits/compare', title: { en: 'The three work permits compared', fa: 'مقایسهٔ سه اقامت کاری' } },
         { href: '/asylum', title: { en: 'Asylum, step by step', fa: 'پناهندگی، قدم به قدم' } },
       ],
     },
@@ -287,7 +262,7 @@ export default {
         },
       ],
       see: [
-        { href: '/timeline', title: { en: 'After moving: what, and when', fa: 'بعد از مهاجرت: چه کاری، چه وقت' } },
+        { href: '/stay', title: { en: 'Permanent residence and passport, step by step', fa: 'اقامت دائم و پاسپورت، قدم به قدم' } },
         { href: '/how#learn-dutch', title: { en: 'How to learn Dutch', fa: 'چطور هلندی یاد بگیرم' } },
       ],
     },
@@ -305,9 +280,12 @@ export default {
         ],
       },
       links: [
-        { url: 'https://ind.nl/en/after-your-application/object-or-appeal-decision', title: { en: 'Objecting to a decision', fa: 'اعتراض به تصمیم (به انگلیسی)' } },
+        { url: 'https://ind.nl/en/after-your-application/object-to-or-appeal-decision', title: { en: 'Objecting to a decision', fa: 'اعتراض به تصمیم (به انگلیسی)' } },
       ],
-      see: [{ href: '/help#legal-desk', title: { en: 'Free legal help', fa: 'کمک حقوقی رایگان' } }],
+      see: [
+        { href: '/articles/problems-with-your-permit', title: { en: 'What to do, step by step', fa: 'چه کنید، قدم به قدم' } },
+        { href: '/help#legal-desk', title: { en: 'Free legal help', fa: 'کمک حقوقی رایگان' } },
+      ],
     },
   ],
 }

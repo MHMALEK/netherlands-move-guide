@@ -26,6 +26,8 @@ import rules from './dutch-rules.js'
 import culture from './culture-and-daily-life.js'
 import findJob from './find-a-job.js'
 import home from './finding-first-home-netherlands.js'
+import nationality from './dutch-passport-and-nationality.js'
+import permitProblems from './problems-with-your-permit.js'
 import losingJob from './losing-your-job.js'
 import buying from './buying-a-home.js'
 import rentingRights from './renting-rights-and-contracts.js'
@@ -37,6 +39,8 @@ import work from './working-netherlands-complete-guide.js'
 
 export const ARTICLES = [
   permits,
+  permitProblems,
+  nationality,
   home,
   rentingRights,
   buying,

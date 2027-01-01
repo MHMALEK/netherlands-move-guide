@@ -329,7 +329,7 @@ export const SENDERS = [
           'No? Get legal help the same day, and keep the envelope.',
           'Your sponsor or a lawyer can object for you.',
         ],
-        link: { url: 'https://ind.nl/en/after-your-application/object-or-appeal-decision', title: 'Object to or appeal a decision' },
+        link: { url: 'https://ind.nl/en/after-your-application/object-to-or-appeal-decision', title: 'Object to or appeal a decision' },
       },
     ],
     real: {

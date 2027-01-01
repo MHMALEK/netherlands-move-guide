@@ -11,6 +11,7 @@ import Account from './pages/Account'
 import { AppGroupPage, AppsPage } from './pages/Apps'
 import Blog from './pages/Blog'
 import Collection from './pages/Collection'
+import { ComparePermitsPage, PermitPage, PermitsPage } from './pages/Permits'
 import NotFound from './pages/NotFound'
 import Install from './pages/Install'
 import { LetterPage, LettersPage } from './pages/Letters'
@@ -72,6 +73,9 @@ function App() {
           ))}
           <Route path="/asylum" element={<Asylum />} />
           <Route path="/stay" element={<Stay />} />
+          <Route path="/permits" element={<PermitsPage />} />
+          <Route path="/permits/compare" element={<ComparePermitsPage />} />
+          <Route path="/permits/:id" element={<PermitPage />} />
           <Route path="/job" element={<Job />} />
           <Route path="/housing" element={<Housing />} />
           <Route path="/family-visit" element={<StoredList id="family-visit" />} />

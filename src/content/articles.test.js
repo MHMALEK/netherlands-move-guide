@@ -7,6 +7,7 @@ import { NATIONAL_HELP } from './freeHelp.js'
 import { GUIDE_PLANS } from './guidePlans.js'
 import { HOWTO } from './howTo.js'
 import { PATH_IDS } from './paths.js'
+import { COMPARE_PATH, permitPath, PERMITS } from './permits.js'
 import { SCAMS } from './scams.js'
 import { TIPS } from './tips.js'
 import { USEFUL_PAGES } from './usefulPages.js'
@@ -19,6 +20,8 @@ const PAGES = new Set([
   ...PATH_IDS.map((id) => `/${id}`),
   ...GUIDE_PLANS.map(({ href }) => href),
   ...ARTICLES.map(({ slug }) => `/articles/${slug}`),
+  ...PERMITS.map(({ id }) => permitPath(id)),
+  ...['/stay', '/permits', COMPARE_PATH],
   ...['/global', '/ind', '/bring-family', '/family-visit', '/asylum'],
   ...SUBJECTS.flatMap(({ plans = [] }) => plans.map(({ href }) => href)),
 ])

@@ -11,8 +11,9 @@ import { GUIDE_PLANS } from '../content/guidePlans.js'
 import { findQuestion, HOWTO, HOWTO_CHECKED } from '../content/howTo.js'
 import { findSender, LETTERS_CHECKED } from '../content/letters.js'
 import { STORED_LISTS } from '../content/lists.js'
-import { SITE } from '../content/pageHead.js'
+import { PAGE_HEADS, SITE } from '../content/pageHead.js'
 import { PATHS, pathSteps, stepIn } from '../content/paths.js'
+import { PERMITS_CHECKED } from '../content/permits.js'
 import { senderIn, storedStepsIn, wordsIn } from '../content/persian.js'
 import { PERSIAN_BASE } from '../content/siteLanguage.js'
 import { readOfficialLink } from '../content/stepDetails.js'
@@ -34,6 +35,7 @@ const checkedOn = (pathname, article) => {
   if (pathname === '/timeline') return AFTER_MOVING_CHECKED
   if (pathname === '/tips') return EARLY_CHECKED
   if (pathname === '/stay') return STAY_CHECKED
+  if (/^\/permits(\/|$)/.test(pathname)) return PERMITS_CHECKED
   const plan = GUIDE_PLANS.find(({ href }) => href === pathname)
   if (plan) return plan.checked
   return pathname === '/help' ? HELP_CHECKED : undefined
@@ -111,11 +113,12 @@ export function pageData({ pathname, language, title, description, canonical, he
   const home = `${SITE}${language === 'fa' ? PERSIAN_BASE : ''}`
   const isQuestions = pathname === '/how'
   const step = pathname.startsWith('/topic/') ? settleIn.find((item) => taskSlug(item) === pathname.slice('/topic/'.length)) : null
-  const section = pathname.match(/^\/(how|letters|apps|articles)\/./)?.[1]
+  const section = pathname.match(/^\/(how|letters|apps|articles|permits)\/./)?.[1]
   const parents = [{ name: getTranslation(language, 'navHome'), item: `${home}/start` }]
   if (section === 'how') parents.push({ name: getTranslation(language, 'allHow'), item: `${home}/how` })
   if (section === 'letters') parents.push({ name: getTranslation(language, 'allLetters'), item: `${home}/letters` })
   if (section === 'apps') parents.push({ name: getTranslation(language, 'found_apps'), item: `${home}/apps` })
+  if (section === 'permits') parents.push({ name: inLanguage(PAGE_HEADS['/permits'].title, language), item: `${home}/permits` })
   if (section === 'articles') parents.push({ name: getTranslation(language, 'articles'), item: `${home}/articles` })
 
   const page = {

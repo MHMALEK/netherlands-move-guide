@@ -56,7 +56,7 @@ test('a link to another page of the site leads to something that exists', () => 
     if (id) assert.ok(targets[path]?.includes(id), see.href)
     else if (path.startsWith('/apps/')) assert.ok(ids(APP_GROUPS).includes(path.slice(6)), see.href)
     else if (path.startsWith('/articles/')) assert.ok(ARTICLES.some(({ slug }) => slug === path.slice(10)), see.href)
-    else assert.ok(['/urgent-help', '/bring-family', '/stay', '/housing'].includes(path), see.href)
+    else assert.ok(['/urgent-help', '/bring-family', '/permits', '/stay', '/housing'].includes(path), see.href)
   }
   assert.ok(APP_GUIDE.length)
 })

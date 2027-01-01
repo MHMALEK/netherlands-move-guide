@@ -7,6 +7,7 @@ import { LinkRow } from '../components/InfoSections'
 import { ListProgress, SavedNote } from '../components/ListProgress'
 import OwnTasks from '../components/OwnTasks'
 import PathChips from '../components/PathChips'
+import PermitOfPlan from '../components/PermitOfPlan'
 import PlanTitle from '../components/PlanTitle'
 import TaskRow, { DeadlineCard } from '../components/TaskRow'
 import { Stage, Timeline } from '../components/Timeline'
@@ -198,6 +199,7 @@ function SettleIn({ path = null }) {
           <p className="mt-2 text-sm leading-relaxed text-gray-600">{t('stepsInEnglish')}</p>
         ) : null}
       </PlanTitle>
+      <PermitOfPlan plan={path} />
       <Plan steps={steps} path={path} arrival={arrival} />
     </ChecklistProgressProvider>
   )

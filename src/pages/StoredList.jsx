@@ -1,4 +1,5 @@
 import { ListProgress, SavedNote } from '../components/ListProgress'
+import PermitOfPlan from '../components/PermitOfPlan'
 import PlanTitle from '../components/PlanTitle'
 import TaskRow from '../components/TaskRow'
 import { STORED_LISTS } from '../content/lists'
@@ -21,6 +22,7 @@ function StoredList({ id }) {
       <PlanTitle title={inLanguage(title, language)} intro={inLanguage(intro, language)} picture={PLAN_PICTURES[id]}>
         <ListProgress />
       </PlanTitle>
+      <PermitOfPlan plan={id} />
       <ul className="space-y-3">
         {storedStepsIn(steps, language).map((step) => (
           <TaskRow key={step.id} step={step} open={openIds.includes(step.id)} onToggle={toggle} />
